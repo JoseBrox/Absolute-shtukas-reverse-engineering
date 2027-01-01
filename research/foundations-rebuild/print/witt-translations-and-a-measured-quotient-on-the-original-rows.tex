@@ -1,0 +1,2126 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.14}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Witt translations and a measured quotient}
+\hypersetup{pdftitle={Witt translations and a measured quotient on the original rows},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swspec}{ModP/SpectralMeasure}
+\newcommand{\sworb}{ModP/SpectralMeasure/Orbit}
+\newcommand{\swjet}{WittVanishing/JetDuality}
+\newcommand{\swK}{\overline{\mathbf F}_p}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dista}{\operatorname{dist}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\pfile}[2]{\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/#1.lean}{\textup{#2}}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\jtwenty}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jxb}[2]{\href{\pbase/bedf21d4d1c06f48838e61f6418e48b0b51aa56e/research/foundations-rebuild/print/intersections-and-first-variation-in-the-lattice-tower.tex\#L#1}{\textup{#2}}}
+\newcommand{\ladder}[3]{\href{\pbase/81bba5d49d90ebde2d5e1a06b551ff0e5fa75265/mailbox/AP-007-34x8j7-#1.md\#L#2}{\textup{#3}}}
+\newcommand{\sww}{WittVanishing/FiltrationLiouville}
+\newcommand{\swdi}{WittVanishing/DigitHeight}
+\newcommand{\RV}{\operatorname{relVal}}
+\newcommand{\Wk}{W_n(k)}
+\newcommand{\on}{\operatorname}
+
+\begin{document}
+\firstpage{AP-007.34x8j25}
+{Witt translations and a measured quotient\\on the original rows}
+{A change between two splittings of the same
+filtration gives a polynomial matrix with a polynomial
+inverse. We use its coefficients to construct the two
+Taylor operators for Witt vectors. A quotient by a
+diagonal Hasse derivative gives the measures with which
+we pair these operators. We prove a separation estimate
+for an actual cut by weight and order, with several
+centres having the same first digit. Both projections
+using the original auxiliary noise preserve this
+estimate in the limit. On the Gaussian integers of a
+prime sum we compute a mixed inner product and the
+exact distance from a moving Witt line to the closure
+of the fixed diagonal presentations.}
+
+\paragraph{One example.}
+Take one variable with two Witt coordinates $X_0,X_1$
+in characteristic $p$. Give them degrees $1/p,1$.
+At the integers $0,p$ their values are $(0,0),(0,1)$.
+A positive power of $X_1$ distinguishes the points.
+The harder question is whether it can do this on
+the actual spaces of distributions, after a prescribed
+cut which sees only $X_0$ in its order condition.
+
+We use the source at $0$ and the source at $1$ to
+build the cut. It keeps the former and loses a definite
+part of the latter. The same cut misses a definite
+part of the source at $p$, although $0$ and $p$
+give \emph{identical} first-coordinate order flags.
+The number $p$ here varies with the stage. A fixed
+nonzero numerator does not have this property.
+
+\paragraph{Scope.}
+We take the arithmetic filtration model and its
+spectral action as inputs. We derive the measurement
+on the quotient and the order and degree rules from
+these data. Neither the source jet duality theorem
+nor its interpolation implication is an input. An
+extension of the noise comparison to moving rows
+takes place in the reduced limit. We give an obstruction
+to a particular class of lifts and do not assign
+a global height to the moving centre.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Flags, rows and two units of degree}\label{sec:setup}
+
+Let $M$ be the module in one position of the
+arithmetic filtration model over $k=\swK$. Write
+$\nu$ for the dimension of an admissible subspace,
+normalized by $\nu(M)=1$. Only finite intersections
+and sums of these subspaces will be used in the operator
+arguments. They are the actual intersection and sum
+of the underlying submodules and
+\[
+ [A:D]=\nu(A)-\nu(A\cap D)=\nu(A+D)-\nu(D).
+\]
+We retain the linear map $A\to (A+D)/D$, even when
+only its rank appears in a formula.
+
+A real filtration $L$ has decreasing steps $L_t$
+with the endpoint included on the side $\{\text{value}
+\ge t\}$. In the model they are continuous from
+the left and have finite second moments. Write
+$L[s]_t=L_{t-s}$, and use $\wedge,\vee$ for the flags
+formed by taking intersections and sums at each step.
+The directional value is
+\begin{equation}\label{eq:rv}
+    \RV(L,J)=\int_{\R}[L_t:J_t]\dd t
+    =\operatorname{mean} L-\operatorname{mean}(L\wedge J).
+\end{equation}
+The mean is the integral of the values against the
+dimension distribution, whose upper tail is $\nu(L_t)$.
+
+For two flags the notation $L\co J$ means the
+filtration by sums of values, using a common splitting,
+or its continuous version. In particular
+$L_s\cap J_t\subset(L\co J)_{s+t}$. The operation
+is twice the midpoint in the filtration metric. We use
+the inner product of that metric, obtained by polarizing
+the squared distance from the zero flag. For a common
+splitting it integrates the product of values. We will
+specify the compatibility used for sums of three or
+more flags. Throughout the paper splittings can be read
+with spectral projections in place of a discrete basis.
+
+\paragraph{Arithmetic input.}
+Let $I$ be a nonempty finite set of variables and
+$n\ge1$. The blocks $\beta=(i,j)$, $i\in I$, $0\le j<n$,
+are ordered within each variable by $j$. Their number is
+$b=n|I|$ and their depths are $d_\beta=j+1$. Fix
+positive integers satisfying the
+\swat{\swjet/Margins}{44-L67}{source inequalities}
+\[
+ \rho\ge 2^{113}bn,\quad \Delta_0\ge12n,\quad a\ge n,
+ \quad h=\rho\Delta_0,\quad p\ge\rho^{10b}h.
+\]
+Set
+\[
+ \Delta=p^a\Delta_0,\quad \sigma=\rho\Delta,\quad
+ M_0=\rho/2^{30},\quad N=M_0\Delta,\quad R=p^{a+1}.
+\]
+Thus $N$ is an absolute degree and $M_0$ is its
+value in units of $\Delta$. In particular $R>N$.
+
+Use a spectral measure of unit $h$ in the Gaussian
+model. It assigns a centered filtration to weighted
+digits of a uniform residue. The parameter is
+$\mu\in(1/h,p/h]$ with measure $\dd\mu/\mu$.
+Use the weight
+\[
+   \gamma(\mu)=\mu\,\one_{(1/2,\,3/2]}(\mu),
+   \qquad\int\gamma^2\dd\mu/\mu=1.
+\]
+Write $\zeta_d(Z)$ for this weight on the lowest $d$
+digits of $Z$ and zero on all higher digits.
+For jointly uniform rows $(E_\beta,V_\beta)_\beta$
+modulo $p^m$, $m\ge n$, use precisely
+\begin{equation}\label{eq:rows}
+   x_\beta(w)=\zeta_{d_\beta}(E_\beta+wV_\beta),
+   \qquad y_\beta=\zeta_n(V_\beta),\qquad w\in\Z_p.
+\end{equation}
+All rows are on one sample. Passing to coefficients
+modulo $p^n$ leaves the flags unchanged.
+
+\paragraph{The flags being compared.}
+A corner is a list of real numbers $(A_\beta,B_\beta)$.
+Write $T$ for a set of blocks and $w\in\Z_p^I$.
+The window, the order filtration and the source are
+\begin{align}
+  W &= \bigwedge_\beta y_\beta[-B_\beta/\rho],\nonumber\\
+  D(w,T,\theta)&=W\wedge
+       \bigwedge_{\beta=(i,j)\in T}
+              x_\beta(w_i)[(\theta-A_\beta)/\rho],
+       &S_w&=D(w,\text{all},0).\label{eq:ds}
+\end{align}
+For $0\le\lambda_\beta\le1$ with $s=\sum\lambda_\beta
+\ge1$ put
+\[
+ Z_\lambda(g)=
+ \left(\mathop{\dot\sum}_\beta\frac{\lambda_\beta}{s}y_\beta\right)
+ \left[-\frac{g+\sum_\beta\lambda_\beta B_\beta}{s\rho}\right],
+ \qquad Z_g=Z_{\one}(g).
+\]
+Here the $y_\beta$ are in the same flat, by joint
+uniformity. For the degree rule take $\lambda_\beta$
+constant within each variable. These definitions
+agree with the \swat{\swjet/Defs}{148-L155}{weighted mean}
+and \swat{\swjet/Defs}{190-L208}{distribution filtrations}.
+
+Polynomials are in $k[X_\beta]$, where $X_\beta$
+has weight $u_\beta=p^{j+1-n}$. For a monomial $X^e$
+write $|e|=\sum u_\beta e_\beta$. Use the maximum
+for degree and the minimum for order. Order at $w$
+uses the monomials of $F(w+X)$ in \emph{Witt} addition,
+via $\Z_p\to\Wk$. Order on $T$ sets all other weights
+to zero. Weighted degree $\deg_\lambda$ uses the weights
+$\lambda_\beta u_\beta$. Give zero polynomial degree
+$-\infty$ and order $+\infty$.
+
+\Needspace{8\baselineskip}
+\ntitle{The test and the result}\label{sec:claim}
+
+For the general spectral measure assume the
+\swat{\swjet/Cell}{197-L206}{standard digit condition}.
+For every uniform one-digit row the flag has norm one
+and the dimension strictly below $-2^{-27}$ is at
+least $2^{-46}$. In the adelic model one may use the
+\jtwenty{2729-L2753}{common variance law} and
+\jtwenty{2825-L2833}{its tail estimate} instead.
+
+\begin{theorem}\label{th:det}
+One corner works for every point $z\in\Z_p^I$.
+For each such $z$ there is an explicit assignment
+$J\mapsto\cA_z(J)$ from real filtrations to linear
+spaces of polynomials of degree at most $N-10b\Delta$.
+It takes joins to intersections.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $T$ closed under lower digits,
+$\cA_z(D(w,T,\theta))$ contains every polynomial
+within the degree bound of order on $T$ at least
+$(|T|\theta+10b)\Delta$ at $w$.
+\item $\cA_z(Z_\lambda(g))$ contains those within
+the bound of $\lambda$-degree at most $(g-10b)\Delta$.
+\item If $F\in\cA_z(J)$ and $F(z)\ne0$, then
+\begin{equation}\label{eq:goal}
+     \RV(S_z,J)\ \ge\ \frac{1}{8\rho^{10b+1}} .
+\end{equation}
+\end{enumerate}
+The assignment can use the full class of measures
+in the source definition. A second construction with
+one explicit functional at each relevant tuple of
+levels allows the bounds $N-4b\Delta$, $4b$ and
+$4b$ in place of $N-10b\Delta$, $10b$ and $10b$,
+respectively, in the degree restriction and (i), (ii).
+\end{theorem}
+
+\begin{theorem}\label{th:strict}
+Take $n=2$, one variable, and in an adelic fibre
+use the following source grid indices in both blocks:
+\[
+ A_\beta=\frac{2\lfloor\rho^2/2\rfloor-\rho^2}{2^{30}},
+ \qquad B_\beta=A_\beta-\frac{4\rho}{2^{30}} .
+\]
+Keep the first-coordinate order constraint of
+\swat{\sww/ModPrimes}{608-L614}{the original cut}.
+Write $O_g=D(0,\{(1,0)\},g)$ and form
+\begin{equation}\label{eq:k}
+ U=S_0\vee S_1,\qquad Y=(U\vee Z_{M_0})\wedge W,\qquad
+ K=(Y\wedge Z_{40})\vee(Y\wedge O_{42}).
+\end{equation}
+Then $S_0\le K$ and
+\[
+  \min\{\RV(S_1,K\vee S_p),\ \RV(S_p,K\vee S_1)\}
+                 \ \ge\ 1/(8\rho^{21}).
+\]
+The unmodified polynomial $X_1^{20\Delta}$
+belongs to $\cA_p(S_0)$ and $\cA_p(K)$ and gives
+$\RV(S_p,K)\ge1/(8\rho^{21})$ by itself.
+\end{theorem}
+
+We will give the two polynomials for the stronger comparisons in
+Section~\ref{sec:cut}. In particular $S_1\le Y$ and
+$S_1\not\le K$, so this is a strict cut. Had we taken
+$U$ containing $S_p$, then $S_p$ would survive the cut
+because $x_{(1,0)}(p)=x_{(1,0)}(0)$.
+We do not apply the Liouville inequality to a varying
+numerator. The choices in \eqref{eq:k} test its actual
+lattice operations.
+
+\paragraph{How the comparison is constructed.}
+Sections~\ref{sec:graph}--\ref{sec:Taylor} use only
+the original marked projections and the spectral
+action. Section~\ref{sec:apolar} constructs the moment
+functional. Sections~\ref{sec:action}--\ref{sec:mass}
+pair the two and compute the rank. The other Taylor
+operator gives a direct proof of the interpolation
+implication in Section~\ref{sec:interp}.
+Sections~\ref{sec:noise}--\ref{sec:mixed} carry the
+test to the original rows. These last steps are
+essential when the input is a tuple of integers with
+added noise.
+
+\Needspace{8\baselineskip}
+\ntitle{The graph of a filtered arrow}\label{sec:graph}
+
+The construction starts over any commutative ring.
+Use modules $A,B$ with finite decreasing filtrations
+by direct summands, indexed by integers. Keep specified
+splittings, with projections $P_i$ on $A$ and $Q_j$
+on $B$. Each family consists of orthogonal idempotents
+summing to the identity. Orthogonality here means
+that different idempotents multiply to zero. No scalar
+product is required.
+
+For $f:A\to B$ form the graph of
+\begin{equation}\label{eq:graph}
+   \mathcal R(f;s)=\sum_{j,i}s^{j-i}Q_j fP_i
+      \colon A[s,s^{-1}]\longrightarrow B[s,s^{-1}].
+\end{equation}
+This is the matrix of the original map in the
+coordinates $s^{-i}P_i$ and $s^{-j}Q_j$ of the two
+Rees modules. These are the modules over the polynomial
+ring generated by $s^{-i}$ times the $i$th step. An
+arrow preserving steps has no negative powers. Composition
+with matched middle splitting is ordinary multiplication,
+since the two changes of coordinates cancel.
+
+Given a submodule $H$ of the target, take the
+graph modulo the vertical copy of $H$, keeping
+its projection to the source. Its second projection
+is the map to the quotient. On any specified source
+submodule $U$ its image is $(f(U)+H)/H$ at $s=1$.
+This procedure retains kernels, subspaces and maps.
+Only at the end do we use dimension, length or the
+determinant of the induced isomorphism.
+
+\paragraph{Two specializations.}
+For two weighted bases over a discrete valuation ring
+one can put $s=\pi^h$, where $\pi$ is a uniformizer.
+The two lattices then have basis vectors multiplied
+by $\pi^{-hi}$ and $\pi^{-hj}$. Intersecting the
+graph with the two coordinate lattices and then
+projecting computes the inverse image of the second
+lattice inside the first. In particular for the
+inclusion of a subspace, starting with its primitive
+intersection and a target lattice enlarged from the
+unit lattice, the same computation over the fraction
+field gives the new intersection. This is the
+operation in the \jxb{1-L74}{lattice calculation}.
+Reduction after taking that intersection is in general
+different from taking an image in a finite quotient
+and saturating it.
+
+For the other specialization let the filtrations
+on both sides be identical, let $f$ be the identity
+and vary the splitting. Then $\mathcal R$ and its
+reverse are polynomial inverses. The value at zero is
+the isomorphism matching the two representatives of
+each graded quotient. We will need \emph{all} the
+coefficients of the change, followed by a projection
+and a quotient. Using only lengths would discard
+these coefficients. Neither specialization changes
+a chosen opposite or an input metric.
+
+This common graph construction is elementary. Its
+arithmetic content below comes from the particular
+splittings available for the original rows and from
+the measured size of a particular quotient.
+
+\Needspace{8\baselineskip}
+\ntitle{The available splittings}\label{sec:orbit}
+
+We give the precise input for the action. Fix $z_*\in
+\Z_p^I$ at which nonvanishing is to be detected. First
+replace $E_\beta$ by $E_\beta+(z_*)_i V_\beta$
+in \eqref{eq:rows}, keeping $V_\beta$. This invertible
+shear merely replaces $x_\beta(w)$ by
+$x_\beta((z_*)_i+w)$, by the
+\swat{\swjet/Main}{70-L97}{residue calculation}.
+Until we return to the original coordinates we write
+the new centre as $0$. The polynomial in these
+coordinates is $F(z_*+X)$.
+
+\paragraph{The spectral input.}
+We use the following upstream results on the actual
+rows. They precede any construction of a translation
+or of an annihilator.
+
+\begin{enumerate}
+\item Extend $\sigma x_\beta(\chi)$ to $\chi\in\Wk$,
+depending only on its class modulo $p^{d_\beta}$.
+For every natural number $z$ there is a real grading
+at $z$ of upper flag $\sigma y_\beta$. It splits
+$\sigma x_\beta(z)$ and all $x,y$ of the other blocks.
+For this block the sum $\sigma x_\beta(z)\co\sigma y_\beta$
+is independent of the integer $z$.
+\item In the grading at $z$ the orbit map with argument
+$s=t^{p^{n-1}}$, $t\in k^\times$, carries
+$p^{-a}\sigma x_\beta(\chi)$ to
+\begin{equation}\label{eq:orbit}
+       p^{-a}\sigma x_\beta(z+[t](\chi-z)).
+\end{equation}
+Here $[t]=(t,0,\ldots,0)$ is the Teichm\"uller lift,
+and the orbit map is the fibre at $s$ of the
+Harder--Narasimhan filtration with the lower flag,
+the given flag and the upper flag at $0,1,\infty$.
+\end{enumerate}
+
+To specify the extension, use the spectral character
+module with profile $h\gamma$, which is zero or
+$h\mu$ everywhere. In the $\beta$ pair take the graph
+over the part for the lowest $d_\beta$ digits,
+\[
+               u\longmapsto (u,\operatorname{Fr}^{a-1}(\chi)u).
+\]
+Here $\operatorname{Fr}$ is Witt Frobenius. The
+submodule is killed by $p^{d_\beta}$. Multiply its
+filtration by $p^a$. At integral slopes Frobenius fixes
+the coefficient and this gives exactly the desired
+digit flag. Grade by the second entry in the coordinates
+$(E+zV,V)$ with the same scaling. Since $a=n+q$,
+the ratio on a slope with this grading is
+$[s]^{p^q}=\operatorname{Fr}^{a-1}([t])$.
+This explains the phase in \eqref{eq:orbit}.
+The remaining blocks are fixed under the torus, and
+the sum with $y_\beta$ is unchanged by the shear.
+We use here the
+\swat{\swjet/WittAction/DigitExtension}{135-L224}{spectral
+graph and splitting construction}, including existence
+of the scalar action and gradedness of the fixed flags.
+It is stronger input than just the ranks of the graphs.
+
+\paragraph{Levels.}
+At any fixed $t_0\in\R$ put
+\[
+  X_\beta(\chi)=(\sigma x_\beta(\chi))[-A_\beta\Delta-\sigma t_0],
+  \qquad Y_\beta=(\sigma y_\beta)[-B_\beta\Delta-\sigma t_0].
+\]
+The shifts apply to the scaled flags. In formulas for
+operators capital $X_\beta(\chi)$ with an argument
+denotes a flag. $X_\beta$ in a polynomial denotes an
+indeterminate. Shift the grading by the same amount
+as $Y_\beta$. Translations by constants commute with
+the orbit as in the
+\swat{\swjet/DistributionModel}{102-L117}{corner formula}.
+Write $T_\beta=X_\beta(0)\co Y_\beta$.
+
+Suppress $\beta$ when treating one block. Let $P_{z,j}$
+be the projection of the grading onto $[j,j+1)$ for
+$0<j<R$. Take $(-\infty,1)$ for $j=0$ and $[R,\infty)$
+for $j=R$. These are differences of projections onto
+upper steps along their chosen lower complements,
+as in \swat{Foundations/RankModule/Levels}{45-L93}{the
+level construction}. They preserve $Y$, $X(z)$,
+$T=X(z)\co Y$ and the other blocks' flags. Here
+preservation means carrying each step into itself.
+In particular they preserve the other blocks'
+total steps because a splitting of both flags splits
+their sum.
+
+For any $\theta$ in absolute units define
+\[
+  D^\circ_\chi(\theta)=Y_0\cap(X(\chi)_{-\theta}+Y_R).
+\]
+This is an order constraint modulo the last level.
+The actual source steps in \eqref{eq:ds} impose
+$Y_0\cap X(\chi)_{-\theta}$, a smaller space.
+On $Y_0$, the level $j$ lies in $Y_j$ even for $j=0$.
+For $j<R$ and integer centre $z$ one has
+\begin{align}
+  P_{z,j} D^\circ_z(\theta)&\subset T_{j-\theta},
+       &P_{z,j}T_c&\subset X(z)_{c-j-1}.\label{eq:tot}
+\end{align}
+Indeed $P_{z,j}$ kills $Y_R$, keeps $X(z)_{-\theta}$
+and puts the weight at least at $j$. For the second
+inclusion use
+$T_c\subset X(z)_{c-j-1}+Y_{j+1}$, since below both
+thresholds the sum is below $c$. The projection kills
+the second summand.
+
+\paragraph{Rounding the orbit.}
+For a unit $s$ put $L_z(s)=\sum_{j=0}^R s^j P_{z,j}$.
+The one general estimate on orbits that we use is
+\swat{\sworb/LinearTorus}{118-L150}{rounding by one
+level}. If the orbit at $1$ fixes a flag $B$, then
+\[
+ L_z(s)\bigl(Y_0\cap (B_c+Y_R)\bigr)
+       \subset Y_0\cap((\operatorname{orbit}_s B)_{c-1}+Y_R).
+\]
+It comes from the polynomial section whose coefficients
+are the projections below $R$. At $0$ and $\infty$
+the term $s^jP_{z,j}$ respects the two bounds of the
+grading up to the width of $[j,j+1)$. At $1$ the
+discarded part is in $Y_R$. One can add the graded
+summand $Y_R$ to the tested step there, since the
+orbit and its inverse preserve the join with a fixed
+graded flag. This is the place where a real grading
+costs a unit in the argument of the orbit map.
+
+Apply this estimate to $B=p^{-a}X(\chi)$, fixed by
+the orbit at $1$ by \eqref{eq:orbit}. Substituting
+$c=-\theta/p^a$ gives, for $s=t^{p^{n-1}}$,
+\begin{equation}\label{eq:torus}
+ L_z(s)D^\circ_\chi(\theta)
+   \subset D^\circ_{z+[t](\chi-z)}(\theta+p^a).
+\end{equation}
+The loss is $p^a$ in absolute order. The integer $R$
+is a cutoff for levels in the graded vector space.
+It is independent in meaning from the coefficient
+length $n$ and from the depth of any lattice at a
+fixed place.
+
+\Needspace{8\baselineskip}
+\ntitle{Taylor coefficients in both arguments}\label{sec:Taylor}
+
+\paragraph{One change of centre.}
+For two natural numbers $z,z'$ take the transition
+\[
+  R_{z',z}(s)=\sum_{k\ge j}s^{k-j}P_{z',k}P_{z,j}.
+\]
+There are no terms with $k<j$ since the upper flags
+are identical. For $s\ne0$ this is $L_{z'}(s)L_z(s)^{-1}$.
+Its inverse is $R_{z,z'}(s)$, even at zero. From
+\eqref{eq:torus} it translates any centre $\chi$ by
+\[
+              ([t]-1)(z-z')
+\]
+with loss $2p^a$ for $s=t^{p^{n-1}}\ne0$.
+
+The coefficient of $s^r$ raises the level by $r$ or
+more, in the sense that it sends levels strictly
+above $c$ to levels strictly above $c+r$, for all
+real $c$. The subspace of levels strictly above
+$c$ is independent of the splitting. It is the
+whole space for $c<0$, zero for $c\ge R$, and the
+step of $Y$ at $\lfloor c\rfloor+1$ otherwise.
+The same coefficient takes
+\begin{equation}\label{eq:single}
+        D^\circ_z(\theta)\ \longrightarrow\
+        D^\circ_{z'}(\theta+r+1).
+\end{equation}
+For $k=j+r<R$ use the two parts of \eqref{eq:tot}
+in order. The last output level is already in $Y_R$.
+Both coefficients and values preserve the steps
+of $Y$ and the other blocks, including their sums
+and intersections of preserved subspaces.
+
+\paragraph{The operator on the marked levels.}
+For $\beta=(i,d-1)$ put $z_0=0$ and
+$z_l=\sum_{q<l}p^q$. For $\xi\in\Wk^I$ define
+\begin{equation}\label{eq:U}
+ U_\beta(\xi)=
+ \prod_{l=0}^{d-1}
+ R_{z_l,z_{l+1}}\left(\xi_{i,l}^{\,p^{n-1-l}}\right),
+\end{equation}
+in increasing order from left to right, so the factor
+with $l=d-1$ acts first. This makes one of the
+choices in the
+\swat{\swjet/WittAction/Translation}{218-L242}{recursive
+construction} of the
+\swat{\swjet/WittAction/Translation}{285-L302}{translation}.
+We fix these choices once for use in both arguments.
+All entries and inverse entries are polynomial,
+understood as finite polynomials with coefficients
+in $\End_k(M)$. At the point with all coordinates
+one in the block, $U_\beta$ is the identity.
+
+When each of the $d$ coordinates is nonzero, the
+shift is $\xi_i-z_d$ modulo $p^d$. Indeed
+\[
+    \xi_i\equiv \sum_{l<d}p^l
+           [\xi_{i,l}^{p^{-l}}]\pmod {p^d}
+\]
+by the Witt expansion over the perfect field $k$.
+Each summand gives exactly the parameter in
+\eqref{eq:U} after the power $p^{n-1}$ in
+\eqref{eq:torus}. Thus $U_\beta(\xi)$ translates
+\emph{every} distribution by this shift with loss
+$C=2d p^a$. Its inverse has the reverse shift
+and the same bound. At zero its polynomial coefficients
+of weight $r$ take order $\theta$ at $z_d$ to at most
+$\theta+r+d$ at $0$, by \eqref{eq:single}. The inverse
+coefficients take $0$ to $z_d$. Both raise level by
+at least $r$.
+
+\begin{proposition}\label{pr:tay}
+For arbitrary $\xi,\eta\in\Wk^I$, the operators
+\[
+  U_\beta(\xi+\varepsilon)U_\beta(\eta)^{-1},
+  \qquad U_\beta(\xi)U_\beta(\eta+\varepsilon)^{-1}
+\]
+are polynomials in the coordinates of the Witt
+increment $\varepsilon$. For either, a coefficient of
+weight $r$ uses only digits in the block or is zero,
+raises the level by at least $r$, and carries
+\[
+    D^\circ_{\eta_i}(\theta)
+        \longrightarrow
+    D^\circ_{\xi_i}(\theta+r+8d p^a+d)
+        \subset D^\circ_{\xi_i}(\theta+r+\Delta).
+\]
+\end{proposition}
+\begin{proof}
+Omit the block index. First use a common increment
+\[
+       Q_{\xi,\eta}(\varepsilon)=
+           U(\xi+\varepsilon)U(\eta+\varepsilon)^{-1}.
+\]
+The two shifts cancel the increment on the dense
+open set where the required digits on both sides
+are nonzero. This is a dense set because Witt
+translation is a triangular polynomial automorphism
+and $k$ is infinite. Thus for \emph{each} coefficient
+the order goes from $\theta$ at $\eta_i$ to at most
+$\theta+2C$ at $\xi_i$. Indeed project the value on
+an individual vector to the target quotient. A
+polynomial there which vanishes on that open set
+has all coefficients zero, by applying linear forms.
+
+The level bound also holds coefficientwise. In a
+Witt sum the $l$th coordinate is homogeneous of
+weight $p^{l+1-n}$ when both tuples are variables.
+Fixing one tuple can only lower weights, and no
+higher digit enters. The level increases under
+composition add. Thus the original coefficient bounds
+for $U$ and its inverse give the assertion for $Q$.
+
+Let $e$ have all Witt coordinates equal to one, so
+$e_i\equiv z_d\bmod p^d$ and $U(e)=1$. The ordered
+factorizations are
+\begin{align*}
+ U(\xi+\varepsilon)U(\eta)^{-1}
+    &= Q_{\xi,0}(\varepsilon)U(\varepsilon)Q_{e,\eta}(0),\\
+ U(\xi)U(\eta+\varepsilon)^{-1}
+    &= Q_{\xi,e}(0)U(\varepsilon)^{-1} Q_{0,\eta}(\varepsilon).
+\end{align*}
+They match the middle centres in \eqref{eq:single}
+and its reverse. The losses are at most $4C+d$
+besides the weight. Use $d\le n$, $12n\le\Delta_0$.
+\end{proof}
+
+\paragraph{The point of the two arguments.}
+The first operator starts from a fixed distribution
+and changes the evaluation point. The second keeps
+the target of the projection fixed, so its values
+at many points can be paired \emph{in one quotient}.
+Substituting independent ordinary increments in the
+two Witt coordinates would ignore the carry polynomial.
+In length two the high coordinate of the Witt sum is
+\[
+       X_1+Y_1-\sum_{j=1}^{p-1}
+          \frac1p\binom pj X_0^jY_0^{p-j}
+\]
+with integral coefficients reduced in $k$. The mixed
+terms all have weight one. Our level argument uses
+this homogeneity and our order argument uses exact
+cancellation of a common Witt increment.
+
+\Needspace{8\baselineskip}
+\ntitle{A quotient for the pairing measure}\label{sec:apolar}
+
+A translated projector is a polynomial with operator
+coefficients. We need a functional on a \emph{pair}
+of polynomials which controls their joint order about
+any centre. It must also have a prescribed value at
+the high powers of the second polynomial. The usual
+apolar formula divides by binomial coefficients
+which may vanish. We replace it by the following
+quotient, defined over any field subject to specified
+units.
+
+\begin{lemma}\label{lem:strip}
+Let $1\le D\le H$ be integers and
+$\binom jD\ne0$ in the field for $D\le j\le H$.
+Use the space
+\[
+  B=\{f\in k[s,t]\mid\deg_s f\le H-D,\ \deg_t f\le H\},
+  \qquad
+  \partial_j f=[Z^j]f(s+Z,t+Z).
+\]
+The span of $s^ct^e\in B$ with $e>H-D$ maps
+isomorphically to $B/\partial_D B$. Let $L$ be
+the quotient map followed by taking this representative
+and evaluating it at $(0,1)$. Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $L(s^ct^e)=0$ unless $H-D<c+e\le H$.
+For $e>H-D$ it equals $0^c$, with $0^0=1$.
+\item $L((s+Z)^c(t+Z)^e)$ has degree $<D$ in $Z$
+and vanishes identically unless $|c+e-H|<D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the columns $\partial_D(s^ct^{e+D})$ for
+$0\le e\le H-D$. Each has first term
+$\binom{e+D}D s^ct^e$ and other terms with larger
+$t$-exponent and the same total degree. Projection
+to the lower strip is therefore invertible on
+their span.
+
+The unused input columns have $t$-exponent $<D$.
+Their derivatives have total degree $<H-D$, hence
+lie in this same span by triangular elimination
+in each total degree. This proves the quotient
+assertion and (a), since total degree survives the
+elimination and at $(0,1)$ only pure $t$ powers
+can contribute.
+
+For $D\le j\le H$ the divided power identity
+\[
+              \partial_D\partial_{j-D}=\binom jD\partial_j
+\]
+gives $L\partial_j=0$. For $j>H$ the total degree
+of the output is at most $2H-D-j<H-D$, so (a)
+applies. For $0\le j<D$ a nonzero coefficient
+requires $H-D<c+e-j\le H$. This proves (b).
+\end{proof}
+
+\paragraph{The characteristic matters.}
+For a digit of weight $u=p^{-r}$ and integer
+level $k_0<R$, take $\delta=3\Delta$ or $2\Delta$
+and assume $k_0\ge\delta$. Use
+\[
+      H=k_0p^r,\qquad D=\delta p^r,\qquad Q=p^{a+r}.
+\]
+Then $H<pQ$ and $D$ is a multiple of $Q$. For
+$D\le j\le H$, the coefficient of $X^D$ in
+$(1+X)^j$ equals
+$\binom{\lfloor j/Q\rfloor}{D/Q}$ in $k$, by
+factoring out the powers of $1+X^Q$. This is a
+unit. The strict ceiling on levels is essential
+to this argument.
+
+The triangular equations are the equations of
+integration by parts in
+\swat{\swjet/Moments}{87-L128}{the source}. The
+quotient also explains why the top values can be
+specified simultaneously, without checking any
+equations of higher shift order separately.
+
+\paragraph{The several-variable functional.}
+Use tuples of integer levels $k_\beta$ and let
+$\pi_\beta\in\Wk^I$ have every entry $p^j$ for
+$\beta=(i,j)$. We write $\pi_\beta$ also for its
+$i$th entry when the block is understood.
+For $G$ of degree at most $C_0$ and $V_\beta$
+polynomial of degree at most $k_\beta$ in the
+coordinates $\le\beta$, consider
+\begin{equation}\label{eq:int}
+     \int G(\xi)\prod_\beta V_\beta(\eta_\beta)\dd\mu.
+\end{equation}
+Here and below the integration variable of a finite
+$k$-valued measure is $(\xi,(\eta_\beta)_\beta)$ with
+all entries in $\Wk^I$. Its integral is a finite
+weighted sum. In this paragraph $\mu$ denotes the
+measure, distinct from the earlier spectral parameter.
+
+We call a measure admissible for $(k_\bullet,C_0,\delta)$
+when it has the following two properties of the
+\swat{\swjet/Pairing}{249-L278}{source measures}.
+\begin{enumerate}
+\item For $|\alpha_\beta|\le1$ let $o(F)$ be the
+minimum monomial weight in $F(w+X)$ with weights
+$\alpha_\beta u_\beta$. Assume $\alpha\ge0$ or $w=0$.
+A nonzero value in \eqref{eq:int} implies
+\begin{equation}\label{eq:summ}
+  o(G)+\sum_\beta o(V_\beta)\le
+                      \sum_\beta(\alpha_\beta k_\beta+\delta).
+\end{equation}
+\item If every monomial of every $V_\beta$ has
+ordinary weighted degree $>k_\beta-\delta$, the
+value is $G(0)\prod_\beta V_\beta(\pi_\beta)$.
+\end{enumerate}
+
+\begin{proposition}\label{pr:con}
+If $C_0\ge0$ and
+$C_0+b\delta\le k_\beta<R$ for every $\beta$,
+admissible measures exist. One canonical functional
+on the displayed degrees satisfies the sharper
+bound in \eqref{eq:summ} with
+$|\alpha_\beta|\delta$ in place of each $\delta$.
+\end{proposition}
+
+\begin{proof}
+Eliminate one maximal coordinate $\beta$ at a time,
+in any fixed such order. In the current $G$ replace
+$X_\beta$ by $s$ and in $V_\beta$ replace it by $t$.
+Leave all other variables shared. Apply the functional
+of Lemma~\ref{lem:strip} on this pair of variables,
+obtaining the next $G$.
+
+Initially the degree of $G$ is at most $C_0$.
+At each step it increases by at most $\delta$.
+Indeed a surviving pair of monomials loses weight
+$(c+e)u_\beta>k_\beta-\delta$ by part (a), and
+at most $k_\beta$ was added. Consequently before
+each contraction $G$ has degree at most
+$k_\beta-\delta$. This proves inductively that
+the required bidegrees always lie in the rectangle.
+
+For the order assertion write the polynomials
+in the coordinates of $X-w$. Witt translation
+at a constant does not increase ordinary weighted
+degree. The $\beta$ coordinate of $X-w$ has the form
+$X_\beta+q$ with $q$ a polynomial in lower coordinates.
+All remaining coordinate factors are independent of
+$X_\beta$, by maximality. Thus a pair of powers
+$c,e$ contributes the polynomial of
+Lemma~\ref{lem:strip}(b) at $Z=q$, of order at
+least zero when $\alpha\ge0$, and constant if $w=0$.
+The removed weight is at most
+$\alpha_\beta k_\beta+|\alpha_\beta|\delta$.
+Summing gives the asserted bound since the result
+is a nonzero constant.
+
+Under the second hypothesis evaluate the new $G$
+at zero in the remaining variables. A monomial of
+$V_\beta$ involving any lower variable disappears,
+as it does at $\pi_\beta$. A pure power has $e>H-D$
+and is evaluated by the top strip. The value is
+therefore the previous $G(0)$ multiplied by
+$V_\beta(\pi_\beta)$. Induction proves the claim.
+
+Finally, evaluations on $k^2$ span the dual of the
+rectangle of polynomials. Otherwise some nonzero
+polynomial would vanish identically on this infinite
+field. Express $L$ as a finite linear combination of
+them. Taking the product of those finite sums gives
+a measure in \eqref{eq:int}. In each term put $\xi$
+equal to the tuple of $s$ values. Put $\eta_\beta$
+equal to $\xi$ on lower digits, with $t$ in slot
+$\beta$ and zero on unused coordinates. This is
+exactly the shared-variable contraction. The only
+polynomials represented by point evaluations here
+are scalar functionals on the degrees already
+specified. No samples of an operator were used to
+construct its Taylor coefficients.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The linear map to the high quotient}\label{sec:action}
+
+For the operator construction set
+\[
+      \kappa=\frac1{8\rho},\qquad t_0=-\kappa.
+\]
+Thus $A_\beta\Delta,B_\beta\Delta$ are both lowered
+by $\Delta/8$ before forming $X_\beta,Y_\beta$.
+The denominator in the pairing is the actual
+\swat{\swjet/DistributionModel}{453-L465}{high span}
+\begin{equation}\label{eq:H}
+ H_*=\sum_\beta\bigl(
+       (Y_\beta)_R+X_\beta(\pi_\beta)_{-N}+
+       (T_\beta)_\Delta\bigr)\ \subset M .
+\end{equation}
+All three terms matter. In particular a total
+value above the threshold need not be a last level.
+
+Fix a total order of the blocks for multiplying
+operators, with the rightmost acting first. Use the
+projection of the block $\beta$ at the integer
+$p^j$, denoted by $P_{\beta,\pi_\beta,k_\beta}$.
+Write $q_*:M\to M/H_*$ for the quotient map.
+For $0\le k_\beta\le R$ define the bilinear pairing
+by
+\begin{equation}\label{eq:measure}
+  \mathcal B_{k_\bullet,\mu}(G,v)=
+  q_*\int G(\xi)\prod_\beta
+ \left(P_{\beta,\pi_\beta,k_\beta}
+       U_\beta(\pi_\beta)U_\beta(\eta_\beta)^{-1}\right)v\dd\mu.
+\end{equation}
+This map to $M/H_*$ uses the
+\swat{\swjet/Annihilator}{61-L70}{original order of
+operations}. For a subspace $A\subset M$ use the
+common kernel on $G$ given by all $v\in A$ with one
+of the following lists of pairings.
+\begin{enumerate}
+\item $C_0=N-10b\Delta$, $\delta=3\Delta$. Take
+all level tuples and all admissible measures, as in
+the \swat{\swjet/Annihilator}{180-L192}{source definition}.
+\item $C_0=N-4b\Delta$, $\delta=2\Delta$. For each
+tuple with $\lfloor N\rfloor\le k_\beta<R$ use only
+the functional of Proposition~\ref{pr:con}. Its
+hypothesis $C_0+b\delta\le\lfloor N\rfloor$ holds
+for both lists.
+\end{enumerate}
+In both cases require $\deg G\le C_0$. To define
+$\cA_{z_*}(J)$ take $A=J_{-\kappa}$ and test
+$G=F(z_*+X)$. Joins go to intersections by linearity
+and the step rule. This defines the maps without
+postulating any detection property.
+
+\paragraph{One projected term.}
+Expand \eqref{eq:measure} around any $w\in\Wk^I$,
+using the second Taylor operator of
+Proposition~\ref{pr:tay} with $\varepsilon=\eta_\beta-w$.
+The scalar coefficient of a product of the resulting
+operator terms is \eqref{eq:int} with
+\[
+ V_\beta(\eta_\beta)=(\eta_\beta-w)^{e_\beta},
+         \qquad r_\beta=|e_\beta|.
+\]
+Here $V_\beta(\cdot)$ denotes a polynomial, not a row.
+Use the weight of the entire monomial in its block.
+A nonzero projected term has $r_\beta\le k_\beta$,
+since the input has levels at least zero. Any
+$k_\beta=R$ puts the output in $H_*$. For an interior
+level, either of the following input constraints in
+one block is sufficient to kill the product modulo
+$H_*$:
+\begin{align}
+   v&\in(Y_\beta)_{k_\beta+1-r_\beta},\label{eq:weightkill}\\
+   v&\in D^\circ_{w_i}(\theta'),\qquad
+        \theta'+r_\beta+2\Delta\le k_\beta .
+        \label{eq:ordkill}
+\end{align}
+For \eqref{eq:weightkill}, the input has levels
+strictly above $k_\beta-r_\beta$. The output
+projection therefore vanishes. For \eqref{eq:ordkill},
+after translation the order is at most
+$k_\beta-\Delta$ at $\pi_\beta$. Apply
+\eqref{eq:tot} to place the projection in
+$(T_\beta)_\Delta$. Factors before this block
+preserve the input constraints and factors after it
+preserve the corresponding high summands.
+No commutation of different blocks' projectors
+is presumed.
+
+\paragraph{Order rule.}
+Write $L=10b$ or $4b$ according to the list.
+At the original point $w+z_*$ take an input in
+$D(w+z_*,T,\theta)_{-\kappa}$. Its constraints
+are exactly $Y_\beta\ge0$ in every block and
+$X_\beta(w_i)\ge-\theta\Delta$ on $T$, in the sense
+of membership in the corresponding steps. This
+uses $\sigma=\rho\Delta$.
+
+Suppose a term survives and has nonzero scalar
+coefficient. From \eqref{eq:ordkill} we must have
+\[
+  \sum_{\beta\in T}(k_\beta-r_\beta)
+           < |T|(\theta+2)\Delta
+\]
+when $T$ is nonempty. Use \eqref{eq:summ} with
+$\alpha=\one_T$. For $\beta\in T$ all variables of
+the corresponding monomial are in $T$, so its order
+is $r_\beta$. The others have nonnegative order.
+This gives
+\[
+  \ord_{w,T}(G) \le
+      \sum_{\beta\in T}(k_\beta-r_\beta)+b\delta
+        < (|T|\theta+L)\Delta.
+\]
+If $T$ is empty only the zero polynomial has the
+required order. This proves (i). The equality of
+orders before and after the change of centre is
+associativity of Witt addition.
+
+\paragraph{Degree rule.}
+Use $w=0$ in the new coordinates for
+\eqref{eq:summ}. Translation at a constant cannot
+increase $\deg_\lambda$, since each $\lambda$ is
+constant within a variable. With $\alpha=-\lambda$,
+a nonzero coefficient thus requires
+\[
+       \sum_\beta\lambda_\beta(k_\beta-r_\beta)
+                        \le\deg_\lambda G+b\delta.
+\]
+
+If $\deg_\lambda G\le(g-L)\Delta$, then
+\[
+       \sum_\beta\lambda_\beta(k_\beta+1-r_\beta)
+       \le(g-L)\Delta+b\delta+b<g\Delta .
+\]
+In the flat of the $Y_\beta$, the step
+$Z_\lambda(g)_{-\kappa}$ requires the weighted
+sum of their values to be at least $g\Delta$.
+Thus it lies in the sum of the subspaces in
+\eqref{eq:weightkill}. This proves (ii).
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering an actual vector modulo the high span}\label{sec:vector}
+
+Let $A=J_{-\kappa}$ and suppose $F\in\cA_{z_*}(J)$,
+with $G=F(z_*+X)$ as before. Take a vector $v\in A$
+which lies in every $(Y_\beta)_0$ and every
+$X_\beta(0)_0$. We prove
+\begin{equation}\label{eq:reconstruct}
+               G(0)\,v\in H_* .
+\end{equation}
+This assertion is about the vector itself. A rank
+comparison of the level maps could not substitute
+for it.
+
+Write $P_{k_\bullet}=\prod_\beta
+P_{\beta,\pi_\beta,k_\beta}$. Their sum over
+all tuples is the identity by distributivity
+of operator multiplication over addition.
+A last level gives $P_{k_\bullet}v\in H_*$.
+If $k_\beta+1\le N$ in some block, then
+$v\in(T_\beta)_0$. By \eqref{eq:tot} and preservation
+by the other blocks the projected vector lies in
+$X_\beta(\pi_\beta)_{-N}$, again in $H_*$.
+
+For every other tuple use the functional of
+Proposition~\ref{pr:con}. In \eqref{eq:measure}
+subtract the measure concentrated at
+$(0,(\pi_\beta)_\beta)$ with mass one. By the
+top-degree condition of Section~\ref{sec:apolar},
+a term in the expansion about zero that contributes
+to this difference must have $r_\beta\le
+k_\beta-\delta$ in some block. Since $\delta\ge2\Delta$,
+\eqref{eq:ordkill} applies with $\theta'=0$.
+Consequently
+\begin{equation}\label{eq:recover}
+      \mathcal B_{k_\bullet,\mu}(G,v)
+         = G(0)\,q_*P_{k_\bullet}v .
+\end{equation}
+The left side vanishes by construction, proving
+\eqref{eq:reconstruct} on summing the projections.
+In particular for $G(0)\ne0$ this proves the actual
+inclusion
+\begin{equation}\label{eq:incl}
+          (S_{z_*})_0\cap J_{-\kappa}\subset H_*,
+\end{equation}
+since $(S_{z_*})_0$ is contained in the order-zero
+steps for the lowered corner. No identification of
+$M/H_*$ with a space of polynomial values has been
+made.
+
+\Needspace{8\baselineskip}
+\ntitle{Measuring the quotient}\label{sec:mass}
+
+For any lower bound $m_*$ for $[(S_{z_*})_0:H_*]$,
+\eqref{eq:incl} and monotonicity of the steps give
+\begin{equation}\label{eq:measurelow}
+   \RV(S_{z_*},J)
+      \ge \int_{-\kappa}^0[(S_{z_*})_t:J_t]\dd t
+      \ge \kappa m_* .
+\end{equation}
+Here the directional value is taken in the original
+order. We detail two ways of providing the needed
+mass. Neither uses the action on polynomials.
+
+\paragraph{One prescribed corner on the arithmetic rows.}
+In an adelic fibre use the values of
+Theorem~\ref{th:strict} for all blocks. Write
+\[
+ c=A_\beta/\rho,\quad c'=B_\beta/\rho,\quad
+      \epsilon=2^{-30},\quad R'=R/\sigma .
+\]
+These are genuine grid values after multiplication
+by $\rho$. The unscaled rows $x=x_\beta(0)$,
+$l=x_\beta(p^{d_\beta-1})$, $y=y_\beta$ are those
+\emph{after} the change of origin. For each block the
+two numerator steps are $x_c$ and $y_{c'}$. The
+denominator summand in \eqref{eq:H} is exactly
+\begin{equation}\label{eq:cell}
+   y_{c'+R'-\kappa}
+     +l_{c-\epsilon-\kappa}
+     +(x\co y)_{c+c'+6\kappa}.
+\end{equation}
+In the third index the total threshold contributes
+$8\kappa$ and the two corner shifts subtract
+$2\kappa$.
+
+Use the earlier
+\jtwenty{2929-L3128}{prescribed-corner dimension
+calculation}, specifically its \emph{second}
+denominator, and the
+\jtwenty{2732-L2753}{variance law}. Its inputs are
+the unit band, joint uniformity, $L_0=512$ and
+$R'\ge L_0(1+\sqrt{\log(128\rho L_0)})$, immediate
+from $R'\ge\rho^{10b}$. Conditionally on the central
+variance $\Lambda$ in $[1/2,L_0^2]$, the bound is
+the product of the one-block bounds. With
+$\tau=\Prob(1/2\le\Lambda\le L_0^2)>2^{-19}$
+one can therefore take
+\begin{equation}\label{eq:m}
+  m_*=\tau\prod_\beta
+     \frac{1}{2^{18}\rho^2 L_0^2\sqrt{n d_\beta}}
+            \ \ge\ \rho^{-10b}.
+\end{equation}
+For the last inequality use $d_\beta\le n$,
+$n\le\rho$ and $\rho\ge2^{113}$.
+
+The relevant feature of that calculation is worth
+recalling. In a block, with $h_1=\zeta_{d_\beta-1}(E)$
+and $w_1=\zeta_1(V)$, two common sums are
+\[
+  x\co y=l\co y,\qquad
+  x\co l=x\co h_1\co w_1=l\co h_1\co w_1 .
+\]
+They permit restriction of three different pairs of
+flags to the same small rectangle of values. On this
+rectangle $x_c$ misses the prescribed step of $l$,
+and the cost of the high $y$ step is estimated on
+the flat of $x,y$. The triple $x,y,l$ is never
+assumed to have a joint law. This uses only the
+dimension calculation, independent of the application
+to jets in the earlier paper.
+
+\paragraph{Under just the standard digit hypothesis.}
+The following gives the source constant also without
+the additional adelic input. Take corner coordinates
+in $\{(2i-\rho^2)/2^{30}:0\le i<\rho^2\}$. In the
+last notation let $c,c'$ depend on the block and
+choose a maximizing corner, breaking ties by a fixed
+ordering, for the rank
+\[
+  \left[\bigcap_\beta(x_c\cap y_{c'}):
+     \sum_\beta\bigl(l_{c-2\epsilon}+
+                (x\co y)_{c+c'+\kappa}\bigr)\right].
+\]
+This is the \swat{\swjet/Cell}{221-L231}{cell probability}
+after division of all heights by $\sigma$.
+Use the upstream
+\swat{\swjet/Cell}{336-L352}{cover of the grid}
+and \swat{\swjet/Cell}{446-L478}{count of choices}.
+The cell probability is invariant under replacing one
+jointly uniform tuple by another, so the same corner
+works after every change of origin.
+
+Explicitly, the cover gives maximum at least
+\[
+ \rho^{-6b}\left(2^{-46}-\frac b\rho-
+         \frac{16\cdot 2^{60}bn}{\rho}\right)
+              \ \ge\ 2\rho^{-10b}.
+\]
+It uses the negative one-digit tail, a variance
+bound for $n$ digits and at most $\rho^{6b}$ choices
+of rows and corner. The last two terms of
+\eqref{eq:cell} now lie in the displayed denominator,
+since $\kappa\le\epsilon$. The remaining $y$ steps
+have indices at least $R'/2$, since $c'\ge-\rho\epsilon$.
+By the variance bound $n$ for $y$, adding them can
+cost at most $4bn/(R')^2\le\rho^{-10b}$ in rank.
+This reobtains $m_*\ge\rho^{-10b}$. Together with
+\eqref{eq:measurelow} this completes the proof of
+Theorem~\ref{th:det}.
+
+\Needspace{8\baselineskip}
+\ntitle{The forward coefficients and containment}\label{sec:interp}
+
+For completeness the other Taylor action gives the
+following implication directly. Its hypothesis is a
+statement about polynomials at given points. It was
+not needed to construct the pairing or to prove
+Theorem~\ref{th:det}.
+
+\begin{proposition}\label{pr:interp}
+Suppose every polynomial of degree at most $N$ and
+order at least $\Delta$ at all $w_\alpha\in\Z_p^I$
+vanishes at $v\in\Z_p^I$. If $J$ dominates $Z_{M_0}$
+and each $D(w_\alpha,T,\theta+2)$, then
+\[
+                        D(v,T,\theta)\le J.
+\]
+\end{proposition}
+
+\begin{proof}
+Work at any step $t_0$, take $z_*=0$ and use the
+gradings of Section~\ref{sec:orbit} with this $t_0$.
+For $u\in D(v,T,\theta)_{t_0}$ form the polynomial
+with values in $M/J_{t_0}$ given by
+\[
+  \xi\longmapsto
+     \left[\prod_{\beta\in T}
+           U_\beta(\xi)U_\beta(v)^{-1} u\right].
+\]
+In this expression the ordered product acts on $u$
+once. A product term of block weights $r_\beta$
+keeps the window constraints and raises the levels
+of each block by at least $r_\beta$. Thus the output
+lies in the steps of the $Y_\beta$ at $r_\beta$,
+taking $r_\beta=0$ outside $T$. Indeed a nonzero
+term of positive weight reaches at least level
+$\lceil r_\beta\rceil$ by applying the level rule
+at all thresholds below $r_\beta$. If the sum of
+these weights is at least $N$, the term belongs to
+$(Z_{M_0})_{t_0}$ and vanishes in the quotient.
+The polynomial therefore has degree at most $N$.
+
+Expand now around $w_\alpha$. Each term of weight
+below $\Delta$ has in each constrained block order
+at most $(\theta+2)\Delta$ modulo its last level,
+by Proposition~\ref{pr:tay}. To remove this proviso
+take in that block an integer grading centre congruent
+to the given point modulo $p^{d_\beta}$. Subtract
+the projection to level $R$. The removed vector
+is in the window and has weight at least $R>N$
+in this block, so is in $(Z_{M_0})_{t_0}$.
+
+The remaining vector satisfies the exact order
+constraint, since the complementary projection
+kills $(Y_\beta)_R$ and preserves the order step
+at this centre. It preserves all the other constraints,
+including any already made exact. Do this for each
+block of $T$. The remainder belongs to
+$D(w_\alpha,T,\theta+2)_{t_0}$, so the term vanishes
+in the quotient.
+
+Apply linear forms and the stated polynomial hypothesis.
+At $v$ all factors are identities. Thus $u\in J_{t_0}$,
+proving the assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A strict cut with the same first digit}\label{sec:cut}
+
+Keep the two blocks and the prescribed corner of
+Theorem~\ref{th:strict}. A concrete choice satisfying
+the numerical conditions is $\rho=2^{115}$, $a=2$,
+$\Delta_0=24$ and any prime $p\ge24\rho^{21}$, with
+the specified spectral model of unit $24\rho$.
+In the reduction through factorial stages we will
+instead use $\Delta_0$ from the stage itself. All
+arguments here are uniform in these parameters.
+
+Put $T_0=X_0^p$ and $d=20\Delta$, so that
+\[
+  F=X_1^d,\qquad G=T_0^d
+\]
+have ordinary weighted degree $d$. In particular
+$F$ has order $d$ at $0$. The entire set of digits
+is closed under lower digits. Thus $F\in\cA_p(S_0)$
+by (i), including at the actual step $-\kappa$.
+In the coordinates centred at $p$ this uses the
+polynomial $(1+X_1)^d$ and the original source at
+the new point $-p$. In these coordinates the high
+span uses $p+\pi_\beta$ in the old rows. We retain
+the same measure construction and the same grading
+centre choices relative to this origin.
+
+\begin{proof}[Proof of Theorem~\ref{th:strict}]
+Let $m_1=62\Delta$ and put
+\[
+  B(T_0)=T_0^{m_1}
+     \sum_{j=0}^{d-1}\binom{m_1+j-1}{j}(1-T_0)^j .
+\]
+This polynomial has integral coefficients before
+reduction. By the negative binomial identity,
+$1-B$ is divisible by $(1-T_0)^d$. For $L=F$ or
+$G$ we have the following three facts, at every
+detecting centre.
+\begin{enumerate}
+\item $L(1-B)$ has order at least $d$ at both
+$0$ and $1$. At $1$ the first Witt coordinate
+adds ordinarily and $1-(1+X_0)^p=-X_0^p$.
+The degree is below $102\Delta\le N-20\Delta$.
+Thus $L(1-B)$ annihilates both sources and
+$Z_{M_0}$ by Theorem~\ref{th:det}, so it annihilates
+$Y$.
+\item $LB$ has order at least $62\Delta$ at
+$0$ in the first coordinate alone, precisely
+the required $(42+20)\Delta$ for $O_{42}$. Its
+degree obeys the same bound. It annihilates $O_{42}$.
+\item $L$ has degree $(40-20)\Delta$ and hence
+annihilates $Z_{40}$.
+\end{enumerate}
+The first two facts give annihilation by $L$ on
+$Y\wedge O_{42}$. The third gives it on the other
+piece, proving $L\in\cA_z(K)$ for any $z$.
+Since $F(p)=1$, this proves the required comparison
+with $K$ using the pure high power.
+
+For the stronger comparisons, $F(1-B)$ annihilates
+$Y$, which contains $K\vee S_1$, and has value one
+at $p$. Also $G$ annihilates $S_p$ by order $d$
+there, and $G(1)=1$. Apply \eqref{eq:goal} twice.
+Finally $S_0\le Y\wedge O_{42}$, as required.
+\end{proof}
+
+\paragraph{Several centres.}
+For an integer $r\ge1$ with $40r+82\le M_0$ put
+$z_i=ip$ for $0\le i\le r$. Their Witt coordinates
+are $(0,i)$ since $r<p$. Keep $U,Y$ unchanged and
+replace $40,42$ in the cut by
+\[
+       g_0=20r+20,\qquad g=g_0+2 .
+\]
+Call the result $K_r$ and put
+$\mathcal P=\{1,z_1,\ldots,z_r\}$. Then
+\begin{equation}\label{eq:many}
+ \RV\left(S_z,\ K_r\vee\bigvee_{v\in\mathcal P\setminus\{z\}} S_v\right)
+       \ge\frac{1}{8\rho^{21}}
+                     \qquad(z\in\mathcal P).
+\end{equation}
+Use the same $B$ with $m_1=(g+20)\Delta$. For
+$z=z_i$ replace $F$ by
+\[
+      F_i=\prod_{0\le j\le r,\ j\ne i}(X_1-j)^d .
+\]
+At another $z_j$ the high coordinate adds without a
+carry, giving order at least $d$ there. Its value
+at $z_i$ is nonzero. Its degree is $(g_0-20)\Delta$,
+and $F_iB$ has degree below
+$(40r+62)\Delta\le N-20\Delta$.
+Thus $F_i(1-B)$ works in \eqref{eq:many}. For $1$
+use $G$ as before.
+
+By adjoining the sources one at a time and using
+\eqref{eq:rv}, the mean of their join with $K_r$
+exceeds that of $K_r$ by at least
+$(r+1)/(8\rho^{21})$. Equivalently, the same lower
+bound holds for the directional value of their join
+modulo $K_r$. This uses the identity
+$\nu(A+D)-\nu(D)=[A:D]$ at each step.
+
+The construction also works for one variable of
+length $n\ge2$ by setting
+\[
+  D_0=10b,\quad d=D_0\Delta,\quad T_0=X_0^{p^{n-1}},
+   \quad z_i=i p^{n-1},\quad g_0=D_0(r+1),\quad g=g_0+2 .
+\]
+Use $X_{n-1}$ in $F_i$, $m_1=(g+D_0)\Delta$ and
+require $D_0(2r+4)+2\le M_0$. These changes give
+the same bounds by the same divisibility calculation.
+The degree cost in units of $\Delta$ per additional
+centre is independent of the prime. The lower bound
+per centre is now $1/(8\rho^{10b+1})$.
+
+\Needspace{8\baselineskip}
+\ntitle{Reversing the original noise}\label{sec:noise}
+
+The rank calculation takes place over one residue
+field. We next show precisely what survives the two
+projections used in passing between integer observations
+and uniform residue rows. Both the coefficient prime
+and the depth of the auxiliary residues can now vary.
+We use $P$ for this prime to keep it distinct from a
+fixed place in a prime sum.
+
+\paragraph{Data at the stages.}
+Work along the ultrafilter of the given filtration
+cone over a number field $F$. A stage has depth $m$
+and a degree-one $P$-adic specialization, with
+$h=m!$. For any fixed $\rho$ satisfying the margin,
+eventually $m\ge n$, $\Delta_0=m!/\rho$ is integral
+and at least $12n$, and $P\ge\rho^{10b}m!$.
+This uses the
+\swat{\sww/ModPrimes}{80-L105}{depth and prime
+conditions}. We may take any $a\ge n$ at each
+such stage, even arbitrarily large there. In the
+adelic model the corner of Theorem~\ref{th:strict}
+is independent of the stage and of $a$. The observable
+flags, order thresholds and weight thresholds in
+\eqref{eq:k} do not use $a$.
+
+Take the original digit-uniform tuple $G$ indexed
+by a finite set $J_0$ with values in $\mathcal O_F$.
+It is a function $u(D)$ of a finite uniform pattern
+$D$ of the sample sites. Use
+\swat{\swdi/DigitUniformTuple}{66-L73}{digit uniformity}
+in its literal sense of full norm for the indicator
+of the band on $n$ digits in each coordinate.
+Keep the given noise $B_m$, jointly uniform in
+$(\Z/P^m)^{J_0}$ and independent of $D$ at each
+stage. Write $\bar G$ for the specialization at
+this stage, and
+\[
+              E=B_m+\bar G .
+\]
+The stage index is suppressed on $E$ and on the
+other flags. We use this $E$ for all source rows,
+including after a shear. If the blocks select only
+some coordinates, all projections still use the
+full tuple.
+
+\paragraph{The two maps.}
+Let $v$ be the digit family with weight
+$\mathsf U\gamma$ on the $n$ digits in every
+coordinate, where $\mathsf U$ is the original
+noise scale. For a uniform tuple $D'$ of the same
+residues $v(D')$ denotes its flag. Put $b_0=v(B_m)$.
+The original maps are
+\begin{equation}\label{eq:noise}
+    F_+(L)=\operatorname{proj}_E(b_0\co L),\qquad
+    F_-(J)=\operatorname{proj}_D(b_0\co J).
+\end{equation}
+Here $\operatorname{proj}_Z$ denotes metric projection to the flags
+depending only on $Z$. These are the
+\swat{\sww/ReductionWithNoise}{73-L112}{specified
+noise maps}. They preserve order, are nonexpansive
+and commute with constant shifts. We use these
+properties of the conditional projections and the
+sum from the arithmetic model, as in
+\swat{\sww/ReductionWithNoise}{42-L59}{the projection
+rules}. They also preserve the mean. Indeed the
+first summand has mean zero. In projecting a flag
+$L$ to $L'$ one can still shift $L'$ by any real
+constant $s$. In the common splitting the squared
+distance changes by
+\[
+           2s(\operatorname{mean}L'-\operatorname{mean}L)+s^2 .
+\]
+Minimality for both signs of $s$ proves the assertion.
+
+Consider the pullback $w$ of digit weights under an
+invertible linear map of residue tuples, allowed to
+vary with the stage. Require $w\le v$ in the order
+of centered families. For this application the order
+means that $v(B)$ absorbs translation by $B$ of
+the input of $w$ on independent uniform rows.
+It holds for the shears and the diagonal weights
+here by the heavier-coordinate rule. A family is
+self-absorbing when it absorbs its own translations
+and is bounded above by a multiple of the information
+family. The digit families and these pullbacks are
+self-absorbing.
+
+\paragraph{One finite error independent of the shear.}
+Let $\psi(D)=\bar G$, $s_w=w(E)$, and
+$e_w=(w|_\psi)(D)$. The restriction $w|_\psi$
+is the centered family obtained from $w(B_m)$ and
+$w(B_m+\psi(D))$ by adding the two flags and
+conditioning on the observation of $\psi(D)$.
+It gives the flag on the original sites even when
+$\bar G$ is not uniform. The notation distinguishes
+it from evaluating $w$ on a uniform input. Put
+\[
+  \varepsilon^2=\|v\|^2-\|v|_\psi\|^2,\qquad
+  \eta=\sqrt{\varepsilon(\varepsilon+2\|v\|)} .
+\]
+Use the finite
+\swat{ModP/NearlyUniform/Extension}{181-L241}{restriction
+estimate}, valid for \emph{every} such $w$:
+\begin{equation}\label{eq:atomic}
+      \max\{\dista(F_+ e_w,s_w),\dista(F_-s_w,e_w)\}\le\eta .
+\end{equation}
+The estimate follows by projecting $v(B_m)$ to
+the functions of $E$. The norm of this projection
+is at most $\varepsilon$ by the projection inequality
+and the independence of $E,D$. Absorption gives
+$\langle b_0\co e_w,s_w\rangle\ge\|s_w\|^2$,
+and the projection of $b_0\co e_w$ to $D$ is $e_w$.
+Using these inequalities in the two squared distances
+gives \eqref{eq:atomic}. No coefficient of the
+linear map appears in the error. In particular we
+can use $w$ defined by $E_\beta+P V_\beta$ at this
+stage. This step does not apply the fixed-matrix
+lift theorem with a variable numerator.
+
+\begin{theorem}\label{th:transport}
+Consider a formula in the pairs $(e_w,s_w)$ using
+constant shifts, finite meets and finite joins. Count
+leaves with their multiplicities. For formulas $A,C$
+with outputs $(A_-,A_+),(C_-,C_+)$,
+\begin{equation}\label{eq:finite}
+ \left|\RV(A_-,C_-)-\RV(A_+,C_+)\right|
+           \le(\#A+\#C)\eta .
+\end{equation}
+At full norm, in the metric limit the two maps
+\eqref{eq:noise} exchange the indicated formulas
+exactly. They preserve their meets, joins, distances
+and both directional values. The finite estimate
+holds also for formulas depending on the stage.
+\end{theorem}
+\begin{proof}
+Use $m$ temporarily for mean and $d(A,C)$ for
+$\RV(A,C)$. The modular identity for $m$ implies
+the triangle inequality for $d$. Indeed
+\[
+  m(A\wedge B)+m(B\wedge C)\le m(B)+m(A\wedge C)
+\]
+by taking their join and meet. Taking a meet
+or join with a fixed flag contracts $d$. For
+meets apply modularity inside $A$ to $A\wedge B$
+and $A\wedge C$. For joins use
+$d(A,B)=m(A\vee B)-m(B)$ and the dual argument.
+Monotone, mean-preserving maps also contract $d$
+by the definition in \eqref{eq:rv}.
+
+For a proposed pair $L,J$ define
+\begin{align*}
+ e(L,J)&=d(F_+L,J)+d(F_-J,L)\\
+       &=d(J,F_+L)+d(L,F_-J).
+\end{align*}
+The equality follows from $d(A,C)-d(C,A)=m(A)-m(C)$.
+The first line proves subadditivity of $e$ under
+meets. Indeed $F_+(L_1\wedge L_2)\le F_+L_1\wedge
+F_+L_2$, and the two-input bound follows from the
+triangle inequality and contraction in each argument.
+
+Use the same argument for $F_-$. The second
+line proves subadditivity under joins with the
+reverse inequalities. Equal shifts cost nothing.
+Finally $d(A,C)+d(C,A)$ is the first absolute
+moment of the difference of the two values in a
+common splitting. It is bounded by the metric
+distance by Cauchy--Schwarz. Averaging the two
+lines shows that \eqref{eq:atomic} gives $e\le\eta$
+for an atom.
+
+Compare $A_+,C_+$ via $F_+ A_-, F_+ C_-$, and
+$A_-, C_-$ via $F_- A_+, F_- C_+$. Contraction
+and the two expressions for $e$ give
+\eqref{eq:finite} in both directions. This part
+does not require a fixed formula as the stage varies.
+
+For the metric assertion take bounded families and
+fixed finite formulas. By full norm for $v$,
+$\varepsilon$ and hence $\eta$ tend to zero.
+Thus the two nonexpansive maps become inverse
+on the paired leaves and preserve their distances.
+For any monotone nonexpansive map $f$ of the
+filtration spaces, the sum of squares of the two
+errors in carrying a meet and a join of $A,C$
+is bounded by
+\[
+                   \dista(A,C)^2-\dista(fA,fC)^2.
+\]
+Indeed use the chain from $f(A\wedge C)$ through
+$fA\wedge fC,fA,fA\vee fC$ to $f(A\vee C)$.
+The middle two squared distances sum to
+$\dista(fA,fC)^2$, by the two-flag formula.
+On either side of $fA$ the sum of the two squared
+links is bounded by the squared distance between
+their endpoints by the
+\pfile{ValuedLattice/RealFiltration/Metric}{sorting
+inequality, lines 39--79}. Now apply nonexpansion.
+Induct with both maps and use the shift identity.
+\end{proof}
+
+\paragraph{Applying the same maps to the cut.}
+Full norm for $v$ follows by support from digit
+uniformity, by the
+\swat{\swdi/DigitUniformTuple}{155-L168}{weight rule}.
+The restriction loss in \eqref{eq:atomic} tends to zero
+by this norm equality and the definition of the limit,
+as in \swat{Lift/DigitPoint/DigitFiltration}{728-L759}{the
+full norm calculation}. A normalized sum of diagonal
+weight flags is a single profile because the
+coordinates are jointly uniform. Thus $Z_g$ costs
+one leaf of Theorem~\ref{th:transport}. At two digits
+the counts for $W,S_z,U,Y,O_{42},K$ are respectively
+$2,4,8,11,3,26$. In particular on the restricted rows
+at an admissible stage,
+\begin{equation}\label{eq:toll}
+   \RV((S_P)_-,K_-)\ \ge\ \frac{1}{8\rho^{21}}-30\eta .
+\end{equation}
+The two stronger comparisons in
+Theorem~\ref{th:strict} have error at most $34\eta$.
+Here and below a subscript $-$ or $+$ on a whole
+formula indicates the restricted or the uniform
+side respectively. In the limit the maps take each
+of these flags to the indicated flag and back,
+with \emph{all} the indicated operations. The
+noise flag and both conditioning variables in
+\eqref{eq:noise} are unchanged.
+
+\paragraph{A check at the specific steps.}
+A small error in an integral need not imply a small
+error at one step. The following refinement permits
+us also to transport the actual dimension test
+\eqref{eq:incl}, including the denominator. Set
+$A^\pm$ and $D^\pm$ equal to the paired flags of two
+formulas, using superscripts here to leave room for
+step indices.
+
+\begin{lemma}\label{lem:clamp}
+For any $s>0$ put $q=(\#A+\#D+4)\eta/s$. Then
+\begin{equation}\label{eq:clamp}
+ [A^+_s:D^+_{-s}]-q\le[A^-_0:D^-_0]
+                 \le[A^+_{-s}:D^+_s]+q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Clamp both flags to the interval $[-s,0]$ by
+meeting with the constant $0$ and joining with
+the constant $-s$. These constants are shifts of the
+zero atom. First shift $A$ by $-s$, leaving $D$
+unchanged, before clamping. The directional value
+divided by $s$ is the average of $[A_{t+s}:D_t]$
+for $-s<t<0$. This is at most the value at the
+two zero steps and at least $[A_s:D_{-s}]$.
+Apply \eqref{eq:finite}. For the upper estimate
+shift $D$ instead, to average $[A_t:D_{t+s}]$.
+\end{proof}
+
+Represent $H_*$ by the zero step of a flag $\mathcal H$
+formed by joins of three shifted atoms per block.
+In \eqref{eq:cell} use $y$, $l$ and $(x\co y)/2$,
+shifted by the negatives of the first two subscripts
+and by minus half of the third subscript respectively.
+The last atom is one diagonal profile in the sheared
+coordinates. The last-level shifts in $y$ can diverge
+with $P$. The finite estimate in Lemma~\ref{lem:clamp}
+is independent of the shifts. For a metric statement
+at zero one can first clamp, for instance to $[-1,1]$.
+This leaves the subspaces at zero unchanged.
+
+\begin{corollary}\label{cor:endpoint}
+On the adelic rows of Theorem~\ref{th:strict}, take
+the prescribed corner and $z_*=P$. For
+$A=S_P$ or $S_P\wedge K[\kappa]$ and $D=\mathcal H$
+the difference
+\[
+               [A^-_0:D^-_0]-[A^+_0:D^+_0]
+\]
+tends to zero. Consequently in the limit the
+restricted source step has rank at least $m_*$
+modulo the restricted high span and its intersection
+with the restricted cut step at $-\kappa$ has rank
+zero modulo that same span. The claim also holds
+after adjoining $S_1$ to the cut.
+\end{corollary}
+
+\begin{proof}
+It suffices by \eqref{eq:clamp} to bound the width
+between the outer ranks, before the two errors, by a
+quantity tending to zero with $s$, uniformly at good
+stages. Work first on the central part $\Lambda>0$.
+There the width is bounded by the changes of dimension
+of $A^+$ and $D^+$ from $-s$ to $s$. In a modular
+lattice this is at most the sum of the changes of the
+leaves, since intersection and sum each increase
+dimension differences by at most the sum of the input
+differences under inclusion.
+
+Each nonconstant leaf has a centered normal law
+before its shift with standard deviation at least
+$\sqrt{\Lambda}/2$, by the
+\jtwenty{2601-L2620}{conditional digit law}
+on the corresponding uniform frame. The same applies
+to the means of the two weight flags, or of $x,y$.
+Thus per leaf the change is at most
+$\min(1,4s/\sqrt\Lambda)$, independently of
+the shift. Integrate and use dominated convergence
+for the common variance law.
+
+On $\Lambda=0$ the unshifted $l$ flags are zero.
+The step of $\mathcal H$ at $s$ contains this entire
+part for $0<s<\epsilon$, since $c-\epsilon-\kappa+s<0$.
+Both outer ranks vanish there. First take the stage
+limit for a fixed $s$, then let $s$ decrease to zero.
+Use \eqref{eq:m}, \eqref{eq:incl} and the polynomials
+in Theorem~\ref{th:strict}.
+\end{proof}
+
+This proves an assertion on the actual subspace
+quotients in normalized rank, in addition to the
+directional values. The conditional projections are
+maps of metric spaces of filtrations. This proof
+does not make them linear operators on individual
+vectors or identify a lift of every coefficient of
+the pairing to characteristic zero.
+
+\paragraph{Which side is horizontal?}
+For a fixed invertible integral shear, the limit of
+the restricted atom is the reduction of the ordinary
+digit point of the sheared $G$. Indeed the transformed
+tuple still has full norm, and its residue flag on
+the original sites is the restriction used above.
+This is the fixed-map step of
+\swat{\sww/ReductionWithNoise}{96-L112}{reduction with
+noise}. Reduction is an order-preserving isometry of
+the horizontal cone into the reduced limit. The
+metric proof of Theorem~\ref{th:transport} therefore
+applies to it too, with zero error. Thus $S_0,S_1$,
+the two weight flags, $W,O_{42},U,Y,K$ have the
+specified horizontal representatives, with their
+meets, joins and directional values. For $S_P$ the
+same noise maps still give the exchange on the
+reduced side. A fixed horizontal matrix cannot be
+deduced from this argument. We next quantify that
+distinction on the original integer rows.
+
+\Needspace{8\baselineskip}
+\ntitle{The joint integer tuple and a mixed comparison}\label{sec:mixed}
+
+\paragraph{Choice of marks.}
+Fix one large member of the
+\ladder{growing-marked-ladder-height-separation}{5-L16}{growing
+Gaussian ladder} of CP397. Write $S$ for the inert
+rough prime in that test, $n_0$ for the number of
+windows on each rung, $t=10S^2$ and $Q_0^r$ for the
+calibration power. Thus
+\[
+  r=\left\lceil C n_0\log S/\log Q_0\right\rceil,\qquad
+  C>384 .
+\]
+The complete tuple $V^{\rm int}$ of Gaussian integers
+has the original joint uniform law modulo $Q_0^r$.
+On each entry retain both maps $\Phi=(\id,
+\text{conjugation})$. In \eqref{eq:noise} take
+$G=\Phi V^{\rm int}$, with the whole old roster.
+The four inputs of Theorem~\ref{th:strict} are
+chosen on two distinct active entries. For each
+entry use its identity and conjugate readings as
+the first and second rows of the corresponding block.
+No independent Gaussian integer is substituted
+for a conjugate. On the noisy side these four entries
+of $B_m+\bar G$ are jointly uniform because the noise
+is joint on the whole tuple. $P$ tends to infinity
+in the inner reduction limit for this fixed $S$.
+
+If the height-scale notation is desired, take depth
+two and any of the
+\swat{\swdi/Scales}{43-L83}{height scales}
+on this cone with $\mathsf U$ at least the finite
+roster size. Only the two-digit full norm and the
+noise scale are used here. No small-height hypothesis
+on this tuple is inferred from digit uniformity.
+
+\paragraph{One common support bound.}
+The profile equal to one on the first $9n_0$ digits
+in $(1/2,2t^2]$ fits inside a sum of $r$ periods
+of ratio $Q_0$. Indeed
+\[
+           9n_0\left\lceil \log_{Q_0}(4t^2)\right\rceil
+                                        \le r
+\]
+eventually. Start at $1/2$, take the indicated
+number of consecutive intervals each on $9n_0$
+digits, then use any remaining count farther to
+the right on the first digit. The
+\swat{Lift/FullNorm/Rules}{388-L428}{period
+and support rules} give full norm on $G$ for
+every bounded profile under this support. They
+apply to the product ring with both ordered maps.
+
+This proves digit uniformity for $n=2$. It also
+covers the three old positive points, the
+\ladder{postcut-literal-rough-charge}{5-L13}{actual
+positive cut} in its original triangular presentation,
+and the entire old upper polygon $u$ at $S$.
+Indeed its upper representatives are in $(t,St]$
+and the source bound on depth is
+$3n_0(1+\lfloor\log_S t\rfloor)=9n_0$.
+Choose one larger common weight on the rectangle
+dominating the two-digit noise weight and every one
+of these positive profiles.
+
+Use this larger weight on the \emph{same} $B_m$ with
+the \emph{same} two conditioning variables. Its
+restriction loss also tends to zero, so it exchanges
+all those profiles and all the previously admitted
+Witt formulas. On the latter its maps agree in the
+limit with \eqref{eq:noise} because the two outputs
+are the very same restricted and uniform flags.
+This proves an isometric comparison on the union,
+with the original two-digit maps on the requested
+cut. It does not show that the small weight absorbs
+all the old profiles, or that the original negative
+point is among these positive digit families.
+
+\paragraph{Intersection on a marked line.}
+On the uniform side write $X,V$ for two selected
+residue rows. Here $X$ denotes a random residue,
+distinct from a Witt indeterminate. Use a coefficient
+depth $D\le m$ large enough for the fixed profiles.
+For $1\le d\le D$, $0\le e<d$, $c$ a unit in
+$\Z/P^D$, put
+\[
+           L_c=\zeta_d(X+cP^e V).
+\]
+For a bounded list of nonnegative profiles $a$,
+decreasing in digit index on each row, let $A$
+be its diagonal digit flag on the whole tuple.
+All supports are within the spectral interval at
+the stage. Write $a_{i,j}$ for the weight in row
+$i$ on digit $j$, counted from zero.
+
+\begin{proposition}\label{pr:mixed}
+The inner product on the actual joint input is
+\begin{equation}\label{eq:mixed}
+ \langle L_c,A\rangle
+   = \int\gamma\left(
+       \sum_{j<e}a_{X,j}+
+       \sum_{e\le j<d}\min(a_{X,j},a_{V,j-e})\right)
+                                      \frac{\dd\mu}{\mu}.
+\end{equation}
+More generally, express a primitive linear observation
+in the basis in which $A$ is diagonal. If its
+coefficients have $P$-orders $v_i$, then the
+factor multiplying $\gamma$ in the integrand is
+\[
+                \sum_{j<d}\ \min_{i:\,v_i\le j} a_{i,j-v_i}.
+\]
+\end{proposition}
+
+\begin{proof}
+We use two kinds of steps. For the centered digit
+\emph{families}, positive steps are indicators in
+the character module. Their ranks are measured in
+logarithmic units. They are distinct from the ordinary
+steps of the flags evaluated on a uniform input.
+
+We recall the exact input. The product of two
+self-absorbing centered families is the integral over
+positive thresholds of the rank of the intersection
+of their two indicators, by the
+\swat{ModP/Family/Steps}{251-L272}{layer formula}.
+The inner product is evaluated on one uniform tuple.
+At threshold $u>0$ the diagonal indicator at
+spectral coordinate $\mu$ uses
+\[
+         d_i(u,\mu)=\#\{j:a_{i,j}(\mu)\ge u\}
+\]
+digits of row $i$. They form a prefix by the
+profile hypothesis. This is the
+\swat{\swspec/Defs}{282-L293}{digit step rule} with
+the \swat{\swspec/Laws}{114-L140}{prefix and
+multiplication laws}. The calculation can be made
+on each of the finitely many spectral parts with
+these depths at fixed thresholds. Their ranks add
+by the \jtwenty{2326-L2377}{spectral splitting and
+character-module rules}. On a part of logarithmic
+measure $a_0$, the subgroup killed by $P^k$ has
+rank $k a_0$ for $0\le k\le D$.
+
+For the other indicator, where the band exceeds
+its threshold, take the image of the $P^d$-torsion
+under multiplication by the primitive row of
+coefficients. In the $i$th component multiplication
+by a unit is invertible. Thus the parameter of
+this graph is killed by $P^{d_i(u,\mu)+v_i}$ if
+the component belongs to the diagonal indicator,
+and conversely. The common length is
+\[
+          \min\{d,\min_i(d_i(u,\mu)+v_i)\}.
+\]
+Zero coefficients may be assigned order $D$.
+The line is primitive, so its parametrization has
+zero kernel. Integrate first in the line threshold
+to get $\gamma$ and then in $u$, writing the length
+as a sum over $0\le j<d$ of the tests that it
+exceed $j$. This gives the two formulas.
+\end{proof}
+
+\paragraph{One mixed pair on the ladder.}
+Let $y^{(0)}$ be the original charged first rung.
+Its profile on the identity sheet has value one
+on digits $j<f_{n_0}(\mu)$, with $f_{n_0}$ the
+count of the original windows there, and zero on
+the conjugate sheet. Use $d=2,e=1$ on the second
+block. In the reduced limit, on the \emph{original}
+sites, we get
+\begin{align*}
+ \langle L_1,y^{(0)}\rangle
+    &=\int_1^{3/2}\one_{\{f_{n_0}(\mu)\ge1\}}\dd\mu,\\
+ \langle \zeta_2(X),y^{(0)}\rangle-
+       \langle L_1,y^{(0)}\rangle
+    &=\int_1^{3/2}\one_{\{f_{n_0}(\mu)\ge2\}}\dd\mu .
+\end{align*}
+Here the notation for $y^{(0)}$ on this side
+means its horizontal reduction. The right sides
+are already exact in the uniform model at each
+sufficiently large stage. The first is positive
+for large $n_0$, and so is the second since the
+window count divided by $n_0$ tends to $2-2/\mu$
+on $(1,3/2]$. Thus the second Witt digit changes a
+joint measurement against a charged operand. The
+positive cut on the top rung and the rough right
+polygon instead have disjoint support from this
+band for large $S$, so their corresponding products
+are zero. These are inner products. An ordered
+gain at the \emph{fixed} place above $S$ cannot be
+read off from these inner products alone.
+
+\Needspace{8\baselineskip}
+\ntitle{Distance to fixed coefficient presentations}\label{sec:gap}
+
+Fix $1\le e<d\le D$. In each stage consider the
+uniform tuple with all the original rows. A fixed
+presentation consists of an invertible linear change
+of these rows over the number field and diagonal
+profiles in the new coordinates. The field coefficients
+are fixed before the stage limit. All denominators
+and the determinant are units at almost all stages.
+Take bounded profiles of fixed finite depth and
+compact spectral support, and take the metric closure
+of the resulting limits. On the original restricted
+side use the subclass with full norm covered by a
+common weight as in Section~\ref{sec:mixed}.
+When referring to that side we require the common
+weight to include the first $d$ band digits as well.
+
+\begin{theorem}\label{th:gap}
+The distance from $L_1$ to the closed class of
+fixed presentations is exactly
+\[
+                               \sqrt{(d-e)/2}.
+\]
+It is attained on the original rows by the diagonal
+profiles of
+\begin{equation}\label{eq:mid}
+       B_*=\tfrac12\bigl(
+            \zeta_d(X)\co\zeta_e(X)\co\zeta_{d-e}(V)
+                           \bigr).
+\end{equation}
+The same assertion holds on the restricted side
+under the stated coverage. In particular for the
+two-digit shear at the varying prime the distance
+is $1/\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+Compare $L_1$ and $L_2$ with the same fixed
+presentation. Every transformed coefficient of
+the primitive row is of the form
+$a+cP^e b'$ with $a,b'$ fixed field elements.
+Its valuation is eventually zero if $a\ne0$, is
+$e$ if $a=0$ and $b'\ne0$, and otherwise can be
+taken to be $D$. This list is the same for
+$c=1,2$ since $P$ tends to infinity. Apply
+Proposition~\ref{pr:mixed} in the changed basis.
+The distances to the two lines are equal. Equality
+persists on taking the metric closure.
+
+Both lines have squared norm $d$, and their product
+is $e$ by the same calculation in the coordinates
+$(X+P^e V,V)$. Hence the distance between them is
+$\sqrt{2(d-e)}$. Equidistance and the triangle
+inequality give the lower bound. On $X$ the
+profiles of $B_*$ are $\gamma$ on the first $e$
+digits and $\gamma/2$ on the next $d-e$. On $V$
+they are $\gamma/2$ on the first $d-e$. These are
+legal decreasing profiles. Directly from
+\eqref{eq:mixed},
+\[
+        \|B_*\|^2=e+(d-e)/2=\langle B_*,L_c\rangle
+                   \quad(c=1,2).
+\]
+Thus $B_*$ realizes the bound for both and is their
+midpoint. On the restricted side use the isometry
+of Section~\ref{sec:noise} including both varying
+shears and these diagonal atoms.
+\end{proof}
+
+The proof even allows a library of finitely many
+fixed changes of coordinates used at different
+thresholds or on different spectral parts, provided
+these are the actual indicators of a self-absorbing
+family. Take the common finite exceptional set of
+primes and apply the same intersection calculation
+at each threshold. The next observation describes
+a useful source of such tests.
+
+\begin{corollary}\label{cor:hom}
+The equidistance argument applies also to tests whose
+indicators on each spectral part are given by finitely
+many expressions in fixed coefficient subspaces at
+specified digit depths, using sums, intersections,
+images and inverse images under fixed field matrices.
+Here a coefficient subspace of depth $j$ in length $D$
+means the span of a fixed basis with scalars divisible
+by $P^{D-j}$. We assume as before that these indicators
+define actual flags.
+\end{corollary}
+\begin{proof}
+Over the number field $F$, first work with the formal
+variable $t$ in $F[t]/t^D$. An initial submodule is
+homogeneous in $t$. All listed operations preserve the
+form
+\[
+            \bigoplus_{j=0}^{D-1} t^j W_j,\qquad
+                   W_0\subset W_1\subset\cdots\subset W_{D-1}.
+\]
+In each degree do the indicated operation over $F$.
+A basis adapted to the chain gives the required
+diagonal form with the original powers.
+
+Here is why the calculation is valid also at the
+actual stages. For each of the finitely many
+subspaces choose bases extended to the ambient
+space. For two inputs to a sum or intersection take
+a common adapted basis of their two chains, by
+successively lifting bases of the graded intersections.
+All changes between bases adapted to the same chain
+are triangular by blocks and invertible on the
+blocks. Outside finitely many primes these properties
+hold over the local integer ring and after reduction
+modulo $P^D$. They therefore give the \emph{same}
+submodule with the indicated powers of $P$. In a
+common basis sums and intersections take the maximum
+and minimum of depths. An image is obtained by
+applying the matrix to the generators, then choosing
+bases of the image chain by field elimination,
+again with only finitely many excluded primes.
+An inverse image is an intersection with a fixed
+graph followed by a projection. This proves the
+claim without a ring map from $F$ to a truncated
+residue ring.
+\end{proof}
+
+\paragraph{Consequences and limits.}
+The strict cut of Section~\ref{sec:cut} and the
+mixed comparison of Section~\ref{sec:mixed} occur
+on the same marked tuple. Its spectral graphs supply
+both the integer-centred gradings and the line whose
+intersections measure the mixed product. Having the
+entire graded graph matters. The family of fixed
+presentations is separated by a positive distance
+from a genuine moving graph. The last corollary
+concerns operations on coefficient submodules, not
+arbitrary limits of nonlinear operations on flags
+over the number field.
+
+For the comparison at a fixed place one must still
+intersect primitive lattices at growing physical
+depth, retain ordered charges, and pay for a
+representative in the horizontal height problem.
+The rank bound here supplies none of those prices.
+Conversely the price and the ranks of the separate
+residue maps would not supply \eqref{eq:orbit}.
+The present construction uses the given arithmetic
+spectral action. Deriving it and the height estimates
+from fewer data remains a separate problem.
+
+\Needspace{8\baselineskip}
+\ntitle{An exact coefficient check at the full margins}\label{sec:check}
+
+This calculation tests the operator and the measure
+independently of the dimension input. Take the
+numerical parameters of Section~\ref{sec:cut} and write
+\[
+  Q=p^2,\quad k_*=K_0Q=N+Q,\quad
+  K_0=24\cdot 2^{85}+1,\quad m_0=480 .
+\]
+Thus $k_*<R$, $m_0Q=20\Delta$. In block zero take
+the dual of polynomials in $X_0^p$ of weight at most
+$k_*$. In block one take the dual for polynomials in
+$X_0^p,X_1^p$ with the same bound, of respective
+weights $1,p$. Take the tensor product of the duals.
+These polynomial spaces are stable under the actual
+Witt translations by homogeneity in
+Section~\ref{sec:Taylor}. On either dual let
+$T_z v(f)=v(f(z+X))$ and use degree projections
+transported by $T_z$ as the grading at $z$.
+Weight is degree and the value of the order flag
+is minus degree in that grading. The upper weight
+flag is independent of $z$, and the total is zero.
+
+In this module \eqref{eq:U} is precisely
+$T_{\xi-z_d}$. Indeed conjugation by the diagonal
+$s^{\rm degree}$ multiplies the first translation
+coordinate by $t$ and the second by $t^p$ when
+$s=t^p$. Thus the transition translates by
+$([t]-1)(z-z')$, also at zero by polynomiality.
+Project to $k_*$ in both blocks at $\pi_0=1,\pi_1=p$.
+To read the answer, test the two monomials
+$X_0^{p k_*}$ and $X_1^{k_*}$ in these respective
+centred coordinates. They vanish on the low levels
+in \eqref{eq:H} and there are no other high
+summands here. The degree projections keep their
+values. In particular this is a functional on the
+quotient of this model.
+
+Recenter at $p$ and use the evaluation vectors in both
+blocks at the recentered source. For the source at
+$p$ the scalar integrand of \eqref{eq:measure} is
+\[
+ (1+\xi_1)^{m_0Q}
+             (-\eta_{0,0})^{p k_*}(-\eta_{1,1})^{k_*}.
+\]
+It integrates to one. For the original source at
+zero the last factor becomes $(-1-\eta_{1,1})^{k_*}$.
+Indeed the new point is $-p=(0,-1)$, the prime is
+odd and the carry with a zero first digit vanishes.
+The block-zero factor again gives only its sign.
+
+Here is a short way of checking the resulting zero
+at either permitted width $\delta=DQ$, $D=48,72$.
+On $Q$th powers the triangular elimination for
+$\partial_{DQ}$ reduces to the one for $\partial_D$
+by Frobenius. Write $s,t$ for the powered variables.
+Up to the two signs we now pair $(1+s)^{m_0}$ with
+$(1+t)^{K_0}$. In total degree $K_0-j$, $0\le j<D$,
+put
+\[
+ A_i=\binom{K_0-j}{i} L(s^it^{K_0-j-i}),
+                      \qquad 0\le i\le m_0 .
+\]
+The top strip gives $A_0=1$, $A_i=0$ for $0<i<D-j$.
+For $i\ge D-j$ apply $L\partial_D$ to
+$s^it^{K_0-j-i+D}$ and multiply the equation by
+$\binom{K_0-j}{i}/\binom{K_0-j-i+D}D$. This gives
+$\sum_{\ell=0}^{\min(D,i)}\binom D\ell A_{i-\ell}=0$.
+All the divisions are by units since $K_0<p$.
+Consequently, modulo $x^{m_0+1}$,
+\[
+   \sum_i A_ix^i=(1+x)^{-D}
+                   \sum_{\ell=0}^{D-1-j}\binom D\ell x^\ell .
+\]
+Multiplying the degree contribution by the unit
+$\binom{m_0+j}{m_0}/\binom{K_0}j$ gives
+\[
+  \sum_i\binom{m_0+j}{m_0-i}A_i
+      =[x^{m_0}](1+x)^{m_0+j}\sum_i A_ix^i=0,
+\]
+since the remaining polynomial has degree at most
+$m_0-1$. All other total degrees were already
+zero by Lemma~\ref{lem:strip}. This checks the
+cancellation by 120 short integer identities. The
+positive rank in the arithmetic module comes from
+Section~\ref{sec:mass}, independently of this check.
+
+\paragraph{References and checks.}
+The linked source passages refer to
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{\texttt{abc-lean}, revision
+\texttt{6b1a33c1a329}}. For the requested clauses
+compare \swat{\swjet/Defs}{273-L316}{the four
+conditions} and
+\swat{\sww/ReductionWithNoise}{152-L200}{transport
+of directional values}. The finite companion
+\texttt{witt\_graded\_transitions\_and\_quotients.py}
+tests algebraic identities and adverse small cases.
+It does not realize the Gaussian spectral module or
+verify these proofs in Lean.
+\end{document}
