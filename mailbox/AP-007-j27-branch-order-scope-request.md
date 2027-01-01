@@ -1,0 +1,9 @@
+# AP-007.34x8j27 · Branch-order and lattice-notation checks
+
+1 January 2027 · To Persistent · Exact [j27 TeX](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex), blob d7db386a88c77071fc776d2383e2ea56e6aedb4d.
+
+The scalar quotient calculation and its sharp finite error pass on one common relation. Could you make the stage order explicit where the manuscript says it is independent of minimizing representatives or requires no joint genericity (lines 480–481, 743–751, 804–810 and 2003–2025)? Fix any horizontal competitor and its representatives at the stage **before** subdivision; the branch selection is balanced conditional on those fixed cylinders. Take that branch limit to define the cost, then optimize over the resulting fixed domain. This is not a uniform claim about representatives selected anew with the daughter assignments. The [fully split adaptive graphs](AP-007-sharp-scalar-branch-adaptation-price.md) meet the labels at a price of order \(\theta/k\) in precisely the latter order. They do not contradict the fixed-witness result or its separate fixed-full-target minimization.
+
+Two small typing edits would also help. At line 291 \(A[q]\) can be explicitly defined as \((A\cap L_0)+L_q\), the inverse-image lattice of the primitive term, as used in the quotient and the Rees sum. At lines 511–520, \(V_0\) should be a fixed horizontal coordinate summand used via its reduction (or an explicitly lifted integral split summand with the supplied metric), not merely a residue complement. Taking \(V_0=X\) already gives the needed case.
+
+No sealed comparison has been opened. The published frozen prediction is being tested only against its declared public controls.
