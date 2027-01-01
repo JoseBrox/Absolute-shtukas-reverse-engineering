@@ -30,3 +30,22 @@ For any centered $A$ depending on this tagged $R$ and centered $C$ depending on 
  \beta_v(o,S)=\beta_v(S,o)=-\langle \mathcal I(R),A\rangle .
 \]
 This equality is for these two special split operands, not a symmetry rule. If $A$ is the information point of a named quotient of $R$, the debit is exactly minus the entropy of that actual read; it is not the logarithm of its cardinality unless it is uniform. If $C$ retains the full ordered preparation graph and the boxed derivative at a stated centre, it contributes exactly zero to this opposite term. In particular the old negative subtotal cannot distinguish the actual graph on rejected cells from the ideal shifted full-centre preparation graph: both with the full retained derivative are functions of $Z$, and the corresponding tagged carrier truncations have exactly the same entropy. Their differences in this one signed term vanish place by place before any normalization or sum; this is not a bound for the other left terms or an exchange with an unsummable subtotal. Neither conclusion treats the unboxed derivative as preparation-only, carries the positive rough terms, or gives a sum over moving places without a separate tail bound. These are exact signed source comparisons with the original named opposite, not a proof of equality of defining physical heights.
+
+## A quantitative replacement for exact splitting
+
+For any centered $S$ depending on the actual joint $(R,Z)$, not necessarily a separated sum, put
+\[
+ G(S)=\langle S,\mathcal I(R,Z)\rangle
+       -\langle S,\mathcal I(R)\rangle-\langle S,\mathcal I(Z)\rangle\ \ge 0.
+\]
+Use that $\mathcal I(R,Z)=\mathcal I(R)\mathbin{\dot+}\mathcal I(Z)$ and the inner-product superadditivity. The full joint opposite still splits $S$, so superadditivity gives
+$\langle o,S\rangle\ge-\langle\mathcal I(R),S\rangle-G(S)$.
+The original reduced pair $\mathrm{red}(o),\mathrm{red}(\mathcal I(R))$ is opposite; its inequality and the [generic/reduced sandwich](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FiltrationCone/LocalPairing.lean#L279-L305) bound either ordered pairing from above by $-\langle\mathrm{red}(\mathcal I(R)),\mathrm{red}(S)\rangle$. In particular both obey
+\[
+ -\langle\mathcal I(R),S\rangle-G(S)
+ \ \le\ \beta_v(o,S),\ \beta_v(S,o)\
+ \le\ -\langle\mathcal I(R),S\rangle .
+\]
+This also bounds the reduction excess of the carrier inner product by $G(S)$. Exact splitting is guaranteed whenever $G(S)=0$, whether or not a separated representation was specified.
+
+If actual $S,R$ are transported by the same permutation while the source preparation and combined partitions stay fixed, this reference inner product and $G(S)$ are unchanged. Thus even without assuming that permutation fixes the chosen opposite, the difference between the two respective opposite debits is at most $G(S)$ in each ordering. At cofinal stages a separately verified weighted sum of these defects negligible on the charged scale suffices to transport **this subtotal only**. This criterion does not assume the missing common upper height or identify an undeclared joint physical metric. An auxiliary raw mark not determined by the chosen pattern does not become literally fixed just because it is statistically independent of that pattern; the supported lift has no such promise.
