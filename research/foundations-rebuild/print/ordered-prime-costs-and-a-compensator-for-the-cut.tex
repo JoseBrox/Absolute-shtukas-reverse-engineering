@@ -1,0 +1,2349 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.14}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Ordered prime costs}
+\hypersetup{pdftitle={Ordered prime costs and a compensator for the cut},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\swd}{Lift/DigitPoint}
+\newcommand{\swl}{Lift/FiltrationCone}
+\newcommand{\axref}[2]{\href{\pbase/7247c420fe2c362ecb664beba48c4e4eb17bb178/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\swfn}{Lift/FullNorm}
+\newcommand{\swfp}{Zeta/FixedPrime}
+\newcommand{\pf}[1]{\|#1\|_{\mathrm{pr}}}
+\newcommand{\zhb}{Zeta/HeightLowerBound}
+\newcommand{\zub}{Zeta/HeightUpperBound}
+\newcommand{\nma}{\operatorname{N}}
+\newcommand{\equi}{\mathrel{\sim_v}}
+\newcommand{\rr}{\mathscr T}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\jtwenty}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jxb}[2]{\href{\pbase/bedf21d4d1c06f48838e61f6418e48b0b51aa56e/research/foundations-rebuild/print/intersections-and-first-variation-in-the-lattice-tower.tex\#L#1}{\textup{#2}}}
+\newcommand{\ladder}[3]{\href{\pbase/81bba5d49d90ebde2d5e1a06b551ff0e5fa75265/mailbox/AP-007-34x8j7-#1.md\#L#2}{\textup{#3}}}
+\newcommand{\ceilg}[1]{\left\lceil #1\right\rceil}
+\newcommand{\jloc}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-local-lattice-pairing-and-a-prime-sum-inequality.tex\#L#1}{\textup{#2}}}
+\newcommand{\jwie}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/lifting-witt-flags-to-the-lattice-tower.tex\#L#1}{\textup{#2}}}
+\newcommand{\bscale}{\mathfrak B}
+\newcommand{\clp}{\operatorname{clip}}
+\newcommand{\calBq}{B_{\mathrm{cal}}}
+\newcommand{\dcal}{D_{\mathrm{cal}}}
+\newcommand{\lmax}{\Lambda_*}
+\newcommand{\oldd}{\mathrm{old}}
+\newcommand{\IQ}{I_{\rm Sh}}
+\newcommand{\eent}{\mathrm H}
+
+\begin{document}
+\firstpage{AP-007.34x8j26}{Ordered prime costs and a compensator for the cut}{
+Changing the opposite of a digit filtration can cost
+zero height and still erase a positive local contribution. We calculate the local
+determinant on the original rows, construct a legal
+opposite to the cut there, and find a strict obstruction
+to keeping two local gains. The proof constructs a
+second positive filtration with the same reduction
+at the carrier. Its height is bounded at the original
+penalty, with coefficient one on the main term.
+The new filtration maximizes the leading rough gain
+in a specified class. We also price the loss at one
+place if the opposite keeps the full record at the other.}
+
+\paragraph{The question.}
+One fixed finite random vector supplies both the positive
+filtrations and a negative filtration used in a product
+formula. Changing a positive weight need not preserve
+the comparison. Can we change the negative filtration
+legally, leave the input vector and the right test
+alone and still obtain a useful signed inequality?
+
+Write $\xi$ for the given cut, $u$ for the original
+polygon on the right, and $o$ for a proposed opposite.
+One charge is $\beta_P(\xi,u)+\beta_P(o,u)$.
+A second charge, at other places, measures the cost
+of the positive filtration to first order. We call
+this second measurement \emph{calibration}. A third
+place, the \emph{carrier}, detects exact opposition.
+
+\paragraph{Answer.}
+There is a choice giving the full positive value at $P$.
+There is another with no calibration loss.
+If opposition must survive at the carrier and height
+is zero, protecting calibration forces a strictly
+negative signed value at $P$, of the same order as
+the positive term. We give a lower bound even for
+approximate opposition. This concerns the new cut.
+The original uncut sum has positive signed gain.
+
+\paragraph{Reading the proof.}
+For the arithmetic comparison use Sections~3--6.
+The two choices of opposite are in Section~7.
+For the obstruction, read the construction at the
+start of Section~9 and the two-list calculation
+in Section~10. Section~8 supplies the missing
+price for that calculation. Section~11 measures
+how much information one must give up.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Which arithmetic data are used?}
+\label{sec:data}
+All assertions about heights and reductions below
+are in the Gaussian arithmetic filtration model of the
+pinned source. We recall the ingredients as they enter.
+We use its arithmetic spaces, laws of full norm and
+auxiliary height estimates. We do not assume the
+conclusion of its prime sum inequality. The project
+calculations used are the joint law (j20), the fixed
+prime calculation (j23), the lattice comparison (j24)
+and the primitive intersection formula (j24b). The
+labels in parentheses refer to research notes in
+the series AP-007.34x8. The links specify versions.
+
+\paragraph{The marked rows.}
+Use the
+\ladder{growing-marked-ladder-height-separation}{5-L16}{growing CP397 example}
+over $F=\Q(i)$ with basis $1,i$. The index of a sheet is
+either the identity $+$ or complex conjugation $-$.
+Fix a scalar cap $B_0$ prime to five, a sufficiently
+large eligible calibration prime $Q_0\nmid 5B_0$,
+and a constant $\kappa_0>384$. All source largeness
+conditions are imposed. Take large inert primes $S$,
+so the unique place $P$ of $F$ over $S$ exchanges the
+two sheets by Frobenius. Set
+\[
+\begin{gathered}
+ n\ge S^{2\kappa_0},\quad t=10S^2,\quad
+ r=\ceilg{\kappa_0 n\log S/\log Q_0},\quad M=Q_0^r,\\
+ z=(r+1)\log Q_0+\tfrac32 n\log 5,\qquad y=z/n,\\
+ d=16n,\quad B=2^d,\qquad m=(8d+1)B .
+\end{gathered}
+\]
+Here $B$ counts blocks and $m$ counts Gaussian entries.
+We take this allowed size throughout the asymptotic
+statements. In particular $y\sim\kappa_0\log S$,
+$y\le\log n$ and $t^{24n}\le M$ eventually.
+
+\paragraph{What is fixed before sampling.}
+Use the
+\ladder{gaussian-integer-actor-on-original-edges}{52-L62}{original additive section}
+with fixed cap $B_0$. An integer $\ell$ gives the physical
+entry $(a\ell,(1-807a)\ell/5)$ with
+$a=B_0\operatorname{cent}_5(3/B_0\bmod 5)$, where
+$\operatorname{cent}_5$ chooses the balanced integer.
+A Gaussian entry $x+iy'$ uses the two entries for $x,y'$.
+For chart $j=7,15$ its inherited square length is
+\[
+\begin{gathered}
+  g_{j,B_0}|x+iy'|^2,\qquad
+  g_{j,B_0}=A_j a^2-17221680a+10724,\\
+  (A_7,A_{15})=(6914088054,6914088084).
+\end{gathered}
+\]
+Thus we know the conversion to the scalar house.
+The arithmetic height of a filtration is a further
+operation. We never identify either Gram matrix with
+the metric used for that height.
+
+A finite uniform sample $T$ supplies all $m$ entries of
+one vector $V$ of Gaussian integers. We use exactly
+\begin{equation}\label{eq:actor}
+   V=c+B_0D+MB_0 W=U+MB_0W .
+\end{equation}
+The prescribed full cap labels $c$ are balanced and
+jointly uniform modulo $B_0$. The integral preparation
+$D$ has size $O(M)$ per entry and is uniform in
+both coefficients modulo $M$ and separately modulo
+each integer up to $\sqrt M$. These laws concern
+the entire indicated tuple. Its randomness is independent
+of the old sample. The independent $W$ consists of
+the shortest Gaussian representatives modulo
+$(2+i)^{2n}(2-i)^n$, with uniform labels $E$.
+Choose the carrier place $v_5$ so the identity read
+has depth $2n$. Put $Z$ equal to the old sample
+and all preparation randomness except $E$.
+Thus $T=(Z,E)$, with the original independent factors.
+
+\paragraph{Consequences of the preparation.}
+The cap is unchanged. For a modulus $l\le\sqrt M$,
+conditional on the cap and $W$, the $D$ term is
+uniform on the multiples of $\gcd(l,B_0)$. Averaging
+over the cap gives the full uniform law.
+For $l=M$ use coprimality. With
+$A=V\bmod M$ in the given basis and $R_c$ the full
+carrier reads of $V$ of respective depths $(2n,n)$,
+\[
+  A=A(Z),\qquad (Z,R_c)\ \text{also presents }T
+  \text{ as an independent product.}
+\]
+Indeed $MB_0$ is a unit at five and the two reads on
+$W$ give its whole residue. The subscript on $R_c$
+indicates carrier, not conditioning on a cap.
+In particular $R_c$ here is a collection of named
+digits on the original sample.
+
+For the tight error on the price of retaining the
+rough residue we use the version of the construction
+with independent preparations per entry, independent
+of the old sample. The law of $D$ away from its
+specified quotients can be arbitrary. The factor
+$W$ lies in the centered fundamental square for a
+rotated lattice of side $5^{3n/2}$. The house of every
+entry is at most $\exp z$ for $Q_0$ fixed sufficiently
+large, as stipulated. None of these assertions
+regards a collection of copies of one realized value.
+
+\paragraph{Depths.}
+The carrier, calibration and inert residue depths are
+depths for coefficients of $V$. Much later we take
+lattice intersections modulo a power of a local
+uniformizer. That exponent must tend to infinity
+even for the present finite choices of $n,m,V$.
+A full residue at one coefficient depth is never
+used as an upper bound on this lattice exponent.
+
+\Needspace{8\baselineskip}
+\ntitle{The filtrations and the two local readings}
+\label{sec:fil}
+A decreasing flag $x$ assigns a subobject $x_s$
+to each real $s$, with the convention that a jump of
+height $a$ is retained for $s\le a$. Given two such
+finite flags the mass above $(s,t')$ is the rank of
+$x_s\cap y_{t'}$. Its two marginal second moments
+give the squares of the norms, its mixed moment
+gives $\pair xy$, and the square distance is the
+second moment of the difference. We use completion
+and the metric limits of the source. Normalizations
+are those of the arithmetic model, including its
+normalized rank one for the ambient space.
+The sum $x\co y$ is twice the midpoint, given on
+finite flags by sums of intersections with heights
+added. We use unparenthesized sums only with a
+specified joint realization or a proved addition
+rule. Opposite means $x\co y=0$, including equality
+of norms.
+
+\paragraph{Profile notation.}
+For each copy and sheet give digit $j\ge0$ a bounded
+measurable weight $a_j(\mu)\ge0$ antitone in $j$,
+zero off finitely many digits and a compact subset of
+$\mu>0$. Put
+\begin{equation}\label{eq:profile}
+ M(a)=\sum\int a_j(\mu)\frac{\dd\mu}{\mu},
+ \quad L(a)=\sum\int a_j(\mu)\dd\mu,
+ \quad \pf a^2=M(a^2),
+\end{equation}
+summing on copies, sheets and digits. The argument
+of $M(a)$ specifies the integrand.
+$M$ without argument remains the integer modulus.
+The point $y_a=\zeta_a(V)$ is the arithmetic
+digit flag of the given reads, formed with the
+source spectral action. In particular its digits
+are in the filtration model. The entries of $V$
+themselves are the coefficients of that action.
+
+\paragraph{Inputs about the digit construction.}
+At a good place $v\mid p$ take the orbit of
+$(k,\mu)\mapsto(\varphi k,\mu/p)$, where $k$ is
+the copy and sheet and $\varphi$ acts by the actual
+residue Frobenius. Use representatives in
+$(s,ps]$, one per orbit, with counting measure in
+$k$ times $\dd\mu/\mu$, denoted $\dd\eta$.
+We use the full-norm and reduction calculation of
+\jloc{200-L280}{j23, Section 2} and its reference
+to j22. The coefficient maps split modulo $p$.
+If the tuple is uniform modulo $p^l$ and at most
+$l$ digits occur per orbit, then
+\[
+  \norm{y_a}=\pf a .
+\]
+Reduction $\rho_v$ preserves norms and contracts
+distances. It puts the decreasing rearrangement
+of the weights of each orbit on the same initial
+Witt flag. Its product on two profiles is the
+integral of the dot product of their sorted lists.
+The labels, common residue tuple and orbit action
+are required for this conclusion.
+
+Under a common full-norm support, generic products
+are the integrals of the original unsorted products
+and additions of profiles are preserved. For example
+at $Q_0$ all weights supported on $j<2n$ and
+$\mu\in[S^2/2,20S^2]$ are covered, since
+$Q_0>40$ and $2n\le r$. When supports extend farther
+we check the orbit bound anew. Restricted weights
+can be zero on arbitrarily many of the entries.
+In a flat, meaning a subset with these Euclidean
+distances and sums, the rules are linear. There
+is no assumption of linearity against a further
+flag on the other side of a local comparison.
+
+\paragraph{The old three flags.}
+Let
+\[
+ f_h(x)=\#\{k\in\Z:h<k\le2h,\quad
+                       2h/k<x\le10h/k\},\qquad
+ w_{h,j}(x)=\one_{j<f_h(x)} .
+\]
+For $i=0,1,2$ give all copies the profile
+$w_{n,j}(\mu/S^i)$ on the single sheet $+,-,+$
+respectively. Write $a_i$ for the profiles and
+$y_i=y_{a_i}$ for the flags. Each window is a period
+of ratio five, with the indicated endpoints. The three
+supports are disjoint in height. Their total number
+of periods at $v_5$ is $(2n,n)$ per copy.
+
+\paragraph{The actual positive cut.}
+Partition the indicated slots into $B$ disjoint
+blocks with $64n$ Gaussian entries and a fill from
+a further entry per block. In a block the original
+Taylor prefix on the identity sheet has orders
+$0\le l<34n$. Write $x=\mu/S^2$. There we use
+\begin{equation}\label{eq:sigma}
+  \sigma_{l j}(\mu)=
+  \left[\frac{(32n-l)w_{n,j}(x)
+                   +2\sum_{h=1}^{n-1} w_{h,j}(x)}{16n}\right]_+ .
+\end{equation}
+All other entries have zero weight. Write $\xi=y_\sigma$.
+Indeed the Taylor prefix is multiplication modulo
+$\epsilon^{34n}$ by $(2i+\epsilon)^{64n}/2$ on the
+given coefficient series. The other trace term
+and fill start at $64n$. This invertible triangular
+map, extended by conjugation and the identity on
+unused slots, preserves the point because the
+weights decrease in $l$. See the
+\ladder{postcut-literal-rough-charge}{5-L9}{prefix identification}
+and
+\swat{\swd/Basic}{119-L146}{the linear change rule}.
+The right below still uses the entire original $V$.
+
+\paragraph{The unchanged right.}
+For each good place $v\mid p$ with
+$Q_0<p\le t$ put
+\[
+ N=3n(\lfloor\log_p t\rfloor+1).
+\]
+Since $p^{2N}\le t^{12n}\le\sqrt M$, the actual
+depth $2N$ law is available. The profiles $a_i$
+together give an indicator of a count $f$.
+On each $p$-orbit list, with multiplicity $f$, the
+heights of these digits in decreasing order
+$\nu_0,\ldots,\nu_{N-1}$, padded with zeros.
+The right flag $u_v$ is the digit point on the
+same tuple with weights
+\begin{equation}\label{eq:right}
+   U_j=\sum_{l=j}^{N-1}\nu_l
+      \quad (0\le j<N)
+\end{equation}
+on the representative in $(t,pt]$, zero elsewhere.
+Indeed at any height $\mu>1$ the slope in
+\swat{\swfp/Polygon}{83-L104}{the source polygon}
+is $\min(\mu,\nu_l)$. The largest height at or
+below $\mu$ with more than $l$ digits at or above
+it is exactly that minimum when $\nu_l>0$.
+This is the choice in
+\swat{\swfp/Main}{84-L125}{FixedPrime.Main}.
+No unit is added to the slopes.
+
+For $P\mid S$ we have $N=9n$. At an orbit meeting
+the identity sheet at $S^2x$, $1<x\le10$, the
+nonzero list is
+\begin{equation}\label{eq:three}
+ S^2x,\quad Sx,\quad x,
+ \qquad\text{each repeated } c_x=f_n(x) \text{ times}.
+\end{equation}
+It is empty on the other orbits. We abbreviate
+$u_P$ by $u$. Its generic product with every $y_i$
+and with $\xi$ is zero by disjoint support and
+the common law, including both sheets.
+
+\Needspace{8\baselineskip}
+\ntitle{Computing the ordered determinant}
+\label{sec:order}
+Start with a filtered integral module in the
+arithmetic model, the two ordered flags on its
+generic fibre and its fixed reference lattices
+and metrics. At any finite quotient retain the
+image of the primitive left step in the quotient
+by the changed right lattice, or equivalently
+the kernel of that map and the ambient ranks.
+This definition singles out no prime. Here is
+its evaluation on the actual right and an arbitrary
+left $b$ on this same sample.
+It also specifies a procedure for the changed
+left flags below. At stage $j'$ put $h=j'!$.
+Take finite representatives $b',u'$ of the
+horizontal flags. Use the actual graded subspaces
+of their digit or information filtrations. A grid
+may be used by joining consecutive steps on the
+same chain. Work at $v$ with uniformizer $\pi$,
+reference lattice $L_0$ and $L_k=\pi^k L_0$.
+Write $\ell$ for normalized length, and $r(A')$
+for rank. For a subspace $A'$ put
+\[
+ A'[q]=(A'\cap L_0)+L_q .
+\]
+In the completed rank module use its primitive
+term in $[L_q,L_0]$ by continuity. The length
+above $L_q$ is $q r(A')$.
+
+Let $D_i'$ be the increasing steps of $u'$ ending
+in the whole space with heights $a_i'$ decreasing,
+and $k_i=\lfloor h a_i'\rfloor$. For
+$J\ge\max_i |k_i|$ form
+\begin{equation}\label{eq:rees}
+  E=\sum_i \pi^{-k_i}D_i'[J+k_i],
+  \qquad L_J\subset E\subset L_{-J}.
+\end{equation}
+If necessary enlarge $J$ to one. This is the Rees
+lattice. The inner limit in the physical cap
+exists for these representatives. Its ordered
+intersection with a step $A'$ is
+\begin{equation}\label{eq:g}
+ g(A',E)=
+ \ell\big((A'[2J]\cap \pi^J E)/L_{2J}\big)-Jr(A').
+\end{equation}
+These lengths can be fractional in the model.
+The primitive term comes from a rational subspace.
+For a specified integral map into a cap its raw
+image is taken as given.
+
+\paragraph{Why this computes the full limit.}
+At each fixed stage, a central physical strip
+in a cap $q>2J$ contains the translate of the
+whole interval in \eqref{eq:g}. Intersecting with
+the primitive term and restricting from a larger
+strip gives the same answer by modularity and the
+primitive restriction identity
+\[
+ \pi^{-a}\big((A'[q]\cap L_a)+L_{a+b'}\big)=A'[b']
+                 \quad(0\le a\le a+b'\le q).
+\]
+Here $b'$ in the display is an integer width.
+Subtract the result for the reference. The end
+strips have bounded contribution at fixed stage
+and vanish on averaging as $q\to\infty$.
+Consequently the required ordered value is
+\begin{equation}\label{eq:beta}
+ \beta_v(b,u_v)=\lim_{j'}\frac1h\int_\R
+  (g(b'_s,E)-\one_{s\le0}\,g(\text{whole},E))\dd s .
+\end{equation}
+The limit in $j'$ is the metric model's ultralimit.
+See \jxb{575-L637}{j24b, signed lengths} and
+\jxb{711-L770}{the Rees formula}. For an arbitrary
+represented modification $E$ the same expression
+is denoted $G_b(E)$. We denote the Rees operation
+on a horizontal flag by $\rr_v$.
+
+A raw image need not have the intrinsic cap of
+the image lattice. Multiplication by $p$ on $\Z$
+already gives zero image in the ambient first cap,
+whereas $p\Z/p^2\Z$ has length one.
+If a presentation uses a restricted form, compute
+the kernel of its adjoint in the specified cap each
+time. For the one-entry form $p$, its full radical
+at cap one has nonzero elements,
+whereas the entire radical at cap two reduces to zero. No passage to the
+saturation of the image occurs in \eqref{eq:g}.
+
+\paragraph{Size of the error.}
+We take the physical limit before the factorial
+limit for each fixed input. Only then will $S$ vary.
+One need not realize the entire spectrum to
+compare two answers. Suppose the left and right
+representatives are approximated with errors at
+most $\epsilon_b,\epsilon_u$ in norm distance,
+including rounding. The resulting limit differs by
+at most
+\begin{equation}\label{eq:err}
+   \epsilon_b\norm{u_v}+(\norm b+\epsilon_b)\epsilon_u .
+\end{equation}
+This follows from the four-point bound for
+\eqref{eq:beta} and contraction of $\rr_v$. One
+can take for each flag the square root of the
+second moment of the excess of the absolute
+heights over a cutoff, plus mesh and $1/h$.
+At a fixed stage choose the cutoff accordingly,
+even if it must increase with the stage. For a
+difference use the two bounds or share the
+right error by the four-point bound. For a finite
+set of places add the bounds with the actual
+place weights. These estimates make no assumption
+of a uniform house bound on the defining flags.
+
+\paragraph{Right equivalence.}
+The following rules at $v$ are used below.
+By the primitive intersection and grading bounds,
+\[
+   \pair bx\le G_b(\rr_v x)\le
+                       \pair{\rho_v b}{\rho_v x}.
+\]
+Equality of right pairings on all tests is
+equivalent to equality of the two Rees points.
+Indeed a point of radius $\norm x$ attaining
+$G_x=\norm x^2$ is unique by concavity, the
+Lipschitz bound and strict midpoint contraction
+of the squared radius. Take the tests $x,x'$
+to compare radii, using Cauchy's inequality.
+This also proves equivalence for equal norms
+if $\beta_v(x,x')=\norm x^2$.
+See \jxb{795-L828}{j24b, the maximal slope}.
+
+\Needspace{8\baselineskip}
+\ntitle{Transport on the right, with a proof}
+\label{sec:move}
+The next argument derives the part of
+\swat{\swfp/MoveDigits}{209-L255}{MoveDigits}
+needed here. We specify the inputs to avoid
+assuming a transport of the left flag as well.
+
+\paragraph{Preserved additions.}
+Call two flags preserved if their product agrees
+with the product of their first reductions.
+We use the following local facts, with proofs or
+source links in \jloc{388-L555}{j23, the addition rules}.
+For such a pair $x,z'$ the reductions add and
+\[
+  \beta_v(b,x\co z')\ge
+             \beta_v(b,x)+\pair b{z'} .
+\]
+An equivalent $x'$ gives an equivalent sum if
+$x',z'$ are also preserved. Common digit support
+and common sorting order imply preservation.
+So does joint uniformity on separate tuple factors
+for profiles on those factors. A centered test
+here is centered in the source arithmetic cone
+and determined by finitely many sites. We use
+acuteness of a full-norm digit point against every
+such test.
+
+Take a list of $l$ full periods on all sheets.
+Constant on this list means giving all positions
+of an orbit the same weight $e$, allowed to
+vary with the orbit. Suppose $W'\bmod p^l$ is
+uniform given some finite variable $Z'$.
+On a right of the form $x\co\zeta_b(W')$ with
+$b$ supported on the list and $x$ depending on
+$Z'$, appending a constant weight on this list
+is preserved. Against $y\co\zeta_a(W')$ it adds
+the unsorted product of $a$ with that weight,
+for $a$ on the same list and $x,y$ centered
+tests determined by $Z'$. This is the
+\swat{\swfp/Central}{245-L305}{conditional addition rule}.
+
+\paragraph{Why the constant matters.}
+It has a complement, constant again on the
+list, in a large multiple of the whole indicator.
+The full indicator has an opposite from the
+conditional uniform partition. The two additions,
+of the weight and its opposite made using the
+complement, undo each other on these right
+arguments and are preserved. Applying the
+preceding inequality twice proves the equality.
+We use this input for period sums. It gives no
+complement for an arbitrary antitone profile.
+
+We first prove monotonicity on a union of
+orbits where the positions of a list can be
+ordered in advance, with successive occurrences
+of one period using consecutive digits. For
+$0\le b\le a$ on the list with $b$ decreasing
+in this order, zero off the given orbits,
+\begin{equation}\label{eq:mono}
+      \beta_v(y,\zeta_b(V))\le\beta_v(y,\zeta_a(V))
+\end{equation}
+for centered tests $y$ and $V$ uniform modulo
+$p^l$. In the uses below each period in the
+list is a fixed interval, and the order is fixed
+throughout this comparison.
+
+First, a summand $\zeta_b(W')$ can be deleted
+from $x\co\zeta_b(W')$ against $y$ if $x,y$
+are determined by $Z'$ and $W'$ is as above.
+Subtract the last weight from all positions.
+It is constant on the list, hence contributes
+zero by conditional addition with zero profile
+on the left. Continue on the shorter list.
+This proof also works on a single period repeated
+$l$ times with weights zero on part of the orbit
+space.
+
+Take an independent uniform tuple $D'$ modulo
+$p^l$ and $W'=V-D'$. In the following chain
+the subscript on $\zeta$ is a profile. Choose
+a large constant $e$ on the whole list with
+$b+e\ge a$.
+\[
+\begin{aligned}
+ \zeta_b(V)
+ &\longrightarrow\zeta_a(D')\co\zeta_b(V)
+        =\zeta_a(D')\co\zeta_b(W')\\
+ &\longrightarrow\zeta_a(D')\co\zeta_{b+e}(W')
+        =\zeta_a(V)\co\zeta_{b+e}(W')\\
+ &\longrightarrow\zeta_a(V).
+\end{aligned}
+\]
+The two identities are ordinary triangular changes
+at full norm. The first arrow uses joint uniformity
+and acuteness, the second uses preservation of
+the constant addition given $D'$ and acuteness.
+Neither lowers the pairing. In the last, $W'$
+is uniform modulo $p^l$ given the original
+pattern, including $V,y$. Remove $e$ and then
+$b$ as above. This proves \eqref{eq:mono}.
+
+\paragraph{The small gap input.}
+Let $I$ be a list of $l$ periods and $I^-$
+the list with one occurrence deleted. For a
+nonnegative bounded function $g$ on the orbit
+space write $I[g]$ for weight $g$ at all
+these positions, and $F_I(g,V)=\zeta_{I[g]}(V)$.
+Require $g$ to be at most each height in $I$.
+For $(V,Y')$ jointly uniform modulo $p^l$ we use
+\begin{equation}\label{eq:small}
+ F_I(g,V-pY')\co F_{I^-}(g,Y')
+   \equi F_I(g,V)\co F_{I^-}(g,Y'),
+\end{equation}
+where $\equi$ means equality as right Rees points.
+
+This is where arithmetic enters the move. The
+two profiles interlace, since removing one occurrence
+removes just the last digit there. Their difference
+is on one period $(s,ps]$ and is bounded by the
+height there. Cut it off below $s'>s$.
+The
+\swat{\swfn/Shear}{78-L106}{linear polynomial family}
+with coefficients $(V,Y')$ then has the
+\swat{\swfn/Shear}{196-L250}{required degree after reduction}.
+Use the
+\swat{\swfn/Curve}{191-L225}{comparison of fibres}
+at $-p$ and zero. These are precisely the two
+displayed additions by full norm. Let $s'\downarrow s$
+using the profile norm. We use this degree and
+fibre theorem, as in \jloc{677-L732}{j23}, as an
+input. Equality of reductions alone would fail
+to justify \eqref{eq:small}.
+
+\begin{lemma}\label{lem:move}
+For $V$ uniform modulo $p^l$ the right point
+of $F_I(g,V)$ depends only on $V\bmod p^l$.
+If $V$ is uniform modulo $p^{2l}$, lists $I,J'$
+of length $l$ from the two disjoint periods
+used here give the same right point whenever
+$g$ satisfies both bounds.
+\end{lemma}
+
+\begin{proof}
+Suppose $V'=V+p^l C'$. Take $Y'$ independently
+uniform modulo $p^l$, and set
+\[
+  Y''=Y'+p^{l-1} C',\qquad
+  D'=V-pY'=V'-pY'' .
+\]
+Each pair $(V,Y'),(V',Y''),(D',Y'),(D',Y'')$
+is jointly uniform modulo $p^l$. For the last
+pair use $D'=V'-pY''$ and conditional uniformity
+of $Y''$ given $V,C'$.
+
+By induction on $l$ the summands for $I^-$
+on $Y',Y''$ are equivalent. Append $F_I(g,D')$
+by joint uniformity. Apply \eqref{eq:small}
+at both ends. Test by $F_I(g,V)$ and delete
+the $I^-$ summands given $V,C'$. We obtain the
+square norm of $F_I(g,V)$ against $F_I(g,V')$.
+Equality of norms proves the first assertion.
+
+For the second, suppose the equivalence holds
+at $g$. It then holds at $g+c$ for a constant
+$c\ge0$ subject to the bounds. Indeed use the
+first assertion to pass on both sides to the
+basis representatives of $V\bmod p^l$. There
+the added constant is $c\cI(V\bmod p^l)$ on
+either list by the
+\swat{\swfn/Rules}{404-L417}{box identity}, with
+$\cI$ the information filtration of the indicated
+partition. The additions are preserved.
+
+Conversely, equivalence at $g+e$ implies it
+at $g$ for a nonnegative function $e$.
+Put $D=I+J'$ for the concatenation, $b=F_I(g,V)$,
+and $a$ the profile product of $I[g]$ with
+$D[e]$. Suppressing $V$, we have
+\[
+\begin{aligned}
+ \norm b^2+a
+ &\le\beta_v(b,F_I(g+e))
+    =\beta_v(b,F_{J'}(g+e))\\
+ &\le\beta_v(b,\zeta_{J'[g]+D[e]})
+    =\beta_v(b,F_{J'}(g))+a .
+\end{aligned}
+\]
+Use the generic product, then \eqref{eq:mono}
+with $J'$ first in $D$, and finally constant
+addition on $D$. This calculation uses the true
+depth $2l$ law. Cancel and use equality of norms.
+
+Choose $c>0$ bounded by the two lower endpoints.
+Starting from zero, argue by induction on a bound
+for $\ceil{g/c}$. From $(g-c)_+$ add $c$ and
+subtract $(c-g)_+$. The intermediate function
+is $\max(g,c)$ and still satisfies the bounds.
+\end{proof}
+
+\paragraph{Transport of the actual polygon.}
+Let the left profile $a$ be supported on a
+single low period $(s,ps]$ with $ps\le t$.
+An interval $(s_0,\min(ps_0,t)]$ also fits, by
+taking $s=\min(s_0,t/p)$. Denote by $H$ its
+height representative on each orbit. On the high
+period lower the differences $\nu_l$ of
+\eqref{eq:right} to $\delta_l=\min(\nu_l,H)$.
+By \eqref{eq:mono} this does not increase the
+pairing. The resulting profile is a sum of the
+first $l+1$ digits with weight $\delta_l$ for
+each $0\le l<N$.
+
+Move the first high position to the low period,
+then the second and so on. When moving position
+$j$ (from zero), change all prefixes containing
+it, in order of \emph{decreasing} length, by
+Lemma~\ref{lem:move}. A shorter unchanged prefix
+is contained in both alternatives, since the
+low digits start at zero and the remaining high
+digits also start at zero. A longer changed
+prefix contains both. The prefixes in either sum
+are therefore nested. All additions back to the
+changed term are preserved by sorting, even
+during the move. This proves equality of the
+two right Rees points for the clipped differences.
+It proves no equality on an arbitrary addition
+through the other variable.
+
+\begin{proposition}\label{pr:transfer}
+With these inputs,
+\begin{equation}\label{eq:transfer}
+ \beta_v(y_a,u_v)\ge\int\sum_{j=0}^{N-1}a_j(H)
+                  \sum_{l=j}^{N-1}\min(\nu_l,H)\dd\eta .
+\end{equation}
+The sheet in $a_j(H)$ is the sheet at $H$.
+There is equality if $\nu_0\le H$ wherever $a$
+is active. Moreover, as a right argument $u_v$
+can be calculated on the basis lift of $V\bmod p^N$.
+\end{proposition}
+
+\begin{proof}
+After the move take the generic product with
+the low profile. This is the displayed integral
+by full norm. Before clipping, the graded upper
+bound is the same integral with $\nu_l$ in
+place of the minimum. The lists on the left
+are already sorted on the chosen period.
+This proves the equality case. In changing $V$ there is no guarantee
+that terms on different lifts in a partial sum
+are preserved. We prove the remaining assertion
+by a simultaneous change of all the prefixes.
+
+\paragraph{Changing the lift of the entire polygon.}
+This last right equivalence uses the
+\swat{\swfp/PairingPeriodic}{165-L229}{periodicity argument}
+for a staircase. In particular it uses the bound
+$U_j\le (N-j)H_{\rm high}$ at the representative
+$H_{\rm high}$ in $(t,pt]$. One may use that
+intermediate lemma directly. For the polygon
+one can also use its actual successive gaps.
+
+In fact the two profiles $a'_j=U_j$, $b'_j=U_{j+1}$
+interlace on the single high period, with
+$a'_j-b'_j=\nu_j\le H_{\rm high}$, and the second
+has one fewer digit. Use the proof of
+\eqref{eq:small} for this interlacing pair. The
+hypotheses on the pencil are the same. In the
+proof of Lemma~\ref{lem:move} replace the two
+equal-weight lists by $a',b'$. The induction now
+uses the shorter polygon with the first difference
+removed. The $b'$ summand can still be deleted by
+successively subtracting its last weight.
+This gives simultaneous replacement at depth $N$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The local prime sum on the given vector}
+\label{sec:local}
+\begin{theorem}\label{th:local}
+On each orbit let $d_H$ be the original number of
+digits at height $H$. Put
+\[
+  \cP_v=\int \sum_{H>H'} H' d_H d_{H'}\,\dd\eta.
+\]
+Then the separate positive gains satisfy
+\begin{equation}\label{eq:index}
+  \sum_i\beta_v(y_i,u_v)\ \ge\ M(U)+\cP_v.
+\end{equation}
+This holds more generally for any decomposition
+of a count indicator into nonnegative profiles
+on single low periods, with all the full-norm,
+depth $2N$, acuteness and sheet assumptions
+above. The multiplicities include all copies.
+\end{theorem}
+
+\begin{proof}
+Sum \eqref{eq:transfer} over terms. Only now
+combine the profile integrals. At height $H$
+their total left weight is exactly the indicator
+of $j<d_H$. Expand the minimum as an integral
+of the product of two indicators over $b>0$.
+
+Write $C=\sum_{H\ge b}d_H$. At this level precisely
+the first $C$ differences remain. In the same
+expansion of $M(U)$ the mass is
+$\sum_{k=1}^C k$. Subtracting gives
+\[
+\begin{aligned}
+ \sum_{k=1}^C\left(\sum_{H\ge b}\min(k,d_H)-k\right)
+   &=\frac{C^2-\sum_{H\ge b}d_H^2}{2}\\
+   &=\sum_{H>H'\ge b}d_Hd_{H'} .
+\end{aligned}
+\]
+Indeed $\sum_{k=1}^C\min(k,d)=Cd-d(d-1)/2$
+for $0\le d\le C$. Integrating proves the result.
+\end{proof}
+
+Each lower $H'$ and higher $H=p^jH'$ with
+$j\ge1$ has the higher sheet $\varphi^{-j}$ of the
+lower one. Since $H'\dd H'/H'=\dd H'$,
+$\cP_v$ is exactly the sum of the overlaps in
+Lebesgue measure with these phases, before
+the place weight. This gives the local index
+step by counting pairs at a common threshold.
+We used neither an addition of all the left
+arguments inside $\beta_v$ nor a change in their
+law at a second place.
+
+\paragraph{Exact values at the inert prime.}
+Write $w_S=\log S$, and let $\int$ without
+endpoints in the next formulas mean
+$\int_1^{10}\dd x$, with $c=c_x$ inside.
+From \eqref{eq:three},
+\[
+\begin{aligned}
+ \cP_P&=m(S+2)\int c^2 ,\\
+ M_u:=w_S M(U)&=m w_S\int \left(
+ S^2 c(c+1)/2+S c(3c+1)/2+c(5c+1)/2\right).
+\end{aligned}
+\]
+These expressions use the true Frobenius swap.
+
+On the top support $\nu_0\le S^2x$. Thus
+Proposition~\ref{pr:transfer} evaluates both
+\begin{equation}\label{eq:j2}
+ J_2:=w_S\beta_P(y_2,u)=
+ m w_S\int \left(S^2 c(c+1)/2+(S+1)c^2\right)
+\end{equation}
+and the actual cut. For any profile $b$ supported
+on this sheet and scale, with no more than
+$c_x$ digits there, put
+\[
+  \cC(b)=w_S S^2\int_1^{10}\sum_{\text{copies}}\sum_{j<c_x}
+  b_j(S^2x)(c_x-j+c_x/S+c_x/S^2)\dd x .
+\]
+Then
+\begin{equation}\label{eq:positive}
+        w_S\beta_P(y_b,u)=\cC(b).
+\end{equation}
+In particular the previously known
+\ladder{postcut-literal-rough-charge}{13-L30}{gross lower bound}
+for $\xi$ is attained as a pairing, with its stated
+integral, on the full unchanged right.
+
+\paragraph{The distinction between two reductions.}
+In \eqref{eq:positive} the first reduction alone
+happens to give the correct value because the
+gaps meet the transport bound. If both horizontal
+operands are replaced by zero-height records with
+the same generic product, the local value becomes
+that product by \jxb{1570-L1649}{j24b, Theorem 14}.
+Here the generic product vanishes. The primitive
+length in \eqref{eq:g} is essential even when a
+particular first reduction gives the numerical
+answer. A statement that all local pairings
+of arbitrary lifts are graded products is already
+false for two lines with first congruence of
+order one and jumps of factorial size.
+
+\Needspace{8\baselineskip}
+\ntitle{One collection of witnesses for all places}
+\label{sec:price}
+Write $\cI(F')$ for the information point of a
+finite variable $F'$, with squared norm its entropy
+$\eent(F')$ in nats. Independent coordinates give
+orthogonal points whose sum is their joint point.
+We use its zero height, and that of the source's
+chosen opposite of a uniform variable. See
+\swat{ModP/Family/OppositeInfo}{141-L171}{the splitting identities}
+and \swat{Zeta/LocalGain}{58-L69}{the zero-height laws}.
+
+At the places over $Q_0$ use the same right
+$u_{\rm cal}=rt\,\cI(A)$. Set
+\[
+  w_v=\tfrac12\log \nma v,\qquad
+  \calBq(b)=\sum_{v\mid Q_0} w_v\beta_v(b,u_{\rm cal}),
+\]
+where $\nma v$ is the residue field cardinality.
+On any one period of ratio $Q_0$ with support
+of $a$ below $t$ and $j<r$, we have
+\begin{equation}\label{eq:cal}
+ \calBq(y_a)\ge \dcal(a):=
+    \log Q_0\sum\int (r-j)a_j(\mu)\dd\mu.
+\end{equation}
+Indeed on the basis lift of $A$ the constant
+weight $rt$ on $r$ digits over this period gives
+$u_{\rm cal}$. Lower the weights there to
+$(r-j)\min(\mu,t)$ by \eqref{eq:mono}. The gaps
+are at most $\mu$ so the simultaneous change of
+lift in Proposition~\ref{pr:transfer} applies at
+depth $r$. On $V$ take the generic product.
+Sum with weights totaling $\log Q_0$. This proof
+also covers different masks on different copies.
+It uses the entire information of $A$, including
+the unused coordinates.
+
+\paragraph{The real height.}
+At a factorial stage, $f_0(A')$ is the negative
+arithmetic degree with the simultaneous reference
+metrics, for a subspace defined by the allowed
+finite systems in the arithmetic model. Its
+archimedean part uses the fixed determinant
+of the restricted metric. For a limiting
+subspace take the minimum limit of $f_0/h$ over
+defining representatives in the rank limit. Write
+$\phi$ for this subspace cost. Write
+\[
+  \Phi(b)=\int_\R\phi(b_s)\dd s
+\]
+when truncation of the heights to bounded
+intervals converges in second moment, and put
+$\Phi=+\infty$ otherwise. We use the nonnegative
+lower semicontinuous height and its defining
+approximation theorem from
+\axref{37}{the simultaneous model, Section 19}.
+A \emph{free} point has $\Phi=0$.
+
+For a finite set of places with specified right
+modifications $E_v$, put
+\[
+ \cT(b)=\sum_v w_v G_b(E_v),\qquad
+ L=\sum_v w_v d(E_v,L_0).
+\]
+Here the distance is the tower distance at that
+place. For $E_v=\rr_v u_v$ its value is
+$\norm{u_v}$. The functional is $L$-Lipschitz.
+For $\Lambda\ge L$ define
+\[
+ H_\Lambda(b;\cT)=\inf_z
+   \{\Phi(z)-\cT(z)+\Lambda d(b,z)\},\qquad
+ H_\Lambda(b)=H_\Lambda(b;0).
+\]
+The variable $z$ in this infimum is a flag.
+In all scale estimates $z$ continues to denote
+the logarithmic house bound. A price $(D',\epsilon)$
+at $b$ means that for every $\eta>0$ there is
+one ordinary defining witness of cost $\le D'+\eta$
+and distance $\le\epsilon+\eta$.
+
+\begin{lemma}\label{lem:prod}
+Let $b_1,\ldots,b_k$ be horizontal points with
+a specified parenthesization of their sum $b$.
+For any $o$ one has
+\begin{equation}\label{eq:prod}
+ \sum_i\cT(b_i)+\cT(o)\le
+   \sum_i H_{2L}(b_i)+H_{2L}(o)+L\norm{b\co o}.
+\end{equation}
+This includes zero total norm and paid opposites.
+\end{lemma}
+
+\begin{proof}
+Use the determinant addition inequality for
+defining subspaces with the given modifications.
+After division by $h$ the bounded archimedean
+addition error vanishes. The subspace cost less
+the linear combination of signed local lengths
+is submodular. This is the arithmetic input to
+\jwie{845-L917}{j24, Proposition 6}. For two
+finite flags, on their joint grid, addition sorts
+the steps by successive joins and meets, which
+cannot increase that cost. Negative heights are
+included by the whole-space subtraction of
+\eqref{eq:beta}. Approximation with convergence
+of cost gives subadditivity of $\Phi-\cT$.
+Adding near minimizers gives the same for
+$H_L(\cdot\,;\cT)$ by contraction of midpoints.
+Now
+\[
+ H_L(x;\cT)\le H_{2L}(x)-\cT(x),
+ \qquad H_L(0;\cT)=0.
+\]
+Use the first inequality on every operand and
+the Lipschitz lower bound $-L\norm{b\co o}$ on
+their indicated sum.
+\end{proof}
+
+A price $(D',\epsilon)$ gives
+$H_{2L}(x)\le D'+2L\epsilon$. The same witness
+gives cost after the local changes at most
+$D'-\cT(x)+L\epsilon$ with arbitrary slack.
+There is just one ordinary witness per point
+for the whole sum of places.
+
+\paragraph{Original opposite.}
+Keep the specific $J=\cI^-(T)$ chosen on the
+original uniform sample. The source pair
+$\cI(T),J$ splits each centered point $b$ determined by
+$T$, that is,
+$\pair{\cI(T)}b+\pair Jb=0$.
+They remain opposite after every reduction by
+\swat{\swl/LocalPairing}{95-L152}{the uniform information rules}.
+Contraction and superadditivity show that both
+products in this identity are preserved.
+In particular
+\begin{equation}\label{eq:split}
+  \beta_v(J,b)=-\beta_v(\cI(T),b)=-\pair{\cI(T)}b
+\end{equation}
+for those $b$. We use
+\[
+             O=\cI(Z)\co J .
+\]
+This is the chosen free opposite to the sum of
+the original three flags. To see the identification,
+put $a=\sum_i a_i$. Its period sum on the two
+sheets has lengths $(2n,n)$. On $B_0 W$ it gives
+the entire point of $E$ by uniformity and the
+deterministic lift. Adding $\cI(Z)$ absorbs $U$
+and multiplication by $M$ in \eqref{eq:actor}.
+Hence
+\[
+    y_a\co\cI(Z)=\cI(E,Z)=\cI(T).
+\]
+Use splitting by the same $J$. These are the
+absorption and opposition arguments in
+\swat{\zhb/RandomVector}{152-L194}{RandomVector}.
+They use only the displayed laws of the preparation.
+We also give a proof by reduction for the more
+general opposite in Section~\ref{sec:free}.
+
+Since $A$ is a function of $Z$, $\pair{O}{\cI(A)}=0$.
+Indeed $\cI(Z)$ and $\cI(T)$ each have product
+$\eent(A)$ with $\cI(A)$, and addition of $J$
+can be undone by splitting. Both points in the
+calibration are free on the negative side, so
+$\calBq(O)=0$.
+
+\paragraph{Original sum.}
+For a high polygon $U$, the
+\swat{\swfp/Central}{81-L88}{information mass bound}
+gives $\beta_v(O,u_v)\ge -M(U)$ by comparison
+with the generic product. Thus Theorem~\ref{th:local}
+gives precisely the signed lower bound $\cP_v$.
+At the other places use \eqref{eq:cal}.
+All right norms are at most $t z\sqrt{2mz}$.
+For a rough prime, bound the weight of a digit
+by $Nt$ and the measure of the list by
+$2mN\log p$, with $N\log p\le z$. At calibration
+use $r\log Q_0\le z$ and
+$\eent(A)=2mr\log Q_0$.
+
+For any subset of the primes above integers from
+$Q_0$ to $t$, each used only once,
+\[
+  2L\le \lmax:=2t^3 z\sqrt{2mz},
+\]
+since the sum of the place weights is at most
+$t^2$. Apply Lemma~\ref{lem:prod} with calibration
+and all the rough places. This reconstructs the
+same-operand assembly of
+\swat{\zhb/Main}{367-L413}{HeightLowerBound.Main},
+\begin{equation}\label{eq:oldsum}
+ \sum_{Q_0<p\le t}\sum_{v\mid p}w_v\cP_v+
+    \sum_i\dcal(a_i)
+       \le \sum_i H_{\lmax}(y_i).
+\end{equation}
+For $a_i$ this version of calibration retains
+$(r-j)$ rather than its lower bound $(r-n)$.
+The original supplied price can be used on each
+of these three separate terms. The derivation
+also works with the source symbols for the
+individual radii and costs, by replacing the
+last three heights by those costs plus $\lmax$
+times the respective radii.
+
+\paragraph{Size of the original negative term.}
+Use the
+\swat{\zub/Main}{117-L145}{window upper estimate}
+with its full-norm, basis, support, house,
+parameter and size hypotheses as in the
+\ladder{growing-marked-ladder-height-separation}{18-L37}{growing calculation}.
+Write $\ell_i=S^i\,8n\sum_{k=n+1}^{2n}1/k$.
+The sum of three usable prices, after calibration,
+is at most
+\[
+ E_{\oldd}=\sum_{i=0}^2\left[
+ m\{(z-(r-n)\log Q_0)\ell_i+C S^i n^2\log y\}
+    +\lmax\frac{\sqrt{mz}}{y^2\exp(y/64)}\right]
+\]
+for a fixed large enough source constant $C$.
+The radius term equals $2\sqrt2\,m t^3 n^2 e^{-y/64}$.
+In particular $E_{\oldd}=O(m S^2 n^2\log\log S)$.
+
+At $P$ keep \eqref{eq:j2}. The other two positive
+terms are nonnegative. Applying the product bound
+to just this place and calibration gives
+\begin{equation}\label{eq:debit}
+ J_2-E_{\oldd}\le -w_S\beta_P(O,u)\le M_u.
+\end{equation}
+In particular the literal debit is $J_2$ up to
+$O(E_{\oldd}+m S n^2\log S)$, and the sum of the
+other two weighted positive terms is at most
+$E_{\oldd}+M_u-J_2$. The full signed value lies
+between $w_S\cP_P$ and $E_{\oldd}$. These bounds
+for the negative term do not give a small relative
+error on the much smaller signed sum.
+
+We next address the cut. In particular we will
+not take the preceding estimates for the uncut
+sum as prices of the new constituents.
+
+\Needspace{8\baselineskip}
+\ntitle{A legal opposite on the same sample}
+\label{sec:free}
+Consider either $b=\sigma$ or
+$b=a_0+a_1+\sigma$. In the second case the two
+old terms will still be charged separately. Let
+$\lambda=\max b$. For any positive level $s\le\lambda$
+the indicator $\one_{b\ge s}$ on each copy and sheet
+is a period sum of ratio five.
+
+Indeed the masks $w_{h,j}(x)$ increase in $h$.
+For $1<x\le2$ the count is $\ceil{h(2-2/x)}$,
+on $(2,5]$ it is $h$, and on $(5,10]$ it is
+$\lfloor h(10/x-1)\rfloor$. On the shell first
+present at index $h$ the value in
+\eqref{eq:sigma} is
+\begin{equation}\label{eq:p}
+ P_{lh}=\frac{[34n-l-2h]_+}{16n} .
+\end{equation}
+These numbers decrease in $h$. Thus each nonempty
+superlevel is a single mask $w_{h,j}$ with $h$
+periods. The two other scales, when used, are
+disjoint and contribute their masks at levels
+through one. The total counts $d_i(s)$ for the
+copy-sheet labels $i$ are at most the depths of
+$R_c$ at those labels. They decrease with $s$.
+
+Use the finite grid of levels of $b$, taking the
+upper endpoint in each interval of width $c_s$.
+Let $L_s$ be the first $d_i(s)$ digits of $R_c$
+on every label. Put
+\[
+  P_R=\mathop{\dot\sum}_s c_s\cI(L_s).
+\]
+These initial segments need not have the same
+size for different labels. They are nested as
+joint partitions. Write $\rho_5=\rho_{v_5}$.
+
+\begin{lemma}\label{lem:carrier}
+We have $\rho_5 y_b=\rho_5 P_R$. This remains
+true if the superlevels are changed to other
+nested period sums with the same counts, on the
+given common full-norm support.
+\end{lemma}
+
+\begin{proof}
+At one level the
+\swat{\swfn/Criterion}{98-L111}{unequal-depth criterion}
+applies, with the actual uniform residue vector
+$L_s$. In particular the reduction of the
+indicator point is $\rho_5\cI(L_s)$. The product
+of two indicator points is the mass of the
+smaller support, by full norm. It is also the
+product of the two reduced information points
+by nesting of independent digits. For full norm
+one can use the whole original mask, or at
+$Q_0$ cover the disjoint scales by one period
+each, using $3n\le r$. In the alternative
+application below only original positions are
+used.
+
+On the horizontal side the profile sum is the
+point of $b$. On reduction, add the terms in
+order. At each step the product with the next
+term is already the sum of the pairwise products
+on both sides, since the low digits belong to one
+frame of independent coordinates. The addition
+is therefore preserved. This gives the result.
+\end{proof}
+
+\paragraph{A general choice of retained information.}
+Suppose the same $T$ has two bijective product
+presentations
+\[
+     T=(Z_*,R_c)=(Z_*,X).
+\]
+In each presentation the coordinates are jointly
+independent uniform, with $X$ indexed in digits
+like $R_c$. Given $Z_*$ require that the low
+blocks $X_{\le s}$ of sizes $d_i(s)$ and $L_s$
+determine each other. The index $\le s$ on $X$
+means the indicated low digits, not the numerical
+order on the levels.
+
+Write $X_{>s}$ for the other digits. Define
+\begin{equation}\label{eq:opp}
+\begin{gathered}
+ P_X=\mathop{\dot\sum}_s c_s\cI(X_{\le s}),
+ \qquad D_s=(Z_*,X_{>s}),\\
+ K=\mathop{\dot\sum}_s c_s\cI(D_s),\qquad
+             o_b=K\co\lambda J.
+\end{gathered}
+\end{equation}
+The new partitions depend on $T$. We keep $J$
+itself, including when a partition was found by
+a relabelling of a product.
+
+\begin{theorem}\label{th:opp}
+The point $o_b$ is free and opposite to $y_b$,
+both generically and after reduction at $v_5$.
+For any right $x$ determined by $T$ that is
+centered, one has
+\begin{equation}\label{eq:undo}
+ \beta_v(o_b,x)=
+      \beta_v(K,x)-\lambda\pair{\cI(T)}x .
+\end{equation}
+The same formula with $K=\cI(Z)$ and $\lambda=1$
+holds for $O$.
+\end{theorem}
+
+\begin{proof}
+First work with information points. In either
+product frame,
+\[
+  P_R\co\lambda\cI(Z_*)=P_X\co\lambda\cI(Z_*).
+\]
+Both sides are the same sum of joint information
+points by the assumed equality of partitions.
+Also $K\co P_X=\lambda\cI(T)$.
+Pair the first equality with $K$. Its left
+side has product at least the sum of its products
+with the two terms. On the right these products
+add in the independent $X$ frame. Hence
+$\pair K{P_R}\le\pair K{P_X}$. The norms of
+$P_R,P_X$ agree.
+
+The sum $K\co P_R$ therefore has norm at most
+$\lambda\norm{\cI(T)}$. Its product with
+$\lambda\cI(T)$ is at least the square of this
+bound by superadditivity, using the two frames
+separately. Thus $K\co P_R=\lambda\cI(T)$.
+The argument also works after every reduction,
+since joint uniform information points reduce
+to the corresponding information points.
+
+Now $K,P_R$ are split by $\cI(T),J$, as are
+their reductions. By the
+\swat{\swl/LocalPairing}{155-L178}{opposite summand rule}
+$K\co\lambda J$ is opposite to $P_R$ after
+reduction. Lemma~\ref{lem:carrier} gives the
+result there for $y_b$. Norm preservation and
+contraction of reduction give generic opposition.
+Freeness follows from subadditivity of $\Phi$
+and freeness of the summands.
+
+For \eqref{eq:undo}, the addition inequality
+on the free cone gives
+\[
+  G_{K\co\lambda J}\ge G_K+\lambda G_J,\qquad
+  G_K\ge G_{K\co\lambda J}+\lambda G_{\cI(T)}
+\]
+since adding $\lambda\cI(T)$ undoes the first
+addition. See \jxb{1619-L1649}{j24b, addition in
+the first variable}. Use \eqref{eq:split} at
+$\rr_v x$. This proves equality with the indicated
+single first argument $K$.
+\end{proof}
+
+\paragraph{What can be kept for free.}
+If a finite variable $F'$ is determined by every
+$D_s$, then any centered $x$ on $F'$ has
+\begin{equation}\label{eq:retain}
+           \beta_v(o_b,x)=0.
+\end{equation}
+In fact the generic product of $x$ with each
+$\cI(D_s)$ equals that with $\cI(T)$.
+
+Use the
+\swat{ModP/Family/OppositeInfo}{153-L165}{information bound}
+in both directions with the two uniform determining
+variables. Thus $\pair Kx\ge\lambda\pair{\cI(T)}x$.
+For the reverse inequality even after reduction
+use $K\co P_X=\lambda\cI(T)$ in the residue model.
+The product of $\rho_v P_X$ with $\rho_v x$
+is nonnegative by independence before reduction,
+superadditivity and contraction. The product
+against $\cI(T)$ is preserved by splitting.
+The two bounds and \eqref{eq:undo} give
+\eqref{eq:retain}.
+
+\paragraph{Choice one, retaining calibration.}
+Take $Z_*=Z$ and $X=R_c$. Denote the result by
+$o_b^Z$. Then $\calBq(o_b^Z)=0$. This gives a
+legal correction of the old $O$. In the independent
+frame $(Z,R_c)$ let $p_i$ be the sum of those
+$c_s$ for which the individual carrier digit $R_i$
+is kept in $L_s$. Then
+\begin{equation}\label{eq:corr}
+  o_b^Z=\lambda O\co H,\qquad
+  H=\mathop{\dot\sum}_i(\lambda-p_i)\cI(R_i).
+\end{equation}
+Indeed $K=\lambda\cI(Z)\co H$. On points split by
+the opposite pair $\cI(T),J$, translation along
+the pair commutes with the addition here.
+For clarity, addition of $aJ$ moves all split
+points by parallel lines at speed $\norm J$,
+with inverse addition of $a\cI(T)$. Translations
+are isometries by nonexpansion both ways.
+Thus translating one endpoint by twice a distance
+translates the midpoint by that distance in the
+parallel set. Apply this to $\lambda\cI(Z)$
+and $H$, using that $x\co y$ is twice the midpoint.
+
+Equivalently this calculation is in the product
+of the line through the opposite pair with the
+orthogonal factor of its parallel set. The weights
+of $H$ are weights on \emph{individual partitions}.
+No subtraction of antitone digit profiles is used.
+For example a mask with one occupied digit inside
+a two-digit mask leaves $(0,1)$, which is not an
+admissible digit profile. The constituent $H$
+and $\lambda O$ each cost zero. If they are
+charged separately, their gains sum to at most
+the combined gain by the free addition inequality.
+
+\paragraph{Choice two, retaining the rough residue.}
+Set
+\[
+      L_S=S^{9n},\qquad Y=V\bmod L_S
+\]
+in the original basis. The pair $(R_c,Y)$ is
+jointly uniform by the single modulus
+$5^{2n} L_S\le\sqrt M$ and projection to the two
+split reads. Indexing the equally large fibres
+gives a bijective presentation
+$T=(Y,F',R_c)$. Take $Z_*=(Y,F')$ and $X=R_c$,
+or any of the conditional presentations of
+Section~\ref{sec:free} retaining $Y$.
+Write the result as $o_b^Y$.
+
+By Proposition~\ref{pr:transfer} use the basis
+lift of $Y$ on the right only. The new representative
+is centered and determined by $Y$. Hence
+\begin{equation}\label{eq:roughret}
+    \beta_P(o_b^Y,u)=0,\qquad
+    w_S(\beta_P(\xi,u)+\beta_P(o_\sigma^Y,u))
+        =\cC(\sigma).
+\end{equation}
+The same proof retains several specified residues
+if their required joint law with $R_c$ holds.
+It does not produce a single sample with this
+independence for an arbitrary set of primes.
+
+\Needspace{8\baselineskip}
+\ntitle{A height estimate for intersections of stacks}
+\label{sec:price2}
+We need to compare a second positive point with
+$\xi$ while keeping the two probes and the sample
+unchanged. This requires a price with the exact
+leading coefficient. We describe the input
+estimates from the height upper argument and
+prove the extension that will be used. The auxiliary
+cubes in this section occur only in height proofs.
+
+\paragraph{Parameters.}
+Use the
+\swat{\zub/Parameters}{39-L96}{source parameters}
+over $F$, with square root $i$, unramified
+auxiliary prime $Q$ distinct from $Q_0,5,S$,
+and exponent $R=wd$. Choose as in
+\swat{\zub/Main}{138-L145}{the parameter selection},
+so that
+\begin{gather*}
+ y\le Q\le y^2,\quad Q\ge1000,\quad
+ w\ge3,\quad (w+9)\log Q\le Q,\quad
+ Q^{6w+2}\le d,\\
+ R\log Q\le z,\quad
+ C_j=Q^{R+jd},\quad e^z\le C_2,\qquad
+ y^3\exp(y/64)\le Q^{w/2}.
+\end{gather*}
+Since $Q\to\infty$ and $Q<S$ eventually,
+distinctness holds. Use a positive upper endpoint
+$\varpi$. Define for these $m$ entries
+\[
+  \Delta=\sqrt{md/Q^w},\qquad
+  \mathcal E(\varpi)=\varpi m d^2\log Q .
+\]
+For $j<d$ and $\varpi/Q^w<\mu\le\varpi$ the
+source calls the weight $\mu/\varpi$ the roof.
+It is zero elsewhere. The main term for any
+profile below a multiple of this weight is
+$R\log Q\,L(a)$, by the
+\swat{\zub/MainTerm}{82-L103}{Lebesgue integral formula}.
+
+\paragraph{A bound on a house ball.}
+We say $a$ has constant $C$ at house $H$ if
+$a$ is at most $C$ times the roof and, for each
+finitely determined tuple of $m$ algebraic integers
+of $F$ of house at most $H$ giving full norm
+for $a$, the resulting point has price
+\begin{equation}\label{eq:D}
+  D(a)=R\log Q\,L(a)+C\mathcal E(\varpi),
+        \qquad \epsilon=C\Delta .
+\end{equation}
+This is the assertion
+$\text{\sffamily HeightLEMainTerm}$, using the
+\swat{Zeta/LocalGain}{44-L51}{all-penalties formulation}
+with arbitrary slack.
+To see why a single witness is available, take
+the closed upward set of attainable
+(distance, cost) pairs, allowing limits. It is
+convex by subadditivity, homogeneity and convexity
+of distance on segments. Approximation by
+defining witnesses uses the
+\swat{Lift/Height/Lipschitz}{263-L279}{closure criterion}.
+A strict separating linear form would have
+nonnegative coefficients. Normalize the cost
+coefficient to one and use the height inequality
+at the resulting penalty. For cost coefficient
+zero send the penalty to infinity, using
+nonnegativity of cost. This excludes separation
+and gives the price with arbitrary slack.
+
+The constant is uniform in the indicated inputs.
+For sums, add constants. For nonnegative dilations
+dilate the constant. Indeed at full norm of the
+sum the individual points have full norm and add
+to the specified point. Use the triangle bound
+for their witnesses. See
+\swat{\zub/MainTerm}{148-L183}{the sum rules}.
+
+\begin{lemma}\label{lem:cut}
+Suppose $a$ has constant $C$ at house $H$.
+For any scalar $b\ge0$, both
+$\min(a,b)$ and $(a-b)_+$ have constant $5C$
+at house $H-C_2$, if positive. Also, setting
+any collection of coordinate slots identically
+zero gives constant $5C$ at the original $H$
+if $H\ge C_2$.
+\end{lemma}
+
+\begin{proof}
+We detail the two imported estimates used in
+this proof. Take an independent uniform integer
+cube of side $C_2$, with source representatives
+$W'$ of house at most $C_2$. It has full norm
+on the roof support. Write $a=p'+q'$ for the
+two parts of a scalar cut in either order. If
+$V'$ has full norm on $p'$, then $V'+W'$ has
+full norm on $a$.
+
+The
+\swat{\zub/Cut}{67-L91}{height inequality for a cut}
+bounds the ordinary Lipschitz heights of
+$\zeta_{p'}(V')\co\zeta_{q'}(W')$ by those
+of $\zeta_a(V'+W')$ at every penalty.
+Thus the former has the bound for $a$, since
+$H-C_2+C_2=H$. This is the only use of the
+available difference of house bounds in
+\swat{\zub/Cut}{41-L66}{that argument}.
+
+Second, for a centered point on an independent
+variable, the
+\swat{\zub/MainTerm}{315-L375}{main term removal}
+applies to its sum with $\zeta_{q'}(W')$.
+It subtracts $R\log Q\,L(q')$ from the bound
+and replaces $C$ by $5C$. This uses the
+product formula at the auxiliary prime $Q$,
+the independent projection and the cube estimate
+of the local gain with error at most
+$2C\mathcal E(\varpi)$. We use it with identity
+change of coordinates. This proves the first
+assertion.
+
+For the second, put the active coordinates of
+$V'$ on the chosen slots and the corresponding
+cube coordinates on the omitted slots. This
+tuple stays in the house ball. Its flag for $a$
+is the sum of the desired flag and the independent
+cube flag weighted by $a$ on omitted slots and
+zero elsewhere. Indeed the two restricted
+profiles have full norm there, are independent
+and have disjoint slots. The full norm product
+rule gives the sum and full norm on the assembled
+tuple. Use the same removal with this second
+profile on the \emph{whole} auxiliary cube.
+This keeps the errors for $m$ slots even when
+only one slot is active.
+\end{proof}
+
+\begin{proposition}\label{pr:algebra}
+Fix $q\in\{5,20\}$, $1\le h\le 2n$, and a
+positive scale $\alpha$ with
+\[
+  S^2/2\le\alpha,\qquad 2q\alpha\le20S^2.
+\]
+Use the indicator on as many initial digits as
+there are windows $(2h\alpha/k,2qh\alpha/k]$,
+$h<k\le2h$. At the common endpoint
+$\varpi=20S^2$, such stacks on arbitrary subsets
+of slots, and any fixed finite sequence of
+unions and intersections of them, have a bounded
+constant in \eqref{eq:D} at house $C_2$. The
+constant can depend on the expression size.
+\end{proposition}
+
+\begin{proof}
+First use $\varpi'=2q\alpha$. Here is precisely
+how much of the upper-bound argument we need.
+In \swat{\zub/Integers}{156-L217}{Integers}
+take $e=8$ and $\#\beta=B=2^d$, so
+$\#(\beta\times\{0,\ldots,8d\})=m$. The three
+nontrivial inputs are the rational integer stack
+estimate from the slope trees, the bound for jets
+using interlaced stairs at an algebraic integer
+with distinct conjugates away from the finite
+marked set, and interpolation of these jets back
+to entries in $F$. For each of the two ratios
+fix the marks and the algebraic integer once.
+The number of marks exceeds $4q$ and the
+bounds on $Q$ for the marks and interpolation
+are then eventual. The digit condition $4h\le d$
+holds. We have the required integer stacks also
+for all smaller counts at the same scale.
+
+By the indicated steps, before the last cut one
+has constant $C'_q$ on the $m$ entries at house
+$C_3$ for a profile depending on the order
+$0,\ldots,8d$.
+
+It vanishes where the stack vanishes and dominates
+the indicator in the first $d$ orders. Sum nine
+cyclic shifts by multiples of $d$, which cover
+all $8d+1$ orders. Cut the sum below at one.
+Lemma~\ref{lem:cut} gives the exact stack with
+constant $45C'_q$ at house $C_3-C_2$.
+This is the extra room that would be lost if
+one used only the final estimate at $C_2$.
+
+Now change the upper endpoint to $20S^2$.
+The support remains above its new lower endpoint,
+and the roof changes by a factor at most $40$
+there. The main term is unchanged by the Lebesgue
+formula, and the error bounds with an enlarged
+constant suffice. Restrict slots by
+Lemma~\ref{lem:cut}. For indicator profiles use
+\[
+    \one_{A\cup B'}=\min(\one_A+\one_{B'},1),\qquad
+    \one_{A\cap B'}=(\one_A+\one_{B'}-1)_+.
+\]
+Each step costs a further $C_2$ in available
+house and at most five times the sum of the
+constants. Since $C_3/C_2=Q^d$ eventually
+dominates any fixed number, the result follows.
+\end{proof}
+
+All transformations here are for a statement
+quantified over house balls and full-norm tuples.
+In particular the auxiliary integer samples do
+not replace the Gaussian entries in the actual
+comparison, no congruence with an added cube
+is required, and no new height-zero witness
+to oppose the cut is inferred from this argument.
+The only height input from the integer and jet
+calculation is specified above. The subsequent
+costs apply with any proof of that input.
+
+\Needspace{8\baselineskip}
+\ntitle{A second positive filtration at the same price rate}
+\label{sec:chall}
+For $1\le h\le n$ let
+\[
+  A_h=\left\lfloor\frac{7n+5h}{6}\right\rfloor,
+       \qquad R_h=A_h-h .
+\]
+Among the original windows of the full stack use
+just those with $R_h<k\le A_h$. The new mask
+$w_h^*$ is the indicator on as many initial
+digits as there are such active windows. The
+subsets are nested because $A_h$ advances by
+zero or one and $R_h$ by zero or minus one.
+They are all subsets of $n<k\le2n$.
+
+Replace each $w_h$ in the superlevel description
+of \eqref{eq:p} by $w_h^*$. Call the result
+$\sigma^*$, and set $\xi^*=y_{\sigma^*}$ on
+the original entries. Thus
+\[
+ \sigma_{l}^*=\sum_{h=1}^n
+      (P_{lh}-P_{l,h+1})w_h^*,
+ \qquad P_{l,n+1}:=0 .
+\]
+The same formula with $w_h$ gives $\sigma_l$.
+In particular $\rho_5\xi^*=\rho_5\xi$ by
+Lemma~\ref{lem:carrier}. The right is still $u$.
+The new observable tests an implication about
+the old one. We never replace $\xi$ in the
+signed value we want to bound.
+
+\begin{theorem}\label{th:price}
+Both $\sigma,\sigma^*$ on $V$ admit
+\eqref{eq:D} with a common bounded constant
+and $\varpi=20 S^2$. Thus at the actual penalty,
+for either profile $b$,
+\begin{equation}\label{eq:res}
+ H_{\lmax}(y_b)-\dcal(b)
+    \le D(b)-\dcal(b)+\lmax C\Delta
+    =O(BS^2n^3\log y).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First suppose $A_h=2L'$ is even. Put $R'=R_h$.
+Intersect the following three stack indicators
+from Proposition~\ref{pr:algebra}. Scales are
+in units of $S^2$.
+\[
+\begin{array}{c|c|c}
+ \text{count}&\text{ratio}&\text{scale}\\ \hline
+ L'&5&n/L'\\
+ R'&5&n/R'\\
+ h &20&1/2
+\end{array}
+\]
+The first two count the active indices from
+$(L',2L']$ and $(R',2R']$, respectively, using
+the same window $(2n/k,10n/k]$. These ranges
+overlap in $(R',2L']$ of size $h$.
+At a fixed $x$, the active $k$ form one interval.
+Consequently the smaller count capped by $h$ is
+exactly the count on the overlap. In detail, if
+active indices occur on both outer sides then
+the entire overlap is active. If one side is
+absent the count on its interval is already the
+overlap count. The third stack has all $h$ digits
+active on $[1,10]$. Off that interval the overlap
+count is zero. This proves the claimed identity
+everywhere, with the original endpoints.
+
+For odd $A_h$ use $2L'=A_h-1$ and the same $R'$,
+with cap $h-1$. When $h=1$ take zero. These
+masks, even and odd, all meet the scale and count
+conditions for large $n$. The only error is a
+possible missing last digit at each $x$ for odd
+$A_h$. The intended profile with the original
+$A_h$ will be restored in the norm estimate.
+
+For $h<n$ the coefficients $P_{lh}-P_{l,h+1}$
+lie in $[0,1/(8n)]$, and for $h=n$ in $[0,2]$.
+For a fixed $h$ write these coefficients as the
+integral of their superlevel sets in the slot
+index $l$, with unused slots excluded. This is
+a finite positive combination of masks restricted
+to slots. Its total coefficient is at most the
+largest slot coefficient, independently of the
+number of copies. Summing over $h$ gives total
+at most $17/8$. Thus all constants remain
+bounded by the sum and dilation rules. This
+proves the price of $\sigma$ immediately and
+that of the approximate $\sigma^*$.
+
+Restore each missing digit. A mask changes in
+profile norm by at most $\sqrt{m\log 10}$ and
+in $L$ by at most $9m S^2$. Use the triangle
+inequality with total coefficient $17/8$. The
+common full-norm support at $Q_0$ identifies the
+first error with an upper bound on the actual
+distance. It is $O(\Delta)$ since $d\ge Q^{6w+2}$.
+The possible change in the main term is
+$O(m S^2 R\log Q)=O(\mathcal E(\varpi))$ since
+$w\le d$. This proves \eqref{eq:D} at the intended
+point. We did not change its carrier reduction
+by replacing an odd endpoint in the conclusion.
+
+Finally $L(b)=O(B S^2 n^2)$ and $j<n$ on the
+support. We have
+\[
+ R\log Q-(r-j)\log Q_0\le
+           (n+1)\log Q_0+\tfrac32 n\log5 .
+\]
+Also $\lmax C\Delta=O(m t^3 n^2 e^{-y/64})$
+by the parameter choice, and $\log Q\le2\log y$.
+These give \eqref{eq:res} with $m=(128n+1)B$.
+\end{proof}
+
+\paragraph{The moving places.}
+Write $G=\log Q_0\norm{u_{\rm cal}}$. For each
+other member of a finite roster let $v$ have a
+fixed right $x_v$ of norm $N_v'$. Use
+\[
+  L=G+\sum_v w_v N_v'.
+\]
+For a free opposite $o$ to $\xi$ write
+$f_v=\beta_v(\xi,x_v)+\beta_v(o,x_v)$.
+If the price of $\xi$ is $(D',\epsilon)$, then
+\begin{equation}\label{eq:moving}
+ \sum_v w_v(f_v)_+
+       \le D'-\dcal(\sigma)-\calBq(o)+2L\epsilon.
+\end{equation}
+Apply Lemma~\ref{lem:prod} to calibration and
+the subset on which the summands are positive.
+The coefficient of $\epsilon$ has used every norm
+at full size. The inequality for the defining
+witness before adding the opposite is, with
+arbitrary slack $\eta>0$,
+\[
+ c_0-\calBq(z')-\sum_v w_v\beta_v(z',x_v)
+ \le D'-\dcal(\sigma)-\sum_v w_v\beta_v(\xi,x_v)
+                     +L(\epsilon+\eta)+\eta
+\]
+for the same witness $(z',c_0)$ within $\epsilon+\eta$.
+This holds for any chosen subset in the sums.
+
+In these bounds one may keep exactly the audited
+\ladder{postcut-direct-outer-charge}{9-L19}{post-cut price}
+$D'=D_{\rm cut}$ and $\epsilon=\rho_{\rm cut}$
+when using its hypotheses and original number
+of slots. Use the full $G$ above if additional
+residues are included. Alternatively take
+Theorem~\ref{th:price} on the full tuple.
+For the original roster $2L\le\lmax$.
+If the two lower rungs are also retained, include
+their individual prices, norms of errors and
+calibrations and take $o$ opposite to the sum.
+
+\Needspace{8\baselineskip}
+\ntitle{The optimum on the carrier and a strict loss}
+\label{sec:optimum}
+We now compare the positive charges of $\xi$ and
+$\xi^*$. To specify the optimization, keep
+the multiset of weights at every orbit of ratio
+five on each named copy and sheet. Vary their
+locations in
+\[
+               S^2<\mu\le S^3 ,
+\]
+respecting the digit order, with at most $n$
+positions of positive weight on each carrier
+orbit. This class has the original full norm
+and the same carrier reduction. It contains
+both $\sigma$ and $\sigma^*$. We do not optimize
+over all positive flags with that reduction.
+Write $\bscale=BS^2n^3\log S$.
+
+\begin{theorem}\label{th:improve}
+In this class the weighted ordered gain at $P$
+is at most
+\[
+ \cC(\sigma^*)+O\big((1/n+1/S)\bscale\big).
+\]
+Moreover
+\begin{align}
+  \cC(\sigma^*)-\cC(\sigma)
+    &=\left(\gamma+O(1/n+1/S)\right)\bscale,\label{eq:gamma}\\
+  \gamma&=\frac{136}{15}+\frac{11123}{50}\log(7/6)
+                       -\frac{12467}{200}\log2
+                  >0.15169 .\notag
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Use first the graded upper bound at $P$.
+An orbit of ratio $S$ has just one representative
+in the prescribed interval on each given phase.
+Outside $1<x=\mu/S^2\le10$ the corresponding
+right list is zero. At an active $x$ put
+$c=f_n(x)$. The right list divided by $\mu$
+has entries $(c-j)_++O(n/S)$ for $j\ge0$.
+This follows directly from \eqref{eq:three},
+including the two lower groups.
+
+There are $O(Bn)$ active copies, at most $n$
+positions per carrier orbit there, and bounded
+weights. Thus the integrated error contributes
+$O(\bscale/S)$. This calculation is an upper
+bound for all competitors and an equality up
+to that error for the two specified profiles
+by \eqref{eq:positive}.
+
+Use $1<x\le5$ as the carrier cross section in
+these scaled variables. For $2<x\le5$ the only
+active representative is at $x$ and all $n$
+positions there occur. Every superlevel of
+size $h$ in either profile takes precisely
+the best $h$ positions. For $1<x\le2$ there
+are $c$ positions at $x$ and $n-c$ at $5x$.
+This uses the exact formulas with ceiling and
+floor in Section~\ref{sec:free}. With measure
+$\dd x$ we are to merge the two lists
+\[
+ c,c-1,\ldots,1
+     \quad\text{and}\quad
+ 5(n-c),5(n-c-1),\ldots,5 .
+\]
+The factor five is from the height or, equivalently,
+the change in Lebesgue measure. Other positions
+have zero leading score. By exchanging an out-of-order
+pair, putting the largest weights on the largest
+scores maximizes the sum. The descending prefixes
+respect digit order. We may optimize the first
+$h$ positions for every $h$ in the same order.
+
+Put $a=2-2/x$ and $\tau=h/n$. If $nv$ of
+these $h$ positions are at $x$, the score
+divided by $n^2$ is, uniformly to $O(1/n)$,
+\[
+ W(v)=av-v^2/2+
+ 5\{(1-a)(\tau-v)-(\tau-v)^2/2\}.
+\]
+Here both counts must fit their available lists.
+The error bound follows by summing the arithmetic
+progressions and using $|c-na|\le1$.
+
+The unconstrained maximum is at
+$a-5(1-\tau)/6$. Clipped to $[0,\tau]$, this gives
+\[
+  v_*=\clp_{[0,\tau]}(a-5(1-\tau)/6).
+\]
+It meets the extra bounds $v_*\le a$ and
+$\tau-v_*\le1-a$. For the original mask the
+first count divided by $n$ is $a\tau+O(1/n)$.
+For the new mask the exact first count is
+\[
+  \min(h,(A_h-\lfloor 2n/x\rfloor)_+).
+\]
+Dividing by $n$ gives $v_*+O(1/n)$. Thus the
+integral upper bound is attained to the claimed
+precision. This uses one discrete choice at all
+levels and the given right list.
+
+\paragraph{Evaluation of the improvement.}
+We give details to separate the two integrations.
+The sum in $l$ of the heights \eqref{eq:p} at
+rank $h$, divided by $n$, tends to
+\[
+       D(\tau)=\int_0^{34}
+          \frac{(34-u-2\tau)_+}{16}\dd u
+           =\frac{(34-2\tau)^2}{32}.
+\]
+Indeed for $h<n$ the exact first difference
+summed in $l$ is
+$(2(34n-2h)-1)/(16n)$, within $O(1/n)$ of
+$-D'(\tau)$. After normalization this is the
+Riemann weight $-D'(\tau)/n+O(1/n^2)$.
+The final atom at $\tau=1$ has no improvement.
+All functions being summed are uniformly bounded
+and piecewise Lipschitz. Thus the normalized
+difference is the integral of
+$W(v_*)-W(a\tau)$ against
+$-D'(\tau)\dd\tau\,\dd x$ up to $O(1/n+1/S)$.
+
+For $a\le5/6$ the clipped choice is zero up to
+$\tau=1-6a/5$. For $a\ge5/6$ it is $\tau$ up
+to $\tau=6a-5$. Thereafter in each case use
+the stationary value. Integration of the two
+cubics in $\tau$ gives
+\[
+  (6a-5)^2
+ \begin{cases}
+  a(a+55)/400,&0\le a\le5/6,\\
+  (a-12)(a-1)/16,&5/6\le a\le1 .
+ \end{cases}
+\]
+The remaining measure is $2\dd a/(2-a)^2$.
+Integrate the polynomial parts and the terms
+in $(2-a)^{-1},(2-a)^{-2}$ to obtain
+\eqref{eq:gamma}. The accompanying computation
+checks the integrals by rational polynomial
+operations and encloses the logarithms by
+convergent series with a tail bound.
+\end{proof}
+
+\paragraph{Consequences for a proposed negative.}
+For a point $o$ let
+\[
+ \delta_5=\norm{\rho_5\xi\co\rho_5 o},\qquad
+ L_*= G+w_S\norm u,\qquad
+ F_P(o)=\cC(\sigma)+w_S\beta_P(o,u).
+\]
+Here $G$ is the norm bound for the full calibration.
+In particular $\delta_5$ measures loss of opposition
+on the initial reduction. It is not the distance
+between the positive filtrations. A point may be
+opposite generically without being so on reduction.
+
+\begin{theorem}\label{th:obst}
+With the two probes unchanged, every $o$ satisfies
+\begin{equation}\label{eq:loss}
+ F_P(o)\le
+ H_{2L_*}(o)-\calBq(o)+L_*\delta_5
+                      -(\gamma-o(1))\bscale .
+\end{equation}
+The small term is uniform in $o$.
+\end{theorem}
+
+\begin{proof}
+The carrier equality implies
+\[
+ \norm{\xi^*\co o}
+   \le\norm{\rho_5\xi^*\co\rho_5 o}=\delta_5
+\]
+by norm preservation and contraction. Use
+Lemma~\ref{lem:prod} with $\xi^*,o$ for just
+calibration and $P$. The right norm gives
+$2L_*\le\lmax$. By \eqref{eq:cal} and
+\eqref{eq:res} the price of $\xi^*$ after
+calibration is bounded above by
+$O(BS^2n^3\log y)$. Subtract
+\eqref{eq:gamma}. More explicitly the error
+added to $-\gamma\bscale$ is bounded above by
+\[
+ D(\sigma^*)-\dcal(\sigma^*)+2L_* C\Delta+
+                  O((1/n+1/S)\bscale)
+\]
+where $D(\sigma^*)$ denotes the ordinary
+price in \eqref{eq:D}. This argument kept
+the same $o$ and the same two right probes.
+\end{proof}
+
+\begin{corollary}\label{cor:obst}
+For every free, carrier-compatible opposite
+with zero calibration debit, in particular
+$o_\sigma^Z$, the signed value $F_P(o)$ is at
+most $-(\gamma-o(1))\bscale$. This also bounds
+the result for the separately charged correction
+$\lambda O,H$ in \eqref{eq:corr}. If the first
+two costs vanish, a nonnegative signed value
+requires
+\[
+       \delta_5\gg \frac{\sqrt B\,n}{\sqrt{\log S}} .
+\]
+\end{corollary}
+
+\begin{proof}
+In \eqref{eq:loss} use
+$G=rt\log Q_0\sqrt{2mr\log Q_0}$ and
+$\norm u\le C' S^2 n\sqrt{mn}$ by
+\eqref{eq:three}, integrating only the occupied
+orbits. Thus $L_*=O(S^2\sqrt B\,n^2(\log S)^{3/2})$.
+\end{proof}
+
+\paragraph{If the other two positives are kept.}
+In the statement use the norm of the reduced
+sum with $a_0,a_1$ included on their own
+supports, and add their two separate gains.
+The carrier equality is still true, by taking
+superlevels of the profiles on the disjoint scales.
+Use the same parenthesization for the two sums,
+first forming the full-norm positive point.
+In Lemma~\ref{lem:prod} retain the two extra
+terms individually. The sum of their calibrated
+price bounds at $\lmax$ is $o(\bscale)$ by the
+calculation of $E_{\oldd}$. Consequently the same
+strict leading obstruction holds. In particular
+one cannot recover the uncut signed inequality
+at this prime by the corresponding free correction
+which respects the carrier and calibration.
+
+\paragraph{Scope.}
+The cost of changing the negative can be a
+defining height, loss of a probing functional,
+or loss of opposition at a particular reduction.
+The conclusion is a lower bound on their indicated
+combination. It gives no exact evaluation of
+$\beta_P(o_\sigma^Z,u)$, and for an arbitrary
+generic opposite it does not assert $\delta_5=0$.
+The shift from $\xi$ to $\xi^*$ inside the proof
+would be invalid without a separate height
+estimate for the latter. The contribution with
+coefficient one in \eqref{eq:D} is needed even
+to prove the sign of \eqref{eq:loss}.
+
+For the other choice, $o_\sigma^Y$, we know
+the exact rough reading. We next obtain both
+bounds on the resulting calibration loss in
+a specified class. The lower bound there has
+a direct finite obstruction behind it and does
+not require the comparison with $\xi^*$.
+
+\Needspace{8\baselineskip}
+\ntitle{The calibration price of keeping the rough residue}
+\label{sec:bin}
+This section concerns the single combined
+opposite, not the sum of costs of all its levels.
+For finite variables $D',A'$ let
+$\IQ(D';A')=\eent(D')-\eent(D'\mid A')$
+be Shannon mutual information. The product of
+their information points is bounded above by it
+in \jtwenty{1814-L1835}{j20, Section 13}.
+Superadditivity gives the wrong direction for
+extending this upper bound. We need the following
+chain version.
+
+\begin{lemma}\label{lem:chain}
+Let $D_1,\ldots,D_k$ be increasing initial
+sublists in a product presentation of $T$, and
+$A'$ any finite function of $T$. For $c_i\ge0$
+let $K=\mathop{\dot\sum}_i c_i\cI(D_i)$. Then
+\begin{equation}\label{eq:chain}
+ \pair K{\cI(A')}\le\sum_i c_i\IQ(D_i;A').
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Append $T$ at weight zero if needed. Let $D_0$
+be constant. For $l$ independent repetitions use
+\jtwenty{1840-L1882}{conditional binning} on
+$D_i^l$ given $((A')^l,D_{i-1}^l)$. It gives
+uniform $U_i$ with
+\[
+  \eent(U_i)=l\eent(D_i\mid A',D_{i-1})+o(l),
+  \qquad \eent(U_i\mid D_i^l)=o(l).
+\]
+Each $U_i$ is independent of its conditioning
+variables and is generated from them, $D_i^l$
+and its own fresh randomness. Thus all $U_i$
+and $(A')^l$ are jointly independent. Indeed,
+given the conditioning variables, the earlier
+$U_j$ need only their independent randomizations.
+
+For completeness, the binning estimate assigns
+each word independently to one of about
+$\exp(l(\eent(D_i\mid A',D_{i-1})-2l^{-1/4}))$
+bins if the conditional entropy is positive.
+Omit conditional atoms larger than the same
+exponential threshold for probabilities with
+slack $l^{-1/4}$, namely
+$\exp(-l(\eent(D_i\mid A',D_{i-1})-l^{-1/4}))$.
+Their average mass tends to zero by concentration
+of the sum of conditional log probabilities.
+The variance bound per bin is at most that
+threshold divided by the bin count. Summing
+absolute deviations gives vanishing expected
+variation. Couple a good assignment to uniform
+bins conditionally, recording a mismatch bit
+and the exceptional bin. This gives both estimates
+using finite rational randomizations. For zero
+conditional entropy take the constant bin.
+
+The joint variable $((A')^l,U_1,\ldots,U_k)$
+has both conditional entropies relative to $T^l$
+of size $o(l)$. Use the estimates in one direction
+and the chain rule for total entropy for the other.
+Hence its information point is within $o(\sqrt l)$
+of $\cI(T^l)$ by the nested product identity
+applied through the joint variable. Pair with
+$K_l=\mathop{\dot\sum}_i c_i\cI(D_i^l)$, of norm
+$O(\sqrt l)$. In the product frame the result is
+\[
+              l\sum_i c_i \eent(D_i)+o(l).
+\]
+On the other hand the same product is at least
+\[
+ l\pair K{\cI(A')}+
+          \sum_j\sum_{i\ge j}c_i\eent(U_j)-o(l).
+\]
+Indeed use superadditivity on the independent sum,
+the \jtwenty{376-L398}{product identity} for the first
+term, then superadditivity and nonnegativity
+on $K_l$ for the other terms.
+
+For $i\ge j$ the product with $\cI(D_i^l)$
+is $\eent(U_j)+o(l)$ by adjoining $U_j$ to
+$D_i^l$ at entropy cost $o(l)$. Subtract the
+conditional entropy terms and divide by $l$.
+This proves \eqref{eq:chain} on the original law.
+The repetitions entered only its proof.
+\end{proof}
+
+\begin{theorem}\label{th:debit}
+Take the construction \eqref{eq:opp} for
+$b=\sigma$ or $b=a_0+a_1+\sigma$, with $Y$
+determined by every $D_s$. Then
+\begin{equation}\label{eq:actual}
+       \frac{-\calBq(o_b^Y)}{rt\log Q_0}\ge M(b).
+\end{equation}
+For the stated independent preparations there
+is a choice of these partitions attaining at most
+$M(b)+O(m e^{-c_0 n})$ for some $c_0>0$.
+In particular no such choice can also retain
+calibration without loss.
+\end{theorem}
+
+\begin{proof}
+The ordered value on the calibration probe is
+the generic product since all its operands here
+are free. By \eqref{eq:undo}, the left side of
+\eqref{eq:actual} is
+\[
+      \lambda\eent(A)-\pair K{\cI(A)}.
+\]
+We have $M L_S>2e^z$ eventually. Thus $A,Y$
+together determine each actual coefficient of
+$V$ by the Chinese remainder theorem and the
+house bound. This determines all of $R_c$.
+In particular $A,D_s$ recover $X_{\le s}$
+by the conditional change of digits.
+Conversely $D_s,X_{\le s}$ determine $A$.
+Consequently
+\[
+ \eent(A\mid D_s)=\eent(X_{\le s})=
+                         \sum_i d_i(s)\log5.
+\]
+
+The $D_s$ are increasing initial sublists after
+ordering the coordinates by their time of entry.
+Lemma~\ref{lem:chain} now gives
+$\sum_s c_s\sum_i d_i(s)\log5=M(b)$ as the
+lower bound. It also shows the elementary
+obstruction directly. If a retained partition
+determines $A,Y$ it cannot be independent of
+even the first nonempty missing digit.
+
+\paragraph{Constructing partitions for the upper estimate.}
+Work on one Gaussian entry conditioned on the
+old sample. In $D+MW$ the fibre sizes are
+constant on the integer points of the centered
+rotated square of side $M5^{3n/2}$ with a
+boundary strip of width $O(M)$ removed.
+Indeed $D$ is bounded by a fixed multiple of
+$M$. For every possible $D$ of the specified
+residue there is exactly one $W$ giving an
+interior value, and each residue of $D$ has
+the same number of preimages. The probability
+outside this interior, also if we widen the strip
+by a further fixed multiple of $M$, is
+$O(5^{-3n/2})$. This follows by the boundary
+area estimate for $W$ after adding a unit square
+at every boundary lattice point.
+
+Let $\omega$ be the value of $i$ at the carrier
+modulo $5^{2n}$. Choose $k\equiv\omega^{-1}$
+modulo $5^{2n}$ that is a unit at $Q_0$, with
+$|k|\le 2\cdot5^{2n}$ by choosing one of two
+consecutive lifts. Use the integral matrix
+\[
+     E'=\begin{pmatrix}1&1\\ k&-k\end{pmatrix},
+       \qquad U'=B_0 L_S E'.
+\]
+It is invertible modulo $M$. The two true sheet
+reads applied to $U'$ have diagonal matrix
+$2 B_0L_S\,\mathrm{Id}$ modulo $5^{2n}$.
+
+Use the representative $a$ of $(U')^{-1}A$
+with entries in $[0,M)$. For the two limb
+indices put $e_1=2n,e_2=n$. Group the entries
+into whole boxes
+\[
+ V=V_0+U'x',\qquad 0\le x'_i<5^{e_i}
+\]
+by zeroing the corresponding low digits of $a$.
+Precisely, divide each $a_i$ by $5^{e_i}$ with
+remainder $x'_i$, and put $V_0=V-U'x'$.
+Keep the box only if the two quotient intervals
+are complete inside $[0,M)$ and all its points
+are in the constant-fibre interior of the given
+cap class, using \eqref{eq:actor}. It preserves
+the cap and $Y$. Every point of a kept box
+returns the same base by this rule. Hence the
+boxes are disjoint, with the same multiplicity
+within each. The probability of a discarded
+point is bounded by
+\begin{equation}\label{eq:bad}
+  O\left(5^{-3n/2}+\frac{5^{2n}}M+
+                          \frac{L_S 5^{4n}}M\right).
+\end{equation}
+Indeed $a$ is uniform modulo $M$ given the old
+sample, bounding the truncated quotient intervals.
+In units of $D+MW$ a box moves points by
+$O(L_S5^{4n})$, eventually less than $M$, so
+the widened boundary strip already suffices
+for the geometric error.
+
+Index the common multiplicities within each kept
+box. Put the base and index in $Z_*$, use the
+base-five digits of $x'$ as $X$, and keep the
+old sample. The carrier is an invertible affine
+function in each limb at every prefix depth,
+given the base. Both $X$ and $R_c$ therefore
+give independent uniform digits given these
+labels, and the low blocks determine one another.
+
+On the remainder, conditional on the old sample
+and any $Y$, all $R_c$ fibres have equal size.
+Indeed this holds before removing the boxes
+by coprimality with $B_0$ and the small modulus
+law on $D$, and every removed box has this
+property. Index those fibres and use $X=R_c$
+on this remainder. Include the case distinction,
+$Y$ and the appropriate index in $Z_*$. This
+is a bijective presentation of a finite uniform
+sample. Every retained label gives the same
+size for the omitted full alphabet. Take these
+constructions jointly over entries, using the
+independence conditional on the old sample.
+No new independent digits were drawn.
+
+\paragraph{Estimating the product.}
+For each level let $F_s$ be the tuple obtained
+by dividing the corresponding representatives
+$a_i$ by $5^{d_i(s)}$ and keeping only the integer
+quotients. This is a fixed function of the actual
+calibration record. At each good box its value
+in that entry is known from $D_s$. Moreover
+\[
+ \eent(F_s)\ge\eent(A)-\sum_i d_i(s)\log5,\qquad
+ \eent(F_s\mid D_s)=O(m e^{-c_1n})
+\]
+with a uniform $c_1>0$. The first bound counts
+preimages. For the second, each exceptional
+entry costs at most $2\log M$ nats and is
+identified by a retained label. Sum conditional
+entropies, using \eqref{eq:bad} per entry.
+Here $\log M=O(n\log S)=O(n\log n)$, so no
+union bound over exponentially many copies
+is needed.
+
+Finally $\cI(D_s,F_s)$ is within
+$\sqrt{\eent(F_s\mid D_s)}$ of $\cI(D_s)$ by
+the nested product identity. Its product with
+$\cI(A)$ is at least $\eent(F_s)$ by
+\jtwenty{1820-L1829}{data processing}.
+
+Since $\norm{\cI(A)}=\sqrt{2m\log M}$, this gives
+\[
+ \pair{\cI(D_s)}{\cI(A)}
+   \ge \eent(A)-\sum_i d_i(s)\log 5-O(m e^{-c_0n})
+\]
+after decreasing the constant in the exponent.
+Use superadditivity to bound the single product
+of $K$ from below by the weighted sum of these
+bounds. As $\lambda\le17/8$, the claimed upper
+estimate follows.
+\end{proof}
+
+\paragraph{A shorter residue and a quantitative test.}
+This obstruction can occur well before the full
+coefficient depth used to construct the polygon.
+Take $1\le k\le 9n$ and $Y_k=V\bmod S^k$,
+assuming $M S^k>2e^z$. For any conditional product
+presentation \eqref{eq:opp}, even one that need
+not retain $Y_k$, we have
+\[
+  \frac{-\calBq(o_b)}{rt\log Q_0}+
+                \sum_s c_s\eent(Y_k\mid D_s)\ \ge\ M(b).
+\]
+Indeed conditional on $D_s$, the pair $A,Y_k$
+recovers the missing digits. Apply the chain
+bound as before and use subadditivity of conditional
+entropy. In particular at zero calibration debit
+each $D_s$ determines $A$, and each conditional
+entropy in the sum equals that of the entire
+omitted low block. Conversely determining $A$
+at every level suffices for zero debit. On the
+growing example one may take
+\[
+  k=\left\lfloor
+       \frac{\log(2Q_0)+(3n/2)\log5}{\log S}
+                   \right\rfloor+1=o(n).
+\]
+This test for loss of information does not assert
+that $u$ can be read from $Y_k$.
+
+\Needspace{8\baselineskip}
+\ntitle{Decision and checks}
+\label{sec:decision}
+The unchanged rough test does admit a signed
+reading after the cut. For a negative that retains
+the full rough residue the reading of the negative
+is exactly zero. In the conditional product class
+the price is then the calibration loss of
+Theorem~\ref{th:debit}, within an exponentially
+small error per copy. This conclusion requires
+the joint law on the prepared tuple. It changes
+the partition in the opposite but leaves both
+physical metrics and every coefficient unchanged.
+
+An alternative keeps the calibration for free.
+For free opposites with zero calibration debit
+and the carrier condition, Theorem~\ref{th:obst}
+rules out even a nonnegative result at this prime.
+The failure is forced by a better placement of
+the positive weights on the same input.
+The proof of strict loss uses the full leading
+price for the other placement. It does not use a
+small unpriced variation of the right argument.
+The result leaves open improvements that change
+the carrier condition or pay an additional height.
+
+Run the accompanying Python file with assertions
+enabled. It checks finite instances of the actual
+period and charge identities, the primitive
+calculation on small lattices, the masks and
+rearrangement, the exact integration, and the
+conditional change of digits. These tests are
+independent of the formalization and do not test
+the limiting arithmetic cone itself.
+\end{document}
