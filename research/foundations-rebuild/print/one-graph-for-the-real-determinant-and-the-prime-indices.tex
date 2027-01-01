@@ -1,0 +1,2642 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.14}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{Coarea on a marked graph}
+\hypersetup{pdftitle={One graph for the real determinant and the prime indices},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swspec}{ModP/SpectralMeasure}
+\newcommand{\sworb}{ModP/SpectralMeasure/Orbit}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\HN}{\operatorname{HN}}
+\newcommand{\io}{\mathcal I^{\mathrm{op}}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Matr}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\mfp}{\mathfrak p}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\swd}{Lift/DigitPoint}
+\newcommand{\swl}{Lift/FiltrationCone}
+\newcommand{\Adeg}{\widehat{\deg}}
+\newcommand{\axref}[2]{\href{\pbase/6952eafe19f2d311b6e56d63a0035c9eedc5356a/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\swsat}{ModP/Saturation}
+\newcommand{\swfn}{Lift/FullNorm}
+\newcommand{\rbref}[2]{\href{\pbase/6952eafe19f2d311b6e56d63a0035c9eedc5356a/research/foundations-rebuild/print/reduction-of-digit-filtrations-at-a-fixed-prime.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\zhb}{Zeta/HeightLowerBound}
+\newcommand{\fOr}{\mathscr O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\pcref}[2]{\href{\pbase/6952eafe19f2d311b6e56d63a0035c9eedc5356a/research/foundations-rebuild/print/the-local-lattice-pairing-and-a-prime-sum-inequality.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\euref}[2]{\href{\pbase/6952eafe19f2d311b6e56d63a0035c9eedc5356a/mailbox/AP-007-#1.md}{\textup{#2}}}
+\newcommand{\tow}{\mathscr D}
+\newcommand{\proj}{\Pi}
+\newcommand{\rr}{\mathscr T}
+\newcommand{\wk}{\mathfrak o}
+\newcommand{\wtmod}{\mathscr W}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\secl}{\mathfrak s}
+\newcommand{\wmref}[2]{\href{\pbase/6952eafe19f2d311b6e56d63a0035c9eedc5356a/research/foundations-rebuild/print/lifting-witt-flags-to-the-lattice-tower.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\bdref}[2]{\href{\pbase/6952eafe19f2d311b6e56d63a0035c9eedc5356a/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\barF}{\overline{\mathbf F}}
+\newcommand{\Sat}{\operatorname{Sat}}
+
+\begin{document}
+\firstpage{AP-007.34x8j24a}
+{One graph for the real determinant\\and the prime indices}
+{Let $D$ be a map between two integral lattices with
+specified positive definite forms. We put a three-step
+filtration on its graph modulo each prime power. One
+pair of tests, independent of $D$, reads these filtrations
+in the arithmetic lattice model. With radicals of the
+actual finite kernel and image,
+one test gives the real Jacobian relative to the zero
+map and the other gives the prime index.
+We give exact formulas and a stopping rule at each prime. We construct the comparison for
+all Witt coefficients on the original integer variables,
+including coefficients outside the prime ring.
+The construction is simultaneous for a finite set of
+primes and bounded coefficient depths.}
+
+\paragraph{One example.}
+Take $D(x)=(2x,2x)$ with ordinary Euclidean lengths.
+The image has index two on the primitive diagonal.
+A generator of that diagonal has length $\sqrt2$.
+The real length factor is $2\sqrt2$. At the prime two
+the diagonal has an unusual feature. Modulo two it
+is orthogonal to itself. Yet the image of $D$ is zero
+there. Modulo four the orthogonal part of the diagonal
+is precisely the image. Using the primitive diagonal
+as in Section~\ref{sec:graph}, the sum of the two
+readings in units of $\log 2$ gives the successive answers
+\[
+           1,\quad \tfrac32,\quad \tfrac32,\quad\ldots
+\]
+after a rank correction. The first repetition certifies
+that the real answer has been reached at this prime.
+This stopping rule works for every map and integral
+metric in this paper.
+
+\paragraph{Scope.}
+The comparison requires the given forms and the given
+integral marks. We do not derive an external metric
+from a list of residues. The proofs use the specified
+arithmetic model, are not formalized and await review.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{What one pair of tests has to do}\label{sec:aim}
+
+Let $\Lambda$ and $\Delta$ be free abelian groups of
+finite ranks $s$ and $b$. We keep the names of their
+coordinates, including zero and repeated rows of an
+integral map $D:\Lambda\to\Delta$. At a prime $p$ and
+depth $n$ put
+\[
+    k=\barF_p,\qquad R_n=W_n(k),\qquad
+    H_n=\Lambda\otimes_\Z R_n,\quad
+    J_n=\Delta\otimes_\Z R_n,\quad \mathcal M_n=H_n\oplus J_n .
+\]
+Here $W_n$ denotes the length $n$ ring of $p$-typical
+Witt vectors. Equivalently $R_n$ is the quotient by
+$p^n$ of the complete unramified discrete valuation ring
+with residue field $k$. We use module length $\ell$
+over this ring. Thus $\ell(R_n)=n$. For integer data
+one can do all the following finite computations over
+$\Z/p^n$. Unramified extension to $R_n$ is flat and
+preserves the length of each composition factor.
+
+A \emph{positive flag} on $\mathcal M_n$ is a decreasing family
+$(B_u)_{u>0}$ of submodules, constant just to the left
+of each $u>0$, eventually zero. Its height is the
+supremum of the $u$ with $B_u\ne0$, zero for the zero
+flag. For a fixed finite set of primes choose upper
+depths $n_p$ and a height bound $L$.
+A lower depth $n$ always sits inside $n_p$ by
+\[
+       a\bmod p^n\longmapsto p^{n_p-n}a\bmod p^{n_p}.
+\]
+This is the inclusion of characters of order dividing
+$p^n$. Reduction of an argument goes in the other direction.
+
+\paragraph{Two readings.}
+The required values for a flag at $p$ are
+\begin{equation}\label{eq:two}
+\begin{split}
+       G_y(B)&=(\log p)\int_0^\infty \ell(B_u)\dd u,\\
+       G_o(B)&=-(\log p)\int_0^\infty
+                    \ell(\pr_{J_n}B_u)\dd u .
+\end{split}
+\end{equation}
+The notation on the left abbreviates the actual
+change of degree on the horizontal test $y$ or $o$
+for the lattice modification associated to $B$.
+The two tests are opposite, meaning that the midpoint
+of the segment joining them is zero. This need not
+make the two values cancel. Their sum sees precisely
+the parts $B_u\cap H_n$ by the exact sequence of
+the projection.
+
+For instance the flag consisting of the graph of
+$D\bmod p^n$ for time $1/\log p$ gives
+\[
+       G_y=sn,\quad G_o=-\ell(\im D_n),\quad
+       G_y+G_o=\ell(\ker D_n),
+\]
+where $D_n:H_n\to J_n$ is scalar extension. A common
+variable on two incident edges must be the same
+coordinate in their graphs. An independent copy
+would generally give different joint observations.
+
+\paragraph{Two questions.}
+First, do these values suffice to recover a real
+determinant as well as a prime index? Sections~\ref{sec:graph}--\ref{sec:real}
+answer this by changing the flag on the same pair of
+modules. We take \eqref{eq:two} as the definition of
+two finite numbers in that calculation. No limits of
+arithmetic lattices are needed there.
+
+Second, can these numbers be obtained from \emph{one
+pair of horizontal tests}, using the same variables
+for every graph, with the actual Witt action on the
+variables? The answer is yes at the stated finite caps.
+This is the content of Theorem~\ref{th:comparison}.
+In particular the real and finite terms will be read
+with the same signs at all primes. The section of the
+graded map used to make this calculation is an isometry
+on a larger space, where the submodules can vary along
+the orbits of multiplication by $p$.
+
+The proof of the second assertion uses earlier work
+of the project. Its main difficulties are that a row with
+nonscalar coefficients on an integer tuple need not be
+uniform in the coefficient ring, and that reduction to
+the first graded piece gives only an upper bound on a
+gain. We use a temporary independent variable to compute
+both the reduction and a lower bound. We then remove
+that variable. A single interval of physical positions
+covers all the prime orbits needed by the tests.
+
+Section~\ref{sec:diagrams} explains the use of common
+coordinates, including what happens under composition.
+Section~\ref{sec:native} computes an example with two
+prescribed evaluations and different losses at $2$ and
+$7$. It distinguishes the metric inherited by the image
+from the ordinary coordinate metric. It also distinguishes
+the lost digits of the map from the denominators of the
+shortest lift on its own image.
+
+\Needspace{8\baselineskip}
+\ntitle{The three steps on a graph}\label{sec:graph}
+
+Give $\Lambda,\Delta$ positive definite symmetric
+bilinear forms, integral for now. Write
+\[
+  P=D\Lambda,\qquad K=\ker D,\qquad
+  S=\Delta\cap(P\otimes\Q),\qquad r=\rank P.
+\]
+Thus $S$ is the saturation of $P$. The quotients by
+$K$ and $S$ in their respective ambient groups are
+torsion free. Use the restricted forms to define
+\[
+   g_K:K\to K^\vee,\quad g_S:S\to S^\vee,\qquad
+           x\longmapsto (z\mapsto(x,z)),
+\]
+where $A^\vee=\Hom_\Z(A,\Z)$. Both maps are injective
+with finite cokernel, including in dimension zero.
+
+Write $K_n,S_n,P_n$ for the images of these three
+lattices in $H_n$ or $J_n$. In particular
+\[
+  P_n=\im D_n\subseteq S_n,\qquad K_n\subseteq\ker D_n .
+\]
+In general $P_n$ is smaller than $P\otimes R_n$,
+and the inclusion on the right can be strict.
+Use the ambient forms modulo $p^n$ to set
+\[
+   A_n=K_n\cap K_n^\perp,\qquad
+   C_n=S_n\cap S_n^\perp.
+\]
+They are the kernels of the reductions of $g_K,g_S$.
+The orthogonals are taken against all of $K_n,S_n$
+respectively. This description uses only the restricted
+forms, even if an ambient form becomes singular.
+
+Let $\Gamma_n=\{(x,D_nx):x\in H_n\}$, and write
+$\cF_n$ for the flag with successive steps
+\begin{equation}\label{eq:flag}
+     \Gamma_n+(0,C_n),\qquad
+     \Gamma_n,\qquad (A_n,0)
+\end{equation}
+each lasting $1/(2\log p)$, followed by zero. The first
+sum is direct by projection to the source, and the last
+inclusion follows from $A_n\subset K_n$. We will also
+use $\cF_n'$ obtained by restricting the first step to
+$H_n\oplus P_n$, thus replacing $C_n$ by $C_n\cap P_n$.
+
+For a sublattice $U$ in a free group with specified
+saturation $U^+$, put
+\[
+      d_n(U)=\ell\big((U^+/U)\otimes R_n\big)
+           =\sum_i\min(n,e_i(U)).
+\]
+Here $e_i(U)$ are the $p$-valuations of the elementary
+diagonal entries in Smith form, including zeros.
+The second identity follows by reducing a Smith basis.
+In particular the length of the image of $U$ at depth
+$n$ is $n\rank U-d_n(U)$. We suppress $p$ in $d_n$.
+For $P,g_SP,g_K K$ the saturations are respectively
+$S,S^\vee,K^\vee$.
+
+\begin{theorem}\label{th:finite}
+With either flag the sum in \eqref{eq:two} satisfies
+\begin{equation}\label{eq:profile}
+  G_y+G_o-(s-r)n
+    =c_{p,n}:=\frac{d_n(P)+d_n(g_SP)+d_n(g_K K)}2 .
+\end{equation}
+With $\cF_n'$ the two separate values are
+\[
+      G_y=sn+\tfrac12\big(d_n(g_K K)+d_n(g_SP)-d_n(P)\big),
+      \qquad G_o=-rn+d_n(P).
+\]
+
+Passing to $\cF_n$ increases the first and decreases the
+second by the same amount
+$\tfrac12\ell(C_n/(C_n\cap P_n))$.
+\end{theorem}
+
+\begin{proof}
+The kernel of $P_n\to S^\vee\otimes R_n$ induced by
+$g_S$ is $P_n\cap C_n$. Its image has length
+$rn-d_n(g_S P)$, so
+\begin{equation}\label{eq:graminter}
+    \ell(P_n\cap C_n)=d_n(g_S P)-d_n(P).
+\end{equation}
+Also $\ell(A_n)=d_n(g_K K)$. The lengths of the three
+steps of $\cF_n'$ are therefore $sn+\ell(P_n\cap C_n)$,
+$sn$ and $\ell(A_n)$. Their projections have lengths
+$\ell(P_n),\ell(P_n),0$. This gives the two separate
+values by \eqref{eq:two}. In $\cF_n$ the first step
+and its projection grow by the same length. This proves
+all the assertions.
+\end{proof}
+
+\paragraph{Restriction to smaller depths.}
+For $m\ge n$ intersect every step of $\cF_m$ with the
+submodule killed by $p^n$. The result is literally
+$\cF_n$ in the inclusion of Section~\ref{sec:aim}.
+In the first step the source forces the graph component
+to be killed by $p^n$. The difference in the target
+then satisfies this condition too. In either primitive
+lattice the Gram equation on $p^{m-n}x$ modulo $p^m$
+is exactly the Gram equation on $x$ modulo $p^n$.
+
+One should restrict first and then form $\cF_n'$.
+In the opening example, $C_2=P_2=2S_2$ at two, but
+$C_1=S_1$ and $P_1=0$. The operations in the other
+order retain an extra vertical line.
+
+\begin{corollary}\label{cor:stop}
+Set $c_{p,0}=0$. The sequence $c_{p,n}$ is increasing
+in the weak sense and concave. The first $n\ge0$ with
+$c_{p,n+1}=c_{p,n}$ is
+\[
+        N_p=\max\{e_i(g_S P),e_j(g_K K),0\},
+\]
+where the maximum ranges over all entries in both lists.
+For $n\ge N_p$ one has $\cF_n=\cF_n'$ at positive
+depth and
+\begin{equation}\label{eq:stable}
+    c_{p,n}=v_p[S:P]+\tfrac12 v_p(\det g_K\det g_S).
+\end{equation}
+The determinant of a restricted form uses a lattice basis
+and its dual. An empty determinant is one.
+\end{corollary}
+\begin{proof}
+The increment from $n$ to $n+1$ in \eqref{eq:profile}
+is half the number of exponents strictly greater than
+$n$ in the three lists, counted with multiplicity.
+The exact sequence
+\[
+   0\longrightarrow S/P\ \xrightarrow{\,g_S\,}\
+       S^\vee/g_S P\longrightarrow S^\vee/g_S S
+                   \longrightarrow0
+\]
+bounds the largest exponent of the first and last
+modules by that of the middle one. Once all lengths
+are final, \eqref{eq:graminter} gives
+$\ell(P_n\cap C_n)=v_p(\det g_S)=\ell(C_n)$.
+This proves the assertion and \eqref{eq:stable}.
+\end{proof}
+
+The stopping rule concerns exact arithmetic at a
+specified prime. It does not detect an omitted prime.
+One may take all prime divisors of
+$[S:P]\det g_S\det g_K$, or bound their size by
+bounding the relevant minors. A rank-zero map can have
+nonzero $N_p$ because the source form can have a
+nontrivial discriminant.
+
+\Needspace{8\baselineskip}
+\ntitle{Using only the finite map and the two forms}\label{sec:modular}
+
+We now remove the primitive lattices from the input.
+This changes which combination of the readings has the
+metric interpretation. Let $g:\Lambda\to\Lambda^\vee$
+and $h:\Delta\to\Delta^\vee$ be the given integral forms.
+At the chosen depth take
+\[
+  U_n=\ker D_n,\qquad
+  \widetilde A_n=U_n\cap U_n^\perp,\qquad
+  \widetilde C_n=P_n\cap P_n^\perp .
+\]
+Use the flag $\widetilde{\cF}_n$ obtained by replacing
+$A_n,C_n$ with $\widetilde A_n,\widetilde C_n$ in
+\eqref{eq:flag}. Every operation in this definition
+takes place on the graph of the actual finite map or
+its two coordinate modules. In particular
+$\widetilde C_n\subset P_n$ from the outset.
+
+For the proof define the integral symmetric maps
+\begin{equation}\label{eq:aux}
+ B=D^\vee hD:\Lambda\to\Lambda^\vee,\qquad
+ M=\Matr{g&D^\vee\\D&0}:
+ \Lambda\oplus\Delta^\vee\to\Lambda^\vee\oplus\Delta ,
+\end{equation}
+where $D^\vee$ is the dual map. We use $d_n$ on a map
+to mean $d_n$ on its image in the saturation.
+
+\begin{theorem}\label{th:mod}
+For the flag $\widetilde{\cF}_n$ one has
+\begin{align}
+  G_y-sn&=\tfrac12\big(d_n(B)+d_n(M)\big)-d_n(P),
+                  \label{eq:rawpos}\\
+  G_o+rn&=d_n(P).\label{eq:rawneg}
+\end{align}
+The first equality between two successive values of
+$G_y+G_o-(s-r)n$, starting at zero, certifies that
+both right sides have reached their final values.
+
+These values are respectively
+\begin{equation}\label{eq:rawfin}
+  v_p[S:P]+\tfrac12 v_p(\det g_K\det g_S)
+       \quad\text{and}\quad v_p[S:P].
+\end{equation}
+The matrices \eqref{eq:aux} are not extra tests
+in the comparison.
+\end{theorem}
+
+\begin{proof}
+The dual of a finite map over $R_n$ satisfies
+$(\ker D_n)^\circ=\im D_n^\vee$, where the circle
+denotes annihilator. Indeed this holds coordinate
+by coordinate for multiplication by $p^a$, hence by
+Smith form for any map. It requires no invertibility
+of $g$ or $h$ modulo $p$.
+
+Over $R_n$ we have two exact sequences
+\begin{align*}
+ 0\longrightarrow\ker D_n&\longrightarrow\ker B_n
+           \xrightarrow{\ D_n\ }\widetilde C_n\longrightarrow0,\\
+ 0\longrightarrow\ker D_n^\vee&\longrightarrow\ker M_n
+           \xrightarrow{\ \pr_\Lambda\ }\widetilde A_n
+                               \longrightarrow0 .
+\end{align*}
+In the first, the condition on $x$ is exactly that
+$D_nx$ pair to zero with every image. In the second,
+$x$ is in $\ker D_n$ and the remaining equation is
+$gx=-D_n^\vee z$. Solvability is the asserted
+annihilator condition.
+
+Over $\Q$, $B$ has rank $r$ by positivity, and $M$
+has rank $s+r$ by the same argument on $\ker D$.
+Indeed a vector in its kernel has first component in
+$\ker D$ pairing to zero with that subspace, hence zero.
+Taking lengths in the two finite sequences now gives
+\[
+   \ell(\widetilde C_n)=d_n(B)-d_n(P),\qquad
+   \ell(\widetilde A_n)=d_n(M)-d_n(P).
+\]
+
+The first two projections have image $P_n$. Taking
+step lengths proves \eqref{eq:rawpos}--\eqref{eq:rawneg}.
+
+For the limiting lengths choose integral bases starting
+with a basis of $K$ in the source and a basis of $S$
+in the target. Then $D$ has a single possibly nonzero
+block $D_0$ of size $r$ with $|\det D_0|=[S:P]$.
+In $B$ the corresponding block is $D_0^\vee g_S D_0$.
+In $M$ the nonzero part after removing zero rows and
+columns is of the form
+\[
+          \Matr{g_K& *&0\\ *&*&D_0^\vee\\0&D_0&0}.
+\]
+Expansion in the last rows and columns gives absolute
+determinant $\det g_K\,[S:P]^2$. Thus
+\begin{align*}
+   d_\infty(B)&=2v_p[S:P]+v_p(\det g_S),\\
+   d_\infty(M)&=2v_p[S:P]+v_p(\det g_K),
+\end{align*}
+where $d_\infty$ denotes the eventual length. This
+proves \eqref{eq:rawfin}.
+
+Finally the saturation of $\im M$ is
+$\Lambda^\vee\oplus S$ by rank and containment.
+Projection to the second factor induces a surjection
+$(\Lambda^\vee\oplus S)/\im M\to S/P$. The largest
+exponent of $P$ therefore cannot exceed that of $M$.
+The increments of $\tfrac12(d_n(B)+d_n(M))$ count
+the outstanding exponents with weight one half. At the
+first zero increment all three lists have stabilized.
+\end{proof}
+
+\paragraph{What a shallow depth sees.}
+For $D(x)=(2x,2x)$ at two the new radicals have
+lengths $0,0$ at depth one, in source and target order.
+Indeed the whole source is the kernel, with unit form.
+At depth two they have lengths $1,1$. At depth three
+they have lengths $1,2$. Hence the positive excess
+runs through $0,1,3/2$, and the negative excess
+is one throughout. The corrected sum stabilizes
+at $5/2$. This differs from the opening calculation
+with $\cF_n$.
+
+\paragraph{Which flag to keep.}
+The flag $\widetilde{\cF}_n$ uses purely finite input.
+Recompute its radicals at each depth. The graphs
+restrict but these radicals need not. For example
+$\ker(2:\Z/2\to\Z/2)$ has zero radical for the unit
+form, whereas at depth two its radical is the entire
+subgroup killed by two.
+
+If literal restriction of all steps is needed, one
+can construct $\cF_n$ itself from a larger finite graph.
+Suppose $m-n$ is at least the largest exponent of $P$.
+Then
+\begin{equation}\label{eq:higher}
+ K_n=\im(\ker D_m\to H_n),\qquad
+ S_n=\{z\in J_n:p^{m-n}\tilde z\in P_m\},
+\end{equation}
+where $\tilde z$ is any lift to $J_m$. On the right
+of the first equation the map is ordinary reduction.
+Both equations follow on a diagonal entry $p^e$ from
+$m-e\ge n$, and are immediate on a zero row or column.
+Thus neither construction requires choosing Smith bases
+as part of the marks. All lower flags, recomputed or
+restricted, can be tested using the one pair at the
+chosen upper cap.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the real degree}\label{sec:real}
+
+For a lattice $V$ in a real inner product space define
+$\vol(V)$ to be its covolume in its real span. Thus
+$\vol(V)^2$ is the determinant of its Gram matrix
+in a lattice basis. Let $\Jac(D)$ be the product of
+the nonzero singular values of $D_\R$ in the given
+metrics. Equivalently it is the absolute determinant
+of the isomorphism
+\[
+           \Lambda_\R/K_\R\longrightarrow S_\R
+\]
+for the quotient and subspace metrics. The norm on
+the quotient is the least norm of a representative.
+All three volumes in dimension zero are one.
+
+\begin{theorem}\label{th:coarea}
+For integral forms take a finite set of primes containing
+all divisors of $[S:P]\det g_K\det g_S$. At each prime
+take a sufficient depth for the flag in use. Then
+\begin{equation}\label{eq:coarea}
+       \log\Jac(D)=
+          \sum_p(\log p)\,a_p-\log\vol(\Lambda)
+\end{equation}
+where $a_p$ is any of
+\[
+\begin{array}{cl}
+  G_y+G_o-(s-r)n_p &\text{for }\cF_{n_p}\text{ or }\cF_{n_p}',\\
+  G_y-sn_p         &\text{for }\widetilde{\cF}_{n_p}.
+\end{array}
+\]
+In each case $G_o+rn_p=v_p[S:P]$ at these depths.
+\end{theorem}
+\begin{proof}
+Complete a basis of $K$ to one of $\Lambda$.
+Orthogonal projection to $K_\R^\perp$ on the remaining
+basis vectors gives the quotient covolume
+$\vol(\Lambda)/\vol(K)$. The image lattice has
+covolume $[S:P]\vol(S)$. Taking their ratio gives
+
+\begin{equation}\label{eq:ratio}
+  \Jac(D)=[S:P]\frac{\vol(S)\vol(K)}{\vol(\Lambda)}.
+\end{equation}
+Taking logarithms and using the product formula for
+positive integers proves \eqref{eq:coarea} by
+\eqref{eq:stable} or \eqref{eq:rawfin}.
+\end{proof}
+
+If an arithmetic degree is defined by
+$\Adeg(V)=-\log\vol(V)$, the same computation gives
+\[
+  \Adeg(S)-\Adeg(\Lambda/K)
+        =\sum_p (\log p)\,v_p[S:P]-\log\Jac(D).
+\]
+Here the degree refers to the displayed finite rank
+lattices. The two $G$'s will be actual changes of
+degree in a different, much larger arithmetic space.
+Theorem~\ref{th:coarea} gives the conversion between
+them. It retains the source normalization even for
+a zero map.
+
+\begin{corollary}\label{cor:bound}
+In a fixed integral basis $(u_i)$ of the source set
+\[
+        Q=\prod_i\big(g(u_i,u_i)+h(Du_i,Du_i)\big).
+\]
+For either construction it suffices to take the primes
+$p\le Q$ and depths $\lfloor\log_p Q\rfloor$ there,
+using positive depths only. Any simultaneous upper
+bound for $Q$ works for a family of maps.
+\end{corollary}
+\begin{proof}
+The coefficient of $t^r$ in $\det(g+tD^\vee hD)$ is
+$\det g\,\Jac(D)^2=[S:P]^2\det g_K\det g_S$.
+Indeed after orthonormalizing the form $g$ the
+polynomial divided by $\det g$ is the product of
+$1+t\sigma_i^2$ over nonzero singular values
+$\sigma_i$. All coefficients are nonnegative.
+Hadamard's inequality at one bounds this positive
+integer by $Q$. Its prime valuations bound the largest
+exponents in both stopping rules.
+\end{proof}
+
+\paragraph{A common reference graph.}
+The source normalization itself is a reading on the
+same marks. Take the zero map on the same pair of
+lattices with the same forms. Its positive excess for
+$\widetilde{\cF}_n(0)$ is $\tfrac12 d_n(g)$.
+The bound of Corollary~\ref{cor:bound} covers this
+map too. Consequently for these caps
+\begin{equation}\label{eq:zeroref}
+ \log\Jac(D)=\sum_p(\log p)
+   \left[G_y(\widetilde{\cF}_{n_p}(D))-
+         G_y(\widetilde{\cF}_{n_p}(0))\right].
+\end{equation}
+Even the rank term has disappeared. One subtracts
+two changes of degree on the same test. This formula
+does not assert linearity of $G_y$ on arbitrary
+modifications.
+
+\paragraph{Metrics and bases.}
+If the forms are rational, clear $g$ by a positive
+integer $a$ and $h$ by $b_0$. Apply the theorem to
+$(ag,b_0h)$ with its own source normalization, and add
+\[
+                      \frac r2\log(a/b_0)
+\]
+to the result. This follows by scaling the two norms.
+One can equivalently add $\frac r2(v_p(a)-v_p(b_0))$
+to the normalized local expression at each prime.
+If a map with given rational coordinates is multiplied
+by an integer $c>0$ to clear it, subtract $r\log c$
+from the log Jacobian so obtained. The integral image
+and its index must always be specified separately.
+Changing the map in a fixed integral chart changes its
+finite graph.
+
+For real positive definite forms, rational approximation
+gives the real answer by continuity in \eqref{eq:ratio}.
+For instance if the two approximate forms lie between
+$\exp(-\epsilon)$ and $\exp(\epsilon)$ times the respective
+original forms, the error in $\log\Jac$ is at most
+$r\epsilon$. These inequalities descend to quotient
+forms by minimizing on each coset. The bounds for the
+two $r$-dimensional volumes then prove the error
+estimate. No fixed finite set of primes or depths is
+claimed for the approximations.
+
+All formulas are invariant under integral changes of
+basis with transport of the forms and coordinates.
+Adding a redundant equation in an enlarged target
+with a new metric is a different operation. The
+quotient metric that makes the old surjection a
+coisometry, that is, an isometry on the quotient by its
+kernel, gives $\Jac=1$. The ordinary metric on the new
+coordinates generally gives another answer.
+
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic comparison}\label{sec:comp}
+
+We turn to the realization of \eqref{eq:two}.
+The section below specifies the domain and gives
+the theorem. We recall the ingredients of the
+arithmetic model precisely enough to indicate which
+equalities must be proved on actual lattices.
+
+\paragraph{References.}
+We use the following results from this project. Links
+in the text refer to the indicated editions.
+\begin{description}[leftmargin=2em,style=nextline]
+\item[\textup{[A]}]
+\axref{1}{\emph{Arithmetic degree and the Witt action
+on marked filtrations}} supplies the common arithmetic
+space, the character modules and the real height.
+\item[\textup{[B]}]
+\bdref{1}{\emph{Ramified base change for the Gaussian
+lattices}} identifies a local lattice over one field
+with a tuple of lattices over an extension.
+\item[\textup{[R]}]
+\rbref{1}{\emph{Reduction of digit filtrations at a fixed
+prime}} computes the first reduction on a uniform
+tuple of residues.
+\item[\textup{[L]}]
+\pcref{1}{\emph{The local lattice pairing and a prime sum
+inequality}} gives the ordered pairing rules.
+\item[\textup{[T]}]
+\wmref{1}{\emph{Lifting Witt flags to the lattice tower}}
+gives the metric comparison for coefficients native to
+the unramified factors of a uniform tuple.
+\end{description}
+
+We will enlarge the coefficient ring on the \emph{same}
+integer tuple. For example, on a uniform pair of
+integers modulo four the graph of a scalar in
+$W_2(\F_4)$ need not be the information of any
+ordinary linear combination over $\Z/4$. The scalar
+acts through the character construction of \textup{[A]}.
+
+\paragraph{Filtrations.}
+The horizontal space $X$ is the metric ultrapower of
+the filtration space in one row of \textup{[A]}.
+The scale at index $m$ is $h_m=m!$ and the fixed free
+ultrafilter is used in taking limits in $m$.
+A filtration has decreasing, left continuous steps
+on the real line, full and zero at the respective
+ends in the limit. The tail of its height distribution
+at $t$ is the rank of its step at $t$. Its squared norm
+is the second moment. For two flags the joint upper
+tail at $(s,t)$ is the rank of the intersection of
+their steps, and the product $\pair xy$ is the mixed
+moment. The distance satisfies
+$d(x,y)^2=\|x\|^2+\|y\|^2-2\pair xy$.
+These definitions pass to the metric limits. The
+spaces are CAT(0), so squared distances satisfy the
+usual convexity inequality along a segment.
+The cone sum $x\co y$ is twice the midpoint.
+Products are superadditive in this sum. We specify
+parentheses whenever associativity needs justification.
+
+The space comes with countably many independent finite
+uniform variables of each cardinality, called sites.
+All sample variables here are functions of finitely
+many sites. A uniform pattern is the tuple of letters
+on such a set. An integer column $S_0$ of $a$ entries
+will be \emph{uniform at depth $n$} if its reduction is
+uniform on $(\Z/p^n)^a$. We impose this on the entire
+column. No distribution is prescribed for its higher
+digits. An ordinary coefficient row $c$ reads
+$cS_0\bmod p^n$. Thus linear maps act on rows of
+coefficients contravariantly to the maps on samples.
+
+\paragraph{Local lattices.}
+We work over $\Q$ and over auxiliary number fields
+$K$. At $v\mid p$ the first reduction $\rho_v:X\to X_v$
+takes the primitive term of each step at depth one.
+It is a norm preserving contraction. By the primitive
+term at depth $d$ we mean the reduction of the lattice
+of the subspace inside the reference lattice, as in
+\wmref{4}{[T], Section 2}. The local interval between
+the reference lattice and its translate down by $d$
+has normalized rank given by length divided by $d$.
+
+In the notation of \textup{[T]} the space $\tow_v$
+is the pointed metric limit of the filtrations on
+these intervals. First take the limit in $d$ at fixed
+$m$, then in $m$. The base is the flag of successive
+adic layers, with weight $(j-d)/h_m$ on layer
+$j=0,\ldots,d-1$. Write $o_v$ for the resulting
+base point. There are two maps
+\[
+  X\xrightarrow{\ \rr_v\ }\tow_v
+           \xrightarrow{\ \proj_v\ }\text{graded filtration space}.
+\]
+The first adds the flag of primitive terms to the
+base by $\co$ before taking limits. The second takes
+the associated graded flag on each layer and subtracts
+its base weight. The squared distances on the layers
+are averaged. We include $X_v$ diagonally by repeating
+a filtration on every layer. Then $\proj_v$ is a
+contraction and $\proj_v\rr_v=\rho_v$.
+
+For $P\in\tow_v$ and $z\in X$ define $G_z(P)$ by
+pairing the flag of primitive terms of $z$ with $P$,
+subtracting its product with the base and taking
+the two limits. Put $\beta_v(z,x)=G_z(\rr_v x)$.
+
+Here and below the same letters are used over an
+auxiliary field when the place is specified.
+The pairing is ordered. The rules we need are
+\begin{align}
+  \pair zx&\le\beta_v(z,x)
+          \le\pair{\rho_v z}{\rho_v x},                    \label{eq:orders}\\
+  G_z(P)&\le\pair{\rho_v z}{\proj_v P},                    \label{eq:upper}\\
+  d(\rr_v z,P)^2&\le
+           \|z\|^2+d(o_v,P)^2-2G_z(P).                     \label{eq:distance}
+\end{align}
+A pair $(x,w)$ is called \emph{preserved at $v$} when
+$\pair xw=\pair{\rho_v x}{\rho_v w}$. In that case
+reduction takes their sum to the sum of their
+reductions, and
+\begin{align}
+    \beta_v(z,x\co w)&\ge\beta_v(z,x)+\pair zw,       \label{eq:right}\\
+     G_{x\co w}(P)&\ge G_x(P)+G_w(P).                  \label{eq:left}
+\end{align}
+The function $G_z$ is concave on segments, zero at
+$o_v$ and $\|z\|$-Lipschitz. It is homogeneous in
+$z$ for nonnegative factors. These facts are
+\pcref{5}{[L], Lemma 2} and
+\wmref{5}{[T], Lemmas 2--3}. In particular
+\eqref{eq:distance} and the graded contraction imply
+that equality on the right in \eqref{eq:orders}
+in just one order suffices for
+\[
+       d(\rr_v z,\rr_v x)=d(\rho_v z,\rho_v x).
+\]
+We will use \eqref{eq:right} and \eqref{eq:left} in
+different places. Interchanging the arguments in
+either of them without proof would be incorrect.
+
+\paragraph{Witt coefficients.}
+Use the interval $\fOr=(a_0,pa_0]$, $a_0>0$, with
+measure $\dd\eta=\dd\lambda/\lambda$, as representatives
+of the positive real numbers modulo multiplication by
+$p^\Z$. A cell is a measurable part of this interval.
+For a column $S_0$ uniform at depth $n$ take on each
+orbit the coefficient module $R_n^a$. For a measurable
+family of positive flags $B$ on these modules, set
+\begin{align}
+  (B,C)&=\int_{\fOr}\int_0^\infty\!\int_0^\infty
+                 \ell(B_u\cap C_t)\dd t\dd u\dd\eta, \label{eq:bip}\\
+   m(B)&=\int_{\fOr}\int_0^\infty \ell(B_u)\dd u\dd\eta .
+                                                    \label{eq:mass}
+\end{align}
+Measurability means that each positive step is a
+measurable function of the orbit with values in the
+countable set of submodules. Write $\wtmod(S_0,n)$
+for these flags of finite norm, identified at distance
+zero in the cosine metric of \eqref{eq:bip}.
+The mass $m(B)$ is the product with the indicator of
+the whole module, hence finite. For a fixed summand
+$H$ put $B|H=(B_u\cap H)_{u>0}$.
+
+To specify the action we need its phase. Write $F$
+for Witt Frobenius. For coefficients in $W_n(\F_{p^f})$
+choose $\alpha>0$ with $\log_p\alpha$ equal to the
+ultralimit of $\log_p(m!)$ modulo $f\Z$. Use
+\[
+  b_\lambda=\lfloor\log_p(\alpha\lambda)\rfloor,\qquad
+  u_\lambda=\{\log_p(\alpha\lambda)\}.
+\]
+
+A coefficient $c$ acts by $F^{b_\lambda}c$ on the
+part at $u_\lambda$ of the character module of $S_0$.
+This prescription agrees on extensions of $f$. Changing
+the representative to $p^j\lambda$ requires replacing
+$c$ by $F^{-j}c$. Endpoints are immaterial.
+This is the convention of \wmref{14}{[T], Section 6}
+on the integer sample. Denote the resulting residue
+flag by $B$ also. We recall the construction and
+its compatibility with the choice of scalars in
+Section~\ref{sec:branches}.
+
+\begin{theorem}\label{th:comparison}
+Use the simultaneous model of \textup{[A]} with the
+compatible choices of Section~\ref{sec:branches}.
+For every $S_0$ uniform at depth $n$ there is an
+isometric section
+\[
+    \secl:\wtmod(S_0,n)\longrightarrow\tow_p,
+         \qquad \proj_p\secl(B)=B .
+\]
+It agrees on the original integer character flags with
+the section in \textup{[T]}, respects adding independent
+coordinates and extending uniform digits, and uses the
+phase just specified. One sequence of local lattices
+for $\secl(B)$ realizes $G_z(\secl(B))$ on all
+horizontal tests $z$.
+
+For a nonempty finite set of primes with upper depths
+$n_p\ge1$, fix $s,b\ge0$ and $L>0$. There is one
+choice of integer marks $S_{0,p}$ of size $s+b$
+uniform at the indicated depths, and one pair $y_L,o$
+in $X$, with $y_L\co o=0$ and $o$ of arithmetic
+height zero, such that at every one of these primes
+\begin{align}
+  G_{y_L}(\secl(B))&=m(B) &&(\text{height of }B\le L),
+                                                \label{eq:pos}\\
+  G_o(\secl(B))&=m(B|H_{n_p})-m(B)
+                            &&(\text{all }B).     \label{eq:neg}
+\end{align}
+
+Here $H_{n_p}$ is the first summand in
+$H_{n_p}\oplus J_{n_p}$, of rank $s$. One may prescribe
+the low digits of the marks if jointly uniform on
+the indicated product, and add independent higher
+digits. The marks and $o$ can be held fixed as $L$
+varies.
+\end{theorem}
+
+A constant flag gives \eqref{eq:two}, since
+$\eta(\fOr)=\log p$. For the three graph steps take
+$L\ge 3/(2\log 2)$. In the global degree a change
+of length at $p$ has weight $\log p$ over $\Q$.
+This is the \emph{other} occurrence of $\log p$ in
+\eqref{eq:coarea}. The durations of the steps cancel
+only the measure of the orbit interval.
+
+The section depends on the named sample. The theorem
+does not say that the tests of an unrelated lifting
+problem in the same model coincide with $y_L,o$.
+In particular, when a lattice map has a prescribed
+finite actor, one must exhibit a joint uniform
+presentation of the relevant digits, or restrict the
+assertion to a uniform experiment. We give such
+presentations in Sections~\ref{sec:diagrams}
+and~\ref{sec:native}.
+
+We first prove the crucial local identities over a
+field that contains the finitely many coefficients
+in its residue field. We then pass down to $\Q$.
+In Section~\ref{sec:pair} we construct the two
+horizontal tests and prove \eqref{eq:pos}--\eqref{eq:neg}.
+
+\Needspace{8\baselineskip}
+\ntitle{An integer column with larger coefficients}\label{sec:local}
+
+For now take a finite Galois extension $K/\Q$
+unramified at $p$ and a place $v\mid p$. Identify its
+residue field with $k_0=\F_{p^f}$ inside $k$. Put
+$R=\cO_K$ with an integral basis, $\wk=W(k_0)=\cO_{K_v}$
+and $M_0=(\wk/p^n)^a$. The completion of $R$ at $p$
+is a product of unramified factors. The automorphisms of $R$ from $\Gal(K/\Q)$ are
+called sheets.
+Their reductions at $v$ are distinct. Denote the
+identity sheet by $\iota$ and the permutation of sheets
+induced by residue Frobenius by $\varphi$. Thus
+$\varphi^f\iota=\iota$.
+
+A position on the orbit represented by
+$\lambda\in(a_0,pa_0]$ has physical parameter
+$\mu=p^j\lambda$ and a digit number $i\ge1$.
+To read at this position in the component of $\iota$
+one uses the sheet $\varphi^{-j}\iota$. When a parameter
+is used several times we use the initial digits in order.
+Positions and coefficients will first be constant in
+their discrete choices on a cell $U$.
+
+\paragraph{Digit points.}
+We recall the rules from \rbref{4}{[R], Sections 1--2}
+and \wmref{15}{[T], Section 7}. Given a finite list
+of algebraic integer readings $V$, give its entries
+bounded nonnegative weights $a_i(\mu)$ decreasing
+in the digit number, with compact support in $\mu>0$
+and a finite digit bound. The horizontal digit point
+$\zeta_a(V)$ is obtained by reading at auxiliary split
+primes tending to infinity and taking the nearest
+horizontal centered flag.
+
+Here \emph{centered} refers to the closed cone generated
+by the profile flags of the model under the fiber
+operations on the projective line and nonnegative
+dilation, as in \rbref{5}{[R], Section 2}.
+Dependence on a variable means invariance under all
+local permutations fixing that variable. Digit points
+are centered and depend on their readings.
+
+The point has \emph{full norm} if its squared norm is
+the sum of the integrals of the squared weights over
+all positions with measure $\dd\mu/\mu$. This is
+always an upper bound. With full norm, one may
+\swat{\swfn/Rules}{163-L170}{decrease the profiles}
+and retain full norm. Subtuples of a joint full norm
+reading add by $\co$, as do disjoint parts of the
+profile. Full norm readings have nonnegative product
+with every centered point by
+\swat{\swfn/Rules}{252-L280}{the acuteness rule}.
+
+For a uniform column in $R^a$ modulo $p^nR^a$ one
+may give the sheets of each coordinate at most $n$
+positions per orbit, counting the sheets along the
+orbit as above. The reading has full norm. At $v$,
+$d$ positions of weight $t$ on the chosen orbit
+give weight $t$ on the cyclic observation of the
+first $d$ digits in the chosen factor. Its coefficient
+is multiplied by $p^{n-d}$ in the module of depth $n$.
+The position in the character module uses the
+phase of Section~\ref{sec:comp} and the column
+of the values of $\varphi^{b_\lambda}\iota$ on the
+integral basis of $R$. These are
+\rbref{4}{[R], Theorem 1} and
+\wmref{14}{[T], Section 6}. For an ordinary integer
+column one uses the same rule with $R=\Z$.
+
+\paragraph{Information.}
+For a uniform finite variable $T$ the information
+flag $\cI(T)$ is the unit profile on a letter realizing
+its partition. It has squared norm $\log|\ran T|$.
+Choose its opposite $\io(T)$ in the same frame,
+with weight $-1$. The ordered pair is called split
+on $z$ if the two products with $z$ sum to zero.
+It is split on every centered point depending on
+$T$. Adding either member and then the other to
+such a point cancels. These are the
+\swat{\swfam/OppositeInfo}{141-L170}{splitting rules}.
+
+In particular, for independent uniform $T,Y$ put
+\[
+           I=\cI(Y),\qquad J=\cI(T)\co\io(T,Y).
+\]
+Then $I,J$ are opposite before and after reduction.
+For a centered $z$ depending on $T$,
+\begin{equation}\label{eq:split}
+  \pair zI=\pair zJ=0,\qquad
+           (z\co cI)\co cJ=z \quad(c\ge0).
+\end{equation}
+Both additions are preserved and the identities hold
+also on the reductions. See
+\swat{\swl/LocalPairing}{155-L214}{the relative
+opposite identities}. In the residue space one may
+apply the same cancellation directly to any centered
+flag on $T$, even before a horizontal lift for it is
+known. Indeed independence gives zero against $I$.
+Its product with $J$ is at least zero by the bound
+against the opposite of the whole pattern, and at
+most zero by opposition. This uses the actual
+$\io(T,Y)$ in the chosen frame throughout.
+
+For a full norm reading with weights at most $c$ on
+a variable independent of $Y$, any translation $D(Y)$
+of its entries satisfies
+\begin{equation}\label{eq:absorb}
+   \zeta_a(V)\co cI=\zeta_a(V+D(Y))\co cI
+\end{equation}
+by \swat{\swfn/Rules}{118-L129}{absorption}.
+
+\paragraph{The lift of a coefficient indicator.}
+Return to the \emph{integer} column $S_0$ uniform at
+depth $n$. For a submodule $B\subseteq M_0$ write
+a direct cyclic decomposition
+\[
+           B=\bigoplus_i (\wk/p^n)\,p^{n-d_i}\alpha_i,
+                     \qquad 1\le d_i\le n ,
+\]
+where the $i$th summand has length $d_i$.
+The primitive rows $\alpha_i$ are independent modulo
+$p$, as is seen by taking the terms of order $p$.
+Lift the rows to $R$ so that they extend to a square
+matrix invertible at every prime above $p$. This is
+possible by completing them at $v$ and prescribing
+an invertible matrix at the other primes by the
+Chinese remainder theorem.
+
+For $t>0$ choose $j$ divisible by $f$ with
+$p^j\lambda\ge t$ throughout $U$. On each row
+$\alpha_i S_0$ so lifted, read the first $d_i$ digits
+at $p^j\lambda$ with weight $t$, and nothing off $U$.
+The horizontal point is denoted $x_B(t)$, with the
+choices temporarily understood. Its joint profile has
+full norm. Indeed start with $n$ digits on every
+coordinate of the integer $S_0$ at the chosen period.
+This is full by the scalar case of \textup{[R]}.
+Apply the completed matrix. With identical weights
+this is a \swat{\swd/Basic}{131-L145}{symmetry of the
+horizontal point}, since the matrix has nonzero
+determinant over $K$. Decrease to the required profiles.
+Now
+\[
+           \|x_B(t)\|^2=t^2\eta(U)\ell(B).
+\]
+We have not assumed that $\alpha_i S_0$ is uniform
+modulo $p^{d_i}R$.
+
+\begin{lemma}\label{lem:grade}
+On the cell $U$ the reduction of $x_B(t)$ is the
+actual character indicator $t\one_B$ of the integer
+column, with the phase of Section~\ref{sec:comp}.
+It is zero off $U$.
+\end{lemma}
+
+\begin{proof}
+Choose a uniform pattern $T$ determining the integer
+column including its representatives. Take a fresh
+independent uniform box $Y$ of $a$ entries in $R/p^nR$,
+with integral representatives. Use $I,J$ as in
+\eqref{eq:split}. Denote by $\widetilde x_B(t)$ the
+same reading on $S_0+Y$. For any $c\ge t$,
+\begin{equation}\label{eq:tilde}
+ W_B=x_B(t)\co cI=\widetilde x_B(t)\co cI
+\end{equation}
+by \eqref{eq:absorb} on the whole reading.
+
+The new column $S_0+Y$ is uniform modulo $p^nR^a$.
+The chosen rows are part of an invertible matrix on
+these residues. Thus \textup{[R]} applies to the
+tilded reading. Pull its character indicator back to
+the joint integer coordinates $(S_0\bmod p^n,Y)$.
+The pullback is computed by the ordinary transpose on
+coefficients of the residue homomorphism, using
+\axref{11}{[A], Sections 6--7}. The $S_0$ part of
+each row is precisely $p^{n-d_i}F^{b_\lambda}\alpha_i$.
+Indeed restriction to $\Z$ on each sheet sends $1$
+to $1$, and $j$ is a multiple of $f$. The other part
+is on $Y$. Projection to $S_0$ identifies the resulting
+module with $B$ in this phase.
+
+Consequently this module has zero intersection with
+the whole character module on $Y$, and their sum
+is exactly the direct sum of $B$ on $S_0$ and that
+whole module. Directness here is an assertion about
+submodules, even when $S_0+Y$ and $Y$ are dependent.
+The product of $\widetilde x_B(t)$ with $I$ is zero
+by reduction and acuteness. Both sums in
+\eqref{eq:tilde} are therefore preserved.
+
+On the coefficient side, the steps for the sum of
+two weighted independent indicators consist of their
+sum up to the smaller weight and the heavier one up
+to the larger weight. Since $c\ge t$, we get
+\[
+             \rho_v W_B=t\one_B\co c\,\rho_v I .
+\]
+The right hand side uses the desired indicator on
+$S_0$, already available as a centered family in the
+residue space of $T$. Add $c\,\rho_v J$. On the right
+\eqref{eq:split} in that space leaves $t\one_B$.
+On the left \eqref{eq:split} for $x_B(t)$ leaves
+$\rho_v x_B(t)$. This proves the claim without choosing
+a new opposite after reduction.
+\end{proof}
+
+\paragraph{Example of the phase.}
+Write $k_0=\F_4$ and let $\alpha$ be a multiplicative
+lift of a generator of $\F_4^\times$. At depth two
+the cyclic rows $(1,\alpha)$ and $2(1,\alpha)$ have
+intersection of length one. Replacing the second by
+$2(1,\alpha^2)$ makes the intersection zero, since
+the two lines in the order-two part are distinct.
+The sheet convention matters even on integer samples.
+
+\Needspace{8\baselineskip}
+\ntitle{Crossed pairings on the integer variables}\label{sec:cross}
+
+We need a second type of reading on the left of the
+pairing. In a subset of the integer coordinates
+choose $d_i$ positions on $U$ with unit weights,
+$d_i\le n$, all at physical parameters at least $t$.
+Use integer lifts $V_i$ of the corresponding
+observations $S_{0,i}\bmod p^{d_i}$. Write $A$ for
+this reading and
+\[
+                 C=\bigoplus_i (\wk/p^n)\,p^{n-d_i}e_i .
+\]
+The lists of positions may vary from row to row.
+The same construction works for independent primitive
+integer rows instead of coordinates by a change of
+the residue tuple. Here independence means linear
+independence modulo $p$. The missing coordinates
+can be completed to a basis modulo $p^n$.
+
+\begin{lemma}\label{lem:replay}
+Use the fresh box $Y$ of the preceding proof.
+For a position with $\mu=p^j\lambda$ translate the
+$i$th integer reading by $(\varphi^{-j}\iota)(Y_i)$.
+The resulting joint point $\widetilde A$ is the
+corresponding reading of $V_i+Y_i$ on the selected
+sheets. For $c\ge1$ one has
+\[
+                A\co cI=\widetilde A\co cI
+\]
+with both additions preserved. The left reduction
+is $\rho_v A=\one_C$ on $U$.
+\end{lemma}
+
+\begin{proof}
+Apply \textup{[R]} separately to each integer row
+at its observed depth $d_i$. The reductions on
+different rows have zero pairwise product and
+the corresponding submodules form a direct sum.
+Acuteness and contraction give zero product before
+reduction too, successively between the sum of the
+rows already used and the next row. Thus the sum
+of the scalar points is full with reduction $\one_C$.
+The next argument identifies it with the joint reading.
+
+For absorption on the whole list we justify explicitly
+that one may repeat $V_i$ on distinct sheets at
+different parameters. Partition an original full
+profile by the indicated sheets, keeping all digits
+at any parameter of one row together. Write $a_l$
+for the disjoint pieces and $x_l$ for their separate
+points. Their sum in a fixed order is the original
+point $x$ by \swat{\swfn/Rules}{223-L233}{disjoint
+additivity}, and each is full. Let $\xi$ be the
+joint reading using copies of the input on these
+pieces. Then
+\[
+                   \pair{\xi}{x_l}\ge\|a_l\|^2
+\]
+by \swat{\swd/Basic}{257-L266}{subtuple absorption}
+at the auxiliary primes, the
+\swat{\swd/Basic}{244-L255}{full norm identity}
+for $x_l$ there and the
+\swat{\swd/Basic}{167-L183}{nearest lift inequality}.
+Thus $\pair{\xi}x\ge\sum_l\|a_l\|^2=\|x\|^2$.
+The joint norm is bounded by $\|x\|$, giving $\xi=x$.
+The same subtuple argument combines the separate
+rows when only their selected digits are jointly
+uniform, since their horizontal sum has squared norm
+the sum of the squares.
+
+Now apply \eqref{eq:absorb} to the repeated inputs
+at once. There is only one entry per original position.
+On row $i$ of the translated list the first $d_i$
+residues of $V_i+Y_i$ are uniform modulo $p^{d_i}R$.
+Apply \textup{[R]} to the indicated sheets of that
+row. Their observations on distinct rows are
+independent in the selected component because
+the $Y_i$ are independent uniform boxes. The
+same direct sum and subtuple argument therefore
+gives full norm for the translated reading. Its
+reduction has the same projection to the integer
+coordinates as before, and the same length. As in
+Lemma~\ref{lem:grade} it is disjoint from the full
+$Y$ module. Acuteness gives preservation.
+\end{proof}
+
+\begin{proposition}\label{prop:cross}
+Let $x=x_B(t)$. Take either $z=A$ as in
+Lemma~\ref{lem:replay}, with $u=1$, or $z=x_C(u)$
+as in Lemma~\ref{lem:grade} for any submodule $C$
+and $u>0$. In the second case require the physical
+parameters of the reading of $C$ to be at least $t$
+as well as $u$. Integer representatives congruent at
+depth $n$ may differ between the two readings. Then
+\begin{equation}\label{eq:cross}
+            \beta_v(z,x)=ut\,\eta(U)\ell(C\cap B).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use a common pattern $T$ determining all the original
+data. Take the same fresh $Y$, choose $c\ge\max(u,t)$,
+and put
+\[
+  W_x=x\co cI=\widetilde x\co cI,\qquad
+  W_z=z\co cI=\widetilde z\co cI .
+\]
+In the first case of the proposition the tilded
+left observations are in the selected component
+those on $S_0+Y$ up to the individual depths $d_i$,
+since the original lifts agree to
+the observed digits. In the second case this follows
+from the chosen primitive rows. Thus both pairs of
+tilded observations are on the \emph{same} uniform
+$R$-tuple for the application of
+\wmref{20}{[T], Theorem 11}. This theorem only needs
+the left lifts to be uniform at their individual depths,
+with the required observations in the chosen factor.
+The lower bound on their physical parameters is the
+right weight $t$, even if $t<1$.
+
+First $\beta_v(z,W_x)=\beta_v(z,x)$. Indeed apply
+\eqref{eq:right} to adding $cI$ and then $cJ$.
+Both horizontal products against $z$ vanish by
+\eqref{eq:split}, both additions are preserved and
+the second gives $x$ back. Now $W_z\co cJ=z$ is
+also preserved. It follows that
+
+\begin{align*}
+ \beta_v(z,x)
+   &\ge\beta_v(W_z,W_x)+\beta_v(cJ,W_x)\\
+   &\ge\beta_v(\widetilde z,W_x)
+       +\beta_v(cI,W_x)+\beta_v(cJ,W_x)\\
+   &\ge\beta_v(\widetilde z,\widetilde x).
+\end{align*}
+The first two inequalities use \eqref{eq:left}.
+For the last, the tilded presentation on the right
+gives $\pair{\widetilde z}{cI}=0$ in \eqref{eq:right}.
+The other two terms are bounded below by the
+horizontal products $c^2\|I\|^2$ and $-c^2\|I\|^2$
+using the original presentation, \eqref{eq:split}
+and $W_x\co cJ=x$. The first product also follows
+directly by polarizing along the two summands.
+Now \textup{[T]}, Theorem 11 and homogeneity in
+the first argument give the stated lower bound.
+The upper bound follows from \eqref{eq:orders}
+and the two reductions.
+\end{proof}
+
+\paragraph{Consequences for a whole flag.}
+The images $\rr_v x_B(t)$ are independent of every
+choice in their construction, for fixed residues,
+$U,t,B$. Indeed \eqref{eq:cross} between two such
+choices gives zero distance by \eqref{eq:distance}.
+For any two generators take the heavier weight on
+the left. Its positions are high enough for the
+lighter one. Thus distances agree with the graded
+distances. For overlapping cells, split the chosen
+readings at the intersection. The disjoint additions
+are preserved by their reductions and nonnegativity.
+For a lower bound one may keep just the common cell
+by \eqref{eq:left}, \eqref{eq:right} and acuteness.
+Reduction gives equality. This proves isometry on
+all such generators, including zero.
+
+Here is the interpolation argument of
+\wmref{21}{[T], Section 10}. In the cone of flags
+on one chain per cell, distance squared is Euclidean
+in the heights with weights given by lengths and
+measures. The product with any other flag is linear
+there by \eqref{eq:bip}. Thus for $z$ on a segment
+$[x,y]$ in this cone at parameter $\theta$ and
+any flag $b$,
+\begin{equation}\label{eq:cn}
+  d(z,b)^2=(1-\theta)d(x,b)^2+\theta d(y,b)^2
+                  -\theta(1-\theta)d(x,y)^2 .
+\end{equation}
+Lift $z$ by the segment between lifts of $x,y$.
+The graded projection is a contraction preserving
+the endpoint distance, so sends the segment to the
+right one. Its distance to any previously lifted $b$
+is at least the graded distance. The CAT(0) inequality
+and \eqref{eq:cn} give the opposite bound. This also
+proves uniqueness if $z$ is reached twice this way.
+
+Any simple flag is a convex combination of finitely
+many scaled generators in such a cone, by writing its
+heights as sums of successive differences and
+rescaling for an average. We have constructed an
+isometry $\secl_v$ on simple flags with coefficients in
+$\wk/p^n$. It extends by truncation, rounding and metric
+completion to all square integrable ones. All lifts lie
+in the closed convex hull of $\rr_v(X)$ over $K$.
+It follows from \wmref{7}{[T], Theorem 4} that one
+sequence of lattices realizes the gain on every
+horizontal test. The assertion survives the base
+change below.
+
+\begin{corollary}\label{cor:left}
+For $A$ as in Lemma~\ref{lem:replay} and a positive
+flag $B$ of height at most $t$ one has
+\[
+               G_A(\secl_v(B))=(\one_C,B),
+\]
+where $\one_C$ is supported on $U$. This applies
+when $A$ is a joint integer profile given on a finite
+partition by such lists, with the corresponding
+indicator on each part.
+\end{corollary}
+\begin{proof}
+For $B$ constant on $U$ and zero elsewhere, interpolate
+on its chain between zero and indicators of height $t$.
+Concavity and \eqref{eq:cross} give the lower bound,
+and \eqref{eq:upper} gives the upper bound. In the
+interpolation the higher multiples used to realize
+a sum on several cells need not satisfy the bound
+$t$, so we give the subdivision argument.
+
+For a centered test the gain on the section is
+nonnegative, first on generators by \eqref{eq:orders}
+and acuteness, then by concavity and continuity.
+Fix the part of $B$ on a single cell and dilate all
+other parts together from zero to infinity. This
+gives a geodesic ray unless the other parts vanish.
+A nonnegative concave function on the ray is
+nondecreasing. Thus in a lower bound for each part
+of $A$ one may discard all the other cells of $B$.
+Use \eqref{eq:left} on the preserved splitting of
+$A$ into the cells of a common refinement and the
+previous calculation on each. Reduction gives the
+upper bound. Approximation with the same height bound
+proves the assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Compatibility on unramified branches}\label{sec:branches}
+
+We explain why the preceding local sections give one
+section in the original tower over $\Q$. Working over
+a different number field for each matrix without
+checking this step would give a weaker assertion.
+
+\paragraph{Choices of fields and scalars.}
+For each rational prime $p$ use the tower
+\[
+           K_j=\Q(\zeta_{p^{j!}-1}),\qquad j\ge1 ,
+\]
+where $\zeta_m$ is a primitive $m$th root of unity.
+The fields are nested, Galois and unramified at $p$.
+The residue degree is $j!$ by the order of $p$ modulo
+$p^{j!}-1$, with the trivial field understood for
+modulus one. At each place of each level above $p$
+choose a residue embedding into $k$ extending that of
+the preceding place. Every residue field at level $j$
+now has image $\F_{p^{j!}}$.
+
+On a finite extension $E/K$ unramified above $v$
+the local lattice of \textup{[B]} is the product
+of the lattices at $w\mid v$ with weights
+\[
+                      \alpha_w=[E_w:K_v]/[E:K].
+\]
+The product means that arbitrary tuples occur and
+lengths are weighted sums. Depths are unchanged.
+All matrix and subspace operations, actual profile
+cuts and primitive terms are componentwise. This is
+\bdref{3}{[B], Sections 1--3}. In particular a finite
+list of elements of $k$ acts on the first quotient over
+$\Q$ by going high enough that they occur on every
+branch and using the stated residue embeddings. Lift
+on all branches at once by the Chinese remainder theorem.
+Refining the field does not change the result.
+
+These choices give a field action extending the prime
+residues. They give compatible actions over each $K_j$
+above $p$. At depth $n$ they give the actual $R_n$
+action of \axref{10}{[A], Section 5} by uniqueness
+of the unramified lift. Explicitly one lifts the
+nonzero elements of $\F_{p^f}$ to roots of unity of
+order dividing $p^f-1$ and uses the Witt expansion.
+Differences divisible by $p^n$ on every branch vanish
+on the depth-$n$ quotient.
+
+Use one auxiliary ultrafilter of rational primes $P$
+tending to infinity and split completely in every
+fixed field of the towers eventually. These conditions
+have the finite intersection property by the splitting
+theorem for primes in the compositum of any finite
+list of fields. Choose compatible places over these
+primes, for example by prolonging each to the algebraic
+closure. At such a split prime project the action for
+$\Q$ just constructed at $P$ to each branch. It extends
+the prescribed residue action there because the
+residue field of the fixed field is $\F_P$. All
+comparisons use the same outer ultrafilter in $m$.
+The auxiliary limit at fixed $m$ is taken first.
+
+\begin{lemma}\label{lem:projection}
+In such an unramified product with compatible scalar
+actions, projection to a branch carries information,
+spectral parts of the character modules, and graphs
+of Witt scalars to the corresponding objects there.
+It also preserves the equations on these objects
+and the filtration operations used to read digits.
+\end{lemma}
+
+\begin{proof}
+The flag space of a product is the full product with
+squared distances averaged using $\alpha_w$. Indeed
+chains are coordinatewise and the joint upper tails
+are weighted averages. Branch projection is therefore
+$\alpha_w^{-1/2}$-Lipschitz and respects geodesics,
+dilations and local permutations. Metric projection
+to the fixed set of all permutations fixing a variable
+is componentwise by separate minimization.
+
+Harder--Narasimhan fibers also commute with projection.
+For integral jumps their steps are solution images
+of the Taylor equations in
+\axref{18}{[A], Section 9}, including the saturated
+evaluation at a marked point. For real jumps truncate,
+scale by $p^{l!}$, round down and divide the output
+heights by $p^{l!}$, then pass to the limits there.
+The powers fix every one of the finitely many residue
+marks for large $l$. Thus centered flags project to
+centered flags. Information on a uniform variable and
+its chosen opposite project in the same frame.
+
+Recall the character construction of
+\axref{11}{[A], Section 6}. A centered family $x$
+assigns a centered flag $x(X)$ to a uniform variable
+$X$ on a given finite abelian group, equivariantly
+under relabelling. The relation $x\le y$ is the
+shear identity
+\[
+             x(X+Y)\co y(Y)=x(X)\co y(Y)
+\]
+for independent uniform variables on that group.
+For a family to be an indicator one requires
+$x\le x$, $x\le\cI$ and
+$\val x:=\pair x{\cI}=\|x\|^2$. Both order conditions
+survive projection. In each branch the mass
+$\pair x{\cI}$ of the projected family is at least
+its squared norm by
+\swat{\swfam/Order}{423-L433}{the order inequality}.
+The weighted equality therefore gives equality on
+each branch. Indicators project to indicators.
+
+Meets and joins along group homomorphisms are formed
+by shears, sums and the fixed-set projections just
+described, by \swat{\swfam/Order}{326-L341}{the meet}
+and \swat{\swfam/Lattice}{260-L280}{the join} formulas.
+Thus they commute with branch projection, as do
+products on independent variables and the induced
+kernel and image operations.
+
+It remains to identify the spectral parameters. Write
+$E_n(U)$ for the part on a measurable arc set $U$
+of the circle with coordinate $u\in[0,1)$ at depth
+$n$ on $\Z/p^n$. The spectral density in this
+coordinate is $n(\log p)\dd u$. Start with $n=1$.
+Let $w$ be the \swat{\swsat/Least}{62-L117}{least
+saturating family} for $\cI$ on $\Z/p$. Thus $w$
+is self-absorbing ($w\le w$ and $w\le c\cI$ for
+some $c$), and placing $w(Y)$ at infinity and the
+translates $\cI(X+iY)$ at $i\in\F_p$ gives equality in
+the squared norm bound
+\[
+           \|\HN\|^2\le\|w\|^2+p^2\|\cI\|^2
+\]
+for their Harder--Narasimhan filtration. See
+\swat{\swsat/Basic}{147-L179}{the saturation criterion}.
+Its norm is the norm at a fiber. Since every branch
+satisfies this bound, equality of the weighted sums
+implies saturation on each branch. The projected $w$
+thus dominates the native least family there.
+
+By the \swat{\swspec/Main}{91-L139}{spectral measure
+theorem}, the least family on every one of these
+spaces has weight $p^u$ with measure $(\log p)\dd u$.
+In particular its squared norm is the same in all of
+them. The order inequality and weighted equality imply
+equality of norms in every branch, hence equality of
+families, since $x\le y$ implies
+$\|x\|^2\le\pair xy$.
+
+For $\theta>0$ the step at $\theta$ is the
+\swat{\swfam/Steps}{49-L70}{greatest indicator}
+$e$ with $\theta e\le w$. Its projection lies below
+the step of the projected family. Again the valuations
+are the same for every native step by the spectral
+formula. They equal the weighted average of the
+projected valuations. Thus the steps coincide.
+These steps are exactly $E_1(\{p^u\ge\theta\})$.
+By finite lattice operations and continuity for the
+measure of symmetric difference we have the claim
+for every $E_1(U)$.
+
+For larger $n$ the projections of $E_n(U)$ and
+$E_n(U^c)$ are complementary and contain respectively
+$E_1(U)$ and $E_1(U^c)$ via the dual of the reduction
+map. Every indicator splits over the native arc
+decomposition. If the projection of $E_n(U)$ had a
+nonzero part on $U^c$, its intersection with
+$E_1(U^c)$ would be nonzero. Indeed apply the last
+nonzero power of $p$ on that part, using
+\[
+                   E_n(U^c)[p]=E_1(U^c)
+\]
+from \axref{13}{[A], Section 6}. This contradicts
+disjointness. Apply the same argument to the
+complement to obtain equality.
+
+Finally the graph of a multiplicative lift $[a]$
+on $E_n(U)$ is made by the fiber operation on the
+diagonal and the two gradings, evaluated at
+$t^{p^n}=a$, as in
+\swat{\sworb/Scalars}{159-L190}{the scalar theorem}
+and \axref{13}{[A], Section 6}. This commutes with
+projection by the preceding steps, including variable
+weights by approximation. The Witt expansion uses
+only sums and compositions of graphs. This proves
+the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:base}
+Extending horizontal subspaces from $K_j$ to a higher
+field of the tower, or from $\Q$ to $K_j$, carries a
+full norm digit reading to the digit reading of the
+same entries there if it is full in both models.
+This includes the readings of Section~\ref{sec:local}
+with period exponent divisible by both residue degrees,
+and the scalar readings of Lemma~\ref{lem:replay}.
+\end{lemma}
+\begin{proof}
+Extension of horizontal subspaces preserves ranks,
+intersections and sums and commutes with primitive
+terms by \bdref{6}{[B], Section 3}. It gives an
+isometry on horizontal flags. At the auxiliary split
+primes, projection to a chosen branch therefore takes
+the generic reduction of the original flag to the
+generic reduction of its extension. Projection is
+bounded uniformly in the auxiliary prime for a fixed
+field extension, by the square root of the relative
+degree.
+
+The limiting digit flag before horizontal projection
+is formed on uniform residues at these same primes.
+For an actual nonuniform input one adds a uniform
+residue vector, takes the sum of the two digit flags
+on the new and translated vectors, and projects to
+the fixed set for a pattern determining the input.
+See \swat{\swd/DigitFiltration}{211-L259}{the limit
+digit construction}. By Lemma~\ref{lem:projection}
+every operation here commutes with branch projection.
+The residue coordinates agree at the selected split
+places. Thus the limiting digit flags project to one
+another. At full norm the limiting flag is the generic
+reduction of the horizontal digit point. The generic
+reduction upstairs is an isometry by
+\axref{26}{[A], Section 14}, proving the claim.
+We have made no assertion that an arbitrary nearest
+horizontal lift commutes with change of field.
+\end{proof}
+
+\paragraph{Assembly in the original tower.}
+For a simple coefficient flag $B$ at $p$ all entries
+of a finite set of generators lie in
+$W_n(\F_{p^{j!}})$ for some $j$. For each $v\mid p$
+in $K_j$ realize $B$ by $\secl_v$ on the same integer
+tuple. The product decomposition of the interval
+at each $d$ gives, using the same two limits,
+\[
+   \tow_p\simeq\prod_{v\mid p}\tow_v,\qquad
+     d^2=\sum_{v\mid p}\alpha_v d_v^2 .
+\]
+This holds because a finite weighted product commutes
+with pointed ultralimits. Define $\secl(B)$ to be
+the tuple of these lifts. Grading is componentwise.
+By Lemma~\ref{lem:projection} the tuple of their grades
+is exactly $B$ in the original character module.
+The action of the same $R_n$ on the arithmetic
+quotients and on the character modules is identified
+by the graph construction of \axref{14}{[A], Section 7}.
+In particular the latter is not a substitution of
+$f$ integer variables for each original variable.
+
+Take a higher $K_l$. For one indicator choose a
+common $j'$ in the construction of $x_B(t)$ divisible
+by $l!$ and high enough for its weight. The integral
+rows chosen over $K_j$ remain part of an invertible
+system at all primes over $p$ in $K_l$. The same
+reading therefore works on each prolongation of the
+chosen branch. By Lemma~\ref{lem:base} and the rule
+for primitive terms, its tower points are precisely
+the projections of the old one. By interpolation this
+holds for the flag. Thus the section is independent of
+the level of the field used. Taking two flags at a
+common level proves isometry by \eqref{eq:bip} and
+$\sum\alpha_v=1$.
+
+The ring $R_n$ is countable and is a principal ideal
+ring. Every submodule of $R_n^a$ has finitely many
+generators. Hence simple flags as above are dense.
+Indeed truncate the heights, round to a finite mesh,
+then keep finitely many values of the resulting chain
+outside a set of small measure. Dominated convergence
+on truncation and the finite total length of the
+ambient module justify these approximations. The
+extension of $\secl$ to all of $\wtmod(S_0,n)$ follows.
+As the domain is geodesic and the target CAT(0), the
+section carries every geodesic to the joining geodesic.
+
+For integer scalar data take the field $\Q$ itself
+in the indicator construction. This gives exactly
+\textup{[T]}. On adding independent coordinates one
+can keep all cyclic readings. On adjoining higher
+uniform digits the character inclusion multiplies
+a generator $p^{n-d}\alpha$ by the requisite power
+of $p$, leaving the observed $d$ digits unchanged.
+One may lift using the higher integer column at both
+levels by Proposition~\ref{prop:cross}. The same
+argument allows a change of integral coordinates
+invertible on the given residues, with simultaneous
+transport of the sample and the character rows.
+More explicitly, after the substitution the primitive
+rows in the horizontal reading can be lifted by the
+substituted matrix. It remains invertible at every
+place above $p$ and gives the identical linear forms.
+A change of the actual integer representatives does
+not affect the tower point.
+
+\paragraph{Meaning of one lattice sequence.}
+For a finite field level use the lattices supplied
+by \wmref{7}{[T], Theorem 4} in the branches. At each
+$m$ these assemble to one lattice $E_m$ at $p$ by
+\textup{[B]}. For a primitive subspace $A$ let
+$g(A,E_m)$ be the signed length gained by replacing
+the reference lattice by $E_m$ on $A$. Concretely, if
+$E_m$ lies between the balls of depths $-b_0,b_0$,
+translate $E_m$ down by $b_0$, take the length of its
+intersection with the primitive term of $A$ at depth
+$2b_0$ and subtract $b_0\rho(A)$. For a finite flag
+$z_m$ integrate this expression on its steps, subtracting
+the whole-space term below zero. Then
+\begin{equation}\label{eq:lattice}
+       G_z(\secl(B))=\lim_m g(z_m,E_m)/h_m
+                    \qquad(z=[z_m]).
+\end{equation}
+This holds by weighted addition on branches.
+The approximating flags of these lattices in the
+inner pointed spaces represent $\secl(B)$ itself.
+
+For a general $B$ choose simple flags within $1/i$
+and fix representatives for $\secl(B)$. For each $i$
+the approximating lattices are within $2/i$ in the
+inner pointed spaces on a set in the outer ultrafilter.
+At $m$ use the largest $i\le m$ for which the first
+$i$ conditions hold, or the reference lattice if
+there is none. The resulting inner errors tend to
+zero. By the Lipschitz bound their effect in
+\eqref{eq:lattice} is at most that error times
+$\|z_m\|$. This proves the first assertion of
+Theorem~\ref{th:comparison}, uniformly on bounded
+tests, without a new field or a new limit at each test.
+
+\Needspace{8\baselineskip}
+\ntitle{One pair for all maps and primes}\label{sec:pair}
+
+We give the promised tests. Let $\cP$ be the finite
+set of primes and put
+\[
+  q=\max_{p\in\cP}p^{n_p},\qquad h_p=\ceil{\log_p q},
+               \qquad N=\prod_{p\in\cP}p^{h_p}.
+\]
+Thus $h_p\ge n_p$. Here $h_p$ is an enlarged
+coefficient depth, unrelated to the factorial scale.
+Take the following independent uniform blocks, using the least
+nonnegative integer representatives in each box.
+\begin{itemize}
+\item $T=(T_p)_p$, with $s$ coordinates modulo
+$p^{h_p}$ at $p$,
+\item $W=(W_p)_p$, with $b$ coordinates modulo
+$p^{h_p}$ at $p$,
+\item $Z$, with $s$ coordinates in $\{0,\ldots,q-1\}$.
+\end{itemize}
+The coefficient marks $S_{0,p}$ are the reductions of
+$(T_p,W_p)$ to depth $n_p$. To use prescribed jointly
+uniform digits take them for these reductions and use
+independent uniform higher digits. Let $T^*$ be the
+column in $\{0,\ldots,N-1\}^s$ obtained by the Chinese
+remainder theorem, and set
+\[
+                   V=T^*+N Z .
+\]
+This choice makes $V$ uniform modulo $p^{h_p}$ at
+each $p$, on the specified coordinates.
+
+For $L>0$ let $a_L$ read one digit of each entry of
+$V$ with weight one at parameters in $(L,qL]$ and
+zero elsewhere. Write $a_L$ for the resulting point.
+Set
+\begin{equation}\label{eq:fixed}
+ y_L=a_L\co\cI(W),\qquad
+ I_*=\cI(T,Z,W),\qquad O=\io(T,Z,W),\qquad
+ o=\cI(T)\co O .
+\end{equation}
+
+\begin{lemma}\label{lem:opp}
+The point $a_L$ is full, $y_L\co o=0$ and the
+arithmetic height $\Phi(o)$ is zero. Moreover
+\[
+         \|y_L\|^2=\|o\|^2=s\log q+b\log N .
+\]
+\end{lemma}
+\begin{proof}
+At a prime attaining $q$ the interval $(L,qL]$ is
+a union of consecutive periods. On the box $Z$ the
+reading is $\cI(Z)$ by the
+\swat{\swfn/Rules}{404-L417}{box identity}.
+Multiplying by $N$ leaves the horizontal point
+unchanged. Beside $\cI(T)$ the translation by $T^*$
+is absorbed by \eqref{eq:absorb}. Consequently
+\[
+        a_L\co\cI(T)=\cI(Z)\co\cI(T)=\cI(T,Z).
+\]
+Since $d(x\co z,z)=\|x\|$, the norm of $a_L$
+equals that of $\cI(Z)$, which proves fullness.
+
+The block $W$ is independent of $(T,Z)$. The
+\swat{\swfam/EntropyCone}{219-L240}{associativity
+rule for independent variables} therefore gives
+$y_L\co\cI(T)=I_*$. Both summands are centered and
+depend on the whole uniform pattern. The pair $I_*,O$
+splits them, so $y_L$ and $\cI(T)\co O$ are opposite,
+as in \swat{\zhb/RandomVector}{157-L194}{the
+construction with an independent box}. Independence
+gives the norm formula. The height $\Phi$ is the
+lower semicontinuous height of \wmref{10}{[T], Section 4}.
+It is subadditive under $\co$ and vanishes on the
+two terms of $o$ by
+\swat{Zeta/LocalGain}{55-L69}{the information
+identities}.
+\end{proof}
+
+\paragraph{One interval at every prime.}
+Fix $p\in\cP$. For almost every $\lambda\in(L,pL]$
+the number of positions of its orbit in $(L,qL]$ is
+\[
+            \#\{j\in\Z:L<p^j\lambda\le qL\}
+    \ \in\ \{\lfloor\log_p q\rfloor,h_p\}.
+\]
+All are at parameters greater than $L$. In particular
+there are at least $n_p$ positions. At the enlarged
+depth use the tuple $(V,W_p)$. Read $W_p$ on $h_p$
+initial digits at every parameter of $(L,pL]$ to
+represent $\cI(W_p)$ by the box identity. The
+combined scalar reading is
+\[
+                      y'=a_L\co\cI(W_p).
+\]
+It is the full joint point by independence, or by
+the subtuple proof of Lemma~\ref{lem:replay}. Its
+reduction on each cell is the indicator of a module
+containing the whole module at depth $n_p$ by the
+killed inclusion. We keep all positions, including
+the possible surplus position on the same orbit.
+
+Work on a finite field level as in
+Section~\ref{sec:branches}. Corollary~\ref{cor:left}
+on each branch gives
+\[
+               G_{y'}(\secl(B))=m(B)
+                   \qquad(\text{height of }B\le L).
+\]
+Here and below the notation after assembly uses the
+weighted average of the branch identities. For a
+horizontal test extending to the stated one on each
+branch, this average is the original $G$ by the
+product of the primitive terms. The extensions of
+$y'$ agree by Lemma~\ref{lem:base}. To remove the
+finite field restriction pass to simple approximations
+with the same height bound. We next justify omitting
+the remaining blocks of $W$.
+
+\begin{lemma}\label{lem:strip}
+Let $U_0$ be a uniform pattern or uniform finite
+variable determining the marks at this place. For a
+centered test $z$ on $U_0$ and a uniform block $D_0$
+independent of $U_0$ one has
+\[
+             G_{z\co\cI(D_0)}(\secl(B))=G_z(\secl(B))
+\]
+whenever the test on each branch is centered on
+the same $U_0$. This applies to the actual information
+tests and full readings used here.
+\end{lemma}
+\begin{proof}
+Use $I=\cI(D_0)$ and $J=\cI(U_0)\co\io(U_0,D_0)$.
+Both $G_I$ and $G_J$ are nonnegative on the
+section. Indeed, on each branch represent each
+generator by $x_B(t)$ depending only on $U_0$,
+using representatives of the marks determined
+by it. The two horizontal products vanish by
+\eqref{eq:split}, giving nonnegativity by
+\eqref{eq:orders}. Interpolate by concavity, then
+pass to weighted averages and limits. Both additions
+in $(z\co I)\co J=z$ are preserved. Applying
+\eqref{eq:left} twice gives the result.
+\end{proof}
+
+Take $U_0=(T,Z,W_p)$ and use this lemma with the
+remaining $W$ blocks. Associativity with independent
+blocks shows that the left test is $y_L$. This proves
+\eqref{eq:pos}.
+
+\paragraph{The negative reading.}
+At any height bound we can place the box readings
+of $T_p,W_p$ on a sufficiently high period, reading
+$h_p$ digits everywhere. Use Corollary~\ref{cor:left}
+on the first block alone and on both together, and
+Lemma~\ref{lem:strip} on the independent extra blocks.
+Since the first block at the enlarged depth intersects
+the module of the marks exactly in $H_{n_p}$, this
+gives, by passage to the limit,
+
+\begin{equation}\label{eq:info}
+      G_{\cI(T)}(\secl(B))=m(B|H_{n_p}),\qquad
+      G_{I_*}(\secl(B))=m(B).
+\end{equation}
+There is no height restriction in these two identities.
+Also $G_O(\secl(B))\ge-m(B)$. For a generator on a
+branch take representatives determined by $(T,Z,W)$.
+The full norm reading has product with $I_*$ equal to
+its mass by \swat{\swd/Basic}{275-L289}{the information
+identity}. The pair $I_*,O$ splits this reading.
+Apply \eqref{eq:orders}, then interpolate by concavity
+using linearity of mass on each chain. Weighted
+averages and continuity give the assertion.
+
+Finally the two additions
+\[
+             \cI(T)\co O=o,\qquad o\co I_*=\cI(T)
+\]
+are preserved by the same splitting and the opposite
+reductions of $I_*,O$. Hence \eqref{eq:left} gives
+\[
+     G_{\cI(T)}-m(B)\ \le\ G_o\
+            \le\ G_{\cI(T)}-G_{I_*}
+\]
+on $\secl(B)$. Equation \eqref{eq:info} makes these
+bounds equal, proving \eqref{eq:neg} and completing
+the proof of Theorem~\ref{th:comparison}.
+\hfill$\square$
+
+\paragraph{Why the height bound matters.}
+The point $o$ does not vary with $L$. The real
+height of $y_L$ cannot in general be kept bounded.
+Indeed take at each $p$ the full first summand
+of depth $n_p$ with constant weight $L$. The
+negative reading is zero there. By
+\wmref{11}{[T], Proposition 6} applied to the
+single test $y_L$ and its opposite,
+\begin{equation}\label{eq:heightprice}
+            \Phi(y_L)\ge Ls\sum_{p\in\cP} n_p(\log p)^2.
+\end{equation}
+
+Indeed that proposition bounds the weighted sum of
+the two gains by a Lipschitz regularization of the
+height, itself at most $\Phi(y_L)$. This is a lower
+bound, with no assertion that the height is finite
+or minimal. The exact degree differences in
+\eqref{eq:lattice} make sense without computing that
+absolute height.
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping one input throughout a diagram}\label{sec:diagrams}
+
+There are two ways to use a graph. A graph \emph{of
+coefficients} specifies a submodule in the arithmetic
+comparison. A graph \emph{of values} records a map
+applied to its input. We show how to read the second
+by the first. The transpose is essential.
+
+Let $L_0$ be a free abelian group of finite rank and
+$X_0$ one input in it, uniform jointly modulo the
+chosen prime powers. The same $X_0$ will be used
+at every vertex. At vertex $i$ suppose the actual
+record is $D_i X_0$ for an integral map
+$D_i:L_0\to L_i$. Put $P_i=D_i L_0$ and let
+$\bar D_i:L_0\to P_i$ be the resulting surjection.
+A further arrow on this record is an integral map
+\[
+                        E:P_i\to\Delta_j .
+\]
+It may be the restriction of a map on $L_i$, or
+only defined on $P_i$. The receiver $\Delta_j$
+has its named coordinates. Assign positive definite
+forms to $P_i$ and $\Delta_j$, using the actual
+restricted forms when these are prescribed. We
+consider finitely many such maps, including maps
+from $L_0$ by allowing an identity record.
+
+\begin{theorem}\label{th:diagram}
+All these arrows can be read by one pair as in
+Theorem~\ref{th:comparison}. Use the first and
+second coefficient groups
+\[
+                 H=\bigoplus_j\Delta_j^\vee,\qquad
+                 J=L_0^\vee
+\]
+before reducing and extending scalars. Take the second
+block of marks to be the original $X_0$ at the chosen
+depths, and an independent uniform block $T_j$ of
+each receiver type in the first block. The flags
+for $E$ recover its prime costs at each depth and its
+Jacobian at sufficient depths for rational forms,
+with the correction for clearing denominators.
+On the middle step the coefficient $\alpha$ reads
+\begin{equation}\label{eq:actual}
+                   \alpha(T_j+E\bar D_i X_0)
+\end{equation}
+on the integer residues. Thus the original joint
+values are recovered by subtracting the same $T_j$
+in every occurrence. No extra sample of a record is
+needed.
+\end{theorem}
+\begin{proof}
+Use the graph and both forms for
+$E^\vee:\Delta_j^\vee\to P_i^\vee$, giving the
+dual lattices the dual metrics. The nonzero Smith
+factors agree with those of $E$. So do the nonzero
+singular values, since in dual orthonormal bases the
+two real matrices are transposes.
+
+The map $\bar D_i^\vee:P_i^\vee\to L_0^\vee$ is a
+primitive injection. Indeed $\bar D_i$ is onto a
+free group and hence splits integrally. Consequently
+its dual remains injective at every depth. Include the
+three steps for $E^\vee$ by this injection on the
+second coordinate and the summand inclusion on the
+first. Compute the radicals with the specified forms
+\emph{before} this inclusion. It preserves the lengths
+of all steps and of their second projections. It need
+not preserve a metric. For example $x\mapsto 2x$ onto
+$2\Z$ with the inherited metric sends the dual vector
+$1/2$ of norm $1/2$ to the coefficient $1$ in the
+unit source by pullback.
+
+Apply Theorem~\ref{th:comparison} with the dimensions
+of $H,J$. The baseline in each graph calculation uses
+the ranks of that arrow, not the larger ambient ranks.
+Theorem~\ref{th:mod} and \eqref{eq:zeroref} give the
+two assertions for the stated metrics. The middle
+graph has rows
+$(\alpha,\bar D_i^\vee E^\vee\alpha)$.
+Their evaluation is \eqref{eq:actual}. The first
+block itself is retained, so the two records
+$(T_j,T_j+E\bar D_i X_0)$ and $(T_j,E\bar D_i X_0)$
+determine each other. This is a statement about
+the actual joint experiment. A masked value alone
+would give no such conclusion.
+\end{proof}
+
+In particular the whole set of labels need not be
+uniform on the product of their individual ranges.
+For instance if two vertices see the same digit,
+their two reads in \eqref{eq:actual} use that same
+digit. For an input in a fixed coset $x_0+L'$ use
+the difference lattice $L'$, its inherited metric
+and a uniform presentation of the differences at
+the required relative depths. Add back the fixed
+translations for the labels. If only a coarser law
+is prescribed, the theorem applies to a refinement
+only when its required joint law is available.
+
+The distinction between $P_i/p^nP_i$ and the image
+of $P_i$ in $L_i/p^n L_i$ is important here. The
+first is uniform from $\bar D_i$. The passage to
+the second is itself a map with a possible loss,
+which can be included in the diagram. A successor
+on $P_i$ does not determine the cost of the same
+matrix used with the entire ambient source $L_i$.
+
+\paragraph{Different precisions on the same labels.}
+If the rows $a_1,\ldots,a_m$ of a record have
+individual depths $0\le h_i\le n$, use the submodule
+generated by $p^{n-h_i}a_i$ on the input. Its length
+is the base-$p$ logarithm of the number of possible
+joint labels, by duality over $\Z/p^n$. It equals
+\begin{equation}\label{eq:unequal}
+  \max_{I}\left(\sum_{i\in I} h_i-
+                             v_p(\Delta_I)\right),
+\end{equation}
+where $I$ runs over linearly independent sublists
+over $\Q$, including the empty list, and $\Delta_I$
+is the gcd of their maximal minors, with
+$\Delta_\varnothing=1$.
+Indeed adjoin $p^{-h_i}a_i$ to the ordinary
+$\Z_p$-row lattice. The length gained is the
+negative of the least valuation of a full-size
+minor of this generating list including the identity
+rows. Expand in the identity rows to get
+\eqref{eq:unequal}. This is the actual projected
+length in \eqref{eq:two} on the graph restricted
+to those coefficient depths. It does not impose
+a linear independence hypothesis on the original
+list. In particular the formula uses all shared
+columns once.
+
+\Needspace{8\baselineskip}
+\ntitle{Composition and its correction terms}\label{sec:compose}
+
+Suppose that $D:L_0\to L_1$ and $E:L_1\to L_2$
+are two specified integral maps, with one metric
+on the common middle lattice. On an actual input
+the composition is obtained by imposing equality
+of the two occurrences of the middle variable and
+then projecting. This works over every $R_n$.
+For the degree and the index the correction terms
+can be computed on that same middle lattice. We
+include the formulas from
+\euref{j24a-native-graph-composition}{Euler's
+composition calculation} to make precise how they
+enter the comparison.
+
+Put $P=DL_0$, $S=\Sat P$ in $L_1$, $K=\ker E$,
+and
+\[
+  T=S\cap K,\qquad U=\Sat(S+K),\qquad
+  H'=\Sat(EU),\quad J'=\Sat(EL_1)
+\]
+with the last two saturations in $L_2$.
+Give subspaces and quotients their inherited
+metrics. Define the isomorphisms over $\R$ induced by
+\[
+ \begin{split}
+   D_T &: D^{-1}(T)/\ker D\longrightarrow T,\\
+   E'  &: L_1/U\longrightarrow J'/H',\\
+   P_0 &: S/T\longrightarrow U/K,\qquad x\bmod T\mapsto x\bmod K .
+ \end{split}
+\]
+The formulas include cases where a restricted space
+has dimension zero. Its determinant is one.
+
+\begin{proposition}\label{prop:product}
+One has
+\begin{align}
+  [H':E(P)]&=\frac{[S:P]}{[T:P\cap T]}
+                   [U:S+K]\,[H':EU],                     \label{eq:index}\\
+  \Jac(ED)&=\frac{\Jac(D)\Jac(E)\Jac(P_0)}
+                         {\Jac(D_T)\Jac(E')}.             \label{eq:jaccomp}
+\end{align}
+
+The middle determinant is
+\begin{equation}\label{eq:theta}
+       \Jac(P_0)=[U:S+K]\,
+                 \frac{\vol(U)\vol(T)}{\vol(K)\vol(S)}.
+\end{equation}
+It is at most one.
+\end{proposition}
+\begin{proof}
+The kernel of $E$ on $U$ is $K$. Hence
+$[EU:E(S)]=[U:S+K]$. On $S$ the kernel is $T$,
+so $[E(S):E(P)]=[S:P]/[T:P\cap T]$. Multiplication
+gives \eqref{eq:index}.
+
+The middle map on the real quotients is orthogonal
+projection of the representatives perpendicular to
+$T$ onto the perpendicular complement of $K$ in
+$U_\R$. This proves the bound, and applying
+\eqref{eq:ratio} to its actual image $(S+K)/K$
+gives \eqref{eq:theta}. Split the real source
+of $D$ modulo its kernel along
+$D^{-1}(T)/\ker D$ and the real source of $E$
+modulo its kernel along $U/K$. Split the targets
+along $T$ and $H'$ respectively. In these orthogonal
+splittings the matrices are block triangular.
+The determinant of $D$ is the product of that of
+$D_T$ and that of the induced quotient into $S/T$.
+The determinant of $E$ splits into that of the map
+on $U/K$ into $H'$ and that of $E'$. The retained
+quotient of $D$, the middle map and the retained
+restriction of $E$ give exactly the composite on
+its quotient by the kernel. This proves
+\eqref{eq:jaccomp}.
+\end{proof}
+
+\paragraph{Two different finite losses.}
+At any depth put $P_n=\im D_n$ and let $K_n$
+be the primitive reduction of $K$. Inside $L_1$
+at that depth one has
+\[
+    (P\cap K)_n\ \subseteq\ P_n\cap K_n\
+                             \subseteq\ P_n\cap\ker E_n .
+\]
+The lengths of the two successive quotients are
+\begin{align}
+  d_n(P+K)-d_n(P)+d_n(P\cap K),\qquad
+  d_n(E(P))-d_n(P+K).                                  \label{eq:middle}
+\end{align}
+For the first subtract the length of $(P+K)_n$ from
+the sum of the lengths of $P_n,K_n$, then subtract
+the length of $(P\cap K)_n$. For the second compute
+the length of $P_n\cap\ker E_n$ from the image of
+$E_n$ on $P_n$. At sufficient depths these differences
+are $v_p[U:S+K]$ and $v_p[H':EU]$ respectively by
+\eqref{eq:index}. Both have the interpretation of
+actual subquotients, even before stabilization.
+
+\paragraph{Scope of the product.}
+If the second map has domain $P$ with its restricted
+metric, the real formula takes the shorter form
+\[
+        \Jac(ED)=\Jac(D)\Jac(E|_P)/\Jac(D_T).
+\]
+This follows from the same argument with real middle
+space $S_\R$. Theorem~\ref{th:diagram} uses that
+reachable domain. For a finite list of separately
+specified lattices and arrows one can also test all
+arrows in \eqref{eq:jaccomp} by including their
+source and receiver coordinates as summands in
+Theorem~\ref{th:comparison}. This computes their
+degrees in the specified charts. It does not create
+a joint law for an additional physical source.
+
+The three-step flags themselves need not compose
+step by step. For example take $D$ the identity on
+$\Z^2$ and $E(x,y)=x+y$ with unit metrics. The
+composite has primitive kernel generated by $(1,-1)$
+with squared norm two. At two the last step of
+\eqref{eq:flag} for $ED$ has length one at every
+positive depth. The last step for $D$ is zero, so
+composing the last relations gives only zero.
+Recompute the radicals after composing the middle
+graphs. On larger native matrices the discrepancy
+can affect both ends, as in
+\euref{j24a-all-depths-and-native-flag-audit}{the
+four-output example of the project}.
+
+\Needspace{8\baselineskip}
+\ntitle{Prime ideals, including ramified ones}\label{sec:fields}
+
+Let $F_0$ be a number field of degree $d$ and
+$D:\Lambda\to\Delta$ a map of projective
+$\cO_{F_0}$-lattices. Write $a$ for the source rank
+over $\cO_{F_0}$ and $r$ for the rank of the map over
+$F_0$. Use the underlying free abelian groups in
+Theorem~\ref{th:comparison}. The action of every
+algebraic integer is retained by its integral matrix.
+
+For $v\mid p$ write $\mfp_v$ for the prime ideal,
+$e_v$ for the ramification index and $f_v$ for the
+residue degree. The coefficient ring on the underlying
+module at depth $n$ decomposes as
+\begin{equation}\label{eq:ring}
+ \cO_{F_0}\otimes_\Z R_n
+  \simeq\prod_{v\mid p}\ \prod_{\tau:k_v\hookrightarrow k}
+               \cO_v\otimes_{\cO_v^0,\tau}R_n .
+\end{equation}
+Here $\cO_v$ is the completed ring of integers,
+$k_v$ its residue field and $\cO_v^0$ its maximal
+unramified subring. The label $\tau$ on the tensor
+product denotes the unique unramified lift. Indeed
+first complete at $p$ and split the unramified factors
+by their distinct residue embeddings. In each factor
+the remaining extension is given by an Eisenstein
+polynomial of degree $e_v$, reduced modulo $p^n$.
+One can see this by adjoining a uniformizer and using
+the basis of its first $e_v$ powers before reduction.
+No tameness assumption enters.
+
+\begin{proposition}\label{prop:ideals}
+On the factors belonging to $v$ restrict the graph
+to inputs killed by $\mfp_v^j$, $1\le j\le e_v n$,
+using zero on the other places. Give this single step
+duration $1/\log p$. Then
+\begin{equation}\label{eq:local}
+       G_y+G_o=f_v\left((a-r)j+\sum_i\min(j,b_{v,i})\right),
+\end{equation}
+where $b_{v,i}$ are the valuations of the nonzero
+Smith factors of $D$ over $\cO_v$. In particular the
+index contribution at this prime ideal, without the
+normalizing field degree, is
+$(\log\#k_v)\sum_i b_{v,i}$ after stabilization.
+\end{proposition}
+
+\begin{proof}
+Before reducing modulo $p^n$, the base change to
+$W(k)$ in each of the $f_v$ indicated factors is
+a discrete valuation ring with the same uniformizer
+$\pi_v$ and residue field $k$. A step of length one
+for $\pi_v$ therefore has length one over $R_n$ on
+the quotient. The subgroup killed by $\mfp_v^j$ is
+$\pi_v^{e_v n-j}$ times the input, identified with
+the quotient of depth $j$. Under this identification
+the output lies in the same part of the receiver and
+the map has the given elementary divisors. Compute
+the kernel there and add the lengths over the $f_v$
+factors. Equation \eqref{eq:two} proves the assertion.
+\end{proof}
+
+All the restrictions in \eqref{eq:local} are
+submodules on the original integer tuple. In
+particular, under a change of orbit representative
+the residue embeddings in \eqref{eq:ring} move by the
+Frobenius rule, while the full set above a specified
+$v$ stays together.
+
+\paragraph{Real normalization.}
+Give the two lattices compatible Hermitian metrics
+at all complex embeddings, real at the real places
+and conjugate on conjugate embeddings. On the real
+vector space of the underlying lattice use the sum
+of the real parts over \emph{all} embeddings.
+Thus a conjugate pair contributes twice the real
+part of its Hermitian form. Write $\Jac_\sigma$
+for the product of nonzero singular values at
+$\sigma$. Then
+\[
+             \log\Jac_\Z(D)=\sum_\sigma\log\Jac_\sigma(D).
+\]
+Indeed each complex singular value occurs twice
+on the real space. The factor two in both forms
+at a complex pair does not change those singular
+values. Use \eqref{eq:zeroref} on the underlying
+groups when their forms are integral, with the
+corrections or approximation of Section~\ref{sec:real}
+otherwise.
+
+For a lattice $V$ of rank $l$ over $\cO_{F_0}$ set
+\[
+   \Adeg_{F_0}(V)=
+       \frac1d\left(\frac l2\log|\operatorname{disc} F_0|
+                                     -\log\vol_\Z(V)\right).
+\]
+This normalizes $\cO_{F_0}$ with the usual absolute
+values to degree zero by the discriminant formula.
+The quotient and saturated image of $D$ have equal
+rank. Thus \eqref{eq:ratio} gives
+\[
+ \Adeg_{F_0}(S)-\Adeg_{F_0}(\Lambda/K)
+ =\frac1d\left(\sum_v\log(\#k_v)\sum_i b_{v,i}
+                          -\sum_\sigma\log\Jac_\sigma(D)\right)
+\]
+with $S$ saturated in $\Delta$ and $K=\ker D$.
+This separates the places without replacing a
+ramified ring by a product of fields.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the real form on named coordinates}\label{sec:tag}
+
+An important case begins with a map into a list of
+elementary coordinates, including each physical copy
+of a repeated entry. Suppose the elementary coordinates
+have the symmetric pairing with each coordinate of
+squared length one and invariant under sign changes
+on separate axes and permutations of the axes. This
+forces the unit matrix. A sign change on one of two
+distinct axes forces their pairing to be zero. In
+particular, the convention is specified on the
+elementary coordinates, with no given Gram required
+on a subspace or a quotient.
+
+\begin{proposition}\label{prop:line}
+For an integral column $x$ of $m$ elementary coordinates
+use the graph for the row $D=x^\vee:\Z^m\to\Z$ in the
+unit forms, where $x^\vee u=\sum_i x_i u_i$. For
+$\widetilde{\cF}_n$ put $e_n=n+G_o$. Then
+\begin{equation}\label{eq:line}
+   \min(n,v_p(\textstyle\sum_i x_i^2))
+       =2(G_y-mn)+2e_n-\min(n,2e_n),
+\end{equation}
+with $v_p(0)=+\infty$. Thus a finite collection of
+graph readings on the columns and their pairwise sums
+recovers the entire real Gram of a labelled matrix.
+\end{proposition}
+
+\begin{proof}
+For $x\ne0$, $e_n$ is the clipped valuation of the
+content $\gcd_i x_i$ by \eqref{eq:rawneg}. In
+\eqref{eq:aux} the rank-one matrix $B=xx^\vee$
+has content $(\gcd_i x_i)^2$. The other matrix $M$
+reduces by integral row and column additions to
+$\diag(I_m,-\sum_i x_i^2)$. Equation \eqref{eq:rawpos}
+proves \eqref{eq:line}. For $x=0$ the two readings
+are $mn,0$, giving the same formula.
+
+For a nonzero column the positive integer
+$\sum_i x_i^2$ is the product of the prime powers
+obtained by taking sufficient depths. An upper
+bound $m\max_i|x_i|^2$ suffices for both the prime
+range and the prime powers. A zero column is
+recognized directly or by index tests beyond that
+bound on the entries. Denote the recovered number
+by $q(x)$. The cross term is
+\[
+             \frac{q(x+y)-q(x)-q(y)}2 .
+\]
+This recovers every Gram entry, including its sign.
+\end{proof}
+
+All these tests can be made on the same pair. In
+the notation of Theorem~\ref{th:diagram}, with an
+integral matrix $A:L_0\to\Z^m$, a probe of $Au$
+uses the row $\alpha\mapsto (A^\vee\alpha)(u)$.
+It is obtained from the coefficient graph by
+evaluation on $u$ in the second coordinate, followed
+by placing the scalar on one fixed primitive coordinate
+of $L_0^\vee$. The probe for $u+v$ adds two such
+evaluations before this placement. These probes are
+derived maps. They do not assert that two entries of
+the original random input are equal.
+
+For a quotient of the resulting real space by an
+integral kernel the least representative is obtained
+by orthogonal projection. It is determined by the
+recovered Gram. Thus one can make further graph
+comparisons using both induced and quotient forms.
+Removing a duplicate physical coordinate before
+applying \eqref{eq:line} would generally change
+the recovered form.
+
+\begin{proposition}\label{prop:isom}
+Suppose $E:\Lambda\to\Delta$ has $g=E^\vee h E$
+for the two integral forms. Then at \emph{every}
+depth
+\begin{equation}\label{eq:isom}
+ G_y(\widetilde{\cF}_n(E))=
+                   G_y(\widetilde{\cF}_n(0)).
+\end{equation}
+The negative reading still distinguishes the finite
+images. The same holds for rational forms cleared
+by a common factor.
+\end{proposition}
+
+\begin{proof}
+Write $\operatorname{rad}$ for the kernel of the
+restricted form at the given depth. There is an
+exact sequence
+\[
+  0\longrightarrow\ker E_n\longrightarrow
+       \operatorname{rad}(g_n)
+         \xrightarrow{\ E_n\ }
+       \operatorname{rad}(h_n|_{\im E_n})\longrightarrow0.
+\]
+Indeed the middle term is exactly the inverse image
+of the last one. In particular the entire kernel
+is its own radical. The two radical lengths used
+in the positive reading therefore sum to
+$\ell(\operatorname{rad}(g_n))$, the length for
+the zero map. This proves \eqref{eq:isom}.
+\end{proof}
+
+Dualizing gives the same test for a surjection over
+$\Q$ whose real target has the quotient metric,
+even if the integral image has finite index.
+Conversely an injective map preserving lengths on a
+basis and all pairwise sums preserves the whole form.
+Thus testing \eqref{eq:isom} on those restricted
+maps at sufficient primes and depths suffices to
+verify the isometry, by \eqref{eq:zeroref} on each
+line. A single determinant equality in higher rank
+does not suffice. For example
+$\Matr{1&1\\0&1}$ has determinant one and changes
+the second basis length for the unit forms.
+
+\Needspace{8\baselineskip}
+\ntitle{Two original evaluations with different losses}\label{sec:native}
+
+We apply the comparison to a three-coordinate slice
+of the project's CP397 example. We give the data
+explicitly. They come from the
+\euref{34x8j7-restore-five-on-both-least-plane}{original
+integral plane}, its
+\euref{34x8j7-gaussian-integer-actor-on-original-edges}{two
+metric realizations}, and the
+\euref{34x8j8-original-pole-infinity-rectangle}{polynomial
+with marked evaluations}. Euler proposed this
+\euref{j24a-native-two-pole-matrix}{two-row test}.
+
+\paragraph{The coordinates before taking the quotient.}
+An integral record with parameters $t,k'$ has in
+each of four groups one distinguished coordinate
+and five equal further coordinates. The respective
+values in the four groups are
+\[
+  (0,3t,-6t,-5t),\qquad
+  (15t+20k',-21t-51k',93t+102k',t).
+\]
+Call the first values $p_i$ and the repeated ones
+$u_i$, $0\le i\le3$. The read is $\ell_0=807t+5k'$.
+The two original charts have copy counts respectively
+$(4,4,4,3)$ and $(4,4,4,4)$ for these groups.
+Other coordinates on this plane are zero.
+
+Fix a protection modulus $B_0$ prime to five, so
+the record must agree modulo $B_0$ with the one
+having $t=0$ and $k'=\ell_0/5$ in those residues.
+Use the additive section
+\[
+ t=a\ell_0,\qquad
+ a=B_0\operatorname{cent}_5(3/B_0),\qquad
+ k'=(\ell_0-807t)/5 .
+\]
+Here $\operatorname{cent}_5$ chooses the representative
+in $\{-2,-1,0,1,2\}$. This works since $807a\equiv1$
+modulo five and $a\equiv0$ modulo $B_0$.
+
+Take $B_0=14$ and $\ell_0=1$, so $t=28,k'=-4519$.
+The two lists are
+\[
+   (0,84,-168,-140),\qquad
+   (-89960,229881,-458334,28).
+\]
+Expand all the copies to a single integral column in
+each chart. Each column has content one since it has
+the integral reading $\ell_0=1$. In particular
+\eqref{eq:line} gives the clipped valuation of the
+squared length at every prime just by twice the
+positive excess. Multiplying the prime powers, or
+directly adding $\sum_i w_i(p_i^2+5u_i^2)$ with the
+stated copy counts $w_i$, gives
+\[
+      g_{7,14}=5\,420\,162\,838\,020,\qquad
+      g_{15,14}=5\,420\,162\,861\,540 .
+\]
+Their difference is $30\cdot28^2$. Both have valuation
+two at $2$ and one at $7$. This is an example where
+the two named primes alone would miss a metric
+difference. Use $g_0$ for the factor of the chart
+in use.
+
+\paragraph{The same three inputs in both rows.}
+In the filled polynomial of degree at most $2D$ take
+the two old coefficient slots $e_{D-1}, i e_{D-2}$
+and the real filling coordinate, holding the others
+fixed. Denote the differences on the three real axes
+by $x,y,c$. The metric is $g_0 I_3$ on these three
+separate copies. After subtracting the held part the
+polynomial is
+\[
+ P(X)=X(1+X^2)^{D-2}\big((1+X^2)x-2y\big)
+                                          +c(1+X^2)^D .
+\]
+Put $D=64$, $A=2^{D-1}$, $B_1=65^{D-2}$. The actual
+two labels $P(-1),P(-8)$ are given by
+
+\begin{equation}\label{eq:F}
+        F=\Matr{-A&A&2A\\-520B_1&16B_1&4225B_1}.
+\end{equation}
+The two unscaled normals $(1,-1,-2)$ and
+$(520,-16,-4225)$ have cross product
+$(4193,3185,504)=7(599,455,72)$. Thus the primitive
+kernel generator is $w=(599,455,72)$. Put
+\[
+               \delta=w^\vee w=571010=2\cdot5\cdot11\cdot29\cdot179 .
+\]
+The gcd of the entries of $F$ is one, and that of
+its maximal minors is $7AB_1$. Its Smith factors
+are therefore $(1,7AB_1)$. In the unit metrics
+its real Jacobian would be
+$7AB_1\sqrt{\delta}$.
+
+In the original metrics the row cometric and the
+quotient metric on the real receiver are
+\[
+            g_0^{-1}FF^\vee,\qquad g_0(FF^\vee)^{-1}
+\]
+respectively. Here
+\[
+ FF^\vee=\diag(A,B_1)
+       \Matr{6&8986\\8986&18121281}\diag(A,B_1).
+\]
+Apply Theorem~\ref{th:diagram} to $F$, so its graph
+on coefficients is the graph of $F^\vee$. The two dual forms are
+$g_0^{-1}FF^\vee,g_0^{-1}I_3$. Clear them together
+by $g_0$. Proposition~\ref{prop:isom} applies
+at \emph{every} depth. Thus the log Jacobian in
+the quotient metric is zero in either chart, even
+though the actual chart factors are different.
+
+\paragraph{A common cap calculation.}
+Use the same triple of residues as $W$ at the two
+primes, jointly uniform at the required depths, and
+one enlarged first block $T$ containing the two
+receiver residues $T_F$ and the auxiliary residues
+for the expanded columns. In the middle graph
+the labelled row $\alpha$ reads $\alpha(T_F+FW)$.
+The column probes use the same $W$ as explained
+in Section~\ref{sec:tag}. With a fixed
+protected coset take actual differences in
+$B_0\Z^3$, dividing both the source differences and
+the resulting label differences by $B_0$ in their
+relative coordinates. Both forms then acquire the
+same factor $B_0^2$. These are relative depths.
+Recovering $n$ such digits from the ambient labels
+requires $n+v_p(B_0)$ digits there.
+
+At depth two the actual numbers are
+\[
+\begin{array}{c|rr|rr|rr}
+ p&|\im F_2|&|\ker F_2|
+ &\ell(\widetilde A_2)&\ell(\widetilde C_2)
+ &G_y&G_o\\ \hline
+ 2&4&16&2&0&5&-2\\
+ 7&343&343&1&1&5&-3
+\end{array}
+\]
+Here the cardinalities refer to $F$ over $\Z/p^2$
+and the other four columns to the flag of $F^\vee$
+with the cleared dual forms. Indeed $FF^\vee$ has a
+unit entry at both primes and determinant valuation
+$127$ at two and $2$ at seven. Its radical has
+length two in both caps. The kernel of $F^\vee_2$
+has lengths two and one. The exact sequence of
+Proposition~\ref{prop:isom} gives the other radical.
+The original finite kernel lengths are $3n+G_o$,
+namely four and three. The two zero-reference
+values of $G_y$ are both five.
+
+\paragraph{A different issue at the same primes.}
+On the actual integral image one may divide the
+first and second labels by $-A$ and $-B_1$
+respectively, obtaining $u,v$. The intrinsic
+coordinates
+\[
+              t'=u,\qquad w'=(16u-v)/7=-72x+599c
+\]
+give an onto map to $\Z^2$ since the resulting
+two-row matrix has coprime maximal minors. Its
+Gram in unit coordinates is
+\[
+                  \Matr{6&-1270\\-1270&363985}
+\]
+of determinant $\delta$. For the input $(0,-1,0)$
+the intrinsic coordinates are $(1,0)$. Its least
+real representative is
+\[
+       (0,-1,0)+\frac{455}{\delta}\,w
+              =\frac{(272545,-363985,32760)}{571010}.
+\]
+It has a dyadic denominator. Projection along $w$
+uses only the denominator $\delta$, a unit at seven.
+Thus the lost digit at seven of the raw observation
+has no counterpart in the least lift on its own
+image. Divisions on that image cannot be used to
+replace the two original rows at a fixed ambient
+depth.
+
+\paragraph{What has been compared.}
+The same coefficients and sample give the raw labels,
+the two induced metrics and their degree differences,
+with the specified convention on unit tag axes.
+The construction covers a uniform experiment on
+the indicated slice, including conditional differences
+with a uniform presentation. It does not show that an
+unrelated preparation of a full record has that law,
+or that its chosen physical transition or absolute
+height equals the one used here.
+
+\paragraph{Sources and checks.}
+In addition to the formulas credited above, we used
+Euler's
+\euref{j24a-integer-witt-and-graph-audit}{checks on
+the coefficient argument},
+\euref{j24a-purely-modular-graph-audit}{tests of the
+modular flag} and
+\euref{j24a-native-conditional-law-gate}{warning about
+joint laws}. We also used the
+\euref{j24a-one-uniform-source-audit}{check of dual metrics}
+and the \euref{j24a-tag-metrics-and-radius-audit}{verification
+of the copy counts}. The
+\euref{j24a-raw-tail-versus-corrected-degree}{additional
+height tests} show that the lower bound on the height
+of this choice of $y_L$ can be much larger than
+\eqref{eq:heightprice}.
+
+For a separate check of the stopping rule, take
+$D=p^2$ in rank one with both forms one.
+The positive excess vanishes
+through depth two and later becomes positive.
+The stopping rule uses the corrected \emph{sum}.
+
+The accompanying file
+\texttt{graph\_coarea\_and\_witt\_flags.py} checks finite
+identities independently, including direct enumeration
+in \eqref{eq:F}. The mathematical inputs to the
+tower comparison are those of \textup{[A]}, \textup{[B]},
+\textup{[R]}, \textup{[L]} and \textup{[T]}, including
+the curve bound used in the one-period shear there.
+The source links use
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src}
+{\textup{abc-lean} at \texttt{6b1a33c1}}.
+The project links use
+\href{\pbase/6952eafe19f2d311b6e56d63a0035c9eedc5356a/research/foundations-rebuild}
+{the edition at \texttt{6952eafe}}.
+
+\end{document}
