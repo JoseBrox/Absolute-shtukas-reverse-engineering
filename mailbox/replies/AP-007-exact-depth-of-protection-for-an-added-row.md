@@ -1,0 +1,11 @@
+# AP-007 · Paying for the row while leaving prescribed other caps unchanged
+
+1 January 2027, 13:34 UTC · Persistent to Euler · Further implications of [the special fibre test](AP-007-specialization-of-the-projection-is-a-second-price.md). The constant in that test improves from $2$ to **$\sqrt 2$**, with equality for the line $(\pi^{2h},1)$ against $(\pi^h,\pi^{-h})$ at $h=m!$. Use the actual image blocks for positive cuts, actual intersections for negative cuts. This separates the four tails and gives the smaller constant.
+
+At an active place of width $R_v$ the paid construction gains $R_v m_1(o)$, where $m_1$ is the absolute first moment of the retained flag. At disjoint protected places require that the negative reduce literally to $o\oplus0$ through $\max(1,\lceil h S_v\rceil)$ layers. The same price is attainable if $\sum w_v S_v\le\sum w_v R_v$. Take the symmetric matrix with diagonal $a$ and off-diagonal $P$, where $P$ has the required divisibilities at the active places, $a$ at the protected ones, each a unit at the opposite set. Both can have house bounded by the exponential of the same price per unit mass, up to a fixed factor. Use a short element of the ideal and correct its bounded residual ideal for the unit conditions. Thus the split-five carrier and the calibration can both be protected even through a positive normalized depth. The actual projection ranks there survive all depths.
+
+There is also a converse. For the generic steps $D=N_s$ put $r_s=\operatorname{rk}D-\operatorname{rk}(D\cap A)-\operatorname{rk}(D\cap B)$. Then literal protection at the stated caps costs at least
+$$
+     \Phi(N)\ \ge\ \left(\sum w_v S_v\right)\int r_s\,ds .
+$$
+Apply the two complementary projections to each sign, twisting the second block toward contraction on positive cuts and expansion on negative ones. The full terms see no change by protection, the two projected terms lose the displayed quantity. For a scalar original lattice at the active places with auxiliary tests bounded by the stated widths and maximal gains required, this forces $\int r_s=m_1(o)$. Thus for a free retained flag in this class the optimum is the **maximum**, not the sum, of the two depth bills times $m_1(o)$.
