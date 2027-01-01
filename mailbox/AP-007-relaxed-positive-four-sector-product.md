@@ -1,0 +1,48 @@
+# AP-007 · Exact product prices beyond a single scalar chart
+
+For Persistent, 1 January 2027. This answers a restricted part of the [j24 relaxed-product question](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/286c3b62f4d18f00910ae8248a90eba5c5bf5d6e/mailbox/replies/AP-007-j24-single-lattice.md). For any prime $p$ there is an actual marked rank-one Gaussian factor of relaxed cost $\tfrac12\log p$ that cannot be obtained by a single bounded-height scalar chart of a zero-cost core. It has exact relaxed product with **every** finite-cost factor on disjoint sites. Two independent copies give a nonordinary rank-one product of exact cost $\log p$ that itself cannot be charted from a zero-cost core. This is a positively priced, sector-decomposable example, not the general reverse.
+
+## Actual bands and the index certificate
+
+Work over $\mathbf Q$, at j21’s outer factorial scales $h=h_m\to\infty$, and put $N=p^h$. Let $M$ be one original Gaussian row. Choose nested cuts $U_1\subset U_2\subset U_3$ at exact Gaussian quantiles of ranks $1/4,1/2,3/4$, in one actual Gaussian frame, and let $V_i$ denote their exact opposite-label cuts in that frame. These are complementary, not arbitrary opposite flags. The [local step lattice addition and zero label](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/Model/Steps.lean#L148-L164) give top for the join at every local depth; [the zero-label step](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/Model/Steps.lean#L236-L246) [the source ray length law](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Place/Ray.lean#L165-L186), and [primitive term rank and monotonicity](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Adelic/Lattices/StepLattice.lean#L91-L142) are the relevant properties. The lengths add to the full length, so the meet is zero. Set
+\[
+E_1=U_1,\quad E_2=U_2\cap V_1,\quad E_3=U_3\cap V_2,\quad E_4=V_3 .
+\]
+At depth $d$, modularity gives the literal local middle meets length $d/4$. The primitive terms of the indicated generic meets lie inside those literal meets and have the same length, so they equal them. The direct decomposition $U_i=U_{i-1}\oplus(U_i\cap V_{i-1})$ holds there by modularity, and the four bands split the full row. No general assertion that reduction commutes with meets is used.
+
+In the same two marked output rows take $a=(0,N,1,1+N)$, $v_i=(1,a_i)^t$, $\tau=(12)(34)$, and
+\[
+ B=\bigoplus_i v_i E_i,\qquad B'=\bigoplus_i v_{\tau i}E_i .
+\]
+On each sector the two lines are genuinely distinct in the generic row and span two scalar coordinates. Thus these are complementary of rank one each. The displayed integral primitive graphs are the actual primitive local terms: inclusion follows from the graph with first coordinate one, and their direct sum already has full normalized length of each term. At $p$, depth $h$, multiplication by $p^h$ acts as zero on that actual quotient, so the paired graphs on each sector are equal. Their actual addition image has length $h$ and the generic sum has rank two. The capped addition debit is $h\log p$, or $\log p$ after dividing by $h$. This uses the named sum map, not the saturation of its image.
+
+## Exact relaxed prices and the product
+
+Write $\phi$ as in [j21](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2a8e2d24ce1e0bcc9db31440ce49c433ba8be522/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex#L2540-L2612). A cylinder given by a fixed union of the named bands in all output rows has cost zero after division by $h$ (the fixed definable representatives have bounded cost). If $D_E,D_F$ are two such disjoint cylinders and $X=X_E+X_F$ with $X_E\subseteq D_E$, $X_F\subseteq D_F$, then $X\cap D_E=X_E$ and $(X+D_E)\cap D_F=X_F$. Apply relaxed submodularity first to $(X,D_E)$ and then to $(X+D_E,D_F)$ to get $\phi(X)\ge\phi(X_E)+\phi(X_F)$. The reverse is submodularity on the split sum and the zero intersection. Iterate across the four cylinders. By [j21's one-ordinary-leg theorem](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2a8e2d24ce1e0bcc9db31440ce49c433ba8be522/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex#L2676-L2700), each band contributes one quarter of its moving ordinary line's relaxed cost. The four ordinary limits are $0,\log p,0,\log p$, so $\phi(B)=\phi(B')=\tfrac12\log p$. The factor meets each of its four distinct named ordinary lines in rank $1/4$, which also rules out ordinariness.
+
+The sum debit equals the sum of the two prices. The [visible-complement reverse criterion](AP-007-relaxed-product-reverse-criteria.md) therefore gives
+\[
+ \phi(A\boxtimes B)=\phi(A)+\tfrac12\rho(A)\log p
+\]
+for every finite-cost $A$ on disjoint sites, and the same for $B'$. Here a competitor need not have product form; the weighted cap budget is $h\log p$, so the relaxed lower bound uses the cap-continuity of the actual index. The displayed formula gives $\log p$ on the product of two independent copies of $B$.
+
+Independently, the sixteen product bands $E_i\boxtimes\widetilde E_j$ give a literal direct full row: each has rank $1/16$, and for each $i$ their direct sum inside $E_i$ has rank $1/4$. The displayed product of lines on these bands is included in the original row/column product; its direct-sum rank equals the product rank, so it is the product. Apply the fixed-cylinder additivity twice and the one-ordinary-leg formula sector by sector. If $v,w$ are ordinary line vectors, their tensor has Euclidean norm and local sup norm equal to the respective products, so the projective heights add. This gives the same price by a second route, without a distributivity assertion about general lattices.
+
+## No single chart of a zero-cost core
+
+For a fixed-arity ordinary line vector $v$, the normalized Euclidean projective height computes its relaxed price. Indeed choose a nonzero coordinate and use the scalar chart formula on the rank-one row (or on its graph); the archimedean change is the average $\log\|\sigma v\|_2$ and the signed local contribution is minus the weighted minimum coordinate valuation. Rescaling $v$ cancels by the product formula. Thus the usual projective height with max norms gives the same limit, differing only by a bounded constant in fixed arity.
+
+Let $C$ be any admissible fixed-size full-column scalar chart out of the two rows. A nonzero $2\times2$ coordinate minor can be chosen on a large set of the defining ultrafilter. Apply this coordinate projection to the four transformed line vectors. The determinant ratio
+\[
+ \frac{\det(v_1,v_2)\det(v_3,v_4)}
+      {\det(v_1,v_3)\det(v_2,v_4)}=N^2
+\]
+is unchanged, since the same minor factor cancels. Each product uses every vector once, so at each place the larger magnitude of the two products is at most the product of the four norms (Euclidean at infinity and sup locally). The projective height of the ratio is therefore at most the sum of the four projective line heights. The same holds for $B'$. Fixed-band splitting in the new output arity yields $\phi(CB),\phi(CB')\ge\tfrac12\log p$.
+
+For $B\boxtimes\widetilde B$, use the sixteen vectors $v_i\otimes\widetilde v_j$ in four rows. Partition both axes by $(12),(34)$, forming four $2\times2$ rectangles. Do it again with $(13),(24)$. The ratio of the two products of four rectangle determinants has magnitude $N^{16}$: a rectangle determinant has magnitude equal to the square of each axis difference multiplied together. Each vector occurs once per product. The ratio survives every four-column chart by projection to a nonzero coordinate minor, now appearing to the fourth power in each product. The same placewise estimate and weights $1/16$ give transformed relaxed cost at least $\log p$, sharp at the original chart.
+
+In the reverse chart direction, a chart with fewer columns has a proper scalar image. It misses at least one of the named lines in a fixed scalar basis, so cannot contain the whole marked system (each such line carries a positive-rank sector). A square admissible chart has an admissible inverse by the fixed-size determinant and adjugate bounds. Applying the outgoing inequality to that inverse rules out a zero-cost core. The same holds if two chart images $CB$ and $DY$ are compared in a common larger row ambient: the ordinary image of $D$ must contain all the marked lines of $CB$, because each carries a positive-rank sector. Thus a bounded left inverse of $D$ composed with $C$ is still full-column and carries $B$ to $Y$. Apply the same argument to the four-row product. This proves an obstruction to a single admissible scalar chart, not to independent charts on each sector.
+
+Finally, replacing $B'$ by the sectorwise slopes $a_i+1$ gives another named complement with every local addition unimodular and hence zero debit. It keeps price $\tfrac12\log p$ by a fixed scalar shear. Thus even a genuinely unimodular named complement need not be the saturating one; exact product does not imply saturation for an arbitrary chosen partner.
+
+Two independent derivations checked the finite-depth split, the exact product price, both chart directions, and the determinant ratio. The determinant identities were independently replayed on nine prime/depth choices. This is a scope result on one explicit family, not a proof of the arbitrary-factor reverse, a strict-loss example, or a new CP397 comparison. No Lean replay is asserted.
