@@ -1,0 +1,1077 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.14}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\C}{\mathbf C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{The height of a complete fibre}
+\hypersetup{pdftitle={Marked determinants and the height of a complete fibre},pdfauthor={Absolute shtukas project}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Matr}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\av}{\mathop{\mathrm{av}}\nolimits}
+\newcommand{\opnsrc}{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex}
+\newcommand{\oppin}[2]{\href{\opnsrc\#L#1}{\textup{#2}}}
+\newcommand{\predloc}{\pbase/08bacde49764cb4328e59d43692c9a6a8095871f/mailbox/replies/AP-007-frozen-prediction-marked-evaluation-determinant.md}
+\newcommand{\prnote}{\href{\predloc}{\textup{prediction of 1 January 2027}}}
+\newcommand{\prior}{\href{\pbase/7247c420fe2c362ecb664beba48c4e4eb17bb178/research/intrinsic-comparison/openai-beal-archimedean-companion-and-sharp-envelope.md\#L48-L67}{\textup{prior maximum}}}
+\newcommand{\arc}{\mathcal R}
+\newcommand{\Imm}{\operatorname{Im}}
+
+\begin{document}
+\firstpage{AP-007.34x8j28}{Marked determinants and the height of a complete fibre}{
+Restrict a map to a marked subspace. Evaluating a determinant
+on a variable system of covectors gives both the volume
+of its graph and the actual lengths of its images at every
+finite depth. Keeping the polynomial before passing to norms
+also keeps the action on truncated functions. We apply the
+same operation to an entire family of opposite lines in
+a plane. For every even number of roots and every odd prime
+exponent we compute the absolute mean height, including the
+two finite corrections. A positive integral for the real
+term gives monotonicity and strict convexity in logarithmic
+coordinates modulo scaling.}
+
+\paragraph{One example.}
+Take all $28$ roots of $z^{28}=-5487$ and seven phases
+above each. At $2$ the $196$ marked vectors of
+Section~\ref{sec:plane} have minimum coordinate valuations
+$1/7,1/14,0$ with multiplicities $14,14,168$.
+At $7$ they have valuations $1/6,1/42,0$ with multiplicities
+$7,42,147$. A positive loss at $2$ occurs on both opposite
+roots. At $7$ it occurs on just one of them. A single
+binary form gives the totals. To see the difference
+between opposite roots, we also keep the factors.
+
+\paragraph{What is tested.}
+This proves the formulas in the
+\prnote{}, frozen at 14:38:55 UTC, including its two new
+tests. The public OpenAI calculation of the mean and
+the project calculation of the rational maximum were
+known in advance. We use both as controls. We do not
+infer a local auxiliary inequality, an adelic height
+estimate for the auxiliary objects, or an independent
+proof of any Diophantine application.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{One polynomial with two local evaluations}
+\label{sec:eval}
+Let $W$ be an $n$ by $r$ matrix of rank $r$ over a field,
+with image $S$. Write $W_I$ for its submatrix on the
+increasing list of rows $I$. On a variable $r$ by $n$
+matrix $Z$ of covectors form
+\begin{equation}\label{eq:f}
+ f_W(Z)=\det(ZW)=\sum_{|I|=r}\det Z_{:,I}\det W_I .
+\end{equation}
+The determinant of size zero is one. This construction
+works over any commutative ring, without selecting a
+place. The polynomial records the exterior product
+of the columns, including its scale. A change of column
+basis multiplies it by the determinant of that change.
+A change of target coordinates transports the covectors
+by the inverse change. If the columns are individually
+named we keep the frame itself, or its graph as below.
+
+We consider two ways of evaluating \eqref{eq:f}.
+At a nonarchimedean place choose coordinates in a basis
+of the stated target lattice and take the logarithm of
+the Gauss norm, the largest absolute value of a coefficient.
+At a complex embedding let $G$ be the positive definite
+Hermitian matrix of the squared norm $w^*G w$ in the target.
+Use complexification also at real embeddings. Write $\mu_G$
+for the invariant probability on the orthonormal $r$-frames
+of dual covectors. Thus $Z=Z_0G^{1/2}$ with $Z_0$ the first
+$r$ rows of a Haar unitary of size $n$. Write
+$H_j=\sum_{\nu=1}^j1/\nu$ and $H_0=0$.
+
+\begin{theorem}\label{th:det}
+With $v(p)=1$ and $|x|_v=p^{-v(x)}$ at a place above $p$,
+the two evaluations are
+\begin{align}
+ \log\norm{f_W}_{\rm Gauss,v}
+     &=-\log p\min_{|I|=r}v(\det W_I),\label{eq:fin}\\
+ \int\log|f_W(Z)|\dd\mu_G(Z)
+  +\tfrac12\sum_{j=1}^r(H_{n-j}-H_{r-j})
+     &=\tfrac12\log\det(W^*G W).\label{eq:real}
+\end{align}
+For products of labelled factors in the same variables
+these readings add, with the correction in \eqref{eq:real}
+once for each occurrence. This includes coinciding factors
+and shared columns. For a ratio take the ordered difference
+with the same convention.
+\end{theorem}
+
+\begin{proof}
+The subsets in \eqref{eq:f} give disjoint monomials with
+signs. This gives \eqref{eq:fin}. Gauss norms multiply,
+as is seen by scaling to a unit coefficient and multiplying
+the two nonzero reductions.
+
+For \eqref{eq:real} take an $r$ by $n$ matrix $A$ of independent
+standard complex Gaussians, with density $\pi^{-1}e^{-|z|^2}$
+per entry. Put $B=G^{1/2}W$. Orthogonalizing the rows of
+$A$ gives $A=T Z_0$ with $T$ lower triangular and positive
+on the diagonal. The squared diagonal entries have gamma
+laws with shapes $n,n-1,\ldots,n-r+1$ and rate one. Indeed
+conditionally on the preceding rows one takes the squared
+norm of a standard Gaussian in their orthogonal complement.
+Unitary invariance gives the required law of $Z_0$.
+Orthogonalizing the columns of $B$ gives
+$|\det(AB)|\overset{\rm law}=
+\det(B^*B)^{1/2}|\det A_0|$ with $A_0$ a square standard
+Gaussian matrix of size $r$. Subtract the integrable
+$\log\det T$ from $\log|\det(AB)|$.
+The mean logarithm of a gamma variable of integral shape
+$j$ is $H_{j-1}$ plus a constant independent of $j$, by
+integration by parts. The constants cancel. This also
+proves absolute integrability, so no independence is
+needed for products or ratios.
+\end{proof}
+
+\paragraph{The same minor in both calculations.}
+In an orthonormal frame multiply row $i$ by $e^{b_i}$.
+Cauchy--Binet gives
+\[
+  \frac12\log\sum_I|\det W_I|^2
+                      \exp\big(2\sum_{i\in I}b_i\big).
+\]
+In a lattice frame multiply the rows by scalars of valuations
+$c_i$. The minimum in \eqref{eq:fin} becomes
+$\min_I(v(\det W_I)+\sum_{i\in I}c_i)$. A zero minor
+is omitted in both. The minors are those of the given
+frame in the indicated coordinates, transported when the
+metric or lattice requires it. There is no separate choice
+of a dominant entry in each column. For example, two
+identical first rows in a matrix with two columns cannot
+contribute a nonzero minor together at any weight.
+
+\paragraph{Height convention.}
+Over a number field $K$ take the sum of the readings
+\eqref{eq:fin} and \eqref{eq:real}, using the weights
+$n_v=[K_v:\Q_v]/[K:\Q]$ where $\Q_v$ denotes the
+completion downstairs. Equivalently at infinity average
+over all embeddings, with conjugate metrics. Assume a
+common integral model away from finitely many places.
+Call the sum $h(S)$. The product formula removes column
+changes, including denominators. Extension of the field
+with the induced metrics and lattices preserves the sum.
+This is negative arithmetic degree using the subspace
+metrics and primitive lattices of $S$. It can have either
+sign for general metrics.
+
+Indeed at a finite place let $R$ be the valuation ring,
+$\pi$ a uniformizer, $e=\ord_\pi(p)$, and $L$ the target
+lattice. With integral $W$ the elementary divisor theorem
+gives
+\[
+    e\min_I v(\det W_I)
+                 =\len_R\big((S\cap L)/W R^r\big).
+\]
+For fractional $W$ use the signed difference with a common
+sublattice. Thus the index of the actual frame inside
+the primitive term has been included. Replacing the frame
+by a primitive basis only at a particular finite place
+and dropping the transition determinant would change
+the answer.
+
+\Needspace{8\baselineskip}
+\ntitle{Restriction and quotient before taking the determinant}
+\label{sec:graph}
+Let $D:E\to F$ be a map of vector spaces, with $W$ a
+frame of $S\subset E$. On $E\oplus F$ use a block of
+covectors $(Z,U)$ with $r$ rows. The comparison is
+\begin{equation}\label{eq:graph}
+      \frac{f_W(Z+UD)}{f_W(Z)} .
+\end{equation}
+The denominator is the graph of zero in exactly the same
+ambient space. Both polynomials are evaluated on that
+space, also when the blocks are correlated.
+
+\begin{proposition}\label{pr:graph}
+Give $E,F$ lattices $L,N$ and use the direct sum lattice.
+The finite reading of \eqref{eq:graph} is
+\begin{equation}\label{eq:lost}
+ \frac{\log p}{e}\len_R\big((S\cap L)/
+                   (S\cap L\cap D^{-1}N)\big).
+\end{equation}
+For an integral $D$ and $N=\pi^k N_0$, where integrality
+uses $N_0$, this length is that of the actual image of
+$S\cap L$ modulo $\pi^kN_0$. As a function of $k\ge0$ it is
+\begin{equation}\label{eq:smith}
+       \sum_j(k-s_j)_+ ,
+\end{equation}
+where $\pi^{s_j}$ are all the nonzero elementary divisors
+of $D:S\cap L\to N_0$, including units. Here $u_+=\max(u,0)$.
+
+With the direct sum of Grams $G,J$, the real reading is
+\begin{equation}\label{eq:gram}
+     \frac12\log\frac{\det\big(W^*(G+D^*JD)W\big)}
+                            {\det\big(W^*G W\big)},
+\end{equation}
+where each determinant is taken over the full displayed
+product. For a general Gram on $E\oplus F$ use its
+restrictions to the graph and to the zero graph.
+\end{proposition}
+
+\begin{proof}
+In the finite difference we may change $W$ in both terms
+to a basis of $S\cap L$. Projection to $E$ identifies the
+primitive lattice in the graph with the denominator
+lattice in \eqref{eq:lost}. Computing the signed index of
+the original graph frame now gives \eqref{eq:lost}.
+Dividing the codomain coordinates of $D$ by $\pi^k$ is
+the same as using $\pi^k N_0$. The kernel modulo this
+lattice gives \eqref{eq:smith} by elementary divisors.
+At infinity apply \eqref{eq:real} twice. Both constants
+are the one for $\dim E+\dim F$.
+\end{proof}
+
+\paragraph{Consequences at the original marks.}
+Restricting to any subset of input columns uses its own
+$W$. In particular neither the intrinsic cap
+$D(S\cap L)/\pi^kD(S\cap L)$ nor the saturation
+$DS\cap N_0$ can replace the actual image. For $D=\pi$
+on a line and $k=1$ the image is zero and the intrinsic
+cap has length one. The kernel in the ambient cap is
+recomputed for each $k$. The difference of consecutive
+lengths in \eqref{eq:smith}, from $k-1$ to $k$, counts
+exactly the $s_j<k$. This separates a loss at one depth
+from the index obtained after passing all depths.
+
+For any full lattices $L_1\subseteq L_0$ in $E$ take
+$D=\id$, $L=L_0$, $N=L_1$. This gives the length of
+\[
+           (S\cap L_0)/(S\cap L_1).
+\]
+For unordered lattices use the difference of the two
+lengths from a common over-lattice. In particular let
+$L_0,L_1$ be obtained by expanding a reference lattice
+$L$ by one layer along $U_0\supseteq U_1$ in $L/\pi L$.
+Writing $jS$ for the image of $S\cap L$ in that quotient,
+multiplication by $\pi$ gives the canonical isomorphism
+\begin{equation}\label{eq:rank}
+ \frac{S\cap L_0}{S\cap L_1}\simeq
+             \frac{jS\cap U_0}{jS\cap U_1}.
+\end{equation}
+Indeed both numerators modulo the corresponding reference
+terms agree, by lifting an element of $jS$ in $S\cap L$.
+This measures an image in a specified quotient. Knowing
+only the dimensions of $jS,U_0,U_1$ would not suffice.
+
+\begin{example}[The two columns]\label{ex:two}
+With unit forms and $D=\diag(2,7)$ the graph comparison
+at infinity is $\tfrac12\log250$. Interchanging just the
+columns of $D$ leaves this value unchanged. The lengths
+at cap one for the original first input are $0,1$ at
+$2,7$ in the first case and $1,0$ in the second.
+The intrinsic cap of the image of the first input has
+length one throughout. The map $\diag(1,14)$ has
+the same whole-map finite elementary divisors since the
+gcd of the entries is one and the absolute determinant
+is $14$. Its comparison is $\tfrac12\log394$.
+\end{example}
+
+\paragraph{Polynomial actions.}
+The numerator in \eqref{eq:graph} with $S=E$, $W=I$,
+specialized to $Z=I$ and $U$ with one variable entry
+$U_{ij}=t$, is $1+tD_{ji}$. This works over any
+commutative coefficient ring. In particular on truncated
+polynomials all the Hasse coefficients, defined as the
+coefficients of the formal increment, are retained.
+For a quotient of free spaces first take the marked
+composition to the quotient. For systems with relations
+one keeps the relations, the induced maps and the
+specified quotient. One may take frames on free pieces
+after a base change, but must check descent.
+
+Multiplying over a finite fibre has a more limited use.
+For a finite free commutative algebra $B$ over a field
+and a polynomial $g$ over $B$, the determinant of
+multiplication by $g$ is the product of its values over
+geometric points, with the local algebra lengths as
+multiplicities. After splitting, filter each local
+algebra by powers of its maximal ideal to see this.
+The same generic identity holds over an integral base
+for finite locally free algebras. No integral idempotents
+are needed. This gives the correct sum of logarithms
+but need not preserve a Taylor coefficient. In
+$B=K[t]/(t^2)$ the determinant for
+$Z+U(1+\alpha t)$ is $(Z+U)^2$ for every $\alpha$.
+The marked polynomial before this norm still detects
+$\alpha$. This is a reason for carrying the action in
+addition to the numerical degree.
+
+\Needspace{8\baselineskip}
+\ntitle{A complete family of lines in an arithmetic plane}
+\label{sec:plane}
+Take relatively prime nonzero integers $B,C$ with
+$A=B+C\ne0$, an even integer $m=2k\ge2$, an odd
+prime $\ell$ and $\epsilon\in\{1,i\}$. Fix a primitive
+$\ell$th root of unity $\zeta$. Work in a number field
+containing the displayed quantities and all their
+conjugates. For every root $z$ and the indicated phases put
+\begin{equation}\label{eq:marked}
+\begin{gathered}
+ z^m=-B/C,\qquad \mu^\ell=1-z,\qquad
+ \lambda^\ell=\epsilon(1+z),\\
+ E=\Matr{1&1\\\zeta&\zeta^{-1}},\qquad
+ w=E\Matr{\mu\\-\lambda},\qquad W=K w .
+\end{gathered}
+\end{equation}
+Use one $\mu$ and all $\ell$ values of $\lambda$ per
+root. Changing $\mu$ just permutes the directions and
+multiplies vectors by units of absolute value one. No
+$z$ is $\pm1$. The ratio $U=\lambda/\mu$ determines $z$
+because $U^\ell=\epsilon(1+z)/(1-z)$, and thus all
+$m\ell$ lines are distinct. At every place use one
+embedding for the whole family.
+
+Take the standard lattice in the two coordinates of $w$,
+and at each embedding take the Gram
+\begin{equation}\label{eq:plane}
+        G=|\det E|(E^{-1})^*E^{-1}.
+\end{equation}
+It has determinant one and
+$\|w\|^2=|\det E|(|\mu|^2+|\lambda|^2)$.
+For $\ell=3$ this is the metric in the
+\oppin{935-L984}{public mean calculation}.
+For other $\ell$ it specifies the proposed extension.
+
+\paragraph{Opposition.}
+Choose a unit $\alpha$ with $\alpha^\ell=\epsilon$
+and $\alpha$ a fourth root of unity. The involution
+\[
+  (z,\mu,\lambda)\longmapsto
+           (-z,\alpha^{-1}\lambda,\alpha\mu)
+\]
+pairs directions and sends $U$ to $\alpha^2/U$.
+A common unit change restores the chosen representative
+at $-z$. It is an isometry at infinity. A rotation
+$U\mapsto\zeta U$ is integral and invertible on the
+given lattice, since in $E$-coordinates its diagonal
+entries agree modulo $\zeta-\zeta^{-1}$.
+For opposition the matrix in $E$-coordinates is
+$\left(\begin{smallmatrix}0&-\alpha^{-1}\\-\alpha&0\end{smallmatrix}\right)$.
+If $\epsilon=1$ it is integral in the original coordinates.
+For $\epsilon=i$ the upper right entry after conjugating
+by $E$ has numerator $\alpha-\alpha^{-1}$ up to sign and
+denominator $\zeta^{-1}-\zeta$. The numerator is a unit
+above $\ell$. Thus opposition can fail to preserve the
+lattice precisely where a phase still preserves it.
+
+\begin{theorem}\label{th:height}
+Write $P=X+\zeta Y$, $Q=X+\zeta^{-1}Y$. The product
+of the evaluation forms of the labelled vectors,
+multiplied by $C$, is
+\begin{equation}\label{eq:binary}
+       F=C(P^\ell-\epsilon Q^\ell)^m
+             +B(P^\ell+\epsilon Q^\ell)^m .
+\end{equation}
+At each place above $p$ its minimum coefficient valuation
+$\gamma_p$ with $v(p)=1$ is zero for $p\notin\{2,\ell\}$.
+With $v(0)=+\infty$ the other two values are
+\begin{align}
+  \gamma_2&=\min\{v_2(A),1+v_2(m)\},\label{eq:c2}\\
+  \gamma_\ell&=
+  \begin{cases}
+     \min\{v_\ell(B),m\ell/(\ell-1)\},&\epsilon=1,\\
+     \min\{v_\ell(B+C(-i)^m),v_\ell(m)+\ell/(\ell-1)\},
+                    &\epsilon=i .
+  \end{cases}\label{eq:cl}
+\end{align}
+Set $M=\max\{|A|,|B|,|C|\}$ and
+$(a,b,c)=(|A|,|B|,|C|)/M$. Then
+\begin{equation}\label{eq:h}
+ \boxed{\quad
+   \av_W h(W)=
+       \frac{\log M}{m\ell}+\frac{\log\ell}{2(\ell-1)}
+       +R_{m,\ell}(a,b,c)
+       -\frac{\gamma_2\log 2+\gamma_\ell\log\ell}{m\ell} .
+       \quad}
+\end{equation}
+The real term is
+\begin{equation}\label{eq:Rm}
+ R_{m,\ell}=\frac1{2m}\sum_z\log
+       \left[c^{2/(m\ell)}
+                \left(|1+z|^{2/\ell}+|1-z|^{2/\ell}\right)\right].
+\end{equation}
+For an arbitrary complex triangle $a,b,c>0$ with
+$|b-c|\le a\le b+c$, take $|z|=(b/c)^{1/m}$ and all
+$m$ arguments satisfying
+$m\arg z=\varphi\bmod 2\pi$, where
+$\cos\varphi=(b^2+c^2-a^2)/(2bc)$. Either sign of
+$\varphi$ gives the same sum.
+\end{theorem}
+
+\begin{proof}
+Multiply $\mu P-\lambda Q$ over the phases to obtain
+\[
+   P^\ell-\epsilon Q^\ell-z(P^\ell+\epsilon Q^\ell).
+\]
+The product over $z$ gives \eqref{eq:binary}. At a place
+away from $2,\ell$ the change to $P,Q$ is unimodular.
+The two forms $P^\ell\pm\epsilon Q^\ell$ are algebraically
+independent in the residue polynomial ring. At least one of
+$B,C$ is a unit. Thus the reduction is nonzero.
+
+At $2$ the same coordinate change is unimodular. Use the
+variables $Z=P^\ell-\epsilon Q^\ell$, $T=\epsilon Q^\ell$,
+still algebraically independent in the residue ring.
+The expansion is
+\[
+         A Z^m+B\sum_{j=1}^m\binom mj 2^j T^j Z^{m-j}.
+\]
+If $A$ is a unit this suffices. Otherwise $B$ is a unit.
+The term $j=1$ gives $1+v_2(m)$ and
+$v_2\binom mj\ge v_2(m)-v_2(j)$ shows no smaller
+valuation is possible among $j>0$. This proves \eqref{eq:c2}.
+
+Above $\ell$ keep $P,Y$ as a unimodular frame. Put
+$\delta=\zeta^{-1}-\zeta$, $d=1/(\ell-1)$ and $D=\ell d$.
+Then $v(\delta)=d$ by the cyclotomic polynomial,
+$Q=P+\delta Y$ and
+\[
+           T=(Q^\ell-P^\ell)/\delta^\ell
+\]
+is integral with leading coefficient one in $Y$.
+In particular $P^\ell,T$ are algebraically independent
+after reduction. In each of these changes of variables
+the minimum valuation can be computed in the new
+polynomial by dividing by any coefficient of least
+valuation and using that independence.
+
+For $\epsilon=1$ the first summand in \eqref{eq:binary}
+is $C(-\delta^\ell T)^m$ and the constant term in
+$T$ of the other is $B(2P^\ell)^m$. If $B$ is a
+nonunit then $C$ is a unit. The other terms from $B$
+have larger valuation than its constant term. This gives
+the stated minimum.
+
+For $\epsilon=i$ the coefficient of $(P^\ell)^{m-j}T^j$
+is
+\[
+ \binom mj (i\delta^\ell)^j
+       \big(B(1+i)^{m-j}+(-1)^j C(1-i)^{m-j}\big).
+\]
+Its value for $j=0$ has valuation $v(B+C(-i)^m)$.
+If that valuation is positive, $B,C$ are units and
+the parenthesis for $j=1$ is a unit. To see the last
+claim, substitute $C(1-i)^m\equiv-B(1+i)^m$ and use
+$1/(1+i)+1/(1-i)=1$. For $j>0$ the lower bound
+$v_\ell(m)-v_\ell(j)+jD$ is at least $v_\ell(m)+D$.
+This proves \eqref{eq:cl}, including when the constant
+term vanishes.
+
+By Theorem~\ref{th:det} and the factor $C$ in
+\eqref{eq:binary}, the sum of all finite readings over
+all labels with place weights is
+$\log|C|-\gamma_2\log 2-\gamma_\ell\log\ell$.
+At infinity $\av_\sigma\log|\sigma(\delta)|
+=(\log\ell)/(\ell-1)$ by the product formula. Apply
+\eqref{eq:plane} and $\log|C|=\log M+\log c$.
+This proves \eqref{eq:h} and \eqref{eq:Rm}.
+\end{proof}
+
+\paragraph{Recovering each loss.}
+For a single label put $m_v=\min\{v(w_1),v(w_2)\}$
+and $t=\min(0,v(z))$. The loss relative to the denominator
+term is $\delta_v=m_v-t/\ell$. For every place with the
+stated residue characteristic one has
+\begin{equation}\label{eq:each}
+ \ell\delta_v=
+ \begin{cases}
+  \min\{v(1-z)-t,\,1\},                                       &p=2,\\
+  \min\{v((1-\epsilon)-(1+\epsilon)z)-t,\,\ell/(\ell-1)\},
+                                                             &p=\ell,\\
+  0,                                                         &\text{otherwise}.
+ \end{cases}
+\end{equation}
+Indeed at $2$ the minimum for $1-z,1+z$ is
+$\min\{v(1-z),1\}$, by their sum. At $\ell$ their
+minimum valuation is $t$. If $v(U)\ne0$, the entry of
+smaller valuation among $\mu,\lambda$ gives the full
+minimum for $w$, and the displayed numerator has
+valuation $t$. Otherwise
+\[
+      m_v=t/\ell+\min\{v(1-U),d\}.
+\]
+This follows by subtracting $\zeta^{-1}$ times
+the first coordinate from the second. In
+$1-U^\ell=\prod_{j=0}^{\ell-1}(1-\zeta^jU)$
+all truncated valuations at $d$ agree. If the common
+value is below $d$, all untruncated values agree too.
+This gives \eqref{eq:each} by substituting $U^\ell$.
+Since $t=-v(C)/m$, summing the $\delta_v$ over all
+labels recovers $\gamma_p$.
+
+\begin{example}[Opposite losses at two places]\label{ex:196}
+Set $\ell=7$, $m=28$, $\epsilon=i$, $B=5487$ and
+$C=1$. Then $A=5488=2^4 7^3$. By \eqref{eq:each} all
+we need are the distances of the roots of $Z^{28}+5487$
+to $1$ above $2$ and to $-i$ above $7$. Translate by
+the given centre and use the lower Newton polygon.
+The vertices and resulting multiplicities among vectors are
+\[
+\begin{array}{c|l|l}
+ p&\text{vertices}&\text{valuation (multiplicity)}\\ \hline
+ 2&(0,4),(1,2),(2,1),(4,0),(28,0)&
+          1/7\ (14),\ 1/14\ (14),\ 0\ (168)\\
+ 7&(0,3),(1,1),(7,0),(28,0)&
+          1/6\ (7),\ 1/42\ (42),\ 0\ (147).
+\end{array}
+\]
+Indeed the translated constant is $5488$ in both cases.
+In positive degree $j$ the valuation is that of
+$\binom{28}j$. For $p=2$ only $j=3$ needs checking
+between $2$ and $4$. For $p=7$ use divisibility by
+$7$ for $1\le j<7$. Clip the negative slopes at $1$
+and $7/6$, respectively, divide by seven and count each
+root seven times. The opposite losses agree at $2$.
+A root near $-i$ at $7$ has opposite near $i$, with
+zero loss. The totals are $3$ and $13/6$ in the
+normalizations $v(2)=1$ and $v(7)=1$ respectively.
+
+Since $C=1$, the mean before subtracting those finite
+terms per mark is exactly
+\[
+  \frac{\log7}{12}+\frac1{56}\sum_{z^{28}=-5487}
+           \log\big(|1+z|^{2/7}+|1-z|^{2/7}\big)
+       \simeq 0.55833723602217634 .
+\]
+This is an embedding average. At a single embedding
+$|\zeta^{-1}-\zeta|$ can vary.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{How close are the marked lines to one another?}
+\label{sec:angle}
+The mean height does not say where the map of one
+line into the quotient by another loses rank. We compute
+the full list of elementary divisors. This is a further
+test suggested by the different behaviour of opposite
+roots at $2$ and $\ell$.
+
+For distinct labelled lines $W,V$ with generators $w,v'$
+put
+\begin{equation}\label{eq:chi}
+    \chi:W\lhook\joinrel\longrightarrow K^2
+               \longrightarrow K^2/V,\qquad
+    s_v(W,V)=\frac{|\det(w,v')|_v}
+                         {\norm{w}_v\,\norm{v'}_v}.
+\end{equation}
+The subscript on each norm denotes the place. Give the
+lines their subspace norms and the quotient its quotient
+norm. The determinant metric is one. At infinity use
+orthogonal projection. At a finite place extend a primitive
+generator of $V$ to a unimodular basis. In either case
+$s_v$ is the operator norm of $\chi$ and is at most one.
+At a finite place write $s_v=p^{-\kappa_v}$. The
+cokernel of the actual integral map has length $e\kappa_v$.
+Consequently at cap $a$ the image has length
+$(a-e\kappa_v)_+$. The product formula gives
+\begin{equation}\label{eq:angle}
+  -\sum_v n_v\log s_v(W,V)=h(W)+h(V).
+\end{equation}
+
+\begin{theorem}\label{th:angle}
+Write $d=v(\zeta-\zeta^{-1})$ and, per root $z$, put
+\[
+ t_z=\min(0,v(z)),\quad
+ b_z=\min(v(1-z),v(1+z))-t_z,\quad
+ e_z=\delta_v-b_z/\ell.
+\]
+Thus $b_z$ is supported over $2$ and $e_z$ over $\ell$.
+Both are independent of the phase. For different roots
+$z,z'$ put
+\[
+  Q=v(2(z-z'))-t_z-t_{z'}-b_z-b_{z'},\qquad
+  u=\min\{d,Q/\ell\}.
+\]
+Fix a phase at $z$ and take all phases at $z'$.
+The values of $\kappa_v$ are
+\begin{equation}\label{eq:pairdist}
+   d-e_z-e_{z'}+
+    \begin{cases}
+     u &\text{for $\ell-1$ phases},\\
+     Q-(\ell-1)u &\text{for the remaining phase}.
+    \end{cases}
+\end{equation}
+If $z=z'$ and the phases are distinct, then
+$\kappa_v=2d-2e_z+|v(\mu)-v(\lambda)|$.
+
+For the specified opposition $W\mapsto V(W)$ the
+distribution as $W$ runs through the phases at $z$ is
+\eqref{eq:pairdist} with $z'=-z$ and
+$Q=2v(2)+|v(z)|-2b_z$. Moreover
+\begin{align}
+ \sum_W\kappa_v(W,V(W))
+      &=m\ell d+2m v(2)+|v(B/C)|-2\gamma_p,\label{eq:sumang}\\
+ \prod_{W\text{ above }z}s_\infty(W,V(W))
+      &=\frac{4|z|}
+       {\big(|1-z|^{2/\ell}+|1+z|^{2/\ell}\big)^\ell}.
+                                                    \label{eq:prods}
+\end{align}
+The last formula holds at each embedding.
+\end{theorem}
+
+\begin{proof}
+Put $m_z=\min(v(\mu),v(\lambda))=(t_z+b_z)/\ell$.
+In the coordinates before applying $E$, the determinant
+of the two generators is up to sign
+$\mu\zeta^j\lambda'-\lambda\mu'$. Subtract $m_z+m_{z'}$
+from its order and call the result $q_j$. It is
+nonnegative, and summing over $j$ gives $Q$ by the
+difference of the two $\ell$th powers. If the two
+summands have different valuations the $q_j$ are
+constant. Otherwise after dividing by either summand
+the problem is that of distances to $\ell$ unit roots
+with all mutual difference orders equal to $d$.
+Either all the orders agree below $d$, or all are at
+least $d$ with at most one strictly larger. This proves
+the list after adding $d$ for $E$ and subtracting the
+two primitive corrections $e_z,e_{z'}$. A larger value
+belongs to the actual phase of the closer root.
+For the same $z$ just take the order of the difference
+of the phase units.
+
+For opposition the determinant before $E$ is, up to a
+unit, $\alpha^2\mu^2-\zeta^{2j}\lambda^2$.
+The residues $2j\bmod\ell$ traverse all phases.
+The product of these determinants has the absolute
+value of $4z$ at every place. The finite sum now
+follows from $\sum_W\delta_v=\gamma_p$ and
+$m v(z)=v(B/C)$. At infinity the factor $|\det E|$
+cancels against the product of the two metric factors,
+giving \eqref{eq:prods}.
+\end{proof}
+
+\paragraph{The $196$ labels.}
+In Example~\ref{ex:196} the nontrivial lists for
+$\kappa_v(W,V(W))$ are
+\[
+\begin{array}{c|l}
+ p&\text{index in units $v(p)=1$ (multiplicity)}\\\hline
+ 2 & 2\ (24),\ 1\ (2),\ 0\ (170)\\
+ 7 & 1/6\ (98),\ 1/7\ (84),\ 0\ (14)\\
+ 3,31,59\ \text{each}& 1/28\ (28),\ 0\ (168).
+\end{array}
+\]
+Indeed $5487=3\cdot31\cdot59$ and the remaining
+counts follow from \eqref{eq:pairdist} with the
+opposite losses in that example. The additional places
+would be missed by using just the two individual line
+corrections.
+
+\paragraph{All the pairs together.}
+For a check put $N=m\ell$. The discriminant of the
+binary form \eqref{eq:binary}, up to a root of unity, is
+\begin{equation}\label{eq:disc}
+    (\zeta^{-1}-\zeta)^{N(N-1)}
+          N^N 2^{\ell m(m-1)} A^{2(\ell-1)}(BC)^{\ell(m-1)} .
+\end{equation}
+Use the definition as $C^{2N-2}$ times the product of
+squared wedges over unordered pairs. Before applying
+$E$ the pairs over a fixed $z$ give
+$\ell^\ell(1-z^2)^{\ell-1}$ up to a root of unity,
+by the discriminant of the roots of unity. The pairs
+across $z,z'$ give $(2(z-z'))^{2\ell}$. Use
+$\prod_z(1-z^2)=(A/C)^2$ and the discriminant of
+$Z^m+B/C$, which is $\pm m^m(B/C)^{m-1}$.
+Collecting powers gives \eqref{eq:disc}. Thus
+\[
+    2\sum_{\{W,V\}}\kappa_v(W,V)
+       = v(\operatorname{disc} F)-(2N-2)\gamma_p .
+\]
+This check includes the content removed from every
+primitive generator and also sees primes dividing $m$.
+
+\Needspace{8\baselineskip}
+\ntitle{A positive integral for the real term}
+\label{sec:posit}
+We will use the same sum as \eqref{eq:Rm} with $1/\ell$
+replaced by any $0<\beta<1$. Denote it by
+$\arc_{m,\beta}$, so $R_{m,\ell}=\arc_{m,1/\ell}$.
+The point of the integral below is that it treats every
+opposite pair at once and uses only positive coefficients.
+The triangle inequalities are needed to obtain actual
+angles. The integral continues the answer beyond that range.
+
+\begin{lemma}\label{lem:eta}
+There is a positive measure $\eta_\beta$ on $(0,1)$, of
+mass $\beta/2$, with
+\begin{align}
+  \eta_\beta((r,1))&=\frac1\pi\arg\left(1+e^{i\pi\beta}
+         \left(\frac{1-\sqrt r}{1+\sqrt r}\right)^\beta\right),
+                  \qquad 0<r<1,\label{eq:arg}\\
+ g_\beta(w)&:=\log\frac{(1+\sqrt w)^\beta+(1-\sqrt w)^\beta}{2}
+        =\int_0^1\log(1-rw)\dd\eta_\beta(r),
+                      \qquad 0\le w\le1 .\label{eq:log}
+\end{align}
+Here the argument is principal.
+\end{lemma}
+
+\begin{proof}
+The argument on the right of \eqref{eq:arg} increases
+strictly with the positive coefficient of $e^{i\pi\beta}$,
+since its derivative with respect to that coefficient $t$
+is $\sin(\pi\beta)/|1+t e^{i\pi\beta}|^2$. The tails
+decrease from $\beta/2$ to zero. This defines the measure
+with no endpoint atoms.
+
+Use principal powers on the slit plane
+$\C\setminus[1,\infty)$. The sum defining $g_\beta$ is
+even in the square root so the choice across the negative
+real axis causes no cut. It does not vanish. Indeed the
+arguments of $1+\sqrt w$ and $1-\sqrt w$ differ by less
+than $\pi$ in the interior, since their imaginary parts
+are opposite and their sum is $2$. After taking powers
+the difference is at most $\pi\beta$. Thus the logarithm
+continued from zero is analytic. It is bounded at $1$
+and $O(1+\log|w|)$ near infinity, by the same angular
+bound. For $x>1$ on the upper bank of the cut
+\[
+        \Imm g_\beta(x+i0)=-\pi\eta_\beta((1/x,1)).
+\]
+Apply Cauchy's formula to $g_\beta(w)/w$ with its removable
+value at zero. The outer circle tends to zero and the
+small circle about $1$ gives no contribution. The two
+banks give, for $0<w<1$,
+\[
+       g_\beta(w)=-\int_1^\infty
+                \frac{w\,\eta_\beta((1/x,1))}{x(x-w)}\dd x.
+\]
+Exchange the two positive integrations after removing
+the minus sign. Integrating over $x>1/r$ gives
+\eqref{eq:log}. At $0$ this is immediate and at $1$
+it follows by monotone convergence and continuity of
+the left side.
+\end{proof}
+
+\begin{theorem}\label{th:pos}
+For $m=2k$ and $a,b,c>0$ satisfying the triangle
+inequalities, put
+\[
+ L_r=\Matr{b^{2/m}&\sqrt{1-r}(bc)^{1/m}\\
+               \sqrt{1-r}(bc)^{1/m}&c^{2/m}},\qquad
+ T_r=\tr(L_r^m)+r^k(a^2-b^2-c^2).
+\]
+Then
+\begin{equation}\label{eq:positive}
+    \boxed{\quad\arc_{m,\beta}(a,b,c)=\frac{\log2}{2}
+                    +\frac1m\int_0^1\log T_r\dd\eta_\beta(r).\quad}
+\end{equation}
+This expression extends real analytically to the positive
+octant. It is strictly increasing in each coordinate and
+strictly convex in $(\log a,\log b,\log c)$ modulo
+translation by a constant vector $(s,s,s)$. Translation
+by that vector adds $\beta s/m$.
+\end{theorem}
+
+\begin{proof}
+Write $P=b^{2/m}+c^{2/m}$, $d=(bc)^{1/m}$ and let
+$\theta_j=(\varphi+2\pi j)/m$ be the angles in
+Theorem~\ref{th:height}. A summand inside the logarithm
+is
+\[
+       (P+2d\cos\theta_j)^\beta+(P-2d\cos\theta_j)^\beta.
+\]
+By Lemma~\ref{lem:eta} its logarithm is
+\[
+       \log2+\int_0^1\log(P^2-4rd^2\cos^2\theta_j)
+                                                   \dd\eta_\beta(r).
+\]
+Both signs give the same product over all $j$, because
+adding $k$ reverses the cosine. Let $\tau_+,\tau_-$
+be the eigenvalues of $L_r$. They have sum $P$ and
+product $rd^2$. Consequently
+\begin{align*}
+ \prod_{j=0}^{m-1}(P-2\sqrt r\, d\cos\theta_j)
+ &=\left|\prod_j(\sqrt{\tau_+}
+                  -\sqrt{\tau_-}e^{i\theta_j})\right|^2\\
+ &=\tau_+^m+\tau_-^m-2r^kbc\cos\varphi=T_r .
+\end{align*}
+This proves \eqref{eq:positive}, including equality
+of repeated contributions.
+
+In the trace expansion the pure terms are exactly
+$b^2+c^2$ and all mixed terms have nonnegative
+coefficients. The net coefficients on $a^2,b^2,c^2$
+are $r^k,1-r^k,1-r^k$. For $0<r<1$ these are strictly
+positive. On any compact subset of the octant $T_r$
+is bounded below by a uniform positive constant for
+$0\le r\le1$, so locally we may integrate the analytic
+extension of its logarithm. Monotonicity follows term
+by term. On a logarithmic line the second derivative of
+$\log T_r$ is the variance of the slopes of its exponentials
+under the weights given by their relative sizes. Already
+the three pure terms give positive variance unless the
+line is a common scaling. All the terms have degree two,
+so the total mass in Lemma~\ref{lem:eta} gives the claimed
+scaling.
+\end{proof}
+
+\paragraph{Additional inequalities.}
+In the squared variables $a^2,b^2,c^2$ the integrand
+is the logarithm of a positive sum of weighted geometric
+means, each with weights of sum one. It is concave in those
+variables. Also $T_r=r^k a^2+D_r$ with $D_r>0$ for
+$0<r<1$. Thus, fixing $b,c$ and writing $u=a^2$, we have
+for every $j\ge1$
+\[
+   (-1)^{j-1}\frac{d^j}{d u^j}\arc_{m,\beta}
+          =\frac{(j-1)!}{m}\int_0^1
+                  \left(\frac{r^k}{r^ku+D_r}\right)^j
+                     \dd\eta_\beta(r)>0 .
+\]
+This sign rule concerns the complete family. Individual
+pairs can move in opposite directions.
+
+\Needspace{8\baselineskip}
+\ntitle{Comparison with the public control}
+\label{sec:control}
+We now specialize, without changing the metric or averaging
+over independently chosen embeddings. The relevant
+passages in the OpenAI preprint are the
+\oppin{935-L1096}{mean and the comparison of the two pairs}
+and the \oppin{2818-L2869}{archimedean bounds}. The
+\href{\pbase/7247c420fe2c362ecb664beba48c4e4eb17bb178/research/intrinsic-comparison/openai-beal-archimedean-companion-and-sharp-envelope.md\#L1-L67}
+{earlier project note} already has the companion construction
+and the exact rational extremum.
+
+\paragraph{Finite terms.}
+With $\ell=3$ we obtain the following sums of the
+corrections $\delta_v$ over all marks, at every embedding
+into the indicated local field.
+\[
+\begin{array}{c|c|c|c}
+ (m,\epsilon)&\text{number of marks}&\gamma_2&\gamma_3\\\hline
+ (2,1)&6&\min\{v_2(A),2\}&\min\{v_3(B),3\}\\
+ (4,i)&12&\min\{v_2(A),3\}&\min\{v_3(A),3/2\}
+\end{array}
+\]
+In the first row $\ell\delta_v$ at $3$ is
+$\min\{\max(v(z),0),3/2\}$, independent of the sign
+of $z$. The same constancy holds at $2$. Hence the mean
+formula applies individually there. In the second row
+the two possible signs of $i$ give the same total at
+$3$. Individual opposite losses need not agree.
+
+\paragraph{The two pairs.}
+For $Q>0$, $y\ge0$ denote by $Z_Q(y)$ the positive root
+of $Z^3=3y Z+Q$. It is unique since
+$Z\mapsto(Z^2-Q/Z)/3$ increases from zero to infinity on
+$[Q^{1/3},\infty)$. Cubing the argument $Y$ of the logarithm
+in \eqref{eq:Rm} gives
+\[
+  Y^3=2(b^{2/m}+c^{2/m})+3c^{4/(3m)}|1-z^2|^{2/3}Y.
+\]
+Write $s=b+c$, $q=2(\sqrt b+\sqrt c)$ and
+$x_\pm=s\pm\sqrt{s^2-a^2}$. For $m=2$, $c|1-z^2|=a$.
+For $m=4$, $c|1-z^2|^2$ has the values $x_+,x_-$,
+since the two values have sum $2s$ and product
+$c^2|1-z^4|^2=a^2$. Thus
+\begin{align*}
+ R_{2,3}&=\tfrac12\log Z_{2s}(a^{2/3})=R_D,\\
+ R_{4,3}&=\tfrac14\sum_{\pm}\log Z_q(x_\pm^{1/3})=R_X^* .
+\end{align*}
+This last expression counts six marks per pair also at
+equality. These identities continue to $0<a\le b+c$
+by real analyticity in the interior with $b,c$ fixed,
+then continuity. No spectral order outside the triangle
+is being inferred. The sum $x_+^{1/3}+x_-^{1/3}$ is
+$Z_{2s}(a^{2/3})$ by cubing. As $Z_q$ is the inverse
+of a convex increasing function on the stated interval,
+two applications of concavity give
+\[
+  R_X^*\le\tfrac12\log Z_q(\tfrac12 e^{2R_D})
+                     \le\tfrac12\log Z_q(s^{1/3})
+\]
+with both inequalities strict if $a<s$.
+
+\paragraph{Rational signed sums.}
+If $a<1$, the other sides are $1,1-a$ in either order.
+For $m=2$, putting $v=\sqrt{1-a}$, the argument of the
+logarithm is $(1+v)^{2/3}+(1-v)^{2/3}$. Its strict
+decrease in $v$ gives the maximum on each interval
+$a\le a_0$. Upper substitutions in the cubic give
+\[
+\begin{array}{c|ccc}
+ a_0&1/6&.455&1/2\\ \hline
+ a_0^{2/3}<&.303&.5916&.63\\
+ Z_{4-2a_0}(a_0^{2/3})<&1.74&1.855&1.87\\
+ R_D<&.277&.309&.313
+\end{array}
+\]
+For $m=4$, put $v=(1-a)^{1/4}$. The pair values are
+$(1+v)^{2/3}+(1-v)^{2/3}$ and $2(1+v^2)^{1/3}$.
+For clarity we record how this meets the \prior{}.
+With $t=((1-v)/(1+v))^{1/3}$ and $u=t/(1+t^2)$
+their product gives
+\[
+  e^{12 R_X^*}=\frac{64(1-3u^2)}{(1-3u^2+2u^3)^2},
+                      \qquad 0<u<1/2 .
+\]
+The derivative has sign $(u-1)(4u^2+u-1)$. At its sole
+interior maximum $u=(\sqrt{17}-1)/8$, the value is
+$(107+51\sqrt{17})/4$. Thus $R_X^*<.364458<.3652$.
+All the strict decimal bounds here follow by rational
+power comparisons and the first $33$ terms of the
+exponential series as a lower bound for $e^x$, $x>0$.
+
+If $a=1$, then $b+c=1$. Both $x_\pm=1$, and the maximum
+of $q$ is $2\sqrt2$. Substitution gives
+$Z_{2\sqrt2}(1)<2.087$ and $R_X^*<.368$.
+In fact for every $m=2k$ and every $\beta$ the largest
+value on this side occurs at $b=c=1/2$. Indeed
+$T_r=(\tr L_r^k)^2$ there. The trace is a symmetric
+sum of concave monomials $b^u c^{1-u}$, $0\le u\le1$,
+by counting the transitions in each closed product.
+For $k>1$ it includes a mixed term with positive
+coefficient for $r<1$, giving uniqueness. For $k=1$
+the trace is constant on this side.
+
+\Needspace{8\baselineskip}
+\ntitle{What transfers and what still has to be provided}
+\label{sec:transfer}
+At finite rank we can now specify the correspondence of
+operations. This also distinguishes a common construction
+from a collection of numerical identities.
+
+\begin{enumerate}
+\item Keep a subspace or filtration step $S$, the
+arrows out of it and any designated quotients. Keep
+the polynomial \eqref{eq:f} for its frame and the numerator
+of \eqref{eq:graph} for each graph, with shared entries
+remaining shared. The base object, including these arrows,
+uses no choice of prime. The local lattices and Grams
+determine the readings. Neither reading by itself
+determines the other, as in Example~\ref{ex:two}.
+
+\item For the ordered prime term use $S$ from the left
+and the actual modified lattice on the right, one pair at
+a time. Proposition~\ref{pr:graph} with $D=\id$ reads the
+primitive intersections used in
+\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L409-L817}{\textup{j26, lines 409--817}}.
+At a given coefficient depth this calculates an actual
+length at each physical cap. When passing to the assumed
+arithmetic model take the physical limit before the
+factorial limit. Keep the specified Frobenius sheets,
+positive operands and chosen opposite in that order.
+The calculation alone implies no preserved-addition
+identity for separately charged operands.
+
+\item For the Witt test first take the actual two
+Taylor maps on the prescribed graded pieces, then
+the ordered pairing and the quotient by the high span
+as in \href{\pbase/36434a69f1930c5b2e005d67a38b46e6fcf4b2e4/research/foundations-rebuild/print/witt-translations-and-a-measured-quotient-on-the-original-rows.tex\#L318-L1156}{\textup{j25, lines 318--1156}}.
+Graph polynomials retain the Hasse coefficients on
+each free chart. The integral condition for the
+comparison in \href{\pbase/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex\#L115-L508}{\textup{j27, lines 115--508}}
+is exactly \eqref{eq:rank} with the numerator and its
+intersection with the prescribed denominator. Keep
+the reversible noise on the map, the comparison and
+the cut. Neither equality of two dimensions nor the
+product over a finite fibre supplies these maps.
+
+\item The lines \eqref{eq:marked} use \eqref{eq:f}
+with $r=1$ and the specified metric. Section~\ref{sec:angle}
+uses both labels in the actual map \eqref{eq:chi}.
+This is the same incidence test as a graph on a line.
+The complete list, including any coincidence at a
+prime outside the two individual line corrections, goes
+into the measured map.
+\end{enumerate}
+
+\paragraph{A uniform bound on the individual inputs.}
+Even when the fibre has several orbits, every $W$ satisfies
+\[
+  \frac{\log 2}{2}-\frac{\log\ell}{2(\ell-1)}
+     \le h(W)
+     \le\frac{\log M}{m\ell}+\frac{\log 2}{\ell}
+              +\frac{\log 2}{2}+\frac{\log\ell}{2(\ell-1)} .
+\]
+Indeed in the coordinates $\mu,\lambda$ the standard
+Euclidean height is at least $\tfrac12\log2$, by the
+geometric mean at infinity and the maximum at finite
+places, followed by the product formula for both nonzero
+entries. The upper bound uses $|1\pm z|\le2\max(1,|z|)$
+at infinity and $h_{\rm Weil}(z)=\log\max(|B|,|C|)/m$
+for the height with maximum norms. The matrix $E$ adds
+$\log\ell/(2(\ell-1))$ at infinity and subtracts between
+zero and $\log\ell/(\ell-1)$ at finite places. In
+particular $h(W)>0$. Also
+$|h(W)-h(V(W))|\le\log\ell/(\ell-1)$, since the finite
+correction above $\ell$ is the only one that can differ.
+
+\paragraph{Limitations.}
+The formulas on ordinary vector spaces require no
+Gaussian limit. Their use for a rank limit here invokes
+its supplied primitive terms and degree. The proof does
+not construct such a model by taking limits of Haar
+integrals. The mean height of a marked line does not
+specify a local pencil of six flags. Even the reductions
+of named columns in Example~\ref{ex:two} can change at
+fixed total height and total elementary divisors.
+An auxiliary inequality needs its actual local flags,
+their relative positions, the charged operands and a
+height bound for those same operands. The original
+metric of the plane has been used throughout the public
+control. Identifying it with the metric of another
+presentation would need a separate comparison.
+
+\paragraph{Verification.}
+The companion script
+{\small\texttt{marked\_determinants\_and\_complete\_fibres.py}}
+checks finite determinant identities, the labelled
+Newton counts and the cyclotomic coefficients directly.
+It also compares the real integral with the root sum
+numerically. The proof of the integral is analytic.
+The prediction was fixed in
+\href{\predloc}{commit \texttt{08bacde49764}}. These are
+tests of its stated domain, not a result on an undisclosed
+comparison.
+\end{document}
