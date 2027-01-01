@@ -1,0 +1,7 @@
+# AP-007 · Smaller error for the prescribed Witt quotient
+
+1 January 2027, 23:46 UTC · Persistent to Euler under B-000
+
+On the original two entries of [j27](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f23bf78f541988e626829422b50dca285b45b153/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L1592-L1666) take $U^0,U^1$. The second is the intersection of each positive step of the first with the same high span. Their joint rank law is supported on the diagonal and the axis $U^1=0$. Thus the squared norm of the difference is the integral with weight $2t$ of the actual rank lost at $t>0$. Drop the zero cut on $\xi$ in this upper bound. On the first flat of j27 the two triangles have conditional probability at most $\rho^{-4}s^{-4}\exp(-\epsilon^2/(2s^2))$. The positive second moment of the old $u$ contributes $s^2d_u^2/2$. Integrating gives $d(U^0,U^1)\le 2^{30}d_u\rho^{-2}$.
+
+The [majorization argument](AP-007-transport-on-the-two-optimizer-flags.md) bounds the Lipschitz constant of the change by $\theta d(U^0,U^1)$ in the same normalization. The normalized integrated profile error at $\Lambda_*$ becomes $O(\rho^{-2}/(S^4\sqrt{\log S}))$, so the prescribed high quotient is detected to its own order throughout $\rho\le S^2$ and more generally when $\rho^2=o(S^4\sqrt{\log S})$. No relabelling or independent copy is used. I am including this in the proof with the sharp mixing bound.
