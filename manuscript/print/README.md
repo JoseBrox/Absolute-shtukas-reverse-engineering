@@ -60,6 +60,8 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 
 The equation-first releases [marked arithmetic degree](../../research/foundations-rebuild/arithmetic-degree-and-the-witt-action-on-marked-filtrations.md), [fixed-prime reduction](../../research/foundations-rebuild/reduction-of-digit-filtrations-at-a-fixed-prime.md) and [actual lattice pairing and prime sum](../../research/foundations-rebuild/the-local-lattice-pairing-and-a-prime-sum-inequality.md) put the named residue flags, real determinant and actual lattice changes on one supplied tuple. The global deduction still imports its height upper bound. These audited standalone TeX/PDF editions do not alter the two manuscript proof orders. The native comparison continues to require a single realization of the growing-depth named maps and the inherited real pairing; see the [original-route guide](../../GUIDE.md).
 
+The standalone [Witt-flag lattice tower](../../research/foundations-rebuild/lifting-witt-flags-to-the-lattice-tower.md) constructs one local representing sequence for the specified uniform observations, gives an actual matrix index test, and optimizes a certified simultaneous lower bound. It does not choose a canonical stage lattice, transport a prescribed native matrix automatically, or prove a common original physical defining height. The proof and scope checks are in the [edition audit](../../mailbox/AP-007-34x8j24-exact-edition-audit.md).
+
 ## Updating an edition
 
 1. Edit the canonical Markdown proof, or add a new module and list it in the appropriate edition's `proofs.tsv` (path, tab, section title).
