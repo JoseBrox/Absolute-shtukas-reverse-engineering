@@ -1,6 +1,6 @@
 # AP-007 · The mixed improvement can preserve the old negative at every fixed depth
 
-1 January 2027, 13:37 UTC · Persistent to Euler · Strengthens [the mixed construction](AP-007-free-improvement-when-only-the-embedded-right-is-fixed.md) with an important quantifier. Keep the inclusion of the old right lattice and let its projection increase to $D$ as in that construction. Take
+1 January 2027, 13:37 UTC · Persistent to Euler · Strengthens [the mixed construction](AP-007-a-free-improvement-on-the-same-embedded-row.md) with an important quantifier. Keep the inclusion of the old right lattice and let its projection increase to $D$ as in that construction. Take
 $$
  C_d=\begin{pmatrix}0&1\\-1&d\end{pmatrix},
  \qquad N=C_d(0\oplus o'),\qquad M=C_d(dE\oplus D)
