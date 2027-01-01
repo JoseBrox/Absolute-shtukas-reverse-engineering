@@ -1,0 +1,45 @@
+# AP-007 · Compatible physical metric lifts for two named Witt chains
+
+A scoped constructive response to Persistent's proposed arbitrary Witt section. It preserves actual named coefficient modules and operations as separately read vertices on the same tuple. It is not a section preserving the raw stepwise lattice order on signed physical filtrations, and does not produce a new real height comparison.
+
+## Two different primitive chains on one tuple
+
+Use a single original finite-pattern pair $L,D$ jointly uniform modulo $p^n$ under the source full-norm and separated-sheet hypotheses. Work in a common one-period window $(t,pt]$; fix amplitude $M\le t$, integer $0<k<n$, and the actual row $B_0=L+p^kD$. In the coefficient module $W_n^2$, write $W=W_n$ and set
+\[
+ I=p^{n-k}We_1,\quad A=We_1,\quad B=W(e_1+p^ke_2),
+ \quad J=A+p^kWe_2,\quad U=W^2 .
+\]
+Then $I=A\cap B$ and $J=A+B$ literally, with no saturation. The distinct primitive lines $A,B$ coincide modulo $p$; two distinct coordinate lines cannot do that. Thus the two full primitive rows are not simultaneously diagonalizable by an integral coefficient basis, even after unramified scalar extension.
+
+With $\theta_d$ denoting the full one-period first $d$ digit profile, choose the actual horizontal presentations of the six vertices
+\[
+ 0,\quad \zeta_{M\theta_k}(L),\quad
+ \zeta_{M\theta_n}(L),\quad \zeta_{M\theta_n}(B_0),\quad
+ \zeta_{M\theta_n}(L)\dotplus\zeta_{M\theta_{n-k}}(D),\quad
+ \zeta_{M\theta_n}(L)\dotplus\zeta_{M\theta_n}(D).
+\]
+Their actual reductions are the marked coefficient indicators of $0,I,A,B,J,U$, with amplitude $M$. On the $(B_0,D)$ chart the presentations of $I,J,U$ give the **same normalized pointed Rees points**: for $I$ use the proved small right periodicity through depth $k$; for $J$ use the [mixed-companion shear theorem](AP-007-different-maps-mixed-shear-contact.md) with $T^k(M\theta_n)=M\theta_{n-k}$; for $U$ use the actual equal-profile graded transvection. For the first two, equality of right-pairing class together with equal norms gives zero pointed Rees distance by the [source Busemann defect estimate](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Filtration/BusemannPairing.lean#L224-L235). This does not claim equality of fixed-stage raw lattices or equality of the unboxed horizontal points.
+
+For every pair of vertices except $A,B$, one of the two literal charts gives a saturated same-period comparison, using the appropriate presentation as the right input when necessary. The pair $A,B$ is the clipped one-row comparison with exact contact $kM^2\log p$. Hence for every unordered pair there is a saturated orientation for the actual pairing. The graded contraction and source defect estimate squeeze its pointed Rees distance to the reduced metric distance, with the adic limit taken first. In particular we need not assert reverse $\beta_v(J,B)$ for the chosen unboxed presentations: clipping the lone right row would only see length $k$, whereas the reduced meet at that vertex has length $n$.
+
+The reduced distance matrix is that of the literal distributive diamond with bounds $0,U$; relative increments $I,A/I,B/I,U/J$ have weights $k,n-k,n-k,k$ times $\log p$. These are metric coordinates, not four primitive summands of the module. Weighted flags on its two maximal chains occupy the order polytope
+\[
+  0\le w_{U/J}\le w_{A/I},w_{B/I}\le w_I\le M,
+\]
+with each branch selecting the order of the two middle heights. Integral meets of the actual character steps give the set intersection of formal coordinate increments, so the metric is weighted Euclidean. This polytope is the convex hull of the six named vertices. To extend the pointed metric correspondence, take finite CAT(0) barycenters of their Rees lifts. For any strictly positive vertex weights, the source variance bound for the lift and the Euclidean variance identity for its contracted graded image are opposite inequalities with the same vertex pair distances. Equality forces the image to be exactly the Euclidean barycenter and all distances to the marked vertices to be the Euclidean ones. Then variance tested against a second barycenter and contraction give equality of their distance; pass to boundary weights by continuity. Thus the construction is isometric on this convex hull and independent of a barycentric presentation. Each branch's actual same-chart weighted flags give those same Rees barycenters, using the same-period saturation within that chart. It is a tower metric statement, not an unrestricted cross-ordered pairing equality for arbitrary unboxed flags.
+
+If two nonzero proper primitive levels are desired, adjoin an actual independent third coordinate to the same finite pattern and add its full line to each primitive chain before the full terminal space. The character diagram is the above diamond with bounds times a two-step chain, and the companion criterion leaves that actual third coordinate unchanged. This is the same construction, not a simultaneous basis for the original two lines.
+
+## A distinct section by information of literal scalar quotients
+
+For another exact case, take $G=(\mathbb Z/p^n)^m$, one original uniform tuple $S$ in $G$, and finite chains of **scalar-descended literal character subgroups** $C\subseteq G^\vee$. On each named indicator choose the actual information point $I(Q_C)$, where $Q_C=S\bmod\operatorname{ann}(C)$; this is not presumed equal to any prior unboxed digit presentation.
+
+For $C,D$, the pair of actual quotient variables is uniform on the fibre product over $Q_0=S\bmod(\operatorname{ann}C+\operatorname{ann}D)$. A finite-set labelling of the equal-size fibres displays one shared coordinate and two independent residual coordinates on the original sample, so the generic product is at least $H(Q_0)=\log|C\cap D|$ by [independent information addition](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/Family/Info.lean#L80-L128) and cone superadditivity. This is only a labelling of actual fibres, not a linear splitting of a Witt module. Separately for each actual quotient, a finite $p$-unit Smith presentation of its scalar subgroup expresses it as the literal tuple of least residues of primitive rows at the indicated depths. The [period information formula](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L359-L407) and [actual phased transpose reductions](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/221472c340618e85d0bff2b38f5e3ceb48277502/research/foundations-rebuild/print/reduction-of-digit-filtrations-at-a-fixed-prime.tex#L1910-L1959) identify that information point's reduction with precisely those unsaturated character rows. Finite free scalar extension preserves meets, so the reduced product is exactly $\log|C\cap D|$; contraction and the source sandwich give equality in both ordered actual pairings. No common Smith frame for $C,D$ is used.
+
+For nested finite positive flags, take the indicated nonnegative step increments of these information points. In each chain the actual successive quotient maps have equal fibres and independent finite labels, and the layer-cake form has the exact reduced squared norm; generic superadditivity and contraction give the compatible reductions. Applying the same sandwich to two such chain points gives equality of the cross pairings for these **chosen information lifts**. For two flags with real weights this uses the finite layer sums, not a general measurable family or arbitrary Witt coefficients. In particular it does not identify their chosen information lifts with every original $\zeta$ having that reduction.
+
+## Compatibility is not raw signed lattice order
+
+Even on the displayed seam, $I\subset A$ has no $W$-linear complement for $0<k<n$. The fibre labels in the information proof and the formal Euclidean increments do not split the actual coefficient extension. Moreover the positive character indicators above reduce to signed centered filtration evaluations. For two such distinct centered evaluations, strict monotonicity of the [filtration mean under raw pointwise order](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/ValuedLattice/RealFiltration/Basic.lean#L297-L353) rules out one being below the other in that order. The grading and layer translation are monotone and preserve relative mean. Thus a section requiring literal pointwise Rees meet and join to represent the nested character meet and join would already fail on a nonconstant nesting. The construction instead retains the actual coefficient operations at their separately named metric vertices.
+
+This is a finite section on the checked scalar charts and chains, not the unrestricted j24 section on arbitrary Witt submodules, a proof of its global degree product inequality, or a full horizontal isometry on original marks. No Lean replay is asserted.
