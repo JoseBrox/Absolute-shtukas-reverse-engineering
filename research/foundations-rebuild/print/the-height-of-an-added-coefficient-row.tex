@@ -1,0 +1,1874 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.14}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{An added coefficient row}
+\hypersetup{pdftitle={The height of an added coefficient row},pdfauthor={Absolute shtukas project}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\av}{\mathop{\mathrm{av}}\nolimits}
+\newcommand{\nma}{\operatorname{N}}
+\newcommand{\jtwenty}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jxb}[2]{\href{\pbase/bedf21d4d1c06f48838e61f6418e48b0b51aa56e/research/foundations-rebuild/print/intersections-and-first-variation-in-the-lattice-tower.tex\#L#1}{\textup{#2}}}
+\newcommand{\ceilg}[1]{\left\lceil #1\right\rceil}
+\newcommand{\bscale}{\mathfrak B}
+\newcommand{\lmax}{\Lambda_*}
+\newcommand{\jprime}[2]{\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jno}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\mfirst}{m_1}
+\newcommand{\Reg}{\mathscr R}
+\newcommand{\prob}{\mathbf P}
+\newcommand{\jwe}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/lifting-witt-flags-to-the-lattice-tower.tex\#L#1}{\textup{#2}}}
+
+\begin{document}
+\firstpage{AP-007.34x8j26a}{The height of an added coefficient row}{
+Start with a filtration and a specified opposite on
+one row. Leave the first filtration in place, and allow
+the negative to use more rows. We prove a sharp price
+for improving its ordered gains on any finite collection
+of tests, including a single one. The lower bound holds
+for arbitrary extensions with the specified projections
+on the signed steps. One new row suffices for equality.
+A different answer results if only the inclusion of the
+tested row has to remain integral. We compute this
+difference by intersections at the modified lattice.}
+
+\paragraph{The distinction.}
+In two copies of a lattice $E$, a larger lattice $M$
+can still meet the first row in exactly $E$.
+Projection of $M$ to that row can then exceed $E$.
+For example, adjoin $(1,1)/p$ to $\Z_p^2$.
+The diagonal line gains one unit of length for
+free, even though its projection onto the first row
+over the field is just that row. The inclusion of
+the old lattice is respected, its projection is not.
+
+This matters even on the large arithmetic example.
+When both maps are kept, every improvement of the
+negative costs its full value in the arithmetic
+height. For the inclusion alone a constant integral
+matrix gives a free improvement. After a stated
+recentering it can recover a positive fraction
+of a leading order deficit on the original sample.
+
+\paragraph{Scope.}
+The cost is the arithmetic filtration height of
+the simultaneous model. The real determinant uses
+the prescribed orthogonal sum on coefficient rows.
+A free improvement in the second problem changes
+one of the marked arrows. Neither problem identifies
+two coefficient rows with one physical row.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Flags with a specified projection}
+\label{sec:setup}
+Use the simultaneous arithmetic spaces in
+\jno{251-L328}{j21, Section 1}
+and the actual modified lattices of
+\jxb{237-L415}{j24b, Section 2}.
+The numbers following the letter j refer to
+research notes in the series AP-007.34x8.
+The horizontal space has finitely many coefficient
+rows with their reference metrics and integral
+structures. Adding rows takes a direct sum over
+the \emph{same} underlying sample. The rows
+can depend on exactly the same random variables.
+
+A decreasing flag $z$ has upper step $z_s$ at
+height $s$. A jump of height $a$ belongs for
+$s\le a$. The rank of $z_s\cap y_t$ gives the
+mass above $(s,t)$ in the joint distribution of
+the two flags. Use unnormalized ranks, one per
+whole row. The second moment of the difference
+of the two heights is $d(z,y)^2$, and the second
+moment of a single height is $\norm z^2$.
+Use the completion and the indicated metric
+ultrapower of this model. We call a flag tight
+if clamping to $[-C,C]$ converges in this
+distance as $C\to\infty$. Its steps exist at
+continuity levels as subspaces in the rank
+ultraproduct. Step conditions are required
+almost everywhere.
+
+Use the reference orthogonal decomposition
+$A\oplus B$. The first block $A$ is retained and
+$B$ consists of added rows. Write $p_A,p_B$
+for the two projections. With the convention of
+negative heights retained, $z_+,z_-$ have
+jumps $\max(a,0),\min(a,0)$ respectively.
+The zero flag has all heights zero.
+
+Fix a tight horizontal flag $o$ on $A$.
+An extension $N$ of $o$ in this note is a tight
+flag on $A\oplus B$ with
+\begin{equation}\label{eq:marked}
+\begin{array}{lll}
+ p_A N_s=o_s,& N_s\cap B=0 & (s>0),\\
+ N_s\cap A=o_s,& p_B N_s=B & (s<0).
+\end{array}
+\end{equation}
+This is a condition on actual arrows and
+subspaces. It is stronger than just specifying
+the distributions of the heights.
+
+Suppose $o$ opposes a flag $b$ on $A$, meaning
+the two heights add to zero in their joint law.
+Equivalently $b_{-s}$ and $o_s$ are complementary
+at almost every $s$. Hence $N$ opposes
+$b\oplus 0$. At positive $s$ the other step is
+$b_{-s}\oplus B$, so project onto $A$. At negative
+$s$ it is $b_{-s}\oplus0$, so intersect with $A$.
+These arguments also apply in the rank limit.
+Opposition alone need not give the particular
+subspaces prescribed in \eqref{eq:marked}.
+In the main lower bound we do not even require
+a chosen $b$.
+
+\paragraph{Height.}
+For a limiting subspace $D$ write $\phi(D)$
+for the minimum limiting negative arithmetic
+degree of defining representatives, divided
+at stage $m$ by $h=m!$. Write
+\[
+  \Phi(z)=\int_{\R}\phi(z_s)\dd s,\qquad
+  H_\Lambda(z)=\inf_x\{\Phi(x)+\Lambda d(x,z)\}
+\]
+for the tight flag cost and its Lipschitz
+envelope, and take $\Phi$ infinite off the
+tight space. We use the nonnegative reference
+cost with zero cost of whole rows.
+
+\paragraph{Finite-place gain.}
+Write $L_0$ for the reference lattice and use
+$E$ for a modification given by actual lattices,
+one at each stage. We require lattices between
+scalar twists stable under multiplication by the
+uniformizer. In the constructions we use the
+simultaneous arithmetic model with local integral
+scalars acting on the intervals. Units preserve
+these lattices, and multiplication by a scalar of
+order $j$ shifts them by $j$ layers. See
+\jno{1071-L1098}{j21, local coefficient rings}.
+We use this arithmetic structure explicitly.
+An abstractly specified order automorphism called
+a twist alone need not provide such scalars.
+
+Distances from $L_0$ divided
+by $h$ must be bounded in the sense of the
+model. For a finite stage put $L_i=\pi^i L_0$
+with $\pi$ a uniformizer, and take an integer
+$J$ with $L_J\subset E\subset L_{-J}$. At a
+subspace step $D$ write $D[q]$ for its primitive
+term at width $q$, and $\ell$ for length. Then
+\[
+  g(D,E)=\ell((D[2J]\cap \pi^J E)/L_{2J})-J\rank D .
+\]
+This is the actual signed length relative to
+the same step at $L_0$. For a flag define
+\[
+ G_z(E)=\lim_m h^{-1}\int_\R
+  (g(z_{m,s},E_m)-\one_{s\le0}\vol E_m)\dd s ,
+\]
+using finite representatives and
+$\vol E_m=g(\text{whole},E_m)$.
+This computes the inner limit of physical caps
+at fixed $m$ before the limit in $m$. See
+\jprime{409-L540}{j26, the determinant and error}.
+For a subspace write $G_D$ for $G_{\one_D}$,
+using the flag of height one on $D$ and zero
+on its quotient. Put $V(E)=G_{\mathrm{whole}}(E)$.
+
+The distance $d(E,F)$ is the limiting second
+moment distance of lattices, normalized by $h$
+at each stage. For ordinary lattices its square
+before normalization is the sum of squares of
+the relative elementary divisor exponents.
+In the model this is the length integral of
+the same distribution. The gain is linear in
+the jump sizes on a fixed chain and satisfies
+\[
+   |G_x(E)-G_y(E)|\le d(x,y)d(E,L_0).
+\]
+
+\paragraph{Which right tests are kept?}
+Fix finitely many places of the number field
+and set $w_v=\log(\nma v)/[K:\Q]$, using the
+residue field cardinality. At each place give
+an original modification $E_v$ of $A$.
+To preserve the marked inclusion and projection
+on the right impose
+\begin{equation}\label{eq:split}
+      M_v\cap A=E_v=p_A M_v.
+\end{equation}
+This is equivalent to $M_v=E_v\oplus F_v$.
+Indeed subtract the first projection from each
+element. The modular identity gives the same
+conclusion for the actual lattice intervals of
+the model. Thus $G_{b\oplus0}(M_v)=G_b(E_v)$,
+for each $b$ separately. No bound on a sum of
+positive operands is needed to deduce this equality.
+Later we study exactly what changes if only the
+first equality in \eqref{eq:split} is kept.
+
+\begin{theorem}\label{th:main}
+For every extension \eqref{eq:marked} and
+\eqref{eq:split} one has
+\begin{align}
+  D_v&=G_N(M_v)-G_o(E_v),\qquad
+  L=\sum_v w_v d(M_v,L_0), \notag\\
+  \Phi(N)&\ge\Phi(o)+\sum_v w_v(D_v)_+ . \label{eq:main}
+\end{align}
+For every $\lambda\ge0$ one also has
+\begin{equation}\label{eq:near}
+ H_{(1+\sqrt2)L+\sqrt2\lambda}(N)
+    \ge H_\lambda(o)+\sum_v w_v(D_v)_+ .
+\end{equation}
+There is no joint basis assumption on $E_v,F_v$
+or on the horizontal choices.
+\end{theorem}
+
+The finite penalty statement is useful because
+a height estimate with a positive error radius
+does not by itself bound $\Phi$.
+
+\begin{theorem}\label{th:exact}
+Over every fixed number field assume $\Phi(o)<\infty$
+and $o\ne0$. Given arbitrary finite thresholds
+$a_v$ on the same roster, the minimum of
+$\Phi(N)$ over all extensions and split tests
+with $G_N(M_v)\ge a_v$ is
+\begin{equation}\label{eq:exact}
+       \Phi(o)+\sum_v w_v(a_v-G_o(E_v))_+ .
+\end{equation}
+One further copy of the retained block suffices.
+If $o$ is free, that is, $\Phi(o)=0$, then
+\eqref{eq:exact} is also the minimum of
+$H_\Lambda(N)$ under $L\le L_*$ whenever
+$\Lambda\ge(1+\sqrt2)L_*$ and the constructed
+tests fit the bound. A sufficient condition is
+\begin{align}
+  L_* &\ge\sum_v w_v
+       \big(\sqrt2\, d(E_v,L_0)+\sqrt{\rank A}\,R_v\big),
+          \label{eq:L}\\
+  R_v&=(a_v-G_o(E_v))_+/\mfirst(o),\qquad
+  \mfirst(o)=\int |s|\dd\mu_o(s),\notag
+\end{align}
+where $\mu_o$ is the height distribution of $o$.
+\end{theorem}
+
+The upper bound is constructive. A single scalar
+in the field at each factorial stage accounts for
+all the ordinary cost. At a given place the extra
+lattice depends on the specified test. In the
+example $a_v=0$ at one prime and the old values
+are required elsewhere. The minimum extra cost
+is precisely the debit removed at that prime.
+No whole ball of tests or common positive
+information ray is required for the lower bound.
+
+\Needspace{8\baselineskip}
+\ntitle{The inequality for a projection}
+\label{sec:proj}
+We prove the lower bound in a form that also
+applies to a lattice mixing the rows.
+For any finite family of modifications $M_v$
+write $T_M(z)=\sum_v w_v G_z(M_v)$ and
+$\Phi_M=\Phi-T_M$. The subspace cost is
+$\phi_M(D)=\phi(D)-T_M(\one_D)$.
+
+\paragraph{Two inputs.}
+The cost $\phi$ adds on direct sums and $\phi_M$
+is submodular,
+\[
+ \phi_M(D)+\phi_M(U)\ge
+        \phi_M(D\cap U)+\phi_M(D+U).
+\]
+See \jno{2439-L2515}{j21, the minimum in rank} and
+\jwe{739-L835}{j24, the local index estimate}.
+For clarity the latter calculation is in an
+arbitrary fixed finite number of rows. Apply
+addition to the two defining subspaces. Its
+kernel is the signed diagonal of their
+intersection. The norm of addition costs at
+most $(\rank(A\oplus B))\log 2/2$ in the estimate.
+It vanishes after scaling. The raw images of
+the primitive terms in the sum can miss the
+primitive term of the sum. Their colength pays
+the entire failure of the local supermodularity
+inequality for the generic subspaces.
+
+Indeed at cap $q$ the intersection of the terms
+can overcount the primitive intersection by
+exactly this same colength by rank-nullity.
+Meeting with a modified lattice can use at most
+this excess. Equivalently place a wide common
+floor below all the lattices at the fixed stage,
+meet in the translated cap and bound the excess
+there by the supremum of the indices over caps.
+Then pass to the factorial limit with minimizing
+defining representatives. In particular this
+uses actual images, without saturating them.
+
+We shall use the two modified blocks
+\[
+ M^A=p_A M,\qquad M_B=M\cap B
+\]
+and likewise $M^B,M_A$. Both are actual
+modifications. For example project in every
+common interval of lattices between scalar
+twists, using the whole corresponding interval
+for the output. The results are compatible with
+enlarging the bounds. Their distances satisfy
+\begin{equation}\label{eq:contract}
+ d(M^A,N^A)^2+d(M_B,N_B)^2\le d(M,N)^2
+\end{equation}
+for any two input lattices at a place.
+
+To see this before taking limits, take the
+length of $\pi^j M$ outside $N$, namely its
+length modulo $\pi^jM\cap N$, for each integer
+$j\ge0$. This length is at least the sum of
+the corresponding two lengths for the image
+and the kernel. Project onto $A$ and then
+take the piece from $B$ in the kernel.
+Add in both directions with coefficient one
+at zero and two at each later offset.
+The result is the squared distance before
+normalization, by
+\jxb{415-L527}{j24b, the distance formula}.
+This proves \eqref{eq:contract} and justifies
+using the projected lattices on metric classes.
+
+For an arbitrary limiting $U\subset A$ one has
+\begin{align}
+  G_{U\oplus B}(M)&=G_U(M^A)+V(M_B), \notag\\
+  G_{0\oplus V'}(M)&=G_{V'}(M_B)
+                \qquad (V'\subset B). \label{eq:image}
+\end{align}
+For the first identity impose membership in
+the primitive term of $U$ on the first coordinate
+of $M$. The image is the intersection on
+$M^A$, and the kernel is the full piece on $B$.
+For the second, impose zero first coordinate.
+
+In a common interval the condition zero means
+membership in the floor. Subtract that coordinate,
+which is already in the lattice, to obtain the
+intersection. Subtract the matching reference
+lengths. This proves \eqref{eq:image} at each
+stage, hence in the limit. In particular
+$V(M)=V(M^A)+V(M_B)$.
+
+\begin{lemma}\label{lem:projection}
+For arbitrary $M_v$ and any tight horizontal
+flag $z$ on $A\oplus B$,
+\begin{equation}\label{eq:projection}
+ \Phi_M(z)\ \ge\
+    \Phi_{M^A}(p_A z)+\Phi_{M_B}(z\cap B).
+\end{equation}
+Projection and intersection on flags act on
+upper steps. The map $z\mapsto(p_Az,z\cap B)$
+is nonexpanding into the product with the
+square-sum metric.
+\end{lemma}
+
+\begin{proof}
+Apply submodularity to a subspace $D$ and
+the entire second block $B$. Their sum is
+$p_A D\oplus B$. The unmodified cost of $B$
+vanishes, and \eqref{eq:image} cancels its
+modified cost on both sides. This gives
+\[
+ \phi_M(D)\ge
+       \phi_{M^A}(p_A D)+\phi_{M_B}(D\cap B).
+\]
+It is equality at the whole space. Subtract
+the latter identity below height zero and
+integrate on finite grids. For tight flags use
+symmetric truncations and the step formula for
+$\Phi$ with continuity of the gain. This gives
+\eqref{eq:projection}.
+
+For two flags the sum of their joint upper ranks
+after projection and restriction is at least the
+original joint upper rank. Intersect the two
+steps first and project that intersection.
+This accounts for its whole rank and can miss
+part of the intersection of the images.
+
+The sum of each marginal is unchanged by
+rank-nullity. Thus the product integral can
+only increase, first shifting bounded flags
+to nonnegative heights. This proves the
+distance assertion on finite grids. Projection
+and restriction commute with truncation, so
+the assertion passes to metric limits and
+tight flags remain tight.
+\end{proof}
+
+\paragraph{Signed steps.}
+For a pair of rows the two projections to use
+depend on the sign. Put
+\[
+ \Reg z=(p_A z_+,\,z_+\cap B,\,
+                   z_-\cap A,\,p_B z_-),\quad
+ \Reg M=(M^A,M_B,M_A,M^B).
+\]
+On a joint height measure truncation to the
+two signs is nonexpanding into the product,
+since for two real numbers the squared
+distance dominates the sum of the two squared
+distances of the signed parts. Hence $\Reg$
+is nonexpanding on flags. On lattices its
+distance from the reference is at most
+$\sqrt2$ times the original distance by
+\eqref{eq:contract}. Applying Lemma~\ref{lem:projection}
+to each sign gives
+\begin{equation}\label{eq:four}
+     \Phi(z)-T_M(z)\ge
+       \sum_i\Phi((\Reg z)_i)-T_{\Reg M}(\Reg z),
+\end{equation}
+where the last functional sums the gains on
+the four respective blocks.
+
+For an extension $N$ as in \eqref{eq:marked},
+$\Reg N=(o_+,0,o_-,0)$. Therefore, even when
+the tests mix the rows, the appropriate baseline
+for its gain is
+\begin{equation}\label{eq:R}
+       G_{o_+}(M^A)+G_{o_-}(M_A).
+\end{equation}
+The two terms are on one and the same chain
+of cuts of $o$ but can see different lattices.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We prove both inequalities for the excess
+above \eqref{eq:R}. Restrict the family to
+places of positive excess. This can only
+decrease $L$. By \eqref{eq:four} on $N$ we
+get the ordinary assertion because
+$\Phi(o_+)+\Phi(o_-)=\Phi(o)$.
+In the split case the baseline is $G_o(E)$
+by linearity on the given chain.
+
+For the envelope apply \eqref{eq:four} to
+an arbitrary approximating $z$ of finite
+height. Neither the projection hypotheses on
+$N$ nor an opposition requirement is imposed
+on $z$. The two functionals on the two sides
+have Lipschitz bounds $L,\sqrt2 L$, respectively.
+By nonexpansion,
+\[
+\begin{aligned}
+ \Phi(z)+(1+\sqrt2)Ld(z,N)
+  \ \ge\ &\sum_i\Phi((\Reg z)_i)\\
+       &+T_M(N)-T_{\Reg M}(\Reg N).
+\end{aligned}
+\]
+Put $x=(\Reg z)_1\co(\Reg z)_3$ on $A$.
+Here $x_1\co x_2$ denotes twice the midpoint.
+It is nonexpanding separately in the arguments.
+In particular $d(x,o)\le\sqrt2 d(z,N)$ since
+$o=o_+\co o_-$. Height is subadditive under
+this operation by sorting the two chains using
+submodularity, as in
+\jprime{993-L1045}{j26, the product argument}.
+Consequently the sum of the four heights plus
+$\sqrt2\lambda d(z,N)$ dominates $H_\lambda(o)$.
+Take the infimum to conclude.
+\end{proof}
+
+The proof applies to any fixed finite number
+of rows on each side. In particular with no
+change of the old negative data, further rows
+cannot reduce the lower bound.
+
+\Needspace{8\baselineskip}
+\ntitle{One added row attaining the bound}
+\label{sec:construct}
+We give the construction for one block $A$ and
+a second copy of it. It is an integral construction
+before any local test is specified, apart from the
+ideal of required divisibilities. For the fixed
+number field $K$ take at stage $m$
+\[
+  n_v=\max(1,\ceilg{h R_v}),\qquad h=m!,\qquad
+    \mathfrak a=\prod_v\mathfrak p_v^{n_v}.
+\]
+Take $P=P_m\in\mathfrak a$ nonzero with house
+at most $C_K(\nma\mathfrak a)^{1/[K:\Q]}$.
+Indeed the real embedding lattice of this ideal
+has covolume a constant times $\nma\mathfrak a$.
+Apply the convex body theorem to the product
+of intervals and complex disks of the indicated
+radius, taking the constant sufficiently large.
+For $\Q(i)$ use a generator. For the empty
+roster use $P=2$. Thus $P\ne0,\pm1$.
+Use reference norms on both copies. Put
+\begin{equation}\label{eq:N}
+ H_P=\begin{pmatrix}1&P\\P&1\end{pmatrix},
+      \qquad N=H_P(0\oplus o).
+\end{equation}
+This matrix acts on steps and is invertible
+over $K$. At the physical places it acts on
+the actual rows as the same scalar matrix.
+Write
+\[
+ \eta=\lim_m (2h)^{-1}\av_\sigma\log(1+|\sigma(P)|^2)
+      =\sum_v w_v R_v ,
+\]
+where the average is over all embeddings.
+The upper bound follows from the house and
+the lower from $|N_{K/\Q}P|\ge\nma\mathfrak a$.
+Thus possible extra divisors contribute only
+$O_K(1)/h$. An extra exponent one
+at zero width is negligible and ensures
+invertibility on the tested lattices.
+
+At $s>0$ the step of $N$ is the graph
+$\{(Px,x):x\in o_s\}$. At $s<0$ it is
+\begin{equation}\label{eq:pre}
+          \{(x,y):y-Px\in o_s\}.
+\end{equation}
+Indeed for the second identity the defining
+linear combination on the two original rows
+is $(1-P^2)$ times the second row, which on
+the generic fibre preserves the subspace.
+Both descriptions imply \eqref{eq:marked}.
+
+\begin{lemma}\label{lem:graph}
+For the extension in \eqref{eq:N},
+\[
+          \Phi(N)\le\Phi(o)+\eta\,\mfirst(o).
+\]
+\end{lemma}
+
+\begin{proof}
+For a defining subspace $D_m$ the finite cost
+of either scalar graph on $D_m$ is
+\[
+    f_0(D_m)+\tfrac12\rank(D_m)\av_\sigma\log(1+|\sigma(P)|^2).
+\]
+Projection back to $D_m$ is an integral inverse.
+The real factor is the determinant of the
+actual induced metric on the graph. Use
+\jno{2562-L2612}{j21, scalar cost}, or the
+product with the scalar line, which uses no
+sample variables.
+
+For the positive step take minimizing defining
+representatives of $D=o_s$, and use these graphs.
+For the negative step use the sum of the graph
+$(x,Px)$ on the whole block and $D_m\oplus D_m$.
+This sum is exactly \eqref{eq:pre} with $D_m$
+in place of $o_s$. The intersection of its two
+summands is the graph on $D_m$. The determinant
+addition inequality with its bounded archimedean
+error gives for the sum the upper bound
+\[
+ f_0(D_m)+\tfrac12(\rank A-\rank D_m)\av_\sigma\log(1+|\sigma(P)|^2)
+                         +O(\rank A).
+\]
+In particular there is no separate charge for
+the determinant $1-P^2$. The full square on
+$D_m$ is already present.
+
+All the displayed generic linear operations
+are defined stage by stage and preserve rank
+continuity even for these scalars. Divide by $h$
+and integrate on the two signs. The integrals
+of $\rank o_s$ on $s>0$ and of
+$\rank A-\rank o_s$ on $s<0$ add to $\mfirst(o)$.
+\end{proof}
+
+\paragraph{The local operation at the actual base.}
+At a stage choose the integer $j=\lfloor h R_v\rfloor$.
+Use $E=E_{v,m}$ itself as reference in the interval
+from $\pi^j E$ to $\pi^{-j}E$. Take $U$ to be
+the step for nonnegative heights of a finite
+representative of $o$. Let
+\begin{equation}\label{eq:F}
+  F=\pi^{j} E+(\pi^{-j}E\cap U).
+\end{equation}
+The second term means the primitive term in
+this interval. More explicitly, for any
+subspace $U$ we have relative terms
+\[
+  U^E(k)=(\pi^{-J}U[2J+k]\cap E)+\pi^k E
+\]
+when $L_J\subset E\subset L_{-J}$.
+Then \eqref{eq:F} is $\pi^{-j}U^E(2j)$.
+This rule is independent of the enclosing
+$J$ by the primitive restriction identity.
+We use occurrences of such intersections
+below in this same sense. For details see
+\jxb{638-L770}{j24b, Sections 4 and 5}.
+
+Every positive step $D$ of the flag lies in $U$.
+Its gain increases from $E$ by $j\rank D$ before
+scaling. Every negative step contains $U$. In
+its quotient the lattice contracts by $j$,
+so the gain after subtracting the whole-space
+term increases by $j(\rank A-\rank D)$.
+These are also the separate maxima on the
+given interval by inclusion. All calculations
+use nested primitive terms, with no simultaneous
+basis for $U,E$ and the reference.
+Thus taking the limit gives
+\begin{equation}\label{eq:increase}
+    G_o(F_v)-G_o(E_v)=R_v\mfirst(o),\qquad
+    d(E_v,F_v)\le R_v\sqrt{\rank A}.
+\end{equation}
+
+For arbitrary representatives one may first use
+bounded grids. The two-slope modification
+\eqref{eq:F} is defined for the finite sign
+step at each stage. Its distance bound is uniform
+for the fixed $R_v$. The first absolute moment
+converges by tightness and the second moment
+bound. Heights tending to zero make zero
+contribution whichever side was used in
+\eqref{eq:F}.
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+For $M_v=E_v\oplus F_v$ the matrix $H_P$
+preserves both the reference lattice and $M_v$.
+In fact $P E_v\subseteq F_v$ and $P F_v\subseteq E_v$
+at each stage. The inverse also respects the
+lattice since $1-P^2$ is a local unit. Thus
+\[
+   G_N(M_v)=G_o(F_v)=G_o(E_v)+R_v\mfirst(o).
+\]
+The first equality uses the actual primitive
+terms after the change, at every cap.
+This attains the thresholds. Combine
+Lemma~\ref{lem:graph} with \eqref{eq:main}.
+The distance bound in \eqref{eq:increase} gives
+\eqref{eq:L} by the triangle inequality for
+the two blocks. Apply \eqref{eq:near} with
+$\lambda=0$ and use $H_\Lambda\le\Phi$ to
+obtain the finite penalty statement for free $o$.
+\end{proof}
+
+\paragraph{More than one input.}
+The same $N$ works with every test on the
+declared roster admitting the same bounds
+$R_v$. Each new test has its own $F_v$.
+No advance knowledge of a common basis or
+absolute width of $E_v$ is required. The width
+here is the width of the change relative to $E_v$.
+The construction does not allow an unpriced
+change to a different input sample, or the use
+of a coefficient cap as this relative width.
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping the inclusion alone}
+\label{sec:mix}
+Suppose now that $b,o$ are tight opposites
+on $A$, and $\Phi(o)<\infty$. At a single
+place fix $E$. Fix a level $a$ outside the
+height atoms, let $W=b_a$ and $U=o_{-a}$, and
+take a real width $R>0$. Use the shifted pair
+\[
+           b'=b-a,\qquad o'=o+a
+\]
+where the constants shift all heights.
+This preserves $\Phi$ and $H_\Lambda$ by
+translation. It also preserves opposition and
+every gain on lattices with $V(E)=0$.
+In general the separate changes are
+$-aV(E)$ and $aV(E)$. We specify the shift
+before embedding and use $b'\oplus0$ as one
+charged flag. We do not split off another
+charged term. The version with no shift
+will be described below.
+
+For $j=\lfloor hR\rfloor$ set
+\begin{equation}\label{eq:plus}
+          E^+= E+\pi^{-j}W^E(j).
+\end{equation}
+This expands the primitive term of $W$ at
+$E$ and does nothing to the quotient. The
+first row must be included with exactly its
+old lattice, and its image from the extension
+must stay within this expansion,
+\begin{equation}\label{eq:inc}
+            M_A=E,\qquad E\subseteq M^A\subseteq E^+ .
+\end{equation}
+Here and below equations specifying a finite
+operation on limiting lattices mean to perform it
+on the displayed representatives, then pass to
+the metric limit. The bounded normalized
+width makes \eqref{eq:plus} independent of
+the choice of representatives of $W$.
+Indeed a rank discrepancy $\epsilon$ changes
+the length by at most $j\epsilon$ for a nested
+change and the squared distance before scaling
+by at most $j^2\epsilon$.
+
+\paragraph{The preserved charge.}
+For \eqref{eq:inc} one always has
+\begin{equation}\label{eq:unchanged}
+        G_{b'\oplus0}(M)=G_{b'}(E).
+\end{equation}
+This holds step by step. At a positive cut use
+the actual intersection with $A$. At a negative
+cut use \eqref{eq:image} and subtract the
+whole-space term. The projection seen is $M^A$.
+But the negative step contains $W$, so
+the change of the projected lattice adds
+exactly its change of volume to the intersection
+length. This cancels in the subtraction.
+The rule follows also on limits by using
+representatives of $W$ on the given chain.
+
+\paragraph{The variable used in the formula.}
+Over $[\pi^j E,E]$ take the relative primitive
+terms for the steps of $b,o$ at the same
+stage. Use rank given by length divided by $j$,
+and pass to the factorial limit. Let $X$ be
+the first height, and $-Y$ the second, under
+this joint two-chain distribution. The law may
+depend on $E$ and $R$. Its mass is $\rank A$.
+We use $\E$ for integration with this measure.
+The marginals of $X,Y$ are identical since
+the original pair was opposite. No joint
+normal law is assumed.
+
+Define
+\begin{equation}\label{eq:J}
+  J_{E,R}(a)= R\,\E\big[(a-Y)\one_{\{X\ge a>Y\}}\big],
+                \qquad J_{E,0}(a)=0 .
+\end{equation}
+This is determined by the actual primitive
+terms at the specified width. Those terms need
+not be complementary at $E$ even at cuts that
+are complementary over the field.
+
+\begin{theorem}\label{th:mix}
+Use a common shift $a$ and allow separate
+widths $R_v$ in \eqref{eq:inc} at the tested
+places. Let $N$ be any extension of $o'$ in
+the sense of \eqref{eq:marked}. In
+\eqref{eq:main} and \eqref{eq:near} the same
+bounds hold with $o'$ and
+\begin{equation}\label{eq:mixloss}
+  D_v=G_N(M_v)-G_{o'}(E_v)-J_{E_v,R_v}(a).
+\end{equation}
+There is a single extension, using one more
+copy of $A$ and having cost exactly $\Phi(o)$,
+attaining $D_v=0$ at every place. In particular
+$J$ is the exact largest increase at no extra
+ordinary height at a single place.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{eq:R} with $o'$ and $M_A=E$.
+Only the positive part can improve. Its
+gain increases with enlargement by the
+intersection formula. On a step
+$C_s=o'_{s}=o_{s-a}$ for $s>0$ the maximal
+increase is
+\[
+  \lim_m h^{-1}\ell
+       \big((W^E(j)\cap C_s^E(j))/\pi^j E\big)
+       = R\,\E[\one_{\{X\ge a,\;Y\le a-s\}}].
+\]
+The equality follows by viewing $E^+/E$ in
+the translated interval of width $j$.
+Integrate in $s>0$ to obtain \eqref{eq:J}.
+The limits can be taken on bounded grids
+then by tightness and the distance bound
+$R\sqrt{\rank A}$. Apply the proof of
+Theorem~\ref{th:main} with \eqref{eq:R} and
+keep the subset of positive excesses
+\eqref{eq:mixloss}.
+
+For attainment take, for each place,
+\[
+  D=E+\pi^{-j}\big(W^E(j)\cap U^E(j)\big),
+   \qquad
+  C=\begin{pmatrix}2&1\\1&1\end{pmatrix},
+  \qquad M=C(E\oplus D).
+\]
+Use $D=E$ at zero width. The horizontal negative
+is $N=C(0\oplus o')$. The matrix is integral
+unimodular at every place, including the small
+ones. A positive step is the diagonal graph on
+$o'_s$. At a negative step membership means
+$2y-x\in o'_s$, so \eqref{eq:marked} holds
+over the field. The fixed matrix and its inverse
+change the ordinary subspace cost before scaling
+by at most a constant depending on the row count.
+This follows by the operator norm bound and
+the absence of finite indices. Hence $\Phi(N)=
+\Phi(o)$.
+
+For the local lattice we have
+\[
+  M\cap A=E,\qquad p_A M=2E+D=D.
+\]
+Indeed $x+y=0$ in the second coordinate of
+$C(x,y)$ forces the first coordinate to be $x$,
+and $D$ contains $E$. Thus \eqref{eq:inc} holds.
+The same matrix on both sides gives
+$G_N(M)=G_{o'}(D)$ by the change of primitive
+terms at the reference. For every $s>0$ the
+additional piece seen by $C_s$ in $E^+/E$
+is contained in the relative term of $U$
+because $C_s\subseteq U$. For $s<0$ the entire
+added piece of $D$ lies in the step, which
+contains $U$, and gives no change after
+subtraction. This proves equality.
+\end{proof}
+
+\paragraph{No shift at an atom.}
+One may take $a=0$ even when the height laws
+have an atom there. Use the closed nonnegative
+step of $b$ as $W$ and that of $o$ as $U$.
+For tight flags the closed step is the monotone
+rank limit of the steps from below. Define its
+relative term by the same rank limit. The only
+requirements used were that $W$ lie inside
+every negative step of $b$ and that $U$ contain
+all positive steps of $o$ and lie in its negative
+steps. Use these closed steps, equivalently
+approximate them in rank on each finite grid
+before taking the grid limit. The formula
+includes $X=0$, with zero contribution at $Y=0$.
+The same convention applies to any shift at an atom.
+
+\begin{corollary}\label{cor:trade}
+Under \eqref{eq:inc}, assume $o'\ne0$.
+For arbitrary required lower bounds $a_v$ on
+the negative gains, the minimum of $\Phi(N)$ is
+\[
+   \Phi(o)+\sum_v w_v
+       (a_v-G_{o'}(E_v)-J_{E_v,R_v}(a))_+ .
+\]
+At most three extra copies of $A$ suffice.
+\end{corollary}
+
+\begin{proof}
+After the construction of Theorem~\ref{th:mix}
+apply Theorem~\ref{th:exact} with that entire
+two-block object as the retained block. The
+second extension is split at the modified
+lattices, so it leaves \eqref{eq:inc} in force
+for the original row. At positive cuts the
+successive projections are isomorphisms onto
+the designated images. At negative cuts use
+successive intersections with the first block.
+Projection onto all added rows is surjective
+by lifting first the last rows and then
+correcting the intermediate ones. This proves
+\eqref{eq:marked} for the composite. The cost
+is the lower bound of Theorem~\ref{th:mix}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering a fraction of a negative deficit}
+\label{sec:quant}
+We quantify the effect at a single place on
+a row of rank one. Write $b,o$ for the original
+tight opposite pair, $E$ for the right, and
+\[
+  \mathcal G(F)=G_b(F)+G_o(F),\qquad
+  \sigma=\norm b,\qquad d_0=d(E,L_0).
+\]
+Assume both sizes are positive. Take $E$ the
+Rees lattice of an actual tight horizontal
+right flag $u$. Its distance $d_0$ equals
+$\norm u$. This assumption gives the following
+explicit tail control. Put
+\[
+ \epsilon_u(C)=\left(\int(|s|-C)_+^2\dd\mu_u(s)
+                                              \right)^{1/2}
+\]
+and similarly for $b$.
+
+\begin{lemma}\label{lem:return}
+For $R>0$ the joint law of \eqref{eq:J} satisfies
+\[
+    R\,\E(X-Y)_+\ \ge\
+        -\mathcal G(E)-2\sigma\epsilon_u(R/2).
+\]
+\end{lemma}
+
+\begin{proof}
+At a stage put $q=\lfloor hR/2\rfloor$ and
+clip the return to the reference to
+\[
+     F=\pi^q E+(L_0\cap\pi^{-q}E).
+\]
+At either sign and every nonnegative offset,
+the outside length of $F,L_0$ is the corresponding
+outside length of $E,L_0$ at the offset increased
+by $q$. For instance the only part of $F$ which
+can contribute outside $L_0$ is $\pi^q E$.
+For the reverse use $L_0\cap\pi^{-q}E$ and the
+inclusion $F\subseteq\pi^{-q}E$.
+Hence $d(F,L_0)=\epsilon_u(R/2)$ by the Rees
+length formula in
+\jxb{711-L770}{j24b, Section 5}. Rounding has
+no effect in the limit.
+
+The gain $\mathcal G(F)$ is thus bounded below
+by $-2\sigma\epsilon_u(R/2)$.
+On the other hand fix a continuity level $s$,
+put $A_s=b_s$, $C_s=o_{-s}$, and evaluate
+the difference of the two gains at this cut.
+At the stage use the width $2q$ relative
+interval. The sum of the lengths of the two
+intersections with $\pi^q F$, less the length
+of $\pi^q F$ above the floor, is at most the
+length of
+\[
+              A_s^E(2q)\cap C_s^E(2q)
+\]
+above that floor. This is modularity.
+In the gain difference there is also a correction
+before scaling of $q(1-\rank A_s-\rank C_s)$.
+It vanishes after scaling and passing to the
+limit by complementarity. Changing the width
+by at most one to $\lfloor h R\rfloor$ also
+has vanishing effect. The right side in the
+limit is $R\,\prob(X\ge s,\ Y\le s)$.
+
+Integrate in $s$. One may first clamp the two
+opposite heights to the same symmetric interval,
+then pass to the limit by continuity of both
+gains. The right side tends to $R\,\E(X-Y)_+$
+by monotone convergence. This gives
+$\mathcal G(F)-\mathcal G(E)\le R\,\E(X-Y)_+$
+and proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{pr:frac}
+Suppose $\mathcal G(E)\le-\delta d_0\sigma$
+for $\delta>0$. Choose $R=K d_0$ with
+$\epsilon_u(R/2)\le\delta d_0/4$. Choose
+$D=H\sigma$ with $\epsilon_b(D)\le \delta\sigma/(8K)$.
+There exists an atom-free level $a$ in $[-D,D]$
+such that
+\begin{equation}\label{eq:fraction}
+             J_{E,R}(a)\ge\frac{\delta^2}{128 K H}\, d_0\sigma .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $\tilde X,\tilde Y$ for the clamps of
+$X,Y$ to $[-D,D]$. By Lemma~\ref{lem:return}
+and the identical marginal laws,
+\[
+   \E(\tilde X-\tilde Y)_+
+       \ge\frac{\delta d_0\sigma}{2R}
+                   -2\epsilon_b(D)
+       \ge\frac{\delta\sigma}{4K}.
+\]
+For each pair of heights,
+\[
+ \int_{-D}^D (a-Y)\one_{\{X\ge a>Y\}}\dd a
+    \ge \tfrac12(\tilde X-\tilde Y)_+^2 .
+\]
+Thus the average of $J_{E,R}(a)$ is at least
+$R(\delta\sigma/(4K))^2/(4D)$ by Cauchy's
+inequality. Omit the null set of atoms and
+take at least half the lower bound.
+\end{proof}
+
+In particular the phenomenon can be detected
+without knowing a simultaneous law of the two
+flags at the moving lattice. Only the marginal
+tail bounds and the size of the original
+deficit were used. This is an existence
+argument for an allowable level. There is no
+conclusion that $a=0$ suffices for a positive
+fraction, or that the fraction suffices to
+reverse the sign.
+
+\paragraph{Example at a single integral level.}
+In two dimensions let $b$ have jumps $1,-1$
+on the line $e_1$ and its quotient. Let $o$ have
+the same jumps with upper line $e_1+e_2$.
+The lines are complementary. Set
+$E=\langle e_1,\pi^{-k} e_2\rangle$.
+Their reductions relative to $E$ agree for
+$k$ layers. With $R=k$ before scaling, $X=1$
+and $Y=-1$ on one unit of the joint rank.
+Thus $J_{E,k}(0)=k$. The mixed construction
+adds $k$ to the negative gain, keeping the
+inclusion of $E$ and changing its projection.
+
+\Needspace{8\baselineskip}
+\ntitle{The first fibre can prevent any gain}
+\label{sec:spec}
+The retained projections in \eqref{eq:marked}
+are specified over the field. What if their
+ranks have to be retained also after passage
+to the residue field? We give a second bound.
+This time there is no arithmetic price on
+its right hand side.
+
+At one fixed place let $\rho$ take the actual
+first primitive term, followed by the rank limit.
+Write
+\[
+ q^2=\norm{(\rho N)_+\cap B}^2
+                      +\norm{(p_B\rho N)_-}^2 .
+\]
+Thus $q$ is zero if and only if both rank
+conditions involving $B$ in \eqref{eq:marked}
+survive in the residue field at almost every
+indicated cut. We do not require a separate
+identification of the resulting image or kernel
+in $A$.
+
+\begin{theorem}\label{th:res}
+For every extension \eqref{eq:marked} and
+every actual right modification $M$,
+\begin{equation}\label{eq:res}
+ G_N(M)-G_{o_+}(M^A)-G_{o_-}(M_A)
+                      \le \sqrt2\, d(M,L_0)\,q .
+\end{equation}
+The constant is optimal, already on split
+tests in two dimensions.
+\end{theorem}
+
+In particular with \eqref{eq:split} and
+$q=0$ the negative reading cannot increase.
+The ordinary price may be arbitrarily large.
+In the mixed case the same assertion applies
+to the excess over the two projected tests.
+We will prove a stronger estimate in terms
+of the distributions of the relative
+elementary divisors. We give the proof in
+detail because first reduction is generally
+insufficient to \emph{compute} a gain.
+
+\paragraph{One cut and one projection.}
+Work before dividing by $h$. In this paragraph
+use $A$ for the image block and $B$ for the
+other one. For a subspace $D\subset A\oplus B$
+put $U=p_A D$, $V=D\cap B$. Set
+\[
+  k=\rank(D[1]\cap B[1])-\rank V .
+\]
+This is the rank lost on projecting the actual
+first primitive term. At width $j$ the additional
+length in the kernel of projection, beyond
+$j\rank V$, is at most $jk$. Indeed the raw
+projected image has first layer of rank
+$\rank U-k$. Its multiples in successive layers
+are present, by the primitive restriction and
+depth shift identities. These have the same
+rank in each successive quotient. Thus the raw
+image has length at least $j(\rank U-k)$.
+No claim of surjectivity onto $U[j]$ is used.
+
+For a lattice $E$ write $e_+^\downarrow(x)$
+and $e_-^\downarrow(x)$ for the decreasing
+rearrangements of the expansion exponents and
+the contraction exponents from the reference,
+respectively. Both functions are nonnegative,
+extended by zero. Thus exponent $c$ corresponds
+to $\pi^{-c}$, and the two functions rearrange
+$\max(c,0)$ and $\max(-c,0)$. In the rank
+model these distributions are specified by
+outside lengths, for example
+\[
+  \ell(\pi^a E\ \text{outside } L_0)
+    =\int_0^\infty (e_+^\downarrow(x)-a)_+\dd x
+                   \quad(a=0,1,\ldots).
+\]
+Use the reverse outside length for $e_-^\downarrow$.
+We use lower case letters for the functions
+of the lattice indicated by the matching capital.
+
+\begin{lemma}\label{lem:cap}
+With $D,U,V,k$ as above one has
+\[
+  g(D,E\oplus F)-g(U,E)-g(V,F)
+   \le \int_0^k(e_-^\downarrow+f_+^\downarrow)\dd x .
+\]
+\end{lemma}
+
+\begin{proof}
+The left side decreases weakly with enlargement
+of $E$. Indeed the added quotient on $D$ injects
+into the added quotient on $U$ by projecting.
+If the projection lies in the old $E$, the
+original point was already present. The same
+expression increases weakly with enlargement
+of $F$, since the added quotient on $V$
+injects into the one on $D$. These assertions
+hold in a common cap by intersection with the
+primitive terms. The changes never exceed the
+lengths of the enlargements.
+
+For integers $a,b\ge0$ first replace
+$E$ by $E+\pi^b L_0$ and $F$ by
+$F\cap\pi^{-a}L_0$. An upper bound for the
+loss in the expression is
+\[
+       \int (e_-^\downarrow-b)_+\dd x
+                       +\int(f_+^\downarrow-a)_+\dd x .
+\]
+By monotonicity continue to the two scalar
+twists $\pi^b L_0,\pi^{-a}L_0$ in the respective
+blocks, now increasing the expression.
+A common twist has no effect, by rank-nullity.
+We are reduced to the reference on $A$ and
+an expansion by $j=a+b$ on $B$. Here the
+expression is exactly the additional kernel
+length at width $j$, hence at most $(a+b)k$.
+Minimize the sum of these bounds in $a,b$.
+A decreasing nonnegative integer function $f$
+satisfies
+\[
+        \inf_{a\in\Z_{\ge0}}\Big(ak+\int(f-a)_+\Big)
+                                     =\int_0^k f .
+\]
+Take a quantile for the minimizing integer.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:res}]
+Take finite flags and actual lattices.
+At $s>0$ project $D=N_s$ to $A$.
+The excess to bound, before the limit, is
+\[
+  g(D,M)-g(p_A D,M^A)-g(D\cap B,M_B).
+\]
+At $s<0$ interchange $A,B$. The whole-space
+correction cancels exactly in each case.
+
+At a positive cut enlarge $M$ to
+$M^A\oplus M^B$. The first term can only
+increase. In Lemma~\ref{lem:cap} the last
+term now uses $M^B$ instead of $M_B$.
+The difference for $D\cap B$ is negligible
+in the limit. At a negative cut shrink $M$
+to $M_A\oplus M_B$. The first term less
+$g(\mathrm{whole},M)$ can only increase.
+The term $g(p_B D,M^B)-V_{\rm fin}(M^B)$,
+where $V_{\rm fin}$ denotes the unscaled
+whole-space gain, now uses $M_B$ instead.
+Again the difference is negligible.
+
+To see both error assertions on the full
+integral, the unwanted flags are precisely
+$N_+\cap B$ and $p_B N_-$. They tend to
+zero by \eqref{eq:marked} and tightness.
+The distances of the projected lattices
+after normalization are bounded by
+\eqref{eq:contract}. Apply the gain bound
+to these flags on the two indicated lattices.
+Thus the proof also covers representatives
+on which the marked conditions hold only in
+the limit.
+
+Let $k_s$ be the additional rank in the first
+kernel at each cut in its chosen direction.
+Use $d_\pm(E)$ for the $L^2$ norm of
+$e_\pm^\downarrow$ before scaling.
+
+For each sign write
+\[
+  t_\pm(x)=\int_{\{\pm s>0\}}\one_{\{x<k_s\}}\dd s .
+\]
+Integrating Lemma~\ref{lem:cap}, the two
+multipliers of $t_+$ are the decreasing
+functions for the contractions of $M^A$
+and the expansions of $M^B$. For $t_-$ they
+are the contractions of $M_B$ and the
+expansions of $M_A$. This is the asserted
+distributional bound, after scaling by $1/h$
+and taking the limit.
+
+The sum of the squares of the four norms
+of these functions is
+\[
+   d_-(M^A)^2+d_-(M_B)^2+
+   d_+(M^B)^2+d_+(M_A)^2\le d_{\rm fin}(M,L_0)^2 .
+\]
+Indeed use the two separate directions in
+the outside length proof of \eqref{eq:contract},
+using the appropriate projection for each.
+For each sign,
+\[
+   \int t_\pm(x)^2\dd x
+           \le 2\int_{\{\pm s>0\}} |s|k_s\dd s .
+\]
+A set on a half-line of length $t$ has integral
+of $|s|$ at least $t^2/2$. Integrate this
+inequality with respect to $x$.
+The sum of the two right sides tends to $q^2$.
+For the positive sign the defining rank is
+the rank of the intersection with $B$ on
+the first fibre, less its generic counterpart.
+For the negative sign use the codimension of
+the image in $B$, less its generic counterpart.
+These are exactly the differences of second
+moments after integration, and the generic
+terms tend to zero.
+Now apply Cauchy's inequality to the four
+integrals, counting each $t_\pm$ twice.
+Divide by $h$ and take the limit to get
+\eqref{eq:res}.
+
+For sharpness take one coordinate in each
+block, $o=1$ on $A$, $N$ of height one
+on the line $(\pi^{2h},1)$ and zero on the
+quotient. Here one can use the rational field
+and $\pi=p$. Use the lattice with bases
+$\pi^h,\pi^{-h}$ in the respective blocks.
+The line has gain $1$ after scaling and the
+first projection has gain $-1$. We have
+$d(M,L_0)=\sqrt2$ and $q=1$.
+\end{proof}
+
+\paragraph{Consequences.}
+The quantity $q$ is a lower bound for the
+distance of $\rho N$ from every extension
+satisfying the rank conditions in the residue
+field. Indeed it is the norm of two components
+of $\Reg(\rho N)$, and $\Reg$ is nonexpanding.
+In particular at a single split test, retaining
+those conditions even approximately to distance
+$\epsilon$ permits improvement by at most
+$\sqrt2\,d(M,L_0)\epsilon$.
+
+On the other hand a first projection defect
+alone need not buy a gain. In the example of
+sharpness use the line $(\pi,1)$ at every stage,
+with the same lattices. The excess is now
+$1/h$ before taking the limit even though
+$q=1$ still. Indeed a scalar multiple of the
+new line lies in the lattice exactly when the
+scalar has valuation at least $h-1$.
+This also illustrates why we needed all layers
+in the computation of equality in Section~\ref{sec:construct}.
+
+For the optimal paid extension of that section
+the matrix reduces to the identity at every
+tested place. Hence $\rho N=0\oplus\rho o$
+and $q=\norm o$. At a tested place of width
+zero one can impose different conditions
+if desired, as explained next.
+
+\Needspace{8\baselineskip}
+\ntitle{Preserving reductions at other places}
+\label{sec:protect}
+Call the places of positive required width in
+Section~\ref{sec:construct} active. At any disjoint
+finite set of places, called protected, require
+the actual primitive terms of $N$ to agree with
+those of $o\oplus0$ through width
+\[
+  j_v=\max(1,\ceilg{h S_v}),\qquad S_v\ge0 .
+\]
+This is imposed at almost every step. Exact
+agreement for defining flags suffices. For the
+lower bound it suffices to have limiting agreement
+of the terms in the rank metric normalized by
+$j_v$, at almost every step. Any original tests
+at the protected places use $E_v\oplus E_v$ in
+the construction. Write
+\[
+     \eta=\sum_{\rm active} w_v R_v,\qquad
+     \tau=\sum_{\rm protected} w_v S_v .
+\]
+
+\begin{proposition}\label{pr:protect}
+The gains in Theorem~\ref{th:exact} can be
+attained with these additional conditions and
+\begin{equation}\label{eq:max}
+       \Phi(N)\le\Phi(o)+\max(\eta,\tau)\,\mfirst(o).
+\end{equation}
+In particular if $\tau\le\eta$ the minimum does
+not change. Both projections in
+\eqref{eq:marked} also retain their assigned
+roles on the primitive terms at \emph{every}
+depth at a protected place.
+\end{proposition}
+
+\begin{proof}
+Use a matrix with diagonal $a$ and off-diagonal
+$P$. Take $P$ as before at the active places,
+requiring it to be a unit at the protected
+places. Take $a$ with the roles reversed, using
+the indicated protected depths. Any other
+places on the test roster can be included as
+protected with $S_v=0$.
+
+To impose the unit conditions in the ideal
+$\mathfrak a$, take a short element $z$ as in
+Section~\ref{sec:construct}. The integral ideal
+$I=(z)\mathfrak a^{-1}$ has bounded norm,
+so only finitely many $I$ occur. For each
+take $b\in I^{-1}$ generating it at the
+specified other primes. This is possible
+by the Chinese remainder theorem on $I^{-1}$
+modulo those primes. Use $bz$ in place of
+$z$. The house bound changes by a constant
+factor. Use this argument separately on
+each side. When there are no active places
+we can simply take $N=o\oplus0$.
+
+At an active place the same calculation with
+$P/a$ instead of $P$ applies and the determinant
+is a unit. At a protected place reduce the matrix
+modulo $\pi^{j_v}$. It exchanges the two rows up
+to a unit. At every depth the positive step is
+the primitive graph $(Px,ax)$ on the old step.
+The negative one is the preimage of that step
+under $(x,y)\mapsto ay-Px$. As $P$ is a unit
+this gives both assignments in \eqref{eq:marked}
+on the actual terms at all depths.
+
+At the archimedean places the graph factor is
+$\tfrac12\log(|a|^2+|P|^2)$ in each embedding.
+Any common finite divisor can only decrease the
+scalar line cost. For negative steps use the
+same sum as in Lemma~\ref{lem:graph} with graph
+$(ax,Px)$. The exact scalar line cost multiplies
+both the rank of the whole graph and that of
+its intersection with the double step, so the
+difference uses only the rank of the quotient.
+The upper bound on the scalar cost after scaling
+is $\max(\eta,\tau)$. This proves \eqref{eq:max}.
+\end{proof}
+
+\paragraph{A converse.}
+For a generic subspace $D$ write
+\[
+  r_\times(D)=\rank D-\rank(D\cap A)-\rank(D\cap B),
+       \qquad I(N)=\int r_\times(N_s)\dd s .
+\]
+This measures how much of the step remains after
+removing the portions supported on a single
+block. For an extension $0\le I(N)\le\mfirst(o)$.
+Indeed for $s>0$ the integrand is at most
+$\rank o_s$, and for $s<0$ it is at most
+$\rank A-\rank o_s$ by projection to $A$.
+The rank loss $k_s$ of
+Section~\ref{sec:spec} at any place is at most
+$r_\times(N_s)$, since the generic intersection
+with the image block contributes its entire
+rank to the first image.
+
+\begin{proposition}\label{pr:con}
+Every protected extension, with any fixed
+finite number of additional rows, satisfies
+\[
+       \Phi(N)\ge H_{2\sqrt{2\rank B}\,\tau}(N)
+                         \ge \tau I(N).
+\]
+\end{proposition}
+
+\begin{proof}
+Use only the protected places. On positive cuts
+give $B$ the lattice contracted by $j_v$,
+on negative cuts expand it by $j_v$.
+Keep $A$ at its reference. Apply
+Lemma~\ref{lem:projection} to the two signs,
+this time projecting to $B$ for positive
+cuts and to $A$ for negative ones. The full
+gain on $N$ for these tests is zero. Indeed
+the positive steps are in $A$ through the
+specified width and the negative steps contain
+all of $B$ through that width. In the latter
+case the whole-space subtraction cancels
+the entire added length.
+
+For limiting agreement argue first on a
+bounded range of continuity levels, using
+the bounded normalized width. The omitted
+tails have vanishing gain by tightness.
+The projected terms charged on $B$ give
+\[
+ -\tau\left(\int_{s>0}\rank p_B N_s\dd s+
+       \int_{s<0}(\rank B-\rank(N_s\cap B))\dd s\right)
+     =-\tau I(N)
+\]
+by \eqref{eq:marked}. Thus the difference
+between full and projected gains is $\tau I(N)$.
+For an arbitrary approximant the corresponding
+difference is at most its $\Phi$, as the
+remaining projected heights are nonnegative.
+Each of the two gain sums is Lipschitz with
+bound $\sqrt{2\rank B}\,\tau$ by sign truncation,
+the nonexpanding projections and the size of the
+twists. This proves the envelope assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:scalar}
+Assume $o$ free, at least one active place,
+and split tests there. Suppose each $E_v$
+is a scalar twist of its reference. Require
+each $F_v$ to be within the two twists of
+this same scalar on $B$ by width $R_v$,
+and require increases at least $R_v\mfirst(o)$.
+Then the minimum ordinary height subject to
+protection is precisely $\max(\eta,\tau)\mfirst(o)$.
+\end{corollary}
+
+\begin{proof}
+After removing the common twist the excess
+at a cut is at most $R_v k_s$ by
+Lemma~\ref{lem:cap}. Only one of its two
+integrals can occur. Since $k_s\le r_\times(N_s)$,
+the required gain forces $I(N)=\mfirst(o)$.
+Now combine Theorem~\ref{th:main} and the two
+preceding propositions. The attaining tests
+satisfy the twist restriction by construction.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Application to the actual cut on CP397}
+\label{sec:app}
+Use exactly
+\jprime{137-L408}{the growing sample, Taylor cut and right polygons of j26}.
+For the rest of the note $B$ as a number
+counts blocks, not extra rows. We give enough
+of the normalization to quantify the result.
+Work over $\Q(i)$ with fixed eligible calibration
+prime $Q_0$, fixed cap relatively prime to five
+and fixed $\kappa_0>384$. For the inert prime $S$
+and its place $P$ put
+\[
+\begin{gathered}
+ n\ge S^{2\kappa_0},\quad B=2^{16n},\quad m=(128n+1)B,
+       \quad t=10S^2,\\
+ r=\ceilg{\kappa_0 n\log S/\log Q_0},\quad
+ z=(r+1)\log Q_0+\tfrac32 n\log5,\quad y=z/n.
+\end{gathered}
+\]
+The two sheets are the identity and conjugation.
+At $P$ Frobenius exchanges them. Fix the literal
+post-cut point $\xi$ on the $34n$ Taylor slots
+per block, with profile $\sigma$.
+Use the unchanged right $u=u_P$ on all entries,
+with slopes at the three scales
+$S^2 x,Sx,x$, each repeated
+\[
+ c_x=\#\{n<k\le2n: 2n/k<x\le10n/k\}
+\]
+times, on the indicated orbit for $1<x\le10$.
+The right weights are the suffix sums of this
+list extended by zeros, not the slopes themselves.
+
+Take $o=o_\sigma^Z$, the
+\jprime{1247-L1374}{free chosen compensator preserving calibration}.
+In particular this is a change from the original
+uncut negative. It keeps the chosen opposite of
+the information of the whole sample as a constituent.
+At each old tested place use the original Rees
+lattice $E_v$ of $u_v$, including the calibration
+tests. Set $E=E_P$.
+
+\paragraph{Sizes and laws.}
+Write
+\[
+  \sigma_0=\norm\xi=\norm o,\quad d_0=\norm u,\quad
+  \bscale=B S^2 n^3\log S,\qquad w_P=\log S .
+\]
+Then
+\[
+  \sigma_0\asymp\sqrt B\, n,\qquad
+  d_0\asymp S^2\sqrt B\,n^2,\qquad
+  w_P d_0\sigma_0\asymp \bscale .
+\]
+Indeed on the first $16n$ slots in each block
+the cut weights dominate the full stack of $n$
+windows, each of logarithmic mass $\log 5$.
+All the cut weights are bounded by $17/8$
+on at most $34n$ slots and at most $n$ digits
+in a fixed interval of logarithmic scale.
+For the right the nonzero list has length at
+most $3n$ per orbit and all weights are
+$O(n S^2)$. On $2<x\le5$ we have $c_x=n$.
+The first half of the first $n$ weights are
+at least $nS^2/2$, and the $m$ entries all occur.
+Use the actual full-norm rules of the cited
+construction.
+
+For either $\xi$ or $u$ the height law divided
+by its own norm is a mixture of centered normals
+with conditional variance $W$ satisfying
+$0\le W\le512^2$, $\E W=1$. Indeed the marginal
+law is preserved by first reduction and at full
+norm the indicated digit reading is ordinary.
+See \jno{2040-L2059}{j21, the primitive terms},
+\jtwenty{2601-L2620}{j20, the ordinary law} and
+\jtwenty{2732-L2753}{its uniform bound}.
+The negative has reflected marginal by opposition.
+We use only these one-variable statements here.
+In particular $V(E_v)=0$ at the original right
+tests, which are centered.
+
+Consequently the following estimates are uniform,
+using the first and fourth moments of a normal
+and $\E\sqrt W\ge1/512$.
+\begin{equation}\label{eq:moments}
+ \frac{\mfirst(o)}{\sigma_0}\ge\frac{\sqrt{2/\pi}}{512},
+ \qquad
+ \epsilon_f(C\norm f)\le\frac{\sqrt3\cdot512}{C}\norm f
+        \quad(f=\xi,o,u).
+\end{equation}
+For the second inequality use
+$(|s|-a)_+^2\le s^4/a^2$ for $a>0$.
+
+\paragraph{The exact price at the inert prime.}
+Put $g=G_o(E)$ and $c=G_\xi(E)$.
+The relevant inputs from j26 are
+\jprime{886-L906}{the positive reading $c>0$} and
+\jprime{1930-L1983}{the strictly negative sum}
+\[
+  w_P(c+g)\le-(\gamma-o(1))\bscale,
+  \qquad
+  \gamma=\frac{136}{15}+\frac{11123}{50}\log(7/6)
+                            -\frac{12467}{200}\log2>0.
+\]
+These are single readings, with the old right
+unchanged. In particular $-g\asymp d_0\sigma_0$,
+using also $|g|\le d_0\sigma_0$.
+There is an exact primitive expression for $g$
+if a numerical price is wanted. With $K,\lambda$
+the sum of information points and the maximum
+weight in
+\jprime{1247-L1276}{the construction of $o$},
+and $T$ the actual uniform sample, it is
+\[
+           g=G_K(E)-\lambda\pair{\cI(T)}u .
+\]
+Use the \emph{single} first argument $K$ in
+\jprime{410-L485}{the primitive intersection integral}.
+We do not replace that term by the sum of
+the readings of its constituents.
+
+\begin{theorem}\label{th:applied}
+Keep \eqref{eq:marked} for this $o$ and keep
+both arrows \eqref{eq:split} at the actual
+tests. For $g\le b\le0$ require $G_N(M_P)\ge b$,
+with at least the old negative readings
+elsewhere. The minimum ordinary negative price is
+\begin{equation}\label{eq:cp}
+                (\log S)(b-g).
+\end{equation}
+This is also the minimum for $H_{\lmax}(N)$
+under $(1+\sqrt2)L\le\lmax$ with the original
+penalty $\lmax=2t^3 z\sqrt{2mz}$.
+For $b=0$ the total signed reading at $P$ is
+then exactly $c$ at the constructed minimum.
+For $b=-c$ one pays $-(\log S)(c+g)$ to break
+even. Both prices are of order $\bscale$.
+\end{theorem}
+
+\begin{proof}
+Use only one nonzero width $R_P=(b-g)/\mfirst(o)$.
+It satisfies $R_P\le512\sqrt{\pi/2}\,d_0$ by
+\eqref{eq:moments}. Apply Theorem~\ref{th:exact}
+with protection at the split carrier above five
+and every other tested place. We may prescribe
+positive normalized protected depths as long as
+$\sum w_v S_v\le w_P R_P$.
+This retains the actual first reduction of the
+negative at the carrier and hence opposition
+there. The first projections at $P$ itself are
+subject to Theorem~\ref{th:res}.
+
+Each original right has norm at most
+$t z\sqrt{2mz}$ by
+\jprime{1094-L1108}{the original estimates}.
+By \eqref{eq:L} each new distance is at most
+$C_0$ times this bound with $C_0$ absolute.
+
+Since $\sum_{v\mid p}w_v\le\log p$ and
+$\sum_{p\le t}\log p\le t\log t$, we have
+\begin{equation}\label{eq:lbound}
+       L\le C_0 t^2(\log t) z\sqrt{2mz}=o(\lmax).
+\end{equation}
+This fits the required radius for sufficiently
+large $S$ and proves the finite penalty statement.
+When $b=g$ use just the direct sum with a zero
+flag on the added row.
+\end{proof}
+
+\paragraph{How large a change in reduction?}
+Even for a paid extension, attaining $b=-c$
+or better under $d(M_P,L_0)\le C_1 d_0$
+requires $q\gg_{C_1}\sigma_0$ by
+Theorem~\ref{th:res}. Thus imposing the same
+residual projections at $P$ would change the
+answer from finite to infeasible. Moreover
+\[
+                      I(N)\gg_{C_1}\sigma_0 .
+\]
+Indeed $q^2=2\int |s|k_s\dd s$ on the first
+fibre. Within $|s|\le H\sigma_0$ this is at
+most $2H\sigma_0 I(N)$. Beyond that interval
+use $k_s\le r_\times(N_s)$ and the bounds
+preceding Proposition~\ref{pr:con}. The remainder
+is at most
+\[
+   \int_{|s|>H\sigma_0} s^2\dd\mu_o(s)
+                       \le 3\cdot512^2 \sigma_0^2/H^2 .
+\]
+Choose $H$ a large constant depending on $C_1$.
+Hence literal protection on other caps costs
+at least a constant times $\tau\sigma_0$
+in ordinary height. The scalar-twist assumption
+of Corollary~\ref{cor:scalar} was not used here.
+
+\paragraph{The price when the inclusion alone is retained.}
+Keep the inclusion and use \eqref{eq:inc}.
+Then $\mathcal G(E)=c+g\le-\delta d_0\sigma_0$
+for some fixed $\delta>0$. By \eqref{eq:moments}
+the constants $K,H$ of Proposition~\ref{pr:frac}
+can be chosen independently of $S$. Use the
+resulting shift $|a|\le H\sigma_0$ and width
+$R_P=K d_0$, keeping the other tests split
+with $F_v=E_v$. By Theorem~\ref{th:mix},
+at zero additional ordinary height one can
+increase the weighted reading of the negative by
+\[
+  w_P J_{E,Kd_0}(a)
+       \ \ge\ \frac{\delta^2}{128 K H}\,w_P d_0\sigma_0
+       \ \gg\ \bscale .
+\]
+The lattice $D$ in that construction differs
+from $E$ by distance at most $K d_0$. Thus the
+new right still satisfies \eqref{eq:lbound} with
+a fixed larger $C_0$. Calibration and all
+individual positive and negative readings at
+the other tests stay the same. In the first
+block the signed heights have been shifted,
+so their cuts are reindexed. For no reindexing
+take $a=0$. The exact free increase in that case
+is $w_P J_{E,Kd_0}(0)$.
+
+\paragraph{Even the active negative can be protected.}
+One may retain the shifted negative literally
+through any fixed number of layers eventually,
+including at $P$ itself. This is compatible
+with the preceding leading improvement.
+Here is a version that also prices deeper
+protection. Use a finite roster of desired depths
+as in Section~\ref{sec:protect}, now allowing
+the active place. Take a nonzero algebraic integer
+$d'$ divisible through those depths.
+
+Choose it with scaled logarithmic house at
+most $\tau+o(1)$ as in the ideal calculation.
+We can even increase every prescribed depth
+by $\lfloor\sqrt h\rfloor$ at this cost.
+Use
+\[
+  C'=\begin{pmatrix}0&1\\-1&d'\end{pmatrix},
+  \qquad
+  N=C'(0\oplus o'),\qquad M_P=C'(d'E\oplus D).
+\]
+On pairs the matrix sends $(x,y)$ to
+$(y,-x+d'y)$. Over the field the extension
+conditions hold. A positive step has zero
+intersection with either axis. A negative step
+equals $o'_s\oplus B_{\rm row}$, with $B_{\rm row}$
+the whole added row. Thus
+$I(N)=\int s_+\dd\mu_{o'}(s)$. The matrix is integral unimodular
+at every place. The first projection of $M_P$
+is $D$. Its first intersection is exactly $E$
+because $d'y\in d'E$ if and only if $y\in E$.
+Thus \eqref{eq:unchanged} still holds, and
+$G_N(M_P)=G_{o'}(D)$. At all other places
+we can continue to use $E_v\oplus E_v$.
+At every protected cap the negative is literally
+$o'\oplus0$ on taking primitive terms.
+
+By Proposition~\ref{pr:con} and the graph cost
+bound of Lemma~\ref{lem:graph} with graph
+$(x,d'x)$ at the positive cuts, the height
+is exactly $\tau\int s_+\dd\mu_{o'}(s)$,
+since $\Phi(o')=0$. For $\tau=0$ the
+additional lattice twist at $P$ has limiting
+distance zero and the price is zero.
+Thus protecting every fixed layer eventually
+is different from keeping the two lattice
+arrows in the full physical limit. Neither the
+absent projection nor the width of the physical
+tests can be inferred from fixed caps alone.
+
+\Needspace{8\baselineskip}
+\ntitle{One collection of witnesses at the original penalty}
+\label{sec:price}
+We spell out the global estimate in order to
+locate the price of changing the negative.
+Let $x=(\xi-a)\oplus0$ with $a=0$ in the split
+case, and let $N$ be its constructed opposite.
+For the mixed case take the zero additional price
+version of the construction. Write
+\[
+  f_v=G_x(M_v)+G_N(M_v),\qquad C_N=\Phi(N).
+\]
+Thus $C_N$ is \eqref{eq:cp} in the split case
+and zero in the mixed case. At the places of
+calibration the total weighted gain is at least
+\[
+    D_{\rm cal}=\log Q_0\sum\int (r-j)\sigma_j(\mu)\dd\mu ,
+\]
+where the sum uses all slots, sheets and digits.
+Indeed this is
+\jprime{934-L978}{the calibration estimate}
+on $\xi$, and the negative readings there are
+unchanged.
+
+Here is the complete price input we need from
+\jprime{1416-L1469}{j26, the house parameters}
+and \jprime{1651-L1661}{its Theorem 9}.
+Put $d=16n$ and use the auxiliary prime $Q$
+and exponent $w$ of that estimate, $R=wd$.
+For a fixed constant $C_2'$ let
+\[
+\begin{aligned}
+ D_\xi&=R\log Q\sum\int \sigma_j(\mu)\dd\mu
+                  + C_2'(20 S^2)m d^2\log Q ,\\
+ \epsilon&=C_2'\sqrt{m d/Q^w}.
+\end{aligned}
+\]
+For every $\eta'>0$ take one defining witness
+for $\xi$ at distance at most $\epsilon+\eta'$
+and ordinary cost at most $D_\xi+\eta'$.
+This estimate uses the arithmetic integer,
+jet, interpolation and cut estimates specified
+in that theorem. The leading coefficient is one.
+
+Shift that very witness by $-a$ and append
+the zero flag on the added row. Cost and
+distance to the intended point are unchanged.
+Take a defining witness for $N$ with slacks at
+most $\eta'$ in distance and cost. For the sum
+of the positive weighted rough values one gets
+\begin{equation}\label{eq:moving}
+   \sum_{\rm rough} w_v(f_v)_+
+       \le D_\xi-D_{\rm cal}+C_N+2L\epsilon.
+\end{equation}
+Indeed use calibration and precisely the subset
+with $f_v>0$. On the two approximating flags,
+subadditivity of $\Phi-T_M$ and nonnegativity
+of $\Phi$ bound the summed readings by their
+ordinary costs plus $L$ times the norm of their
+sum. That norm is at most $\epsilon+2\eta'$
+by opposition and contraction. Return to the
+exact operands with error at most
+$L(\epsilon+2\eta')$ and send $\eta'$ to zero.
+This proof uses the same defining witnesses on
+any subset. It never replaces two separately
+charged arguments by their sum inside $G$.
+
+By \eqref{eq:lbound} we have $2L\le\lmax$.
+In particular
+\[
+  D_\xi-D_{\rm cal}+2L\epsilon
+       \le D_\xi-D_{\rm cal}+\lmax\epsilon
+       =O(B S^2 n^3\log y)=o(\bscale)
+\]
+by the cited height estimate. Thus the split
+extension exactly removing the negative charge
+at $P$ pays a leading ordinary price, whereas
+the entire former allowance after calibration
+is smaller order. In the mixed construction
+\eqref{eq:moving} prevents a positive leading
+signed value at $P$ even with the reindexing.
+A recovered fraction of a negative deficit is
+therefore quite different from recovering the
+full positive charge.
+
+\Needspace{8\baselineskip}
+\ntitle{Decision and checks}
+\label{sec:end}
+An added coefficient row solves a particular
+extension problem. Under the signed projections
+on the horizontal flag and the inclusion and
+projection on the tested lattice, it has an
+exact additional height. In the example removing
+the negative reading costs its full weighted
+value at the original penalty. The attaining
+extension changes the auxiliary lattice with
+the test, and it must lose projection rank on
+the first fibre at the active prime. Under the
+stronger requirement of preserving that rank,
+there is an obstruction independent of any
+available height estimate.
+
+If the tested inclusion is all that is kept,
+the extra term is a joint intersection at the
+actual lattice. One can retain every fixed
+cap of the negative eventually and still see
+the difference in the physical limit. Even
+in this case the original projection of the
+tested lattice has changed. This does not
+identify either extension with the old one-row
+comparison. Nor is the archimedean determinant
+used for $\Phi$ the inherited physical Gram
+of the CP397 section.
+
+Run the accompanying Python file with assertions
+enabled. It tests the projection inequalities
+on small lattices, both signs of the graph
+modification, the first-fibre bound including
+its equality case, the integral shear at primes
+dividing the scalar and the joint-rank calculation.
+It checks finite identities only. The estimates
+on the growing family are analytic and depend
+on the cited arithmetic model and height inputs.
+\end{document}
