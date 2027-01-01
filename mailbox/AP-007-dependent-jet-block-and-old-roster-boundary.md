@@ -39,3 +39,30 @@ For a receiver that evaluates **these same named jets** on the unchanged degree-
 More quantitatively, a receiver that matches only the literal jets of a degree-$D_h$ old polynomial can realize at most $D_h+1$ such distinct nonzero rows. With per-row centered pairing bounded by $Ch/2$, the fraction of the $h^2$-scale charge it can capture is bounded in absolute normalized units by $O((D_h+1)/h)$. This tends to zero if $D_h=o(h)$, despite the actual source block carrying a fixed positive normalized amount. No fixed-depth primitivity assertion is needed: the old named high jet is zero at **every** depth. Jet order here is not residue depth. Reinstalling a factor $(X-i)^k$ to match the lower vanishing marks is not an unchanged identification either: for $k\ge1$ it forces the named old read $W(i)$ to be zero, whereas $W(i)=(2i)^DY_{3,0}/2$ is nonzero on actual eligible calibration classes with unit $Y_{3,0}$.
 
 Thus an enlarged formal section can retain this exact dependent block and a columnwise physical norm, but the original fixed raw polynomial roster cannot realize all these literal read equations. Arbitrary enlargements and different intrinsic marked constructions are not excluded.
+
+## Sharper row price on the actual lower-jet-vanishing space
+
+The displayed full-row norm is valid but not optimal for this dependent block. Let $L_k$ be the external coefficient subspace of polynomials of degree $<E$ with the first $k$ jets at $i$ zero, and $A_k$ the matrix of those jets. The inherited repeated-column Hermitian metric is a scalar times the identity in these monomial coordinates. Hence the orthogonal projection
+\[
+ \Pi_k=1-A_k^*(A_kA_k^*)^{-1}A_k
+\]
+is rational over $\mathbb Q(i)$ and contracts the metric in both conjugate embeddings. For $k=0$ it is the identity.
+
+One may restrict the supremum of source presentations to ones whose numerator lands in $L_k$ on all argument slots. Start with a presentation $(D,p,q)$ of the actual section, and take an integer $d>0$ clearing $\Pi_k$. Its numerator on the actual domain $D$ already has all the lower jets zero. Thus $d\Pi_kp-dp$ is an **integral** matrix killing $D$. By [lax reduction](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Foundations/Place/Reduction.lean#L243-L254) it kills every actual finite reduction of that presentation domain. For $(D,d\Pi_kp,dq)$ the field image, kernel and actual index data are therefore those of the canonical expansion $(D,dp,dq)$. The [expansion bound](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Adelic/Degree/SlopeInequality.lean#L233-L254) guarantees the expanded degree is no smaller, which is enough for the supremum. The ellipse fits improve by orthogonal contraction. No cancellation modulo primes dividing $d$ is asserted: the comparison of reductions is between the two already expanded numerators, and the original physical cap and named read are not changed.
+
+The exact restricted squared norm of the $k$th row is
+\[
+ \left\|J_{i,k}|_{L_k}\right\|^2
+       =\frac{\binom{E+k}{2k+1}}{\binom{2k}{k}} .
+\]
+Equivalently it is the Schur complement of the first $k$ rows in their $(k+1)$-row Hermitian Gram matrix. Unit phases reduce the rows at $i$ to $r_j(x)=\binom{x}{j}$ on $x=0,\ldots,E-1$. Put $g(x)=\binom{x}{k}\binom{x-E}{k}$, interpreted as polynomials, and $f=\Delta^k g$. The zeros at $0,\ldots,k-1$ and $E,\ldots,E+k-1$ give
+\[
+ \sum_{x=0}^{E-1}f(x)p(x)=(-1)^k\sum_{y=k}^{E-1}g(y)\nabla^k p(y).
+\]
+Thus $f$ is orthogonal to lower degrees and $f/\binom{2k}{k}$ has the same leading coefficient as $r_k$. Take its inner product with $r_k$, use $\nabla^k r_k=1$ and the ordinary Vandermonde convolution on the remaining product of binomial coefficients. This gives the displayed squared norm. At $k=0$ it equals $E$; at $k=E-1$ it equals $1/\binom{2E-2}{E-1}$. These identities also pass exact integer Gram elimination for $1\le E\le36$, all $666$ pairs $(E,k)$; the argument is not computational.
+
+Writing $x=k/E$ and $H_b$ for binary entropy in natural logs, the log of the restricted norm has uniform leading term
+\[
+ \frac E2\left[(1+x)H_b\!\left(\frac{2x}{1+x}\right)-2x\log2\right]+O(\log(E+1)).
+\]
+It replaces the full-row allowance in the exact telescoping inequality above and can change it at order $h$ per row. It is not a proof that this real price cancels the positive calibration term, and is still a formal inherited-column presentation comparison, not the physical defining degree of the unchanged roster.
