@@ -713,3 +713,5 @@ for each structural stream.
 As with the previous pass, adopt both outputs together only after verification.
 
 For introductory examples without the proofs, use the [original guide](../../GUIDE.md) and [equation-first guide](../../research/foundations-rebuild/GUIDE.md). See the [manuscript index](../README.md) for historical chapters and the [claim and proof ledger](../STATUS.md) for the limits of each claim.
+
+The standalone [one-graph determinant and prime-index comparison](../../research/foundations-rebuild/one-graph-for-the-real-determinant-and-the-prime-indices.md) evaluates prescribed finite diagrams on admitted joint-uniform marks, checks compatible unramified Witt descent, and computes the normalized real and finite readouts. Its [edition audit](../../mailbox/AP-007-34x8j24a-exact-edition-audit.md) distinguishes these finite readouts from a physical common defining height. The two manuscript proof orders above are unchanged.
