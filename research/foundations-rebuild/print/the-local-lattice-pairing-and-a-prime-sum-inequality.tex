@@ -1,0 +1,2418 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.24}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{The local lattice pairing}
+\hypersetup{pdftitle={The local lattice pairing and a prime sum inequality},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\io}{\mathcal I^{\mathrm{op}}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\mfp}{\mathfrak p}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\pfile}[2]{\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/#1.lean}{\textup{#2}}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\tl}{\widetilde}
+\newcommand{\swl}{Lift/FiltrationCone}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\axref}[2]{\href{\pbase/2a8e2d24ce1e0bcc9db31440ce49c433ba8be522/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\swfn}{Lift/FullNorm}
+\newcommand{\swfp}{Zeta/FixedPrime}
+\newcommand{\redp}{\rho_v}
+\newcommand{\Sht}{\Sigma}
+\newcommand{\pf}[1]{\|#1\|_{\mathrm{pr}}}
+\newcommand{\pn}[2]{\langle #1,#2\rangle_{\mathrm{pr}}}
+\newcommand{\rbref}[2]{\href{\pbase/2a8e2d24ce1e0bcc9db31440ce49c433ba8be522/research/foundations-rebuild/print/reduction-of-digit-filtrations-at-a-fixed-prime.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\glsrc}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta}
+\newcommand{\glat}[3]{\href{\glsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\zhb}{Zeta/HeightLowerBound}
+\newcommand{\zub}{Zeta/HeightUpperBound}
+\newcommand{\Ga}{\mathfrak G}
+\newcommand{\fOr}{\mathscr O}
+\newcommand{\lips}{\mathsf h}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\nma}{\operatorname{N}}
+\newcommand{\indi}{\boldsymbol 1}
+\newcommand{\equi}{\mathrel{\sim_v}}
+
+\begin{document}
+\firstpage{AP-007.34x8j23}
+{The local lattice pairing\\and a prime sum inequality}
+{We estimate the change in arithmetic degree from
+a lattice modification at a prime. The bound is
+an integral of counts on Frobenius orbits. It
+allows arbitrary digit weights over several periods
+and gives the exact pairing when the successive
+weight differences are small. For a count of
+windows we determine the loss in the lower bound
+at finite residue precision. We then construct one
+tuple of algebraic integers and modifications at
+all the primes in a finite prime sum. For $N$
+windows of maximum multiplicity $H$ up to $T$,
+the index inequality obtained here requires the
+size condition $Q^r\ge T^{\min(N,2H)}$. The error
+from the height approximations is linear in $T$
+at fixed logarithmic size. With the source’s height
+upper bound this gives a prime sum inequality for
+arbitrary positive measures on the sheets. Testing
+it by mixtures of exponentials gives a direct
+argument for Artin holomorphy and the Riemann
+hypothesis for Artin functions.}
+
+\paragraph{One example.}
+Take an integer variable uniform modulo $p^2$.
+Read the units digit with weight one at each
+of three intervals
+\[
+          (1,p],\qquad (p,p^2],\qquad (p^2,p^3].
+\]
+These are three separate filtrations on that
+variable. At each $\mu\in(1,p]$ one change of
+lattice suffices to obtain the sum of the three
+pair contributions
+\[
+         \min(\mu,p\mu)+\min(\mu,p^2\mu)
+             +\min(p\mu,p^2\mu)=(p+2)\mu
+\]
+as a lower bound after paying for the change.
+The two weights of the change, at $p^3\mu$,
+are $(p+1)\mu,\mu$. Integrating against
+$\dd\mu/\mu$ gives $(p+2)(p-1)$.
+Only two residue digits are used.
+
+\paragraph{Status.}
+These are mathematical deductions from the
+specified inputs, including the arithmetic
+model and a separate height theorem. The new
+arguments await independent review and are not
+formalized.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The change of lattice}\label{sec:setup}
+
+Let $K$ be a number field, $p$ a rational prime
+and $v\mid p$ a finite place. We work in the
+arithmetic filtration cone over $K$ of
+\swat{\swl/Defs}{124-L140}{\textup{abc-lean}}.
+A description using integral equations and their
+determinants is given in
+\axref{3}{\emph{Arithmetic degree and the Witt action
+on marked filtrations}}, denoted by \textup{[A]}.
+For orientation, here are the features of the
+construction that enter the calculation.
+
+\paragraph{The local pairing.}
+At a finite stage let $\Lambda$ be the reference
+lattice at $v$ and $\pi$ a uniformizer. For an
+integral decreasing filtration $x$ with steps $x_b$
+indexed by $b\in\Z$, change the lattice to
+\[
+           \Lambda_x=\sum_{b\in\Z}
+                       \pi^{-b}(\Lambda\cap x_b).
+\]
+For a subspace $S$ write $g_v(S,x)$ for the gain
+on $S$. This is the length of $S\cap\Lambda_x$
+relative to $S\cap\Lambda$, the difference of the
+two lengths above their intersection in that order.
+Use the dimensions and normalizations of the model.
+For integral representatives $y_q,x_q$ in units
+$h_q=q!$, the local contribution is
+\begin{equation}\label{eq:local}
+ \beta_v(y,x)=\lim_q h_q^{-2}
+     \sum_{b\in\Z}\left(g_v((y_q)_b,x_q)-
+                     \one_{b\le0}\,g_v(\text{whole space},x_q)\right).
+\end{equation}
+Here $[y_q/h_q]=y$ and $[x_q/h_q]=x$ in the metric
+ultrapower. The sum uses bounded jumps at each stage.
+The subtraction accounts for the jumps of either
+sign in the original filtration. For the extension
+and the sign see \axref{29}{[A], Section 16} and
+\swat{\swl/LocalPairing}{274-L307}{the scaled local
+pairing}. We usually suppress the subscript $v$.
+
+For example, take two lines in an ordinary
+plane over $K_v$, with primitive generators
+$e_1$ and $e_1+\pi^{k_q}e_2$. Give the first
+line jump $h_q$ on the left and the second
+jump $h_q$ on the right, with quotient jumps
+zero. In units in which a line has rank one,
+the contribution in \eqref{eq:local} is the
+limit of $\min(k_q,h_q)/h_q$, by intersecting
+the changed lattice with the first line.
+Taking $k_q=1$ or $k_q=h_q$ gives the same
+two reductions but different contributions.
+This test also appears in the
+\href{\pbase/2a8e2d24ce1e0bcc9db31440ce49c433ba8be522/mailbox/AP-007-34x8j18-j19-j21-proof-feedback.md}{project review}.
+
+\paragraph{The variables.}
+Let $R$ be a commutative ring free of rank
+$r_0\ge1$ over $\Z$, with a basis, and let
+$\Phi_j:R\to\cO_K$ be $r_0$ homomorphisms indexed
+by $j\in\Sht$, distinct after reduction at $v$.
+Call the indices sheets. The permutation
+$\varphi$ of the sheets is characterized by
+$\bar\Phi_{\varphi j}=(\bar\Phi_j)^p$.
+Indeed the residue maps split $R/pR$ after
+extension to the algebraic closure, by the Chinese
+remainder theorem and dimension.
+Let $V$ be a random element of $R$ determined by
+finitely many uniform variables on the sample
+space of the model. We require that $V$ be
+uniform modulo $p^nR$, with $n\ge1$. We allow
+arbitrary lifts. We may always adjoin fresh
+independent uniform variables.
+
+\paragraph{The integer readings.}
+A profile $a$ gives numbers $a_{j,i}(\mu)$ for
+$j\in\Sht$, $i=1,2,\ldots$, $\mu>0$. They are
+bounded, nonnegative, measurable and decreasing
+in $i$, and vanish outside finitely many digits
+and a compact subset of $(0,\infty)$. We number
+the digits \emph{from one} in this paper. Digit
+one corresponds to the units digit. Equalities
+of profiles may be taken almost everywhere.
+Put
+\[
+  \pn ab=\sum_{j,i}\int_0^\infty a_{j,i} b_{j,i}
+                \frac{\dd\mu}{\mu},\quad
+  \pf a^2=\pn aa,\quad
+  \mass(a)=\sum_{j,i}\int_0^\infty a_{j,i}
+                \frac{\dd\mu}{\mu}.
+\]
+Write $\zeta_a(V)$ for the horizontal digit
+filtration of the tuple $(\Phi_j V)_j$.
+For its construction see
+\rbref{5}{\emph{Reduction of digit filtrations at a
+fixed prime}, Section 2}, denoted by \textup{[R]}.
+
+\paragraph{The indexing of an orbit.}
+Use the cross section
+\[
+  \fOr=\Sht\times(1,p],\qquad
+  \dd\eta=\text{counting measure}\times\dd\lambda/\lambda
+\]
+for the action generated by
+$(j,\mu)\mapsto(\varphi j,\mu/p)$.
+At $\omega=(k,\lambda)\in\fOr$ the positions
+$(b,i)\in\Z\times\Z_{\ge1}$ have entries and heights
+\[
+   a_\omega(b,i)=a_{\varphi^{-b}k,i}(p^b\lambda),
+   \qquad \nu_\omega(b,i)=p^b\lambda.
+\]
+Thus the \emph{height} of a position is the original
+positive real parameter of the digit. It will be
+distinguished from the arithmetic height of a
+filtration. We assume that on almost every orbit
+there are at most $n$ positive entries. We can use any
+other cross section $\Sht\times(t,pt]$ for $t>0$
+with the same measure convention. A \emph{period}
+means such an interval.
+
+By \rbref{4}{[R], Theorem 1}, the filtration
+$\zeta_a(V)$ has norm $\pf a$. Its reduction
+$\redp\zeta_a(V)$ has the same weights, sorted
+in decreasing order on the orbit, on a fixed flag
+in the Witt character module of $V\bmod p^nR$.
+Each place in this flag contributes $\dd\eta$
+to the dimension. Write $a^\downarrow_l(\omega)$
+for the sorted entries, padded by zeros. For two
+profiles on this variable we have
+\begin{equation}\label{eq:rearrange}
+ \pair{\redp\zeta_a(V)}{\redp\zeta_b(V)}
+    =\int_{\fOr}\sum_{l=1}^n
+       a^\downarrow_l b^\downarrow_l\dd\eta.
+\end{equation}
+The sort uses \emph{all} heights with their digit
+multiplicities. It loses both the heights and the
+original order between different periods.
+We will need the heights again in computing
+\eqref{eq:local}.
+
+\Needspace{8\baselineskip}
+\ntitle{A lower bound with arbitrary weight differences}
+\label{sec:local}
+
+Assume $a$ vanishes for $\mu>T$, where $T>0$.
+Choose bounded measurable functions
+$\gamma_l:\fOr\to[0,\infty)$, $1\le l\le n$.
+On each orbit use the unique height in $(T,pT]$
+and put the following weights on its first $n$
+digits, leaving the other positions empty.
+\begin{equation}\label{eq:right}
+     b_j=\sum_{l=j}^n\gamma_l,\qquad 1\le j\le n.
+\end{equation}
+Thus $\gamma_j=b_j-b_{j+1}$, with $b_{n+1}=0$.
+Denote by $x(\gamma)$ the point $\zeta_b(V)$.
+For $s>0$ and $u\ge0$ put
+\[
+  N_a(s,u;\omega)=
+    \#\{(c,i):a_\omega(c,i)\ge s,\ p^c\lambda\ge u\}.
+\]
+
+\begin{theorem}\label{th:local}
+Let $y=\zeta_a(V)$ and $x=x(\gamma)$ as above.
+Then
+\begin{align}
+ \beta_v(y,x)&\ge
+ \int_{\fOr}\sum_{l=1}^n
+     \int_0^{\gamma_l}\int_0^\infty
+        \min\{l,N_a(s,u;\omega)\}\dd s\dd u\dd\eta,
+       \label{eq:lower}\\
+ \beta_v(y,x)&\le
+ \int_{\fOr}\sum_{l=1}^n
+      \gamma_l\int_0^\infty
+        \min\{l,N_a(s,0;\omega)\}\dd s\dd\eta.
+       \label{eq:upper}
+\end{align}
+Both are equalities if, on almost every orbit,
+each $\gamma_l$ is at most the least height
+occupied by $a$. The condition is vacuous on
+an empty orbit.
+\end{theorem}
+
+Here is one way to read the lower bound. Let
+$a$ have only weights zero and one. List its
+occupied heights on an orbit in decreasing order
+$\nu_1\ge\cdots\ge\nu_d$, with repetitions.
+Its contribution to the lower bound is
+\begin{equation}\label{eq:mask}
+         \sum_{j=1}^d\sum_{l=j}^n
+                     \min\{\gamma_l,\nu_j\}.
+\end{equation}
+The corresponding contribution to the upper bound
+is $\sum_{j\le d} b_j$. In particular the upper
+bound can be attained even if the \emph{sum} of
+the weight differences is much greater than the
+least occupied height. For general $a$ apply
+\eqref{eq:mask} to the positions with $a\ge s$
+and integrate in $s$.
+
+\paragraph{Strategy.}
+The upper bound follows from \eqref{eq:rearrange}
+since $\beta_v(y,x)\le\pair{\redp y}{\redp x}$.
+For the lower bound we want to move the first
+$d$ weights of $x$ onto the original positions
+of $a$. The price of moving a weight depends
+on how we do it. We write the weights as sums
+of constant weights on nested sets of positions.
+We move \emph{one position} at a time, starting
+at the greatest target height. Within each move
+we start with the largest set. This lets us keep
+the weights already in place, even when they are
+too large to move a second time.
+
+Sections~\ref{sec:rules}--\ref{sec:flat} give
+the rules of this calculation, including the
+precisions at which they hold. Section~\ref{sec:move}
+proves Theorem~\ref{th:local}. The rest of the paper
+chooses the weights of one lattice modification
+for many tests and uses them in the global
+arithmetic degree.
+
+\Needspace{8\baselineskip}
+\ntitle{Addition and equality of local pairings}
+\label{sec:rules}
+
+Use the cone sum $z\co w$ equal to twice the
+midpoint of $z,w$. For two finite flags this adds
+the jumps in any common adapted basis. The
+identity
+\[
+  \pair zw=\tfrac12\big(\|z\|^2+\|w\|^2-d(z,w)^2\big)
+\]
+defines the inner product. It is superadditive in
+each argument. The sum need not be associative.
+The horizontal points are in a complete CAT(0)
+cone. For the construction, including centered
+points, see \rbref{5}{[R], Section 2}. A point
+depends on a finite variable $Z$ if it is fixed by
+all local permutations of the sample space fixing
+$Z$. In particular $\zeta_a(V)$ is centered and
+depends on $V$. Write $\cI(Z)$ for the filtration
+of the partition given by $Z$, with squared norm
+the entropy of $Z$.
+
+We say $z,w$ are \emph{preserved} if
+$\pair zw=\pair{\redp z}{\redp w}$.
+Then $\redp(z\co w)=\redp z\co\redp w$.
+We write $x\equi x'$ if
+$\beta_v(y,x)=\beta_v(y,x')$ for every $y$.
+This relation concerns the \emph{second} argument
+throughout.
+
+\begin{lemma}\label{lem:rules}
+For $\beta=\beta_v$ the following rules hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\pair yx\le\beta(y,x)\le\pair{\redp y}{\redp x}$.
+The function is homogeneous for nonnegative
+dilations in $y$, and Lipschitz in each argument
+with constant the norm of the other.
+\item If $x,z$ are preserved, then
+$\beta(y,x\co z)\ge\beta(y,x)+\pair yz$.
+If also $x'\equi x$ and $x',z$ are preserved,
+then $x'\co z\equi x\co z$.
+\item If $y,z$ are preserved, then
+$\beta(y\co z,x)\ge\beta(y,x)+\beta(z,x)$.
+\item If $\|x\|^2+\|x'\|^2\le2\beta(x,x')$,
+then $x\equi x'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (a), (b) and (d) are
+\swat{\swl/LocalPairing}{222-L266}{the rules for
+weight one} applied to
+\swat{\swl/LocalPairing}{286-L343}{the pairing of
+lattices}, with continuity from the
+\swat{Foundations/Filtration/BusemannPairing}{56-L75}
+{four point inequality}. To see (c), we give the
+argument from \glat{\swl/LocalPairing}{216-L232}
+{the corresponding lemma in \textup{gln}}.
+For $A>0$ apply that inequality to
+$A(y\co z),Ay,Az,x$. We have
+$d(y\co z,y)=\|z\|$ and
+\[
+  \beta(y\co z,Az)-\beta(y,Az)
+   \ge A(\pair{y\co z}z-\pair yz)=A\|z\|^2
+\]
+by preservation. The two terms in $A^2\|z\|^2$
+cancel, leaving
+\[
+  A\big(\beta(y,x)+\beta(z,x)-\beta(y\co z,x)\big)
+                   \le \tfrac12\|x\|^2.
+\]
+Let $A$ tend to infinity.
+\end{proof}
+
+We will use the argument of
+\glat{\swfp/PairingPeriodic}{35-L208}{\textup{gln}
+on changing periods} below. For clarity all the
+objects here use the factorial scale of
+\swcite{\swl/LocalPairing}{\textup{abc-lean}}.
+We use no identification of limits along different
+scales.
+
+\paragraph{Domains of addition.}
+A list of $d$ periods determines a profile
+$\theta$ on all sheets. At each $\mu$ put ones
+on as many initial digits as there are periods
+containing $\mu$. Repetitions count.
+Call this the sum of the periods. Every orbit has
+$d$ positions in its support. To lie under $\theta$
+means to vanish off these positions, with no bound
+on the size of the weights.
+
+For $V$ uniform modulo $p^dR$ the
+\swat{\swfn/Rules}{455-L474}{period identities} give
+\begin{equation}\label{eq:common}
+ \zeta_{a+b}(V)=\zeta_a(V)\co\zeta_b(V),\qquad
+ \pair{\zeta_a(V)}{\zeta_b(V)}=\pn ab
+\end{equation}
+if $a,b$ lie under $\theta$. In particular these
+sums associate. Also $\zeta_a(V)$ has
+\swat{\swfn/Rules}{252-L280}{nonnegative product}
+with every centered point depending on finitely
+many sites, hereafter called a centered test.
+By \eqref{eq:rearrange} the points in
+\eqref{eq:common} are preserved if the two lists
+of weights on almost every orbit can be sorted
+in the same order. For this comparison use all
+$d$ positions of $\theta$, including any zeros.
+
+We need two more rules.
+\begin{enumerate}
+\item If $a$ is cut into parts on disjoint sets
+of orbits, then $\zeta_a(V)$ is the sum of the
+parts. The parts are orthogonal and preserved,
+also in successive sums. This follows by the
+proof of \rbref{21}{[R], Theorem 1}, since
+the reductions are orthogonal and the union
+has the requisite number of positions.
+More generally we may sum any family of
+subprofiles with total under the orbit bound,
+by \swat{\swfn/Rules}{207-L235}{full norm of
+the sum}. We will verify preservation when
+using Lemma~\ref{lem:rules}.
+\item For $V,U$ jointly uniform modulo $p^dR$
+and $a,b$ under $\theta$, their digit points on
+the two distinct variables are orthogonal and
+preserved, by \rbref{22}{[R], Section 11}.
+When $b\le a$ we have the
+\swat{\swfn/Rules}{430-L454}{horizontal identity}
+\begin{equation}\label{eq:shear}
+ \zeta_a(V)\co\zeta_b(U)=
+ \zeta_a(V)\co\zeta_b(U+V).
+\end{equation}
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\ntitle{Changing weights on a fixed list}
+\label{sec:mono}
+
+We say that $u$ is \emph{constant on the
+positions of $\theta$} if on each orbit it
+has one value on those $d$ positions and is
+zero elsewhere. This value may be any bounded
+nonnegative measurable function of the orbit.
+By \rbref{23}{[R], Section 12}, these are exactly
+the central profiles under $\theta$ in
+\swat{\swfp/Central}{143-L157}{the sense of the
+source}. Indeed if the constant on the orbit is
+$g\le C$, the complement $(C-g)\theta$ is also
+constant there. Their inner product is preserved
+by \eqref{eq:rearrange}.
+
+\paragraph{Conditional addition.}
+Suppose $W\bmod p^dR$ is uniform given $Z$,
+meaning uniform and independent of $Z$. The
+lifts of $W$ may still depend on $Z$. Let
+$x,y$ be centered tests depending on $Z$,
+let $a,b$ lie under $\theta$ and let $u$ be
+constant on its positions. We have
+\begin{align}
+ x\co\zeta_{b+u}(W)&=(x\co\zeta_b(W))\co\zeta_u(W),
+                                    \label{eq:append}\\
+ \beta(y\co\zeta_a(W),x\co\zeta_{b+u}(W))
+    &=\beta(y\co\zeta_a(W),x\co\zeta_b(W))+\pn au .
+                                    \label{eq:plus}
+\end{align}
+The pair on the right of \eqref{eq:append} is
+preserved. These are the
+\swat{\swfp/Central}{245-L305}{central addition
+formulas}.
+
+It is useful to recall why these assertions
+concern the \emph{actual} pairing. Two points
+$z,z'$ are opposite if $z\co z'=0$. They split
+$w$ if $\pair wz+\pair w{z'}=0$.
+In the conditional addition formulas,
+$z=\zeta_u(W)$ has an opposite $z'$ that
+remains opposite after reduction and together
+they split every $x\co\zeta_b(W)$ as above.
+The product with $z$ is $\pn bu$. For a full
+period sum one uses the opposite of the
+information of $W\bmod p^dR$ relative to a
+uniform variable determining $Z$. In general
+one adds the complementary profile to a
+scaled opposite of the full sum. See the
+\swat{\swfp/Central}{159-L248}{construction}.
+Adding $z'$ undoes the addition of $z$ on these
+points, and both additions are preserved.
+Lemma~\ref{lem:rules}(b) in both directions
+therefore gives equality in \eqref{eq:plus}.
+
+\paragraph{Restrictions to a set of orbits.}
+Fix the cross section once more. A \emph{cell}
+will mean a measurable set of representatives
+with one sheet $k$ fixed. Use integers
+$c_1,\ldots,c_d$ specifying the aligned periods
+\[
+           (p^{c_j}t,p^{c_j+1}t],\qquad 1\le j\le d,
+\]
+when the base period is $(t,pt]$. On the cell
+each occurrence of $c$ adds one digit at height
+$p^c\lambda$ on sheet $\varphi^{-c}k$.
+A profile on this list is supported there on
+the cell and zero on the other orbits. A profile
+giving all $d$ entries the same value on each
+orbit of the cell is constant on the positions
+of the corresponding sum of periods. We will
+also allow a union of cells, with the same list.
+
+\begin{lemma}\label{lem:drop}
+Let $W$ be uniform modulo $p^dR$ given $Z$.
+Suppose $b$ is on the list just described and
+its values are decreasing in that order on
+each orbit of the cell. Ties are allowed and
+the successive occurrences of $c$ use successive
+digits. For centered tests $x,y$ depending on $Z$,
+\begin{equation}\label{eq:drop}
+              \beta(y,x\co\zeta_b(W))=\beta(y,x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Subtract the last weight from all $d$ weights.
+What was subtracted is constant on the positions
+of the period sum, and \eqref{eq:plus} with
+$a=0$ shows that the pairing stays the same.
+The new list uses only the first $d-1$ periods.
+Uniformity given $Z$ holds modulo $p^{d-1}R$.
+Continue until the list is empty.
+\end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:mono}
+Let $V$ be uniform modulo $p^dR$. Let $b$ be
+as in Lemma~\ref{lem:drop} and $a\ge b$ under
+the corresponding sum $\theta$ of $d$ periods.
+Then for every centered test $y$,
+\[
+                 \beta(y,\zeta_b(V))\le\beta(y,\zeta_a(V)).
+\]
+\end{lemma}
+
+\begin{proof}
+Adapt the \swat{\swfp/PairingPeriodic}{118-L162}
+{one-period argument}. Let $S$ be fresh uniform
+modulo $p^dR$ independent of a finite pattern
+determining $V,y$. Put $W=V-S$ and $u=C\theta$
+for a constant $C$ large enough that $u\ge a$.
+
+Follow the second argument along the chain
+\begin{align*}
+ \zeta_b(V)
+ &\longrightarrow\zeta_a(S)\co\zeta_b(V)
+      =\zeta_a(S)\co\zeta_b(W)\\
+ &\longrightarrow\zeta_a(S)\co\zeta_{b+u}(W)
+      =\zeta_a(V)\co\zeta_{b+u}(W)\\
+ &\longrightarrow\zeta_a(V).
+\end{align*}
+The equalities are \eqref{eq:shear}, since
+$(S,W)$ is jointly uniform modulo $p^dR$,
+$b\le a\le b+u$ and $S+W=V$. The first two
+arrows do not decrease the pairing. Indeed the
+first addition is preserved by joint uniformity
+and the second by \eqref{eq:append} given $S$.
+Each added point has nonnegative product with $y$.
+For the last arrow $W$ is uniform modulo $p^dR$
+given the original pattern. Remove $u$ by
+\eqref{eq:plus} and $b$ by Lemma~\ref{lem:drop},
+both without changing the pairing.
+\end{proof}
+
+The order condition on $b$ will cost nothing
+in our application. We first divide the
+\emph{first} argument among cells and on each
+of them fix the order in advance. We do not
+assume that \eqref{eq:drop} passes through an
+unrelated summand of the second argument.
+
+\Needspace{8\baselineskip}
+\ntitle{Moving equal weights}\label{sec:flat}
+
+Let $I$ be a list of $d\ge1$ aligned periods
+and $g$ a bounded nonnegative measurable function
+on $\fOr$. Write $I[g]$ for the profile giving
+weight $g(\omega)$ to all $d$ positions of $I$
+on that orbit and zero to the other positions.
+The function may be zero off one cell. Write
+$F_I(g,V)=\zeta_{I[g]}(V)$.
+
+\begin{proposition}\label{prop:move}
+Suppose $V$ is uniform modulo $p^dR$ and $I,J$
+are lists of $d$ aligned periods, possibly with
+repetitions. If
+\[
+      g(\omega)\le p^c\lambda
+                 \qquad(c\text{ occurring in } I \text{ or }J),
+\]
+then
+\begin{equation}\label{eq:equal}
+                   F_I(g,V)\equi F_J(g,V).
+\end{equation}
+In addition $F_I(g,V)\equi F_I(g,V')$ whenever
+$V'\equiv V\bmod p^dR$. In the latter assertion
+the bound on $g$ is needed only for $I$.
+\end{proposition}
+
+The smallness of $g$ is a condition on a
+difference of weights in Theorem~\ref{th:local}.
+We give details of the argument because replacing
+$d$ by the length of a list containing both $I,J$
+throughout would change the global estimate.
+
+\begin{lemma}[Change at one period]\label{lem:congruent}
+Let $a,b$ lie under a sum of $d$ periods with
+\[
+             a_{j,i}\ge b_{j,i}\ge a_{j,i+1},
+              \qquad a_{j,i}(\mu)-b_{j,i}(\mu)\le\mu.
+\]
+Assume all differences vanish outside a single
+period. Suppose $(V,Y)$ is jointly uniform
+modulo $p^dR$. If $h\in R$ and $s\in\mfp_v$
+satisfy $\Phi_j(h)=s$ on all sheets on which
+$a$ is active, then
+\begin{equation}\label{eq:small}
+ \zeta_a(V+hY)\co\zeta_b(Y)
+         \equi\zeta_a(V)\co\zeta_b(Y).
+\end{equation}
+Here $\mfp_v$ is the prime ideal of $\cO_K$.
+In particular one can take $h=-p$.
+\end{lemma}
+
+\begin{proof}
+We record the extension of
+\swat{\swfn/Shear}{258-L299}{the shear proof}
+to an arbitrary supporting sum and to the
+indicated coefficient. Let $(w,pw]$ contain the
+differences. Replace $a$ by $b$ at $\mu\le w'$
+for $w'>w$, writing $a'$ for the new profile.
+The hypotheses of the
+\swat{\swfn/Shear}{78-L106}{construction of a
+curve for the pair} use only that $a$ lies under
+the sum, that the two profiles interlace, that
+the differences are below or at $pw$, and that
+the pair of variables is uniform modulo $p^dR$.
+Thus the cut gives the curve of linear polynomials
+with coefficients $(\Phi V,\Phi Y)$.
+
+The curve has
+\swat{\swfn/Shear}{196-L250}{good reduction in
+the required degree}. Since $a'-b\le\mu$ the
+\swat{\swfn/Curve}{191-L225}{comparison of fibres}
+makes the fibres at $s$ and $0$ equivalent for
+$\beta$. At $s$ the coefficients after translation
+are $(\Phi V+s\Phi Y,\Phi Y)$. On all coordinates
+of nonzero weight they agree with
+$(\Phi(V+hY),\Phi Y)$. Zero-weight coordinates
+may be discarded in the digit construction
+\rbref{5}{[R], Section 2}, where the information
+of the auxiliary variables in those coordinates
+has weight zero. This gives exactly the left side
+of \eqref{eq:small} for $a'$ by
+\swat{\swfn/Rules}{207-L224}{addition of the two
+full norm readings}. The fibre at zero is the
+right side. Finally $a'\to a$ in profile norm
+as $w'\downarrow w$. Both $V+hY$ and $V$ are
+uniform modulo $p^dR$, so \eqref{eq:common} and
+continuity give the result.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:move}]
+\emph{Dependence on the residue.}
+Use induction on $d$, with the empty list giving
+zero. Remove one period from $I$ to obtain $I^-$.
+Set $a=I[g]$, $b=I^-[g]$. This removes the
+last digit at one height. The hypotheses on the
+profiles in Lemma~\ref{lem:congruent} hold.
+For $V'=V+p^d D$ take $Y$ fresh uniform modulo
+$p^dR$ independent of $(V,D)$ and put
+\[
+             Y'=Y+p^{d-1}D,\qquad
+             G=V-pY=V'-pY'.
+\]
+
+Each of $(V,Y),(V',Y'),(G,Y),(G,Y')$ is jointly
+uniform modulo $p^dR$. By induction
+$\zeta_b(Y)\equi\zeta_b(Y')$. Adding $\zeta_a(G)$
+preserves the equivalence by Lemma~\ref{lem:rules}(b)
+and orthogonality. Using \eqref{eq:small} on either
+side gives
+\[
+           \zeta_a(V)\co\zeta_b(Y)
+              \equi\zeta_a(V')\co\zeta_b(Y').
+\]
+Test against $\zeta_a(V)$ and use
+Lemma~\ref{lem:drop} given $(V,D)$ on both sides.
+It follows that
+$\beta(\zeta_a(V),\zeta_a(V'))=\|\zeta_a(V)\|^2$.
+The two norms agree, so Lemma~\ref{lem:rules}(d)
+proves the residue assertion. In particular we
+may replace $V$ by the representative $A$ of its
+residue with basis coordinates in $[0,p^d)$.
+
+\emph{Adding a constant.}
+Assume \eqref{eq:equal} holds for $g$ and let
+$g+c$ also satisfy the size bound, with $c\ge0$
+constant on the whole cross section. On $A$ the
+point for either list with weight $c$ is literally
+$c\cI(V\bmod p^dR)$ by the
+\swat{\swfn/Rules}{404-L417}{box identity}.
+Its addition to either point with weight $g$
+is preserved, by \eqref{eq:rearrange} and
+\eqref{eq:common}. This proves \eqref{eq:equal}
+for $g+c$ on $A$ and hence on $V$.
+
+\emph{Subtracting a function.}
+Assume temporarily that $V$ is uniform modulo
+$p^{2d}R$, and let $L$ be the concatenation
+of $I,J$. Suppose \eqref{eq:equal} holds for
+$g+\delta$ with $\delta\ge0$. Use $z=F_I(g,V)$
+as test. Then, omitting $V$,
+\begin{align*}
+ \|z\|^2+\pn{I[g]}{L[\delta]}
+   &\le\beta(z,F_I(g+\delta))\\
+   &=\beta(z,F_J(g+\delta))\\
+   &\le\beta(z,\zeta_{J[g]+L[\delta]}(V))\\
+   &=\beta(z,F_J(g))+\pn{I[g]}{L[\delta]}.
+\end{align*}
+Indeed the first inequality uses the horizontal
+product, since $L[\delta]$ gives the weight
+$\delta$ everywhere on $I$. For the second,
+list $J$ first in $L$, and apply
+Lemma~\ref{lem:mono} to $J[g+\delta]$ padded
+with zeros. The last line is \eqref{eq:plus}
+with $Z$ constant. Cancellation proves
+\eqref{eq:equal} for $g$ by equal norms.
+
+\emph{Conclusion.}
+Choose $c>0$ less than or equal to every height
+in both lists. Under the temporary uniformity
+assumption, induct on an integer bound for
+$g/c$. Apply induction to $(g-c)_+$, add $c$
+and subtract $(c-g)_+$. The intermediate
+$\max(g,c)$ still satisfies the size bound.
+Finally lift $V\bmod p^dR$ to a uniform variable
+modulo $p^{2d}R$ by adjoining fresh higher digits.
+The residue assertion transfers both sides back
+to $V$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Moving one position at a time}\label{sec:move}
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+It remains to prove \eqref{eq:lower}. First let
+$a$ be an indicator on one cell, with the same
+list of $d$ occupied positions on every orbit
+there. Order these by decreasing height
+$\nu_1\ge\cdots\ge\nu_d$, using the natural
+digit order at a tie. Refine the cell, if
+necessary, to make the exponent giving the
+height in $(T,pT]$ fixed. The rest of the
+second argument $x$ may be discarded in a
+lower bound. It is an orthogonal preserved
+summand with nonnegative product with $y$,
+by Section~\ref{sec:rules}.
+
+Start with $n$ positions all at the high
+period $(T,pT]$, with weights $b_i$ given by
+\eqref{eq:right}. After $j-1$ moves the list
+is to consist of the first $j-1$ target
+positions followed by $n-j+1$ high positions.
+Its weights $w_i$ are in decreasing order. For
+$i<j$ they are already
+\begin{equation}\label{eq:frozen}
+                     w_i=\sum_{l=i}^n\min(\gamma_l,\nu_i).
+\end{equation}
+For $l\ge j$ the differences $w_l-w_{l+1}$
+are $\min(\gamma_l,\nu_{j-1})$, with
+$\nu_0=+\infty$ and $w_{n+1}=0$.
+This holds initially.
+
+\paragraph{Lower the later weights.}
+Keep $w_i$ for $i<j$. Change the differences
+at $l\ge j$ to $\min(\gamma_l,\nu_j)$,
+reconstructing $w_i$ from them for $i\ge j$.
+Every new weight is at most the old one.
+The order still holds, including at the boundary
+$j-1,j$. By Lemma~\ref{lem:mono} this does
+not increase the pairing. In particular $w_j$
+now has the value \eqref{eq:frozen}.
+
+\paragraph{Replace the next high position.}
+Write $I_l$ for the prefix of length $l$ of the
+list, and $J_l$ for the prefix after replacing position
+$j$ of the current list by the target at $\nu_j$. As period lists these are
+understood with multiplicities. Write
+$\delta_l=w_l-w_{l+1}$ for the current
+differences. The current profile is the sum of
+$I_l[\delta_l]$ over $l$, with the differences
+extended by zero off the cell.
+
+For $l=n,n-1,\ldots,j$ in that order replace
+$I_l[\delta_l]$ by $J_l[\delta_l]$. Each
+replacement by itself is an equivalence by
+Proposition~\ref{prop:move}, since
+$\delta_l\le\nu_j$ on the cell and every
+height involved is at least $\nu_j$. We check
+that the other terms can be added back.
+
+Each shorter prefix is still old and contained
+in both $I_l,J_l$. Each longer prefix is already
+new and contains both. For instance when $l>j$,
+the $l-j$ high positions of $I_{l-1}$ are still
+in $J_l$. For a repeated target height the newly
+added digit is the next one there. Thus for each
+of the two choices at $l$ all prefixes are nested,
+even as sets of digit positions. By
+\eqref{eq:common} and \eqref{eq:rearrange} their
+other terms sum to the same horizontal point and
+form a preserved pair with either choice at $l$.
+Lemma~\ref{lem:rules}(b) proves the replacement
+for the whole sum. This is the reason for the
+descending order of $l$.
+
+The $j$th move is now complete. Induction gives
+\eqref{eq:frozen} for the first $d$ weights.
+Drop any remaining high weights by
+Lemma~\ref{lem:mono}. The new second argument
+has the very same positions as $y$, so its
+horizontal product with $y$ gives
+\eqref{eq:mask} integrated over the cell.
+
+\paragraph{General profiles.}
+First take finitely many weight values and split
+$a$ into nonnegative multiples of nested
+indicators by taking its successive superlevel
+sets. Each split is preserved, since the total
+has full norm and the sorting on each orbit
+respects all the superlevel sets. Each indicator
+can be divided into finitely many cells as
+above, by compact support and the digit bound.
+Lemma~\ref{lem:rules}(c) and homogeneity in
+the first argument permit summing the lower
+bounds. Their sum is \eqref{eq:lower}, since
+$\min(l,N_a(s,u;\omega))$ counts the first $l$
+occupied heights at level $s$ that are at least
+$u$.
+
+Approximate an arbitrary $a$ from below by
+rounding its weights down to dyadic multiples.
+The discrepancy tends to zero in profile norm.
+On each cell with fixed support both profiles
+lie under the same period sum, and these cells
+are finite in number. By \eqref{eq:common} and
+continuity of cone addition we thus have
+convergence of the horizontal points. Dominated
+convergence on the right, and continuity in the
+first argument on the left, finish the proof.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One modification for several filtrations}
+\label{sec:opt}
+
+For profiles $a_1,\ldots,a_m$ satisfying
+Theorem~\ref{th:local} on the same variable,
+write $y_i=\zeta_{a_i}(V)$. Consider
+\[
+  \sum_i\beta(y_i,x(\gamma))-\mass(b).
+\]
+The term subtracted is the possible loss on
+the point balancing the $y_i$ in the global
+argument below. For $1\le l\le n$ put
+\[
+  B_l(u,\omega)=
+     \sum_i\int_0^\infty \min(l,N_{a_i}(s,u;\omega))\dd s-l .
+\]
+Then the best lower bound supplied by
+\eqref{eq:lower} for the displayed difference is
+\begin{equation}\label{eq:optimal}
+       \int_{\fOr}\sum_{l=1}^n\int_0^\infty
+                      B_l(u,\omega)_+\dd u\dd\eta.
+\end{equation}
+Indeed the cost per orbit is
+$\sum_l l\gamma_l$, so the bound for a choice
+of $\gamma$ integrates $B_l$ from zero to
+$\gamma_l$. Each $B_l$ is nonincreasing in
+$u$ and negative for $u>T$. Take
+$\gamma_l$ to be the length of the set where
+$B_l>0$, a measurable function of the orbit.
+This optimizes the proved bound. We make no
+claim of optimality among lattice modifications.
+
+\begin{proposition}[Finite precision]\label{prop:integer}
+Suppose on each orbit and at every $u>0$ the
+bracket has the form
+\[
+       B_l=\sum_i\min(l,d_i)-l,\qquad
+           0\le d_i\le n\ \text{integers},
+           \qquad D=\sum_i d_i .
+\]
+Then \eqref{eq:optimal} is
+\begin{equation}\label{eq:pairs}
+  \int_{\fOr}\int_0^\infty
+    \left(\sum_{i<j} d_i d_j
+          -\binom{(D-n)_+}{2}\right)\dd u\dd\eta.
+\end{equation}
+In particular all pairs occur in the bound
+when $D\le n+1$. The hypothesis holds for any
+collection of indicator profiles with
+$d_i=N_{a_i}(1,u;\omega)$.
+\end{proposition}
+
+\begin{proof}
+For $1\le l\le D$ we have $\sum_i\min(l,d_i)\ge l$.
+For $l>D$ the bracket is nonpositive. Write
+$\min(l,d_i)=d_i-(d_i-l)_+$. The sum up to $D$
+is
+\[
+          \binom D2-\sum_i\binom{d_i}2
+                        =\sum_{i<j}d_i d_j .
+\]
+If $D>n$, the omitted terms for $n<l\le D$
+sum to $\sum_{l=n+1}^D(D-l)$. This gives
+\eqref{eq:pairs}.
+\end{proof}
+
+\paragraph{Counting occupied heights.}
+Let $f_j:(0,\infty)\to\{0,\ldots,n\}$ be
+measurable with support in $[1,T]$. Define
+$\indi_f$ by giving weight one to the first
+$f_j(\mu)$ digits. Suppose
+\begin{equation}\label{eq:split}
+      \sum_i a_i=\indi_f,\qquad
+ \begin{gathered}
+  \text{on almost every orbit each }a_i
+       \text{ uses at most}\\
+  \text{one height, with any number of its digits.}
+ \end{gathered}
+\end{equation}
+The individual $a_i$ can be fractional. On each
+occupied stack each $a_i$ is constant across the
+stack, because each is decreasing and their sum
+is constant. At a fixed occupied height $h=p^c\lambda$
+write $f(h)=f_{\varphi^{-c}k}(h)$. Summing in $i$
+and integrating in $s$ gives the hypothesis of
+Proposition~\ref{prop:integer} with groups indexed
+by \emph{heights},
+\[
+         d_h=f(h)\one_{h\ge u},\qquad D(u)=\sum_h d_h .
+\]
+This use of the proposition depends on the
+single-height condition in \eqref{eq:split}.
+If one indicator uses two heights it does
+not in general pay for a pair between them.
+
+List all the occupied heights with multiplicities
+$f(h)$ as $\nu_1\ge\nu_2\ge\cdots$, padded by
+zeros, and let $h_2$ be the second largest
+\emph{distinct} height, zero if absent. We may
+take
+\begin{equation}\label{eq:choice}
+              \gamma_l=\min(\nu_{l+1},h_2).
+\end{equation}
+Indeed $B_l>0$ just when at least two groups
+are present at $u$ and $D(u)>l$.
+
+\begin{corollary}\label{cor:local}
+Under \eqref{eq:split} put
+\[
+ P_v(f)=\sum_{e\ge1}\sum_{j\in\Sht}
+        \int_0^\infty f_j(p^e\mu) f_{\varphi^e j}(\mu)
+                                             \dd\mu .
+\]
+Then \eqref{eq:choice} gives
+\begin{align}
+  \sum_i\beta_v(y_i,x(\gamma))-\mass(b)
+ \ &\ge P_v(f)-
+     \int_{\fOr}\int_0^\infty
+            \binom{(D(u)-n)_+}2\dd u\dd\eta.
+                                                   \label{eq:localprime}
+\end{align}
+In particular no loss occurs in this lower bound
+if the total number of positions on each orbit
+is at most $n+1$ almost everywhere.
+\end{corollary}
+
+\begin{proof}
+The first term of \eqref{eq:pairs} counts every
+pair of distinct heights with its multiplicity
+times the smaller height. Write the larger height
+as $p^e\mu$ on sheet $j$. The smaller is then
+$\mu$ on sheet $\varphi^e j$. Changing variables
+gives $\mu\dd\lambda/\lambda=\dd\mu$ on each
+piece. This is precisely $P_v(f)$.
+\end{proof}
+
+This proves in particular the local inequality of
+\swat{\swfp/Main}{88-L107}{\textup{abc-lean}}.
+If there are at most $a$ digits at any height
+and an integer upper endpoint $T$, that result
+uses precision $2a(1+\lfloor\log_p T\rfloor)$.
+Here $n=\max(a,\ess\sup D(0)-1)$ suffices for
+a nonempty stack. Each weight of $b$ is at
+most $nT$ and in fact at most $nT/p$, since
+$h_2\le T/p$. The proof uses the earlier results
+on the degree of curves and the fixed-place
+identification of \textup{[R]}.
+
+\Needspace{8\baselineskip}
+\ntitle{The information at one prime}\label{sec:info}
+
+At one prime we will have a better estimate on
+the point balancing the $y_i$. We use $r$ for
+the precision there. For $f$ as in
+\eqref{eq:split} put
+\[
+        L=\sum_j\int f_j(\mu)\dd\mu,\qquad
+        J=\sum_j\int\binom{f_j(\mu)}2\dd\mu .
+\]
+
+\begin{proposition}\label{prop:info}
+Suppose \eqref{eq:split} holds with $n=r$.
+Then for $x=rT\cI(V\bmod p^rR)$,
+\begin{equation}\label{eq:info}
+              \sum_i\beta_v(y_i,x)\ge rL-J.
+\end{equation}
+Moreover $\|x\|=rT\sqrt{r_0r\log p}$.
+\end{proposition}
+
+\begin{proof}
+Use a period above $rT$ in
+Theorem~\ref{th:local}, with all $r$ positions
+there. By Proposition~\ref{prop:move} and the
+box identity, $x$ is equivalent to weight
+$rT$ on those positions. Decrease these
+weights to $rT,(r-1)T,\ldots,T$ by
+Lemma~\ref{lem:mono}. Now all differences are
+$T$. At any of the original occupied heights
+$\mu$ with multiplicity $d=f_j(\mu)$, the sum
+of the bounds \eqref{eq:mask}, including the
+fractional shares as in \eqref{eq:split}, gives
+\[
+          \mu\sum_{l=1}^r\min(l,d)
+                        =\mu\left(rd-\binom d2\right).
+\]
+Integrate against $\dd\mu/\mu$. The norm follows
+from the entropy of the residue variable.
+\end{proof}
+
+\paragraph{The local input to the upper bound.}
+For clarity, the upper bound on heights used
+later itself needs an information comparison,
+at an auxiliary prime and with an arbitrary
+centered test. It also follows from the present
+argument. Suppose $a$ is supported on one
+period with $r$ digits and
+\[
+           a_{j,i}(\mu)\le\min\{s,(r-i+1)\mu\}.
+\]
+For every centered test $y$ and $V$ uniform
+modulo $p^rR$ we have
+\begin{equation}\label{eq:stairs}
+     \pair{y}{\zeta_a(V)}
+              \le\beta_v(y,s\cI(V\bmod p^rR)).
+\end{equation}
+Indeed repeat the proof of residue dependence
+in Proposition~\ref{prop:move}, this time with
+$b_{j,i}=\max(a_{j,i+1},a_{j,i}-\mu)$.
+This leaves at most $r-1$ digits with the same
+bound at $r-1$ and satisfies the interlacing
+and gap conditions of Lemma~\ref{lem:congruent}.
+Their order is always the digit order, so
+Lemma~\ref{lem:drop} applies. Thus
+$\zeta_a(V)\equi\zeta_a(A)$ for the box
+representative $A$. Apply Lemma~\ref{lem:mono}
+to raise all weights on $A$ to $s$. This
+proves \eqref{eq:stairs} by the box identity
+and the lower half of Lemma~\ref{lem:rules}(a).
+
+This recovers the
+\swat{\swfp/PairingPeriodic}{229-L258}{information
+estimate} used in
+\swat{\zub/MainTerm}{289-L314}{the upper bound}.
+There are $k$ initial digits of weight $D\mu$
+on the period $(t,pt]$, with $r=D+k$ and
+$s=Dpt$ for a positive integer $D$. This
+application uses the ordinary coordinate
+maps, which are separated at every prime.
+
+\Needspace{8\baselineskip}
+\ntitle{Using the real degree}\label{sec:prod}
+
+Let $d=[K:\Q]$ and $w_v=\log(\nma v)/d$, with
+$\nma v$ the size of the residue field. For a
+finite set of places and one point $x_v$ per
+place use the function and constant
+\[
+           B(y)=\sum_v w_v\beta_v(y,x_v),\qquad
+           G=\sum_v w_v\|x_v\|.
+\]
+For $\Lambda\ge G$ write
+\[
+   \lips_\Lambda(y;B)=
+       \inf_{(z,c)}\{c-B(z)+\Lambda d(y,z)\},
+           \qquad
+   \lips_\Lambda(y)=\lips_\Lambda(y;0).
+\]
+Here the infimum is over the height witnesses
+of \axref{29}{[A], Section 16}. In the notation
+of Section~\ref{sec:setup} they are represented
+by integral flags $z_q$ of definable subspaces
+with jumps $O(h_q)$, giving $z$ in the limit.
+The sum over the integer steps of the negatives
+of the arithmetic degrees, divided by $h_q^2$,
+is at most $c$ almost everywhere for the limiting
+ultrafilter. The degrees use the actual archimedean
+determinant volumes and the primitive lattices of
+the steps, with the normalization in \textup{[A]}.
+Subtracting $B$ makes the finite changes
+\eqref{eq:local} on those very steps.
+
+\begin{lemma}\label{lem:prod}
+Let $o$ have height zero, meaning
+$\lips_\Lambda(o)=0$ for every $\Lambda\ge0$.
+Suppose $y_1,\ldots,y_a$ have sum $y$ under
+a specified iteration of $\co$, with $y\co o=0$.
+Then
+\begin{equation}\label{eq:product}
+ \sum_v w_v\left(\sum_i\beta_v(y_i,x_v)+\beta_v(o,x_v)\right)
+                \le\sum_i \lips_{2G}(y_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $B$ vanishes at zero and is
+$G$-Lipschitz by Lemma~\ref{lem:rules}(a).
+The costs $c$ are nonnegative and $(0,0)$ is a
+witness, so $\lips_G(0;B)=0$. Also
+$\lips_G(z;B)\le\lips_{2G}(z)-B(z)$ by the
+Lipschitz bound. The substantive input is
+\swat{Lift/Height/Lipschitz}{442-L476}{subadditivity
+for the moved lattices}. Consequently
+\[
+  0\le \lips_G(o;B)+\sum_i\lips_G(y_i;B)
+     \le -B(o)+\sum_i\big(\lips_{2G}(y_i)-B(y_i)\big).
+\]
+This is the argument of
+\swat{Zeta/LocalGain}{109-L144}{the product
+formula for nearby points}, retaining the sum of
+the individual norms.
+\end{proof}
+
+We will say that $y$ has height at most $D$
+up to distance $\rho\ge0$ if
+$\lips_\Lambda(y)\le D+\Lambda\rho$ for every
+$\Lambda\ge0$. This is precisely
+\swat{Zeta/LocalGain}{44-L49}{the height estimate}
+used in the source. It holds, for instance, if
+one can approximate $y$ within $\rho+o(1)$ by
+witnesses of cost at most $D+o(1)$.
+
+\Needspace{8\baselineskip}
+\ntitle{One tuple of integers for all the places}
+\label{sec:global}
+
+Let $K$ now be Galois over $\Q$ of degree $d$,
+with group $\Ga$. Fix an embedding into $\Q_q$
+at a rational prime $q$. Fix an integral basis
+$\omega_1,\ldots,\omega_d$ of $\cO_K$ and let
+$s$ be the sum of their houses. The house of an
+algebraic integer is the largest modulus of
+its complex conjugates.
+
+\paragraph{Windows.}
+Assign $N\ge1$ intervals $(a,qa]$ to sheets
+$\sigma\in\Ga$, allowing different initial
+points $a\ge1$ and repetitions. Suppose they
+all end at or below $T$. Write $e_\sigma$ for
+the number assigned to sheet $\sigma$ and
+$f_\sigma(\mu)$ for the number on it containing
+$\mu$. Put
+\[
+  H=\max_{\sigma,\mu} f_\sigma(\mu),\qquad
+  L=\sum_\sigma\int f_\sigma\dd\mu,\qquad
+  J=\sum_\sigma\int\binom{f_\sigma}2\dd\mu.
+\]
+Use any positive integer $m$ of copies. That is,
+take $R=\cO_K^m$ with maps
+$\Phi_{j,\sigma}(V)=\sigma(V_j)$,
+$1\le j\le m$, and repeat the profiles on
+every copy. For an unramified prime $p$ and
+$v\mid p$ the residue maps are distinct by
+separability of $\cO_K/p\cO_K$ and the
+discriminant formula. The permutation at $v$
+on each copy is multiplication on the left by
+the arithmetic Frobenius $c_v$. In particular
+$P_v(f)$ denotes the formula of
+Corollary~\ref{cor:local} on \emph{one} copy
+with $\varphi(\sigma)=c_v\sigma$.
+
+\paragraph{Choice of precisions.}
+Take disjoint finite sets $\cQ,\cP$ of unramified
+rational primes, different from $q$. On $\cQ$
+we will use information points at precisions
+$r_p\ge H$, and on $\cP$ the modifications
+\eqref{eq:choice} at precisions $n_p\ge H$.
+Take profiles $a_i$ on one copy with sum
+$\indi_f$, satisfying the single-height condition
+\eqref{eq:split} at all the indicated places.
+Use the same notation $a_i$ for their repetitions.
+
+Define the integers
+\begin{equation}\label{eq:size}
+  M=\prod_{p\in\cQ}p^{r_p},\qquad
+  A=M-1+\sum_{p\in\cP}(p^{n_p}-1).
+\end{equation}
+The following construction refines the choice
+of moduli in the
+\swat{\zhb/RandomVector}{59-L87}{random vector
+construction}. It uses only one lift of the
+residues at $q$.
+
+\begin{lemma}\label{lem:noise}
+There are a finitely determined random $V\in R$
+and a point $o$ of height zero with the following
+properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The house of each coordinate of $V$ is at
+most
+\begin{equation}\label{eq:B}
+              s\lceil A/2\rceil+M s^2 q^{N/d}.
+\end{equation}
+The variable is uniform modulo $M$ and modulo
+each $p^{n_p}$ for $p\in\cP$, separately.
+\item The $y_i=\zeta_{a_i}(V)$ have full norm
+and their sum $y$ satisfies $y\co o=0$.
+
+\item We have
+\[
+  \pair{o}{\zeta_b(V)}\ge-\mass(b),\qquad
+  \pair{o}{\cI(V\bmod p^{r_p}R)}\ge0
+                                     \quad(p\in\cQ)
+\]
+for every compactly supported profile $b$ in
+the first inequality.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each of the $md$ basis coordinates take a
+sum of independent uniforms in $[0,l)\cap\Z$
+for
+\[
+             l=M\quad\text{and}\quad
+                    l=p^{n_p}\quad(p\in\cP).
+\]
+Subtract $\lfloor A/2\rfloor$ from each sum.
+Use independent coordinates and call the
+resulting tuple $U$. Its basis coordinates
+are bounded in absolute value by
+$\lceil A/2\rceil$. For any one of the moduli,
+conditioning on the summands for the other
+moduli proves uniformity. Let $Z$ be the full
+pattern of these choices.
+
+Independently choose uniform residues $E$ at
+$q$, one modulo $q^{e_\sigma}$ for each
+$(j,\sigma)$. By the
+\pfile{NumberField/House/SmallResidue}{small
+residue lemma} used in
+\swat{\zhb/RandomVector}{111-L133}{the source},
+there is $W\in R$, a function of $E$, with
+$\sigma(W_j)$ having the prescribed residue
+under the embedding into $\Q_q$, and each
+$W_j$ of house at most $s^2q^{N/d}$. The
+exponent is the mean of the $e_\sigma$.
+Set
+\begin{equation}\label{eq:var}
+                          V=U+M W.
+\end{equation}
+This proves (a) by conditioning on $W$ and
+using the triangle inequality at every embedding.
+
+For (b) and (c) we detail the part of
+\swat{\zhb/RandomVector}{150-L194}{the proof
+for the opposite} independent of the moduli.
+Write $\theta=\sum_i a_i$. Its reading on $W$
+has full norm and equals $\cI(E)$, by the
+period and information identities at $q$ for
+the $e_\sigma$ periods on each sheet.
+Since $U$ is determined by $Z$, $W$ is
+independent of $Z$ and $M\ne0$, we have
+\begin{equation}\label{eq:opp}
+ \zeta_\theta(V)\co\cI(Z)
+    =\zeta_\theta(W)\co\cI(Z)
+    =\cI(E,Z).
+\end{equation}
+This is the
+\swat{\swfn/Rules}{338-L358}{translation identity
+with a nonzero factor} at the auxiliary primes.
+Taking the distance to $\cI(Z)$ gives full norm
+for $\zeta_\theta(V)$, hence also for the
+summands, whose sum is $y=\zeta_\theta(V)$.
+
+Let $\io(E,Z)$ be the opposite of the
+information of this uniform pair given by the
+partition construction. Put
+\[
+                        o=\cI(Z)\co\io(E,Z).
+\]
+The two opposite information points split all
+centered points depending on $(E,Z)$, in
+particular both summands on the left of
+\eqref{eq:opp}. Thus $y\co o=0$. Both points
+defining $o$ have height zero by the
+\swat{Zeta/LocalGain}{55-L69}{information
+identities}, so $o$ does too. The mass
+bound in (c) holds for every $b$ by the
+\swat{\zhb/RandomVector}{188-L194}{same opposite
+estimate}. The second bound uses only that
+$V\bmod p^{r_p}R$ is determined by $Z$ because
+$p^{r_p}$ divides $M$.
+\end{proof}
+
+\begin{remark}[Cost of simultaneous uniformity]
+The integer $A$ is the least possible diameter
+of the support of a single integral coordinate
+uniform modulo each of the listed moduli.
+Translate its support to $[0,a]$ with minimum
+zero. Its probability generating polynomial
+$\sum_{i=0}^a b_i X^i$ vanishes at every
+nonidentity $l$th root of unity for every listed
+$l$. The moduli are pairwise coprime, so these
+are $A$ distinct roots. The polynomial is nonzero
+at one. Thus $a\ge A$, and equality forces the
+product of the uniform generating polynomials
+by degree and normalization. This proves
+optimality for the coordinates of $U$. It
+does not assert optimality of the house
+estimate for $V$.
+\end{remark}
+
+\Needspace{8\baselineskip}
+\ntitle{An index inequality at prescribed precisions}
+\label{sec:index}
+
+For $v\mid p\in\cP$ let $D_v(u)$ be the sum of
+$f(h)$ over heights $h\ge u$ on the orbit at $v$
+on one copy. We suppress the dependence on the
+orbit. Define
+\[
+  E_v(n)=\int_{\fOr_v}\int_0^\infty
+                      \binom{(D_v(u)-n)_+}2\dd u\dd\eta.
+\]
+Use the variable $V$ and point $o$ of
+Lemma~\ref{lem:noise}. At every $v\mid p\in\cQ$
+take $x_v=r_pT\cI(V\bmod p^{r_p}R)$. At
+$v\mid p\in\cP$ take $x_v$ from
+\eqref{eq:choice}, repeating on every copy.
+All the quantities on the left in the next
+theorem are for just one copy.
+
+\begin{theorem}\label{th:fixed}
+With the above hypotheses and $G=\sum_v w_v\|x_v\|$,
+\begin{equation}\label{eq:fixed}
+ \begin{split}
+ \sum_{p\in\cP}\sum_{v\mid p}w_v\big(P_v(f)-E_v(n_p)\big)
+    &+\sum_{p\in\cQ}(\log p)(r_p L-J)\\
+    &\hspace{-26mm}\le\frac1m\sum_i \lips_{2G}(y_i).
+ \end{split}
+\end{equation}
+The value of $G$ is determined by the profiles
+and precisions alone. Explicitly, with $b_{v,j}$
+the weights \eqref{eq:right} on one copy,
+\begin{align}
+ \frac G{\sqrt m}
+ &= T\sqrt d\sum_{p\in\cQ}(r_p\log p)^{3/2}
+   +\sum_{p\in\cP}\sum_{v\mid p}w_v
+        \left(\int_{\fOr_v}
+               \sum_{j=1}^{n_p} b_{v,j}^2\dd\eta\right)^{1/2}.
+                                                   \label{eq:G}
+\end{align}
+If the $y_i$ have height at most $mD_i$ up to
+distance $\sqrt m\,\rho_i$, the right side of
+\eqref{eq:fixed} is at most
+$\sum_i(D_i+2G\rho_i/\sqrt m)$.
+\end{theorem}
+
+\begin{proof}
+At $v\mid p\in\cP$ apply
+Corollary~\ref{cor:local}. The mass in it pays
+for the possible loss on $o$ by
+Lemma~\ref{lem:noise}(c) and
+$\beta_v(o,x_v)\ge\pair o{x_v}$. The resulting
+sum is at least $m(P_v(f)-E_v(n_p))$.
+
+At $v\mid p\in\cQ$ use Proposition~\ref{prop:info}.
+There is no loss on $o$ and the contribution
+is at least $m(r_pL-J)$. Since
+$\sum_{v\mid p}w_v=\log p$ at unramified $p$,
+Lemma~\ref{lem:prod} gives \eqref{eq:fixed}.
+The norm at $p\in\cQ$ uses the entropy on
+$md$ coordinates and at $p\in\cP$ uses full
+norm in the profile metric. This proves
+\eqref{eq:G}. The last assertion is the height
+estimate at $\Lambda=2G$.
+\end{proof}
+
+All terms in \eqref{eq:fixed} come from the same
+linear functions $\Phi_{j,\sigma}$ of the same
+sample variable $V$. At a chosen prime the
+order of the weights after reduction is read
+on its actual Witt flag. At that prime the
+change of lattice is \eqref{eq:local} for the
+same horizontal points. The real determinant
+volume in Section~\ref{sec:prod} is taken before
+the same changes of lattice. This is where the
+three computations interact.
+
+\Needspace{8\baselineskip}
+\ntitle{A uniform bound for all primes above a cutoff}
+\label{sec:all}
+
+Take a rational prime $Q$ and a real $T$ with
+\[
+  T\ge Q,\qquad
+  Q\ge\max\{q^2,(s+1)^2\},\qquad Q>|\operatorname{disc} K|.
+\]
+Assume the profiles on one copy with sum $\indi_f$
+satisfy \eqref{eq:split} at the places over
+$Q\le p\le T$. For instance it suffices that
+each profile be supported across all its sheets
+in an interval $(t_i,Qt_i]$.
+Set
+\[
+                          \kappa=\min(N,2H).
+\]
+
+\begin{theorem}\label{th:global}
+Let $r$ be an integer and $z$ a real number with
+\begin{equation}\label{eq:z}
+  Q^r\ge T^\kappa,\qquad
+  z\ge(r+1)\log Q+(N/d)\log q .
+\end{equation}
+For each $m\ge1$ there is $V\in\cO_K^m$ as
+a random variable of house at most $\exp z$
+in each coordinate, with the $y_i$ of full norm
+as above, such that
+\begin{equation}\label{eq:all}
+ \sum_{Q<p\le T}\sum_{v\mid p}w_v P_v(f)
+             +(\log Q)(rL-J)
+   \le \frac1m\sum_i \lips_{8Tz\sqrt{mdz}}(y_i).
+\end{equation}
+In particular if the $y_i$ have height at most
+$mD_i$ up to distance $\sqrt{mz}\,\delta_i$,
+\begin{equation}\label{eq:allheight}
+ \sum_{Q<p\le T}\sum_{v\mid p} w_vP_v(f)
+     +(\log Q)(rL-J)
+ \le\sum_i\left(D_i+8\sqrt d\,Tz^2\delta_i\right).
+\end{equation}
+The sums over $p$ are over rational primes.
+\end{theorem}
+
+\begin{proof}
+Take $\cQ=\{Q\}$ with precision $r\ge\kappa\ge H$.
+From $Q<p\le T$ retain in $\cP$ only the primes
+with two distinct occupied heights on a set
+of orbits of positive measure for at least one
+$v\mid p$. The omitted primes have $P_v(f)=0$.
+Choose
+\[
+     n_p=\max\{H,\ \max_{v\mid p}\ess\sup D_v(0)-1\}.
+\]
+Thus $E_v(n_p)=0$.
+
+\paragraph{Counting residue digits.}
+Each original interval contributes at most one
+position to an orbit since $q<p$. Hence
+$D_v(0)\le N$. If $H=N$, all windows on one
+sheet contain a common point, so all their
+heights lie in an interval of ratio at most
+$q^2$. No prime is retained. Otherwise
+$H\le N-1$. At every retained prime,
+\[
+           n_p\le N-1,\qquad
+           n_p\le H(1+\lfloor\log_p T\rfloor)-1 .
+\]
+The second bound uses at most
+$1+\lfloor\log_p T\rfloor$ heights and
+$\lfloor\log_p T\rfloor\ge1$. Consequently
+\begin{equation}\label{eq:budget}
+  p^{n_p}\le\min(T^{N-1},p^{H-1}T^H)
+         \le T^{\kappa-1},\qquad
+           \sum_{p\in\cP}p^{n_p}\le T^\kappa\le M=Q^r .
+\end{equation}
+This bounds $\lceil A/2\rceil$ in
+\eqref{eq:B} by $M$. The house of each coordinate
+is at most
+\[
+      (s+s^2q^{N/d})M
+            \le Q M q^{N/d}\le \exp z .
+\]
+
+\paragraph{Sizes of the modifications.}
+The term at $Q$ in $G$ is at most
+$Tz\sqrt{mdz}$ by \eqref{eq:G}.
+For $p\in\cP$, the largest weight $b_{v,1}$ is
+at most $NT/p$ by \eqref{eq:choice}. There is
+a second bound. The top height occurs at most
+$H$ times and the first occurrence is omitted
+in $\nu_{l+1}$. The other heights start at most
+at $T/p$ and decrease by factors of at least
+$p$.
+
+Each of the remaining terms from the top height
+is at most $T/p$. Summing the others with their
+multiplicities gives
+\[
+  b_{v,1}\le\left(H-1+\frac{pH}{p-1}\right)\frac Tp
+          \le 3H\frac Tp,\qquad
+  b_{v,1}\le\frac{3\kappa T}{2p}.
+\]
+The cross section on one copy has measure
+$d\log p$ and $n_p\log p\le z$. Hence
+$\|x_v\|\le (3\kappa T/(2p))\sqrt{mdz}$.
+Use the elementary estimate
+\[
+ \sum_{p\le T}\frac{\log p}{p}
+  \le\frac2T\sum_{p\le T}\lfloor T/p\rfloor\log p
+  \le\frac2T\log(\lfloor T\rfloor !)\le2\log T .
+\]
+Thus $\cP$ contributes at most
+$3\kappa T\log T\sqrt{mdz}\le3Tz\sqrt{mdz}$
+to $G$. This proves $G\le4Tz\sqrt{mdz}$.
+The result follows from Theorem~\ref{th:fixed}
+and monotonicity of $\lips_\Lambda$ in $\Lambda$.
+\end{proof}
+
+\paragraph{Comparison with the source.}
+For the stacks of windows at separated scales
+in the
+\swat{\zhb/Main}{316-L340}{source index inequality},
+that statement takes $Q^r\ge T^{8N}$, charges
+$\sum_i n_i L_i$ in place of $J$, and has
+$2\sqrt d\,T^3z^2$ multiplying the distances
+$\delta_i$. Here $n_i$ is the number of windows
+at scale $i$ and $L_i$ their total length.
+In that case
+$J\le\frac12\sum_i(n_i-1)L_i$ by disjointness
+between scales. The improved size and error
+bounds use the number of positions on each
+orbit, the sum of the actual residue costs in
+\eqref{eq:budget}, and the upper bound $T/p$
+for the second distinct height. None requires
+equally spaced logarithms of the scales.
+
+\Needspace{8\baselineskip}
+\ntitle{Prime powers and the height upper bound}
+\label{sec:application}
+
+For a rational prime $p$, $j\ge1$ and $g\in\Ga$,
+use the coefficient
+\[
+  \Lambda_g(p^j)=
+     \sum_{\substack{v\mid p\\g x\equiv x^{p^j}\bmod v
+                    \text{ for all }x\in\cO_K}}
+                   \log(\nma v).
+\]
+Put $\Lambda_g(n)=0$ for the remaining positive
+integers. This is the normalization of
+\pfile{LFunction/Artin/Frobenius}{the Frobenius
+von Mangoldt function}.
+
+For nonnegative compactly supported bounded
+measurable functions $F_\sigma$ on $(0,\infty)$
+write $F=\sum_\sigma F_\sigma$ when integrating
+without a sheet index. Put
+\begin{align}
+  P(F)&=\sum_{g,\sigma,n}
+         \Lambda_g(n)\int_0^\infty F_\sigma(n\mu)
+                                F_{g\sigma}(\mu)\dd\mu,
+                                      \label{eq:primeall}\\
+  D(F)&=\int_0^\infty F(\mu)\dd\mu
+                  \int_0^\infty F(\mu)\frac{\dd\mu}{\mu}.
+                                      \label{eq:degreeprod}
+\end{align}
+The sum is finite. Write $P_{>Q}$ for its
+restriction to powers of primes $p>Q$.
+For the windows in Theorem~\ref{th:global}
+we have
+\begin{equation}\label{eq:unram}
+ P_{>Q}(f)=d\sum_{Q<p\le T}\sum_{v\mid p}w_v P_v(f),
+      \qquad D(f)=L N\log q .
+\end{equation}
+Indeed, for $p>Q$ the only $g$ giving the
+indicated power at $v$ is $c_v^j$, since the
+inertia group is trivial. The second identity
+uses the logarithmic length of each window.
+
+\paragraph{The upper bound we use.}
+Suppose $\sqrt{-1}\in K$ and $q\ge3$. At
+scale $S\ge1$ put $n$ windows on one sheet
+with left endpoints
+\begin{equation}\label{eq:stack}
+                \frac{2n S}{k},\qquad n<k\le2n .
+\end{equation}
+Let $\ell$ be their total length, with
+multiplicity. Their count gives an indicator
+on the initial digits, as before. Use the same
+profile on $m$ copies.
+
+Here is our remaining arithmetic input, stated
+so the required accuracy is explicit. For
+$\epsilon=0$ or $1$ set
+\[
+  U_\epsilon(x)=(1+x)(\log(2+x))^\epsilon
+                                            \qquad(x\ge0).
+\]
+Assume that for all sufficiently large $y$,
+all sufficiently large $n$ depending on $y$,
+and every $S\ge1$, there is an integer
+$m_0\ge1$ such that the following holds for
+all multiples $m$ of $m_0$. Write $z=ny$.
+For any input of house at most $\exp z$ on
+which this profile has full norm the height
+is at most
+\begin{equation}\label{eq:uppercost}
+   m\left(z\ell+C S n^2 U_\epsilon(\log y)\right)
+     \quad\text{up to distance}\quad
+   \sqrt{mz}\,y^{-2}\exp(-c y^\theta),
+\end{equation}
+where $C,c,\theta>0$ are fixed. The
+\swat{\zub/Main}{117-L139}{source upper bound
+for windows} gives this for
+\[
+          \epsilon=0,\qquad c=1/64,\qquad
+                  \theta=1,\qquad n\ge\exp y.
+\]
+To put the stack on a chosen sheet simply read
+the conjugate on that sheet and omit the zero
+coordinates, as in
+\swat{\zhb/Main}{276-L285}{the transfer of the
+height bound}. The hypothesis on the house
+survives conjugation.
+
+The coefficient of $z\ell$ must be exactly
+one in the argument below. We include
+$\epsilon=1$ because it shows how much room
+there is in the remainder. We do not derive
+\eqref{eq:uppercost} here. Its proof in the
+source uses the construction of filtrations
+from four marked points, an archimedean
+bound using discs, and interpolation over
+$K$. See the
+\swat{\zub/Main}{19-L79}{outline of the proof}.
+
+\paragraph{The limiting function.}
+Put $B=2q$ and
+\begin{equation}\label{eq:phi}
+       \phi(x)=\int_1^2\one_{\{2/v<x\le2q/v\}}\dd v
+                                              \qquad(x>0).
+\end{equation}
+This continuous function is supported in
+$[1,B]$, is bounded by one and satisfies
+$\int\phi(x)\dd x/x=\log q$. It is the limit
+of the counts in \eqref{eq:stack} divided by
+$n$, at $\mu=Sx$, by Riemann sums.
+
+\begin{proposition}\label{prop:sep}
+Under \eqref{eq:uppercost}, consider a finite
+list of positive real numbers $h_i$, scales
+$S_i\ge1$ and sheets $\sigma_i$. Suppose the
+intervals $(S_i,BS_i]$ are pairwise disjoint
+on each sheet. Let $T\ge Q$ bound all $BS_i$.
+Put
+\[
+  F_\sigma(\mu)=\sum_{i:\,\sigma_i=\sigma}
+                         h_i\phi(\mu/S_i),
+  \qquad Z_h=\sum_i h_i+(\max_i h_i)(\log T)^{\max(1,1/\theta)}.
+\]
+Then
+\begin{equation}\label{eq:sepbound}
+        P_{>Q}(F)\le D(F)+
+          C'\sum_i S_i h_i^2 U_\epsilon(\log(Z_h/h_i)).
+\end{equation}
+Here and below constants may depend on the
+field, $q,Q$ and the constants in
+\eqref{eq:uppercost}, independently of the
+list.
+\end{proposition}
+
+\begin{proof}
+It suffices first to take the $h_i$ rational.
+For $A$ tending to infinity through multiples
+of their denominators take $n_i=A h_i$ windows
+as in \eqref{eq:stack} at the $i$th scale.
+Set $N=\sum n_i$ and $z=C_0 A Z_h$.
+Take
+\[
+  r=\left\lfloor
+        \frac{z-(N/d)\log q}{\log Q}
+                     \right\rfloor-1 .
+\]
+Choose $C_0$ sufficiently large, independently of
+the list. Indeed $H\le\max n_i$ by disjointness
+on each sheet, so
+\[
+  r\log Q\ge z-(N/d)\log q-2\log Q
+                 \ge 2(\max n_i)\log T.
+\]
+Thus \eqref{eq:z} holds. Also $y_i=z/n_i$
+is large enough for \eqref{eq:uppercost} with
+$c y_i^\theta\ge\log T$. For the rest of this
+proof $y_i$ denotes this real parameter.
+These numbers are fixed as $A$ grows. Thus
+each $n_i$ eventually meets the threshold for
+its $y_i$, even with no rate in that threshold.
+Use a common positive multiple $m$ of the finitely
+many required $m_0$, allowing it to vary with $A$.
+
+The individual indicators add to $\indi_f$,
+where $f$ is the count of all windows, because
+different stacks on the same sheet have disjoint
+supports. The single-height condition follows
+from $B\le Q$. Apply \eqref{eq:allheight} to
+these indicators. The $z\ell$ terms sum to $zL$
+after division by $m$. Therefore
+\begin{align*}
+ \frac1d P_{>Q}(f)
+ &\le (z-r\log Q)L+(\log Q)J\\
+ &\quad +\sum_i\left(
+       C S_i n_i^2 U_\epsilon(\log y_i)
+       +8\sqrt d\,T n_i^2 e^{-c y_i^\theta}\right)\\
+ &\le \frac1d D(f)
+      +C_1\sum_i S_i n_i^2 U_\epsilon(\log(Z_h/h_i)).
+\end{align*}
+In the last line use \eqref{eq:unram},
+$z-r\log Q\le(N/d)\log q+2\log Q$,
+$L\le B\sum_i S_i n_i$ and
+$J\le (B/2)\sum_i S_i n_i^2$.
+The factor $T$ in the distance term is absorbed
+by the exponential.
+
+Divide by $A^2$ and let $A$ tend to infinity.
+The counts divided by $A$ are uniformly bounded
+with fixed compact support, and only finitely
+many prime powers occur. Dominated convergence
+proves \eqref{eq:sepbound}. Continuity in the
+positive $h_i$ removes rationality.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Arbitrary positive measures on the sheets}
+\label{sec:measures}
+
+We now allow any finite Galois field $K$ over
+$\Q$. If necessary use the height input for
+$K'=K(\sqrt{-1})$. Choose a prime $q\ge3$
+splitting completely in $K'$ and satisfying
+the input there. Such primes exist by the
+degree-one prime theorem in a Galois field.
+For the source input we can use any such $q$.
+Take $Q$ as before for $K'$, with $Q\ge B^3$.
+Write $\Delta=\log B$. For $b=0,1,2,\ldots$
+put $I_b=[b\Delta,(b+1)\Delta)$.
+
+\begin{theorem}\label{th:measure}
+Let $\alpha=(\alpha_\sigma)_{\sigma\in\Ga}$ be a
+finite positive Borel measure on
+$\Ga\times[0,R]$ for $R\ge0$. Define
+\begin{align*}
+ F_\sigma(\mu)&=\int\phi(\mu e^{-t})\dd\alpha_\sigma(t),
+  &h_b&=\sum_\sigma\alpha_\sigma(I_b),\\
+ T&=\max(Q,B e^R),
+  &Z_h&=\sum_b h_b+(\max_b h_b)(\log T)^{\max(1,1/\theta)}.
+\end{align*}
+Then with the \emph{full} coefficients, including
+the ramified primes,
+\begin{equation}\label{eq:measure}
+   P(F)\le D(F)+C_2
+   \sum_{b:\,h_b>0} B^b h_b^2 U_\epsilon(\log(Z_h/h_b)).
+\end{equation}
+The constant is independent of the measure and
+of $R$.
+\end{theorem}
+
+\begin{proof}
+\emph{Sampling separated scales.}
+First work over $K'$ with its own group of
+sheets. In each nonempty $I_b$ choose one
+random sheet and logarithmic scale according
+to the restriction of the measure divided by
+$h_b$. Make these choices independently.
+Independently also take fair bits $X_b$,
+including one past the last interval, and
+retain $b$ just when
+\[
+                         X_b=1,\quad X_{b+1}=0 .
+\]
+This happens with probability $1/4$. Two
+neighbors cannot both be retained. Decisions
+at indices at distance at least two are
+independent. Give the chosen point mass
+$4h_b$ if retained and zero otherwise.
+
+The resulting random functions $\tl F$ satisfy
+Proposition~\ref{prop:sep}, including the
+trivial empty case. Their expected prime sum is
+\emph{exactly} $P_{>Q}(F)$. Indeed the terms
+between two intervals at distance at least
+two have the stated expectation by independence.
+Two points in the same or neighboring intervals
+give supports whose combined ratio is at most
+$B^3$. Thus a prime power with base $p>Q$
+gives zero correlation between them, before
+or after sampling.
+
+Write $c_\phi=(\int\phi(x)\dd x)\log q$.
+The product of degrees is
+\[
+ D(F)=c_\phi
+     \left(\sum_\sigma\int e^t\dd\alpha_\sigma(t)\right)
+     \left(\sum_\sigma\int\dd\alpha_\sigma(t)\right).
+\]
+In its sampled expectation separated terms are
+unchanged, neighbors disappear, and terms inside
+one interval increase by a factor four. Hence
+\[
+             \E D(\tl F)\le D(F)+
+                        3B c_\phi\sum_b B^b h_b^2.
+\]
+
+The sampled $Z_h$ is at most four times the
+original and each chosen scale is at most
+$B^{b+1}$. Taking expectations in
+\eqref{eq:sepbound} proves \eqref{eq:measure}
+for $P_{>Q}$ over $K'$.
+
+\emph{Descent.}
+For a measure over $K$, distribute the mass on
+each sheet equally over the $l=[K':K]$ lifts
+of that sheet. The total measure on the real
+line, hence $D$ and the $h_b$, are unchanged.
+For $p>Q$,
+\[
+   \sum_{\tl g\mapsto g}\Lambda^{K'}_{\tl g}(p^j)
+                              =l\Lambda^K_g(p^j).
+\]
+Indeed Frobenius powers restrict to Frobenius
+powers and the log norms of places over $v$
+sum to $l\log(\nma v)$ by unramifiedness.
+For each fixed lift $\tl g$ the sum of the
+correlations over the lifts of $\sigma$ is
+$1/l$ times that on $\sigma$. Thus $P_{>Q}$
+is unchanged.
+
+\emph{Restoring the small primes.}
+For every $p,j$ we have
+$\sum_g\Lambda_g(p^j)=d\log p$. At each $v$
+the elements counted form a coset of the
+inertia group, of size the ramification index
+at $v$. Now
+\[
+  \sum_\sigma\int F_\sigma(p^j\mu)F_{g\sigma}(\mu)
+                              \dd\mu
+        \le p^{-j/2}\sum_\sigma\int F_\sigma^2\dd\mu .
+\]
+This is Cauchy--Schwarz and a change of
+variable. At any $\mu$ the functions from
+at most two $I_b$ can contribute, apart
+from endpoints. Each contribution summed
+over sheets is bounded by $h_b$ and supported
+in $[B^b,B^{b+2}]$.
+
+It follows that the sum of the squared norms
+is at most $2B^2\sum_b B^b h_b^2$. The total
+cost of restoring the remaining powers is
+bounded as claimed since
+$\sum_{p\le Q}\log p\sum_{j\ge1}p^{-j/2}<\infty$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The error as a function of the logarithmic scale}
+\label{sec:kernel}
+
+Put $w(x)=\int_0^\infty\phi(x\mu)\phi(\mu)\dd\mu$.
+It is supported in $[1/B,B]$ and
+$\int_0^\infty w(x)\dd x=c_\phi$.
+For $u\in\R$ define
+\begin{equation}\label{eq:kernel}
+ \begin{split}
+ K_g(u)={}&e^{-u/2}\sum_n\Lambda_g(n)w(ne^{-u})\\
+          &+e^{u/2}\sum_n\Lambda_{g^{-1}}(n)w(ne^u)
+          -c_\phi(e^{u/2}+e^{-u/2}).
+ \end{split}
+\end{equation}
+One has $K_g(u)=K_{g^{-1}}(-u)$. The second
+sum vanishes for $u>\Delta$. Replace
+$\dd\alpha_\sigma(t)$ by
+$e^{-t/2}\dd\nu_\sigma(t)$ for a positive
+measure $\nu$ on the same set. Changing
+$\mu$ to $e^s\mu$ in the term with
+scales $e^t,e^s$, and then symmetrizing, gives
+\begin{equation}\label{eq:K}
+ P(F)-D(F)=\frac12\sum_{\sigma,\tau}
+       \iint K_{\tau\sigma^{-1}}(t-s)
+                          \dd\nu_\sigma(t)\dd\nu_\tau(s).
+\end{equation}
+Retaining both orientations in \eqref{eq:kernel}
+makes this identity valid at coincident scales.
+
+\begin{corollary}\label{cor:K}
+Put $v_b=\sum_\sigma\nu_\sigma(I_b)$.
+Under the source height input the right side of
+\eqref{eq:K} is at most
+\begin{equation}\label{eq:energy}
+               C_3\sum_b v_b^2(1+b+\log(2+R)).
+\end{equation}
+Even under \eqref{eq:uppercost} with $\epsilon=1$,
+it is at most
+\begin{equation}\label{eq:weaker}
+    C_4\sum_b v_b^2\big((1+b)\log(2+b)+\log^2(2+R)\big).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Suppose $V_2=(\sum_b v_b^2)^{1/2}>0$, and omit
+any zero terms. We have
+$B^{-(b+1)/2}v_b\le h_b\le B^{-b/2}v_b$.
+Thus $\sum h_b\le C V_2$ by Cauchy--Schwarz,
+and
+\[
+  \log(Z_h/h_b)\le
+      C(1+b+\log(2+R))+\log(V_2/v_b).
+\]
+For probabilities $p_b=v_b^2/V_2^2$ on at most
+$k=1+\lfloor R/\Delta\rfloor$ indices, the
+variable $\log(1/p_b)$ has tail at most
+$\min(1,k e^{-x})$ at $x\ge0$. Its first and
+second moments are therefore $O(\log(2+k))$
+and $O(\log^2(2+k))$. Apply Theorem~\ref{th:measure},
+using also
+\[
+ U_1(x+y)\le C\big(U_1(x)+1+y^2\big)
+                                          \qquad(x,y\ge0)
+\]
+by considering the larger summand.
+\end{proof}
+
+\paragraph{Consequences at separated scales.}
+Take positive masses $v_i$ at
+$t_i=i x$ on arbitrary sheets $\sigma_i$ for
+$0\le i<n$, $x\ge\Delta$. Distinct atoms lie
+in different intervals $I_b$. For the estimate
+\eqref{eq:energy} each $b$ is at most $ix/\Delta$
+and $\log(2+R)\le C(x+\log n)$ with $R=(n-1)x$.
+Taking $v_i=e^{i x/2}h_i$, where $i$ is the
+integer index, recovers
+\[
+ P(F)\le D(F)+C\sum_{i=0}^{n-1}
+            e^{i x}h_i^2\big((i+1)x+\log n\big).
+\]
+Since all prime terms are nonnegative this
+implies the
+\swat{Zeta/CastelnuovoSeveri}{87-L107}
+{Castelnuovo--Severi inequality for primes}
+of the source. It also recovers the corresponding
+\swat{Zeta/RiemannHypothesis/ErrorTerms}{42-L66}
+{bound on sums of errors}, on subtracting the
+diagonal terms, bounded in absolute value by
+$C\sum_i v_i^2$.
+
+For example put atoms at $0,u$, with $u\ge\Delta$.
+Assign mass $\sqrt{(1+u)/\log(2+u)}$ to the first
+and mass one to the second. The coefficient of
+the cross term is the product of these masses.
+Division in \eqref{eq:energy} gives, for every
+$g$,
+\begin{equation}\label{eq:onesided}
+             K_g(u)\le C\sqrt{(1+u)\log(2+u)}
+                                       \qquad(u\ge0),
+\end{equation}
+using boundedness for $u\le\Delta$.
+This is a one-sided estimate before any zero
+theorem. The weaker \eqref{eq:weaker} still gives
+a polynomial upper bound, which suffices next.
+
+\Needspace{8\baselineskip}
+\ntitle{From the prime sum to the critical line}
+\label{sec:line}
+
+We give the analytic argument to specify exactly
+which consequence follows from the arithmetic
+estimate. The use of a one-sided estimate and
+the trivial representation is the method of
+\pfile{LFunction/Artin/OneSidedBound}{the
+one-sided bound in the source}. For the orders
+on the critical line we will use positive measures
+on a continuous range of scales.
+
+\begin{theorem}\label{th:artin}
+Suppose \eqref{eq:weaker} holds for
+\eqref{eq:K} for a finite Galois extension $K/\Q$,
+some $q\ge3$ and every finite positive measure
+as above. Then for each nontrivial irreducible
+representation of $\Gal(K/\Q)$ its completed
+Artin $L$-function is entire and all its zeros
+have real part $1/2$. For the trivial character
+the same holds after removal of the two poles.
+Consequently, with the arithmetic inputs of this
+paper for all the indicated fields, the extended
+Riemann hypothesis holds for Dedekind zeta
+functions, and Artin holomorphy and the Riemann
+hypothesis hold for nontrivial irreducible
+finite-image Artin representations over number
+fields.
+\end{theorem}
+
+\paragraph{Classical inputs.}
+We use Artin formalism, Brauer induction and the
+classical continuation, functional equation and
+nonvanishing on $\Re s=1$ away from poles for
+finite order Hecke $L$-functions. Thus a completed
+Artin function is meromorphic by expression as
+a quotient of products of completed Hecke functions.
+Its only possible order on $\Re s\ge1$ is at
+$s=1$, where its pole multiplicity is the
+multiplicity of the trivial representation by
+Frobenius reciprocity. The functional equation
+reflects orders with the dual representation.
+
+These classical results give no sign here for
+the order in the open critical strip. We use
+the ordinary convention that a zero has positive
+order. We work with $L(s,\rho)$ without its
+gamma factors inside the strip, where these
+factors are regular and nonzero.
+
+\begin{proof}[Proof of Theorem~\ref{th:artin} off the critical line]
+For an irreducible unitary representation $\rho$
+with character $\chi$ put
+\[
+  k_\chi(u)=\frac1d\sum_g\chi(g)K_g(u),
+     \qquad
+  F_\chi(z)=\int_0^\infty k_\chi(u)e^{-zu}\dd u .
+\]
+First take $\Re z>1/2$ and set $s=z+1/2$.
+We claim that
+\begin{equation}\label{eq:mellin}
+ F_\chi(z)=
+  -\widehat w(s)\frac{L'}{L}(s,\rho)
+  -\one_{\chi=\one}\,c_\phi
+            \left(\frac1{s-1}+\frac1s\right)
+  +A_\chi(s)
+\end{equation}
+for an entire $A_\chi$. Here $\one$ is the
+trivial character. For the Mellin transform
+$\widehat f(s)=\int f(x)x^s\dd x/x$ on the
+positive half-line we have
+\begin{equation}\label{eq:transform}
+   \widehat\phi(s)=
+         \frac{(q^s-1)(2-2^s)}{s(1-s)},\qquad
+   \widehat w(s)=\widehat\phi(s)\widehat\phi(1-s).
+\end{equation}
+These follow by integrating \eqref{eq:phi} and
+changing variables in $w$.
+In particular $\widehat w$ is nonzero inside
+the strip and $\widehat w(1)=c_\phi$.
+
+To see \eqref{eq:mellin} let $I_v$ be inertia
+and let $\Frob_v$ be a lift of arithmetic
+Frobenius at $v\mid p$. The coset description
+used in Section~\ref{sec:measures} gives
+\[
+  \frac1d\sum_g\chi(g)\Lambda_g(p^j)
+     =(\log p)\tr\!\left(
+          \rho(\Frob_v)^j\big|_{\rho^{I_v}}\right).
+\]
+Indeed averaging over inertia is the projection
+onto its invariants, the displayed trace is
+independent of the choice of place, and the
+weights sum to $\log p$ after division by $d$.
+These are the coefficients of $-L'/L$ by
+the Euler factors, including at the ramified
+primes. Integrating the first sum of
+\eqref{eq:kernel} against $e^{-zu}$ over the
+whole real line now gives the first term of
+\eqref{eq:mellin} by absolute convergence.
+Its part at $u<0$ is supported in a bounded
+interval, as is the second sum at $u>0$.
+These give the entire correction. The two
+exponentials give the stated rational terms.
+
+\paragraph{Absolute convergence.}
+By the two-atom test using \eqref{eq:weaker}
+there is a polynomial $P_0(u)\ge0$ on $[0,\infty)$
+with $K_g(u)\le P_0(u)$ for every $g$.
+The Laplace transform of $P_0-k_{\one}$,
+a nonnegative function, continues through
+every point of the positive real axis by
+\eqref{eq:mellin}. Indeed the pole of $\zeta$
+at one cancels and $\zeta(s)$ has no real zero
+for $1/2\le s<1$, by the alternating series.
+
+By Landau's lemma this transform converges for
+every positive real parameter. Indeed at a finite
+positive abscissa of convergence, an analytic
+continuation there would give a Taylor series
+from a point just to its right converging across
+it. In the direction of decreasing parameter
+the integrated Taylor terms of the exponential
+are all nonnegative. Monotone convergence would
+give convergence of the integral across the
+abscissa.
+
+The nonnegative functions $P_0-K_g$ average to
+$P_0-k_{\one}$. Hence the defining Laplace
+integrals are absolutely convergent throughout
+$\Re z>0$. We will also use
+\begin{equation}\label{eq:growth}
+  \int_0^\infty e^{-a u}|K_g(u)|\dd u
+                   \le C a^{-m_1}\qquad(0<a\le1)
+\end{equation}
+for some integer $m_1$. This follows by bounding
+$|K_g|$ by $P_0+d(P_0-k_{\one})$, since
+$F_{\one}$ is regular at zero by
+$\zeta(1/2)\ne0$.
+
+Thus \eqref{eq:mellin} has no pole for
+$1/2<\Re s<1$. By \eqref{eq:transform} there
+are neither zeros nor poles of $L(s,\rho)$
+there. The functional equation for completed
+functions gives the same conclusion for
+$0<\Re s<1/2$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Testing the order at a single frequency}
+\label{sec:abel}
+
+The preceding argument puts the possible
+nontrivial poles on the line. To test an
+order there we need measures of mass near
+one with error in \eqref{eq:weaker} tending
+to zero. A uniform probability on a long
+interval would cost at least a constant
+even in \eqref{eq:energy}. We use mixtures
+of exponentials. Their second advantage is
+that their correlations are again mixtures
+of exponentials, so we can take a residue
+directly in \eqref{eq:mellin}.
+
+For $A$ sufficiently large put
+\[
+  a_0=1/A,\quad a_1=\exp(-\sqrt{\log A}),\quad
+  \dd\pi_A(a)=
+   \frac{2}{\log\log A}\frac{\dd a}{a\log(1/a)}
+                                   \quad(a_0\le a\le a_1).
+\]
+This is a probability. Put
+\begin{equation}\label{eq:mixture}
+        W_A(t)=\int a e^{-at}\dd\pi_A(a)
+                                    \qquad(t\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:mix}
+For $R=A^2$ the measure $W_A(t)\dd t$
+restricted to $[0,R]$ has mass tending to
+one and error \eqref{eq:weaker} tending to
+zero. For any fixed $\lambda\in\R$,
+\begin{align}
+ &\int_{0<s<t<R}
+          W_A(t)W_A(s)e^{-\mathrm i\lambda(t-s)}
+                     k_\chi(t-s)\dd s\dd t
+       \longrightarrow
+           \tfrac12\operatorname*{Res}_{z=\mathrm i\lambda}
+                       F_\chi(z).                 \label{eq:res}
+\end{align}
+At a regular point the residue is zero.
+\end{lemma}
+
+\begin{proof}
+The omitted mass is at most $\exp(-A)$.
+We have $W_A\le a_1$ and for $t\ge e$,
+\begin{equation}\label{eq:decay}
+          W_A(t)\le
+           \frac{C}{t\log t\log\log A}.
+\end{equation}
+Indeed on $a\le t^{-1/2}$ use
+$\log(1/a)\ge\tfrac12\log t$ and integrate
+$e^{-at}$ in $a$. Above that point the integral
+without the denominator is at most
+$e^{-\sqrt t}/t$, while $\log(1/a)\ge1$.
+By Cauchy--Schwarz on the intervals $I_b$,
+\eqref{eq:weaker} is bounded by a constant times
+\[
+  \int_0^{R}\big((1+t)\log(2+t)+\log^2(2+R)\big)
+                                      W_A(t)^2\dd t.
+\]
+The term with $\log^2(2+R)$ tends to zero by
+$W_A\le a_1$ and unit total mass. For the other
+term use the same estimate up to $e$, and then
+\eqref{eq:decay} and
+$\int_e^R\dd t/(t\log t)=\log\log R$.
+This proves the error assertion.
+
+For the integral in \eqref{eq:res} we may
+remove the cutoff at a cost tending to zero.
+Indeed the later time $t$ carries rate at least
+$1/A$, so for $t\ge A^2$ we can remove a factor
+$e^{-A/2}$ and keep $e^{-t/(2A)}$. The remaining
+absolute integral grows at most polynomially in
+$A$ by \eqref{eq:growth}, on putting $t=s+u$.
+
+Now use \eqref{eq:mixture} at the two times,
+with rates $a,b$ respectively. Integrating
+first in $s$ at fixed $u=t-s>0$ gives for the
+uncut integral
+\[
+           \iint\frac{b}{a+b}\,
+                 aF_\chi(a+\mathrm i\lambda)
+                       \dd\pi_A(a)\dd\pi_A(b).
+\]
+Absolute convergence follows from
+\eqref{eq:growth}. All poles in \eqref{eq:mellin}
+on $\Re z=0$ are at most simple. Therefore
+$aF_\chi(a+\mathrm i\lambda)$ tends uniformly
+on the shrinking range of rates to the
+residue. The other factor has mean $1/2$
+by symmetry.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:artin} on the critical line]
+Fix a nontrivial irreducible unitary
+representation $\rho$ of dimension $l$ and
+$\lambda\in\R$. Choose a pair $i,j$ uniformly
+in $\{1,\ldots,l\}^2$ and a phase $\psi$
+uniform on $[0,2\pi]$, independently. Use
+the \emph{same} choices on all sheets at all
+times. For $0\le t\le R=A^2$ put
+\[
+  \dd\nu_\sigma(t)=\frac{W_A(t)}d
+      \left(1+\Re\big(e^{\mathrm i(\lambda t+\psi)}
+                          \rho(\sigma)_{ij}\big)\right)\dd t .
+\]
+These are positive measures by unitarity.
+Their sum is $W_A(t)\dd t$ because $\rho$
+has no invariants. Thus Lemma~\ref{lem:mix}
+makes the upper bound \eqref{eq:weaker}
+tend to zero uniformly in the choices.
+
+For $t>s$ set $g=\tau\sigma^{-1}$ and $u=t-s$.
+Averaging the product of the two parenthetical
+factors gives
+\[
+           1+\frac1{2l^2}\Re\big(e^{-\mathrm i\lambda u}
+                                                     \chi(g)\big).
+\]
+In fact the phase kills the two linear terms
+and keeps half the real part of the mixed term
+with one conjugate. Summing its matrix entries
+gives $\tr(\rho(\sigma)\rho(\tau)^*)=
+\overline{\chi(g)}$. The other orientation gives
+the same integral by symmetry of $K_g$ and
+there is no diagonal mass. There are $d$ pairs
+$(\sigma,\tau)$ for each $g$. Thus the expected
+value of \eqref{eq:K} is the integral over
+$0<s<t<R$ of
+\[
+       W_A(t)W_A(s)
+       \left(k_{\one}(u)+\frac1{2l^2}
+                   \Re\big(e^{-\mathrm i\lambda u}k_\chi(u)\big)
+       \right)\dd s\dd t .
+\]
+The trivial term tends to zero by regularity
+of $F_{\one}$ at zero and Lemma~\ref{lem:mix}.
+The other term has limit
+\[
+ \frac1{4l^2}\Re\operatorname*{Res}_{z=\mathrm i\lambda}F_\chi(z)
+    =-\frac{|\widehat\phi(1/2+\mathrm i\lambda)|^2}{4l^2}
+          \ord_{s=1/2+\mathrm i\lambda}L(s,\rho)
+\]
+by \eqref{eq:mellin} and \eqref{eq:transform}.
+It must be nonpositive, and the factor multiplying
+the negative order is strictly positive. Thus
+the order is nonnegative, including at the
+central point $\lambda=0$.
+
+For a finite-image Artin representation over a
+number field choose a finite Galois extension
+of $\Q$ containing a field through which the
+representation factors. Induce to the full group.
+Artin formalism identifies the completed
+functions, up to a nonvanishing factor if
+normalizations differ. For a nontrivial
+irreducible representation the induced
+representation has no trivial constituent.
+For the trivial representation of the subgroup,
+one obtains the Dedekind zeta function with one
+trivial constituent. This proves the final
+assertions.
+\end{proof}
+
+\paragraph{Why the accuracy matters.}
+For a diagonal error of the form
+$\sum_b V(b)v_b^2$ with $V(b)>0$ and
+$\sum_{b\ge0}1/V(b)<\infty$, every bounded
+kernel satisfies such an upper bound with a
+suitable constant, by Cauchy--Schwarz on
+$\sum_b v_b$. For example one cannot force the
+sign of the coefficient of a cosine by this
+bound alone. The weight
+$(1+b)\log(2+b)$ in \eqref{eq:weaker} is on
+the divergent side of this test. Increasing
+the logarithm to the power $1+\delta$ for
+any $\delta>0$ would move it to the convergent
+side. This explains the allowance in
+\eqref{eq:uppercost} for one more logarithm.
+
+\paragraph{Scope of the deduction.}
+The numerical comparison at a fixed place
+uses \rbref{4}{[R], Theorem 1} and the degree
+bound for curves cited in
+Lemma~\ref{lem:congruent}. It assumes separation
+of the residue maps there. The inclusion of
+the ramified primes in
+Theorem~\ref{th:measure} is by an estimate,
+without identifying colliding digit flags.
+The real and finite calculations use the
+arithmetic model of \textup{[A]}, its
+subadditivity theorem and the small residue
+lemma. Equation~\eqref{eq:uppercost} is a
+separate and substantial input. In particular
+the local pairing estimate alone does not
+prove the global zero theorems.
+
+The source links use
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src}
+{\textup{abc-lean} at \texttt{6b1a33c1}}
+and, for the two indicated arguments about
+local pairings,
+\href{https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta}
+{\textup{gln} at \texttt{2e2c0bfd}}.
+We use no Langlands reciprocity assertion.
+For comparison the source passes to orders via
+\swcite{Zeta/Artin/Positivity}{positivity on
+equally spaced samples} and
+\swcite{Zeta/Artin/Holomorphy}{Artin holomorphy}.
+The argument of Section~\ref{sec:abel} uses
+only the integral estimate and the classical
+analytic inputs in Section~\ref{sec:line}.
+
+\end{document}
