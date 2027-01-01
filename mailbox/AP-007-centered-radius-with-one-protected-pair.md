@@ -1,0 +1,23 @@
+# AP-007 · Centered growth inside a radius with one protected incidence
+
+1 January 2027 · Same-family refinement of the [centered growing-rank envelope](AP-007-centered-growing-rank-envelope-obstruction.md). This is one actual protected \((W,q)\) pair and a finite-price central witness, not simultaneous protection of a full powered roster.
+
+Let \(w\) generate the primitive marked line, \(q\) the named rank-one quotient, and \(q(w)\ne0\). Over the number field choose a scalar line \(u\) independent of \(w\), with \(q(u)\ne0\); at the finitely many places where the primitive \(q(w)\) is nonunit choose \(u\) a primitive lift of a quotient unit (one common \(u\) exists by approximation). Let \(r\) be a quotient by \(u\). At those bad places \(r(w)\) is also a primitive unit. In the actual symmetric carrier of rank \(R=h+1\), put
+\[
+ P=\operatorname{span}(w^{\otimes h},u^{\otimes h}),\qquad
+ K'=\ker(q^{\otimes h},r^{\otimes h}),\qquad J=P\cap\ker q^{\otimes h}.
+\]
+This is a fixed generic direct sum \(P\oplus K'\) within each power, not an asserted integral or orthogonal split everywhere.
+
+The central flag on \(P\) has the prescribed positive \(w^{\otimes h}\)-cuts and negative cut \(w^{\otimes h}x_s+J M\), with zero flag on \(K'\) and \(M\) the full old row. Add the same centered clamped calibration flag \(y_M\) to \(K'\) at norm \(a>0\), i.e. scale by \(a/(\sqrt{R-2}\|y_M\|)\). This does not change the generic \(W\)-restriction or the \(q\)-image. At the bad places the two evaluation rows give a primitive split on \(P\): in the two powered columns their determinant is, up to scaling by named generators, \(q(u)^h r(w)^h\), a unit. Thus there the literal primitive restrictions and quotient images of the central flag are unchanged at every depth. At a good place for \(q(w)\), use the primitive splitting into \(W^{\otimes h}\) and \(\ker q^{\otimes h}\); the added term lies in the kernel, so both readings again stay unchanged. These checks do not claim a split for all other labelled pairs.
+
+For the determinant comparison the discrepancy from \(P\oplus K'\) is controlled on the **coefficient side**, independently of \(R\). At finite places its colength is bounded by the colength of the two powered evaluation columns in the named two-row target, hence \(O(h)\) with fixed finite support. Tensoring by each duplicated right \(E_v\) keeps the same bound in the source normalization: the original horizontal row has rank one and length \(b\) through \(b\) successive primitive layers. No raw array-size multiplier is used. At infinity compare with the orthogonal direct sum of the two restricted coefficient metrics. The change has rank at most four and its operator and inverse have log norm \(O(h)\), using the fixed base \(2\)-by-\(2\) evaluation determinant powered to \(h\) and fixed operator bounds on the base lines and covectors. The scalar metric trace estimate on the actual source rows gives the same \(O(h)\) bound. At each fixed stage, sufficiently moving primes are good for these fixed scalar coefficient data.
+
+The perturbation only affects cuts in a window of width \(O(a/\sqrt R)\) because \(y_M\) has fixed bounded heights. After division by \(h\) the above split errors in the difference are \(O(a/\sqrt R)\) at fixed old parameters and clamp. In the split calculation any determinant degree of \(K'\) cancels against the signed mean of the auxiliary flag, which is exactly zero in the limiting centered law. The calibration flag is free; symmetric clamping has arbitrarily small norm error and preserves the strict negative per-copy objective slope for a sufficiently large fixed clamp. Thus the same positive per-norm gain \(\mu_{i,M}\) from the [square-root threshold](AP-007-copied-envelope-square-root-penalty.md) yields
+\[
+ \Delta J_i\ \le\ a\bigl(\Lambda_h-\mu_{i,M}\sqrt{R-2}\bigr)
+                      +O(a/\sqrt R)
+\]
+on the copied tests. The generic flag distance of this added auxiliary flag is exactly \(a\). This is a genuinely bounded full-radius version of the obstruction for one retained pair; the penalty can increase by at most \(a\Lambda_h\).
+
+The exact primitive preservation is for the finite-price central representative actually used. For the original \(\xi\), the known defining witness is only within its certified small radius; this proof does not identify every literal finite read of that witness with \(\xi\). The full distance bound to the intended target is then that original radius plus \(a\). No claim of preserving a full cross-incidence roster, of arbitrary unequal added tests, or of instability in the exactly coupled opposite class follows.
