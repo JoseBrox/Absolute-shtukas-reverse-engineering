@@ -1,0 +1,1946 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.118}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Opposite lines and arithmetic filtrations}
+\hypersetup{pdftitle={Opposite lines on an arithmetic filtration},pdfauthor={Absolute shtukas project}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\,d}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Matr}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\mfp}{\mathfrak p}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\av}{\mathop{\mathrm{av}}\nolimits}
+\newcommand{\jrproof}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrat}[2]{\href{\pbase/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrarch}[2]{\href{\pbase/69999bbaf882a0090f339d2169c37ca2bdc95f13/research/foundations-rebuild/print/marked-determinants-and-the-height-of-a-complete-fibre.tex\#L#1}{\textup{#2}}}
+\newcommand{\mone}{\mathfrak m}
+\newcommand{\lmax}{\Lambda_*}
+\newcommand{\ranko}{\varrho}
+\newcommand{\jsr}[2]{\href{\pbase/601a54be8e52a998725cc373471311877b2d590e/research/foundations-rebuild/print/line-tensors-and-the-profile-of-an-arithmetic-quotient.tex\#L#1}{\textup{#2}}}
+\newcommand{\mplus}{\mone_+}
+\newcommand{\mminus}{\mone_-}
+\newcommand{\olh}{\overline h}
+\newcommand{\olf}{\overline f}
+\newcommand{\modt}{\widehat C}
+
+\begin{document}
+\firstpage{AP-007.34x8j29a}{Opposite lines on an arithmetic filtration}{
+Two lines in a measured plane give two maps to the
+opposite quotients. We tensor these maps, keep their
+individual indices and use a single metric for the
+two integral conditions. This puts a two-sided price
+on a filtered row. When may we minimize over the
+whole plane, including arbitrary mixed subspaces,
+without changing this price? We give a necessary and
+sufficient condition for equality on every input, and
+the least total index even with any fixed number of
+additional positions. We apply the criterion to the
+complete labelled families in the public signed-sum
+test. The answer depends on the finite index as well
+as on the real height.}
+
+\paragraph{An example.}
+Take the lattice $\Z^2$ with its Euclidean metric
+and the lines through $(1,0)$ and $(1,2)$. The
+height of the second primitive line is
+$\tfrac12\log5$. The absolute determinant of the
+two generators is $2$. The remaining difference
+$\tfrac12\log(5/4)$ is minus the logarithm of the
+sine of their angle. All three numbers will enter
+the minimization. If the two lattices
+on the additional position may only be moved
+farther apart, this last difference is exactly
+the extra log index needed per unit of rank.
+
+The order of the operations matters. The map from
+the first line to the quotient by the second has
+index $2$. Its square as a map of tensor squares
+has index $4$. But inside the usual tensor square
+the span of the two squared vectors has index
+only $2$ in its saturation. Indeed the coordinates
+of the second tensor are $1,2,2,4$. Its exterior
+product with the first has content $2$.
+
+\paragraph{Scope.}
+The input is a measured arithmetic row, with the
+joint rank and primitive lattice operations of the
+earlier papers. We retain the marked subspaces and
+all the old tests on this row. The additional position
+in the main theorem carries the unmodified arithmetic
+structure. Putting every old test on both positions
+is a different question. We give the term that has
+to be checked in that case as well.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Two quotient maps and their powers}
+\label{sec:arrow}
+Fix a number field $K$ of degree $d$ and a plane $E$
+over $K$. At each finite place $v$ give $E$ a full
+lattice, the standard one in a fixed basis away from
+finitely many places. At infinity give it positive
+Euclidean or Hermitian metrics, respecting conjugation.
+Write
+\[
+   w_v=\frac{\log N v}{d},\qquad
+   \av_\sigma b_\sigma=\frac1d\sum_{\sigma:K\to\C} b_\sigma .
+\]
+Here $N v$ is the residue size. Local lengths use
+$\ord_v(\pi_v)=1$ for a uniformizer $\pi_v$.
+
+For a measured line $L$ and a nonzero $e\in L$, let
+the lattice at $v$ be $\pi_v^{a_v}\cO_v e$. Its
+height, with the sign of log covolume, is
+\[
+      h(L)=\av_\sigma\log\norm{e}_\sigma+\sum_v w_v a_v .
+\]
+The product formula gives independence of $e$.
+For several dimensions use the determinant, with
+exterior power lattices and volume norms. Subspaces
+use intersections with the lattices and restricted
+metrics. Quotients use the projected lattices and
+the infimum norm on each coset. Thus heights add
+in a short exact sequence with these structures.
+Assume $h(E)=0$.
+
+\paragraph{The two labels.}
+Let $W,V$ be distinct lines in $E$. We call the other
+one the opposite of each, keeping this choice even
+in a larger family. No orthogonality is intended.
+Put
+\[
+   Q=E/V,\quad Q'=E/W,\quad P=h(W),\quad R=h(V).
+\]
+Thus $h(Q)=-R$ and $h(Q')=-P$. The composite
+\begin{equation}\label{eq:composite}
+ W\oplus V\xrightarrow{(w,v)\mapsto w+v} E
+   \xrightarrow{e\mapsto(e\bmod V,e\bmod W)} Q\oplus Q'
+\end{equation}
+has diagonal entries $\chi:W\to Q$, $\chi':V\to Q'$.
+Both are nonzero. At every finite place they have
+the same index exponent $c_v$. In a lattice basis
+it is the order of the determinant of two primitive
+generators. Indeed complete the other generator to
+a basis and expand the determinant. At an embedding
+both maps have norm $s_\sigma=\sin\angle(W,V)$,
+the ratio of the volume of the pair to the product
+of its lengths. Consequently, writing
+\[
+   I=\prod_v\mfp_v^{c_v},\qquad
+   f=\sum_v w_v c_v,\qquad
+   a=-\av_\sigma\log s_\sigma ,
+\]
+where $\mfp_v$ denotes the prime ideal, we have
+\begin{equation}\label{eq:height}
+                   f+a=P+R,\qquad f,a\ge0 .
+\end{equation}
+In fact the height of $W$ minus that of $Q$ is
+the sum of the two log losses of $\chi$. Individual
+heights need not be positive.
+
+\paragraph{The measured powers.}
+For a positive integer $k$ use a superscript $k$
+on a line for its tensor power, with its own tensor
+lattices and norms. Take the two maps
+\begin{equation}\label{eq:power}
+ D_k=\chi^{\otimes k}\oplus(\chi')^{\otimes k}:
+       W^k\oplus V^k\longrightarrow Q^k\oplus(Q')^k .
+\end{equation}
+The domain is an ordered sum, with both axes named.
+The two endpoint lattices on this space are the
+sum of the domain lattices and the inverse image of
+the sum of the target lattices. We always specify
+which one is used. At infinity, the requirement on
+the target norms is that they are the norms on the
+two individual quotients of the domain.
+
+\begin{proposition}\label{prop:power}
+There is a canonical Gram on $W^k\oplus V^k$
+with the two given axis norms and the two required
+quotient norms, if one retains the phase of the
+powered inner product. It is the original Gram in
+the marked basis at $k=1$. At every finite place the
+two maps in \eqref{eq:power} have index exponent
+$kc_v$. Forming the powers successively with
+exponents $k,l$ gives exactly the data for $kl$.
+\end{proposition}
+
+\begin{proof}
+At an embedding take unit vectors $w,v$ on $W,V$
+and put $z=\pair wv$. With the same Hermitian
+convention in both spaces, take the normalized
+off-diagonal entry on $w^{\otimes k},v^{\otimes k}$ to be
+\begin{equation}\label{eq:gram}
+  z_k=\begin{cases}
+     (z/|z|)^k\sqrt{1-s_\sigma^{2k}},&z\ne0,\\
+      0,&z=0 .
+     \end{cases}
+\end{equation}
+Changing the unit vectors multiplies the entry by
+the required phase. The determinant in these
+coordinates is $s_\sigma^{2k}>0$, and each orthogonal
+projection off the other axis has norm $s_\sigma^k$
+on its axis. This gives both quotient norms and forces
+the stated modulus by the Schur complement. At the
+finite places take tensor powers of the maps in
+primitive bases. The phase, sine, norms and local
+indices all have the asserted iteration rule, including
+the orthogonal case. Iteration here is on the two
+arrows with their measured source and quotient lines.
+\end{proof}
+
+The normalized determinant gives the negative log
+angle $ka$. The construction uses the original
+metric and the tensor norms on all four lines.
+At $k>1$ it generally changes the metric on their
+sum from the one induced by the full tensor space.
+It gives no isometry with that space.
+
+\Needspace{8\baselineskip}
+\ntitle{What can be retained integrally}
+\label{sec:lattices}
+Locally choose primitive generators $w,v$ of the
+two lines and write $c=c_v$, $\pi=\pi_v$. We suppress
+tensor symbols on generators. The two endpoint lattices
+are
+\begin{equation}\label{eq:endpoints}
+     L_1=\cO_v w^k+\cO_v v^k,\qquad
+     L_0=\pi^{-kc} L_1 .
+\end{equation}
+They are independent of these generators. There is
+a distinction between the two endpoints and a single
+intermediate lattice giving those four line lattices
+as its subspaces and quotients.
+
+\begin{proposition}\label{prop:lift}
+A lattice between the endpoints inducing the original
+powered lattices on the two axes and the two quotients
+always exists. If $c>0$, all such lattices are
+\[
+  L(u)=L_1+\cO_v\pi^{-kc}(w^k-u v^k),\qquad
+                u\in(\cO_v/\pi^{kc})^\times .
+\]
+Distinct residue classes give distinct lattices.
+At $k=1$ the original lattice singles out one of them.
+An ordered integral frame gives a rule for every
+$k$ compatible with changes of primitive generators.
+There need not be a rule equivariant under all
+automorphisms of the original local plane preserving
+the two lines.
+\end{proposition}
+
+\begin{proof}
+When $c=0$ the two endpoints agree. Otherwise
+$L/L_1$ in $L_0/L_1$ must project isomorphically to
+each of the two factors $\cO_v/\pi^{kc}$. Surjectivity
+is exactly the quotient prescription and injectivity
+is the axis prescription. This gives the graph of
+a unit with the stated sign. For the ordered frame,
+take the first coordinate in which $w$ is a unit.
+It is a unit on $v$ also, since their reductions are
+proportional. Normalize both there to value one
+and use $u=1$ on the normalized powers. At $k=1$
+the difference of the normalized vectors is divisible
+by $\pi^c$ in the given lattice, so this recovers it.
+Equivalently power the exact ratio of the two chosen
+coordinates and reduce at depth $kc$. The old ratio
+known only to depth $c$ would not suffice.
+
+Over $\Z_3$ let $w=e_1$, $v=e_1+3e_2$ and $k=2$.
+Scaling $w$ by $4$ and fixing $v$ is an automorphism
+of the original lattice, since $e_2$ goes to $e_2-e_1$.
+It cannot preserve the graph of any unit modulo $9$,
+since $4^2\not\equiv1\bmod9$. This proves the last
+assertion for local input without a marked frame.
+\end{proof}
+
+All subsequent comparisons use \eqref{eq:endpoints}
+or specified changes of the endpoints. Even the cost
+of a competing subspace mixing the two positions
+is independent of the intermediate choice.
+
+\paragraph{Failure in the full tensor.}
+For $c>0$ write $v=u_0w+\pi^c e$ with $w,e$ an
+integral basis and $u_0$ a unit. In the full tensor
+basis every word of $v^{\otimes k}$ except the
+pure $w$ word has order at least $c$. A word with
+one $e$ has order exactly $c$. Hence the index
+exponent of the two powered generators in the
+primitive lattice of their span is $c$, not $kc$
+when $k>1$. For $c=0$ both exponents are zero.
+At infinity the full tensor would give sine
+$\sqrt{1-(1-s_\sigma^2)^k}$, tending to one.
+Thus taking the span in the full tensor can lose
+the entire leading positive index and the entire
+leading real angle simultaneously. The original
+cosine phase alone would not reveal this failure.
+
+\paragraph{A version with only one measured arrow.}
+For comparison, if one wants only $\chi^{\otimes k}=D$
+and its source and target, use the direct sum
+$W^k\oplus Q^k$ with direct sum finite lattices.
+Take the graph of $D$ and the first axis as the two
+lines. Use at infinity the squared norm
+\[
+       \left\|x-\frac{D^* y}{1+\sqrt{1-s_\sigma^{2k}}}
+       \right\|^2+\norm y^2 .
+\]
+On the graph the first summand is
+$(1-s_\sigma^{2k})\norm x^2$, and the quotient by
+the first axis has the given norm on $Q^k$. Both
+lines have the norm of $W^k$ and are primitive.
+The graph is isometric to the source even integrally.
+The first axis has replaced $V^k$ and in general
+does not have its height. The opposite's price will
+come from the quotient. We will use the two original
+labels of \eqref{eq:power} unless specifically stated.
+
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic row and the enlarged object}
+\label{sec:row}
+We work with the simultaneous model of
+\jrproof{192-L369}{j21, lines 192--369} as used
+in \jsr{592-L924}{j29, Sections 4--5}.
+Here are the hypotheses needed in the argument.
+
+\paragraph{Flags and the degree.}
+The original row $X$ may have several positions.
+It has rank $r>0$, with rank one per position.
+It carries its reference metric and lattice $H$
+and two finite integral conditions $M_1\subseteq M_0$.
+A subspace at each defining stage is given by the
+allowed systems of equations on the original sample.
+The subspaces in the limit form a complete modular
+rank lattice. Their rank $\ranko$ is additive on
+an exact sequence. A decreasing flag $x=(x_s)$
+consists of subspaces at heights at least $s$,
+continuous from the left in rank distance,
+with limits $X,0$ at the two ends of the real axis.
+The measure $\mu_x$ with upper tails $\ranko(x_s)$
+has mass $r$ and finite second moment. For two flags
+the joint upper tails are $\ranko(x_s\cap y_t)$.
+Write $d(x,y)$ for the root of the integral of the
+squared height difference in this joint measure,
+and $\norm x=d(x,0)$, where the zero flag has
+all heights zero. Set
+\[
+     \mplus(x)=\int s_+\dd\mu_x(s),\qquad
+     \mminus(x)=\int(-s)_+\dd\mu_x(s),\qquad
+     s_+=\max(s,0).
+\]
+Each functional is $\sqrt r$-Lipschitz. For
+$P',R'\in\R$ the combination $P'\mplus+R'\mminus$
+is $\sqrt r\max(|P'|,|R'|)$-Lipschitz by the
+scalar piecewise linear formula.
+
+For a subspace write $\phi$ for the ordinary cost,
+and $\phi_i$ for the cost with the $i$th condition.
+Costs use negative arithmetic degrees, primitive terms
+at finite places and induced metrics at infinity.
+In the model take $h=m!$ at stage $m$, divide the
+degrees by $h$, and use the minimum limiting ordinary
+cost over defining representatives. The corrections
+from the integral conditions are independent of the
+representatives. We assume the indicated rank limits,
+the same field and the stated metric bounds throughout.
+At any fixed place take physical depth to infinity
+at fixed $m$ before the factorial limit. At moving
+places use the separate limits and branch weights
+of \jrat{352-L507}{j27, lines 352--507}.
+The horizontal model and all local and residue
+actions must be available over the \emph{same}
+chosen field. A change to a splitting field alone
+does not assert this for an existing model.
+
+We use the following formulas and properties from
+\jsr{114-L248}{j29, Section 1} and the cited
+arithmetic sections. Integrate with the whole-row
+value subtracted up to zero:
+\begin{align}
+  C_i(x)&=\int_\R
+       \big(\phi_i(x_s)-\one_{s\le0}\phi_i(X)\big)\dd s ,
+                                                          \notag\\
+   C(x)&=C_0(x)+\int_{s>0}q(x_s)\dd s ,
+    \qquad q=\phi_1-\phi_0 .                           \label{eq:cost}
+\end{align}
+Here the difference means the difference of the
+corrections, also on a subspace of infinite ordinary
+cost. It is the weighted log index from the actual
+images of $A\cap M_0$ in $M_0/M_1$, with the prescribed
+limits. It increases with $A$. Each $\phi_i$ is
+submodular, meaning that the costs on a sum and an
+intersection together are at most the sum of the
+two original costs. Ordinary cost is nonnegative,
+lower semicontinuous and zero on zero and whole rows.
+Its integral is denoted by $\Phi$. Assume the changes
+$C_i-\Phi$ are Lipschitz. This includes the mixed
+change by applying $C_1-C_0$ to the positive part
+of the flag in \eqref{eq:cost}.
+
+\paragraph{Three arithmetic rules.}
+We need the direct sum rule on split metric and
+lattice data, the rule that a scalar line of limiting
+height $b$ adds $b\ranko A$ on a subspace $A$, and
+the projection inequality
+\begin{equation}\label{eq:proj}
+   \phi_E(A)\ge\phi_Y(A\cap Y)+\phi_{E/Y}(\pi A).
+\end{equation}
+Here $Y$ is a whole block of positions after a scalar
+change of coordinates, $\pi$ is the quotient, and
+the subscripts indicate the induced structures for
+one integral condition. Equality holds for $A\subseteq
+Y$ and for $A\supseteq Y$. In the second case the
+Schur complement at infinity and the actual projected
+finite lattice must be used. The inequality follows
+from submodularity applied to $A,Y$ with these
+equalities. See \jsr{753-L924}{j29, Section 5},
+including the role of the primitive image index.
+The scalar rule follows by translating lattice
+intervals and scaling the real metric. The bounds
+on the coefficient Gram matrices in fixed coordinates are
+$e^{-O(h)}\,\id\le G\le e^{O(h)}\,\id$.
+They hold for \eqref{eq:gram} since the axes
+and all positive $s_\sigma$ are fixed before $m$
+varies. The rules apply to nonsplit competitors.
+
+\paragraph{The added position.}
+Fix $t>0$ and use $k=\max(1,\lfloor th\rfloor)$.
+Take the two labelled positions of
+$\widehat X=(W^k\oplus V^k)\otimes X$ on the same
+sample. Use the tensor of \eqref{eq:gram} with the
+original metric, the same on both sides of zero.
+At every finite place take
+\begin{equation}\label{eq:pair}
+\begin{aligned}
+    K_1&= W^k M_1\ \oplus\ J_1 V^k H,\\
+    K_0&= I^{-k}W^k M_0\ \oplus\ J_0 V^k H .
+\end{aligned}
+\end{equation}
+A product of a scalar line with a row lattice denotes
+their local tensor product. The two $J_i$ are
+fractional ideals, $J_1\subseteq J_0$, possibly
+depending on $m$. Use a fixed finite set of places
+and exponents $O(h)$, and write
+\[
+  j_i=\lim_m h^{-1}\sum_v w_v\ord_v J_i,\qquad
+                       j_1\ge j_0 .
+\]
+These restrictions are enough for every construction
+below. The unaltered two endpoints of \eqref{eq:power}
+on the scalar positions give
+\begin{equation}\label{eq:raw}
+       J_1=\cO_K,\qquad J_0=I^{-k},\qquad
+                (j_1,j_0)=(0,-tf).
+\end{equation}
+We call this the raw choice on the second position.
+The first position always uses the actual powered
+map. In particular $I^{-k}W^k M_0$ is the inverse
+image of $Q^k M_0$ under $\chi^{\otimes k}$ on that
+position. We take $K_1$ above zero and $K_0$ at
+and below zero. They are nested since $c_v\ge0$.
+Use $\modt$ for the resulting cost as in \eqref{eq:cost}.
+
+\paragraph{What the integral map records.}
+On the first position the map from the upper lattice
+to the lower, in primitive source and quotient
+coordinates, is
+\[
+             \chi^{\otimes k}\otimes(M_1\hookrightarrow M_0).
+\]
+At a place of index exponent $c_v$ this is the old
+map multiplied by a unit times $\pi_v^{kc_v}$.
+For a map $D$ write $l_D(b)$ for the length of
+its image in the ambient cap of its target at
+integer depth $b\ge0$. For the map just displayed
+the value is exactly
+\begin{equation}\label{eq:shift}
+                l_D\big((b-kc_v)_+\big),
+               \qquad D=(M_1\hookrightarrow M_0).
+\end{equation}
+Indeed translate the interval above the bottom
+of that image by $kc_v$. This works on every
+specified source restriction, with the original
+source retained. An intrinsic cap in the image
+lattice would not give \eqref{eq:shift}.
+The exponents of the second position are
+$\ord_v J_1-\ord_v J_0$ with the named generator
+maps retained. When $M_i$ differ from $H$, the
+separate arrows involving $H$ are also part of
+the data. For those arrows record their domains
+and translate the source or target intervals
+accordingly. A cap of the composite alone will
+not reconstruct intermediate lattices.
+
+Consequently any old finite depth on the first
+arrow is read at its specified shifted depth.
+At a place where $\chi$ is not a unit this need
+not preserve the original first reduction in the
+unshifted ambient cap. If a form is used, take the
+kernel of its adjoint in the specified cap each
+time. For instance multiplication by $\pi$ has
+full kernel at depth one, but the kernel at depth
+two reduces to zero there. At a moving place, after
+fixing $m$, the scalar maps in \eqref{eq:power}
+are units outside a finite set and the old congruences
+on the first position are unchanged.
+
+\Needspace{8\baselineskip}
+\ntitle{Restriction and projection}
+\label{sec:projection}
+Use $W,V$ as coordinate names on the powered plane
+from now on. Embed a flag $x$ by
+\begin{equation}\label{eq:embed}
+ Z(x)_s=
+ \begin{cases}
+           W x_s,& s>0,\\
+           W x_s+V X,&s\le0 .
+ \end{cases}
+\end{equation}
+This notation suppresses powers and tensor symbols.
+It uses only the ordered axes, with no choice of their
+relative scaling. Its other coordinate has height
+zero. The measured line $V$ and a chosen opposite
+flag to $x$ are different data. For a chosen opposite
+flag $o$ one uses $Z(o)$ with the \emph{same} order
+of these axes.
+
+\begin{theorem}\label{th:restrict}
+The embedding $Z$ is isometric and preserves
+opposition. On its image we have
+\begin{equation}\label{eq:restricted}
+  \modt(Z(x))=C(x)+tP\,\mplus(x)+tR\,\mminus(x)
+                              =: C_{P,R,t}(x).
+\end{equation}
+This formula holds on each operand, before combining
+any values. Write
+\begin{equation}\label{eq:coeff}
+        b=t(R-a)+j_1=t(f-P)+j_1,\qquad c=tR+j_0 .
+\end{equation}
+For an arbitrary competing flag $z$ on $\widehat X$
+there are a flag $x'$ on $X$ and flags $u_+\ge0$,
+$u_-\le0$ on the additional position such that
+\begin{align}
+ \modt(z)&\ge C_{P,R,t}(x')+\Phi(u_+)+\Phi(u_-)
+                     +b\mplus(u_+)-c\mminus(u_-),       \label{eq:lower}\\
+ d(z,Z(x))^2&\ge d(x',x)^2+\norm{u_+}^2+\norm{u_-}^2.   \label{eq:distance}
+\end{align}
+In particular the two extra costs use the ordinary
+structure on the original sample, with the displayed
+line corrections.
+\end{theorem}
+
+\begin{proof}
+A joint upper rank of two embedded flags is the old
+joint rank plus the extra rank at the pair $(0,0)$.
+Hence distances and norms are unchanged. The sum
+defined by adding heights on intersections of the
+two flags is preserved on the two blocks. Use finite
+grids and pass to the limit, or use preservation
+of midpoints by the isometry. This gives opposition.
+
+On the positive part of \eqref{eq:embed} use
+restriction to $W$. Its cost at a step $A$ is
+$\phi_1(A)+tP\ranko A$. On the other part quotient
+by $V$. The first position now has metric and lattice from
+$Q^k$, so after subtracting the whole-row value
+the cost at $A$ is
+\[
+          \phi_0(A)-\phi_0(X)+tR(r-\ranko A).
+\]
+The entire kernel cancels. This proves
+\eqref{eq:restricted} and explains the sign of
+the opposite height.
+
+For $s>0$ take $x'_s=z_s\cap W X$ in the first
+coordinate and $(u_+)_s$ the image of $z_s$ in
+the quotient by $W X$. For $s\le0$ take $x'_s$
+to be the projection of $z_s$ along $V X$ and
+$(u_-)_s=z_s\cap V X$ in the second coordinate.
+Use the full step for $u_+$ at $s\le0$ and zero
+for $u_-$ at $s>0$. These steps make flags.
+In particular at the switch, a vector of $z_s$
+in the first coordinate also projects to itself
+from every larger step. Continuity follows from
+the rank distance bounds for these maps. On
+each sign the two marginal ranks add to that of
+$z_s$. Thus the second moments are finite, and
+\[
+                   \norm z^2=\norm{x'}^2+
+                           \norm{u_+}^2+\norm{u_-}^2 .
+\]
+
+Apply \eqref{eq:proj} with the first coordinate as
+kernel at positive heights and the second as kernel
+at the other heights. On the extra positive quotient
+the metric is that on $V^k$ multiplied at $\sigma$
+in norm by $s_\sigma^k$. Its lattice is $J_1 V^k H$,
+so the scalar height is $t(R-a)+j_1$. On the extra
+negative kernel the height is $tR+j_0$. Subtract
+the whole-space costs on this second side. This
+proves \eqref{eq:lower}.
+
+For a fixed kernel, intersections and projections
+of the upper steps of two flags give a sum of joint
+upper ranks at least the original joint rank. Project
+the intersection and use rank-nullity. Since the sums
+of marginal ranks agree, this operation cannot increase
+the sum of squared distances. Indeed, shift bounded
+heights to be nonnegative and integrate the joint
+rank inequality, then use truncation. Apply it on
+the positive parts of $z,Z(x)$ with kernel $W X$,
+and on their nonpositive parts with kernel $V X$.
+On the original joint measure the full squared
+distance is the sum for the two parts plus the
+integral of
+\[
+                  2(s_+(-t')_++(-s)_+t'_+)
+\]
+for a pair $(s,t')$ of heights. We must retain
+enough of this last integral for $d(x',x)^2$.
+
+For $s>0$, $t'\le0$, the mass where the first
+height is at least $s$ and the second below $t'$
+is
+\[
+   \ranko z_s-\ranko(z_s\cap Z(x)_{t'}).
+\]
+Its restriction to $z_s\cap W X$ is precisely
+$\ranko x'_s-\ranko(x'_s\cap x_{t'})$. The full
+mass is at least this restriction. In the other
+order use
+\[
+     Z(x)_s\cap z_{t'} \ \subseteq\
+                    W(x_s\cap x'_{t'}) .
+\]
+This gives the other mixed contribution. Integration
+proves \eqref{eq:distance}. The estimate uses no
+independence between positions.
+\end{proof}
+
+\paragraph{The two integral readings.}
+In \eqref{eq:restricted}, changing either old
+condition with all scalar data fixed gives the old
+change of costs on that sign. One must still distinguish
+a positive-height quotient from a signed integral
+with reference subtraction on the full real line.
+The uniform change on both signs is obtained by
+changing the indicated old lattice on both signs.
+This observation applies to an ordered prime index
+and to a moving layer. It does not assert preservation
+of all readings of a mixed competitor.
+
+\paragraph{The one-arrow variant.}
+If \eqref{eq:pair} is used instead in the graph and
+first-axis coordinates of Section~\ref{sec:lattices},
+the quotient by the latter is still $Q^k$. Formula
+\eqref{eq:restricted} is unchanged. The two residual
+coefficients are now $b=t(P-a)+j_1$ and $c=tP+j_0$.
+This is the effect of replacing the second line.
+Keeping the quotient alone would not detect that
+change on the embedded flags.
+
+\Needspace{8\baselineskip}
+\ntitle{Minimization on all positions}
+\label{sec:all}
+We give the general form of the result, including
+the case of a nonsplit scalar extension. In this
+section write $p=tP$ and $q'=tR$ for the prices.
+Denote the cost on the original positions by
+\[
+           C_*(z)=C(z)+p\,\mplus(z)+q'\,\mminus(z).
+\]
+Write $J_{\Lambda}(x)$ for the infimum of
+$C_*(z)+\Lambda d(z,x)$ over original flags, and
+$\widehat J_{\Lambda}(Z(x))$ for the infimum with
+$\modt$ over the whole enlarged space. Write
+$E_\tau,\widehat E_\tau$ with distance penalty
+$\tfrac{\tau}2 d^2$ for $\tau>0$. We allow $-\infty$
+for a linear infimum if the penalty is inadequate.
+
+\paragraph{The class of extensions.}
+Use a scalar space of dimension $n+1$ with a named
+line $W$ and a complementary $n$-space $Y$. Both are
+horizontal. Use a single metric and two nested full
+lattices for the scalar construction, permitting
+dependence on the stage. There is no requirement
+of a metric or integral direct sum. Keep $n,K$
+fixed. Define $Z$ as in \eqref{eq:embed}, with
+$Y X$ in place of $V X$. Require the following data
+on tensoring the positions with $X$ and imposing the
+old tests.
+\begin{enumerate}
+\item Above zero the restriction to $W X$ is
+the old condition $1$ with a scalar line of limiting
+height $p$. At and below zero the quotient by $Y X$
+is the old condition $0$ with a line of limiting
+height $-q'$.
+\item The quotient by $W X$ above zero has the
+structure of a scalar bundle $B$ tensored with the
+unmodified row. The restriction to $Y X$ below zero
+is a scalar bundle $D$ tensored with the unmodified
+row. The bundles are the actual projected and induced
+ones. A scalar bundle here consists of a finite
+dimensional space with its lattices and real metrics.
+\item The rules in Section~\ref{sec:row} hold on these
+spaces. For a test with no old modifications use the
+scalar construction itself on every position, with
+the specified two conditions and their induced data.
+\end{enumerate}
+The last requirement is relevant to universal
+necessity. One cannot infer an obstruction to every
+choice of a construction depending on its target
+from a test in which the construction changes.
+
+For $B$ let $\lambda_i$ be the smallest bound on
+the maximum archimedean norm allowing $i$
+independent vectors over $K$ in all finite lattices
+simultaneously. Use the same definition for $D$.
+Let $b_i,c_i$ be the respective increasing lists of
+limiting $h^{-1}\log\lambda_i$. Assume the logarithms
+are $O(h)$. By \jsr{956-L1052}{j29, Lemma 7}
+the sums of these lists are the normalized limiting
+heights of $B,D$. In particular these numbers use
+the sign of log covolume, opposite to the customary
+sign of an arithmetic slope.
+
+\begin{theorem}\label{th:all}
+Let
+\[
+     \delta^2=r\left(\sum_i(-b_i)_+^2+\sum_i(c_i)_+^2\right).
+\]
+Then
+\begin{align}
+ E_\tau(x)-\frac{\delta^2}{2\tau}
+   &\le\widehat E_\tau(Z(x))\le E_\tau(x),                  \label{eq:ed}\\
+ J_{\sqrt{\Lambda^2-\delta^2}}(x)
+   &\le\widehat J_\Lambda(Z(x))\le J_\Lambda(x)
+                                \qquad(\Lambda\ge\delta).   \label{eq:jd}
+\end{align}
+The linear value is unchanged at the same penalty,
+universally on all inputs, if and only if
+\begin{equation}\label{eq:sign}
+                b_i\ge0,\quad c_i\le0\qquad(1\le i\le n).
+\end{equation}
+For necessity it is enough to require agreement on
+all targets with three original positions, no old
+modifications and one fixed
+$\Lambda>8\max(|p|,|q'|)$, with $\Lambda>0$.
+Here and in the necessity proof we use the simultaneous
+arithmetic model containing the scalar lines of
+Section~\ref{sec:nec}. The same criterion characterizes
+universal equality for a fixed positive quadratic
+penalty.
+\end{theorem}
+
+\begin{proof}[Proof of the bounds and sufficiency]
+The proof of Theorem~\ref{th:restrict} applies to
+the new blocks, using $B,D$ on the two residual
+parts. At each stage choose successive independent
+vectors realizing their minima, separately for
+$B,D$. In those coordinates one can use direct
+sums of lines of norms $\lambda_i$ and unit finite
+lattices for subspace costs after division by $h$.
+To recall the argument, for the integral span of the
+chosen vectors the normalized log index plus the
+average log ratio of $\prod_i\lambda_i$ to their
+volume equals $\sum_i\log\lambda_i$ minus the height
+of the scalar bundle. Both terms are nonnegative.
+Minkowski's second theorem on the underlying integer
+lattice bounds the sum by $O_{K,n}(1)$. The resulting
+distortion is bounded at each embedding, since after
+normalizing the columns their determinant is bounded
+away from zero. The change in the finite terms on
+any subspace is bounded by the whole index times
+the original rank. This is the uniformity of
+\jsr{970-L1052}{j29, Lemma 7}. It concerns limiting
+costs and does not change any original arrow.
+
+Now use \eqref{eq:proj} successively in these coordinates.
+On the positive part we obtain flags $v_i\ge0$, on
+the negative part flags $w_i\le0$, all on $X$.
+Their respective sums of squared norms are
+$\norm{u_+}^2,\norm{u_-}^2$ by rank-nullity.
+The residual terms bound below the sum
+\[
+ \sum_i\big(\Phi(v_i)+b_i\mplus(v_i)\big)+
+ \sum_i\big(\Phi(w_i)-c_i\mminus(w_i)\big)
+             \ \ge\ -\delta\sqrt{\norm{u_+}^2+\norm{u_-}^2}
+\]
+by nonnegativity and Cauchy--Schwarz. This proves
+\eqref{eq:ed} by completing the square. For
+\eqref{eq:jd} use
+$\Lambda\sqrt{A^2+B'^2}\ge
+ \sqrt{\Lambda^2-\delta^2}\,A+\delta B'$ with
+$A=d(x',x)$ and $B'=\sqrt{\norm{u_+}^2+\norm{u_-}^2}$.
+The upper bounds are given by $Z$. In particular
+\eqref{eq:sign} suffices.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Why the two signs are necessary}
+\label{sec:nec}
+We prove the converse in Theorem~\ref{th:all}. A
+scalar target of positive height can test a negative
+$b_i$ in the quadratic problem. For a linear penalty
+one more feature is needed. There must already be a
+nonzero distance in the minimization, so that a new
+small displacement in a separate position changes
+that one penalty only to second order.
+
+\paragraph{A line of large height in two original positions.}
+In two copies of a unit position take the scalar line
+$A$ given at stage $m$ by
+\[
+                        (2^{Nh},1),\qquad h=m!
+\]
+for a fixed positive integer $N$. This is a horizontal
+line over the coefficient field of the limit.
+Set $l=N\log 2$. For any subspace $S$ of the two
+positions one has
+\begin{equation}\label{eq:hard}
+ \phi(S)\ge l\big(1-d_{\rm rk}(S,A)\big),\qquad
+ d_{\rm rk}(S,A)=\ranko(S+A)-\ranko(S\cap A).
+\end{equation}
+Indeed use the quotient $(x,y)\mapsto x-2^{Nh}y$.
+The kernel line has unit finite coordinate lattice
+in the displayed generator and its real norm is
+$\sqrt{1+2^{2Nh}}$. The quotient is surjective on
+the finite lattices with quotient norm the reciprocal.
+By \eqref{eq:proj} and nonnegativity on the two
+single rows the bound is
+$l(\ranko(S\cap A)-\ranko(\pi S))$, as claimed.
+The projection uses this scalar line as kernel,
+which is allowed by a change of basis over the field
+at each stage. The Grassmannian distance here is the
+rank distance, not an angle in the chosen real Gram.
+
+Give $A$ height one and its quotient height zero,
+obtaining $x^{\rm I}=\one_A$. On any flag $z^{\rm I}$
+of the two positions,
+\begin{equation}\label{eq:hd}
+  \Phi(z^{\rm I})\ge l\big(1-\sqrt2\,d(z^{\rm I},x^{\rm I})\big).
+\end{equation}
+Integrate \eqref{eq:hard} on $(0,1]$ and use the
+nonnegative cost elsewhere. The integral of the
+rank distance of steps over all heights is the
+integral of the absolute difference in the two-flag
+measure, by slicing each interval between two
+heights. Apply Cauchy--Schwarz with total mass two.
+
+\paragraph{An additional original position.}
+Put $M=\max(|p|,|q'|)$, $\Lambda>8M$, and take
+$l>4\Lambda$. The target on the third position
+is constant of height $\epsilon\,2$, $\epsilon=\pm1$.
+Use the combined target $x$ and no old modification.
+The price function
+\[
+                  F(z)=p\mplus(z)+q'\mminus(z)
+\]
+is the integral of a convex function since
+$p+q'\ge0$. This inequality also follows in a general
+extension directly from the map of the positive
+line to the negative quotient. It is an integral
+contraction by nesting and the quotient norm.
+
+In minimizing on the three original positions, we
+can project to separate the first two from the last.
+The ordinary cost cannot increase by \eqref{eq:proj},
+the price is preserved by rank-nullity and the squared
+distance cannot increase by the projection inequality
+for distance in \jsr{909-L924}{j29, lines 909--924}.
+On the last position one can take a constant equal
+to its mean. This reduces the price by Jensen's
+inequality, has ordinary cost zero, and does not
+increase the distance. Thus there are arbitrarily
+close approximants to the infimum of this form.
+
+Take a minimizing sequence of these flags $z$, with
+$D_*=d(z,x)$. Testing with zero in the first two
+positions and the target on the last gives an upper
+bound $F(x)+\Lambda+M$. Since $F$ is $\sqrt3 M$-Lipschitz,
+\[
+   \Phi(z)+(\Lambda-\sqrt3 M)D_*
+                     \le\Lambda+M+o(1).
+\]
+It follows from this and \eqref{eq:hd} that eventually
+\[
+           1/(2\sqrt2)\le D_*\le3/2 .
+\]
+In fact the ratio $(\Lambda+M)/(\Lambda-\sqrt3 M)$
+is strictly less than $3/2$. In particular the
+constant in the third position has the required
+sign and absolute value at least $1/2$.
+
+\paragraph{Perturbing one slope.}
+Use the same scalar extension on the three positions.
+First embed the approximants by $Z$. If $b_1<0$
+use $\epsilon=1$. At heights in $(0,\eta]$ of the
+last position, $0<\eta<1/2$, the step is the
+distinguished line. Enlarge it to the full preimage
+of the first minimum line in $B$. Here the minimum
+line is the scalar subspace generated at the stages
+by a shortest independent vector. Its limiting
+height is $b_1$ by the successive minima comparison.
+Since the step contains the full distinguished
+line, the change in cost is exactly $\eta b_1$.
+No choice of a small horizontal lift is needed.
+
+If $c_n>0$ use $\epsilon=-1$. On $(-\eta,0]$
+the last step is the whole kernel $Y$. Replace it
+by the span of the first $n-1$ minimum directions
+of $D$. Its quotient line has limiting height $c_n$.
+This follows by subtracting the height of that
+span from the total, using the same minima comparison.
+The change in cost is $-\eta c_n$. This construction
+includes $n=1$, when the replacement is zero.
+
+In each case the indicated steps are nested,
+the other two positions are unchanged and $D_*^2$
+increases by exactly $\eta^2$. Indeed the modified
+rank one has target height zero in the last position.
+The added linear penalty is at most
+$\Lambda\eta^2/(2D_*)$. Fixing a sufficiently small
+positive $\eta$ gives a strict decrease independent
+of the approximant. Thus failure of either sign
+contradicts equality of the infima.
+
+For a prescribed quadratic penalty one may omit the
+first two positions. A sufficiently large positive
+or negative constant target gives a minimizing constant
+of the same sign, by the same Jensen argument and
+one-variable minimization. The change in penalty
+is $\tau\eta^2/2$. This proves necessity also for
+the quadratic comparison and completes the proof
+of Theorem~\ref{th:all}.
+
+\Needspace{8\baselineskip}
+\ntitle{The minimum total index}
+\label{sec:price}
+Use no old modification when measuring the scalar
+index. Let $\mathcal D$ be the sum of the weighted
+lengths of the scalar lower lattice modulo the upper,
+divided by $h$ in the limit. This is the index
+per original unit of rank. It measures the difference
+of the scalar lattices. It does not by itself price
+their distances from a specified reference lattice.
+
+\begin{theorem}\label{th:width}
+For the extensions of Theorem~\ref{th:all} giving
+universal equality at the same penalty,
+\begin{equation}\label{eq:width}
+               \mathcal D\ge p+q' .
+\end{equation}
+Equality forces $b_i=c_i=0$ for every residual
+direction. For \eqref{eq:pair}, the criterion for
+universal equality is exactly
+\begin{equation}\label{eq:crit}
+             j_1\ge t(P-f),\qquad j_0\le -tR .
+\end{equation}
+The minimum is attainable in this plane. The first
+map costs $tf$, and the necessary and sufficient
+minimum additional index is $ta$.
+\end{theorem}
+
+\begin{proof}
+With a single metric the total index is the height
+of the upper structure minus that of the lower one.
+Compute the former by restriction to the given line
+and projection, and the latter by restriction to the
+given kernel and projection. Thus
+\[
+             \mathcal D=p+q'+\sum_i b_i-\sum_i c_i .
+\]
+Apply \eqref{eq:sign}. In the plane the coefficients
+are just \eqref{eq:coeff}, so \eqref{eq:crit} follows.
+At simultaneous equality the extra width is
+$j_1-j_0=t(P+R-f)=ta$, which is nonnegative.
+
+To realize the prescribed endpoints take an integral
+ideal $J$ with absolute normalized log norm $w>0$.
+Here $w=\sum_v w_v\ord_v J$. Use
+\[
+              J_i=J^{\lfloor h j_i/w\rfloor}.
+\]
+Nesting holds at every stage and the absolute error
+in each normalized log norm is at most $w/h$.
+If $f>0$ one may take $J=I$. More generally a common
+product of the given index ideals suffices if its
+log norm is positive. One can instead use an ideal
+away from a specified finite set whenever those
+places must be protected. The requisite ideal is
+additional data in that case. These choices do not
+depend on the target or on a mixing test.
+\end{proof}
+
+\paragraph{Absolute and one-sided changes.}
+In the minimum construction with a single $J$,
+the two absolute weighted changes from the primitive
+extra lattice are $t|P-f|$ and $t|R|$, respectively.
+They are the sums of absolute local exponents in the
+limit. They should not be replaced by their difference.
+Relative to the raw choice \eqref{eq:raw}, impose
+instead that $K_1$ may only shrink and $K_0$ only
+grow. The least additional index above the raw one is
+\begin{equation}\label{eq:out}
+                    t(P-f)_+ + t(R-f)_+ .
+\end{equation}
+Indeed $j_1\ge0$ and $j_0\le-tf$ are now required.
+Take the intersection of these half-lines with
+\eqref{eq:crit}. Multiply the raw $J_1$ by integral
+powers of $J$ and the raw $J_0$ by inverse powers,
+rounding the two increments separately. This proves
+attainability subject to local containment. The
+example on page 1 uses only the second increment.
+
+For the one-arrow graph variant the criterion becomes
+$j_1\ge t(R-f)$ and $j_0\le-tP$. The least width
+and the sum \eqref{eq:out} stay the same, but the
+endpoints are different.
+
+\paragraph{An explicit error if no change is made.}
+Take for example the raw choice, for which
+\[
+        \delta^2=r t^2\big((P-f)_+^2+(R-f)_+^2\big).
+\]
+Put $\lambda=\sqrt{\Lambda^2-\delta^2}$. Let $K_*$
+bound the Lipschitz constant of $C_*-\Phi$, and suppose
+$K_*<\lambda$. For
+$H_\Lambda(x)=\inf_z(\Phi(z)+\Lambda d(z,x))$ one has
+\begin{equation}\label{eq:err}
+ 0\le J_\Lambda(x)-\widehat J_\Lambda(Z(x))
+   \le \frac{\delta^2}{\Lambda+\lambda}
+       \frac{1+K_*/\lambda}{1-K_*/\lambda}
+       \frac{H_\Lambda(x)}{\lambda}.
+\end{equation}
+Indeed test $J_\Lambda$ on approximants to $J_\lambda$.
+Their distances have limiting superior at most
+$(1+K_*/\lambda)H_\lambda(x)/(\lambda-K_*)$ by
+\jsr{1682-L1710}{j29, the linear penalty bound}.
+Now use $H_\lambda\le H_\Lambda$ and \eqref{eq:jd}.
+In particular the bound on ordinary cost may be
+supplied at the \emph{actual} penalty $\Lambda$.
+No assertion of attainment on the exact target is
+required.
+
+\Needspace{8\baselineskip}
+\ntitle{One competitor on a complete family}
+\label{sec:average}
+Suppose finitely many ordered pairs are given over
+one field, with fixed probability weights. Identify
+the two named positions by choosing a nonzero vector
+on each axis at each label and retaining these choices.
+The scalar structures, including the metric, are
+transported into these coordinates, without replacing
+them by their averages. We can then average the
+costs of one competitor in the common coordinates.
+Taking an infimum for each pair first
+allows different competitors.
+
+\begin{corollary}\label{cor:average}
+For the average with one competitor, Theorems
+\ref{th:restrict} and \ref{th:all} for the plane hold
+with $P,R,b,c$ replaced by their averages. In particular
+if the pairing permutes the labels with their weights,
+put $\olh=\av P=\av R$ and $\olf=\av f$. For the
+raw choice the exact criterion for universal equality
+in this averaged problem is
+\begin{equation}\label{eq:common}
+                         \olf\ge\olh .
+\end{equation}
+The restricted price is then $t\olh\int |s|\dd\mu_x(s)$
+in addition to the old cost.
+\end{corollary}
+
+\begin{proof}
+Both projections and intersections in
+Theorem~\ref{th:restrict} are the same in these
+coordinates for every term, so average
+\eqref{eq:lower} before applying Cauchy--Schwarz.
+Necessity uses the third position of Section~\ref{sec:nec}.
+In this plane enlarging the positive step gives the
+whole plane, and shrinking the negative step gives
+zero. The same change tests all the summands. This
+uses no simultaneous choice of minimum directions
+of higher dimensional bundles.
+\end{proof}
+
+To obtain agreement also on separate minimizations
+one can always use the minimum-width construction
+of Theorem~\ref{th:width} for each pair. With equal
+weights one may keep the \emph{sum} of the extra
+widths at every finite place at most the corresponding
+sum for the raw choice, in the normalized limit,
+if and only if \eqref{eq:common} holds. Necessity
+follows by summing $a=P+R-f$. For sufficiency take
+the product of the index ideals as $J$ in the proof
+of that theorem. At every place the ratio of the
+two aggregate widths, when the denominator is nonzero,
+tends to $(2\olh-\olf)/\olf$. If $\olf=0$ and
+\eqref{eq:common} holds, all $a$ are zero and the
+widths needed are zero. Equal endpoint translations
+are still allowed. This comparison need not preserve
+either endpoint separately or the index at a given
+individual label.
+
+\paragraph{The labelled lines.}
+We apply this to the public control and the complete
+families of \jrarch{349-L449}{j28, Section 3}.
+To avoid using $m$ for two indices, call the even
+exponent $m_0$. Fix an odd prime $\ell$, a primitive
+$\ell$th root $\zeta$, $\epsilon\in\{1,i\}$, and the
+fourth root of unity $\alpha$ with $\alpha^\ell=\epsilon$.
+For coprime nonzero rational integers $B,C$ with
+$A=B+C\ne0$, put
+\[
+  M=\max(|A|,|B|,|C|),\qquad (x,y,z_0)=
+                  (|A|,|B|,|C|)/M .
+\]
+The following scalar data are fixed, independent of the
+stage of the arithmetic row:
+\begin{equation}\label{eq:family}
+ \begin{gathered}
+ z^{m_0}=-B/C,\qquad
+ \mu^\ell=1-z,\qquad \lambda^\ell=\epsilon(1+z),\\
+ E_0=\Matr{1&1\\\zeta&\zeta^{-1}},\qquad
+ W=K E_0\Matr{\mu\\-\lambda},\qquad
+ V=K E_0\Matr{\lambda/\alpha\\-\alpha\mu}.
+ \end{gathered}
+\end{equation}
+Use one $\mu$ and all phases of $\lambda$ per root.
+The opposite label is above $-z$ with exactly the
+phase shown. Use a splitting field containing all
+conjugates, the standard lattices and the Gram
+$|\det E_0|(E_0^{-1})^*E_0^{-1}$ at every embedding.
+Use one embedding at a time for the whole family.
+
+For $N=m_0\ell$ write $R_{m_0,\ell}$ for the real
+term
+\[
+   \frac1{2m_0}\sum_{z^{m_0}=-B/C}
+       \log\!\left[z_0^{2/N}
+        (|1-z|^{2/\ell}+|1+z|^{2/\ell})\right].
+\]
+The finite corrections $\gamma_p$ are the minimum
+coefficient valuations, with $v(p)=1$, of
+\[
+   C(L^\ell-\epsilon L'^\ell)^{m_0}
+          +B(L^\ell+\epsilon L'^\ell)^{m_0},
+ \qquad L=X_1+\zeta X_2,\quad L'=X_1+\zeta^{-1}X_2.
+\]
+Only $2,\ell$ can contribute. By the line height
+and opposite index formulas in
+\jrarch{406-L510}{j28, Theorem 4} and
+\jrarch{600-L690}{j28, Theorem 6}, respectively,
+\begin{align}
+ N\olh&=\log M+\frac{N\log\ell}{2(\ell-1)}
+              +N R_{m_0,\ell}-G,\notag\\
+ N\olf&=\frac{N\log\ell}{\ell-1}
+            +2m_0\log2+\log|BC|-2G,\qquad
+       G=\gamma_2\log2+\gamma_\ell\log\ell.             \label{eq:public}
+\end{align}
+This calculation uses every prime in the opposite
+indices, including those outside the support of $G$.
+
+\paragraph{The two public cubic cases.}
+Take $\ell=3$. The families called $D$ and $X$ have
+$(m_0,\epsilon)=(2,1)$ and $(4,i)$, respectively.
+The letter $X$ here denotes a family of scalar
+coefficients and is unrelated to the original row.
+For $X$, $\gamma_2\le3$ and $\gamma_3\le3/2$.
+The public real bound is $R_{4,3}<.368$, as verified
+in \jrarch{874-L977}{j28, Section 6}. Since
+$|BC|/M\ge1/2$, equation \eqref{eq:public} gives
+\[
+     12(\olf-\olh)>
+       \tfrac32\log3+4\log2-12\cdot.368>0 .
+\]
+Thus every primitive rational signed sum in the
+public $X$ family passes \eqref{eq:common} with
+the raw choice.
+
+For $D$, put $s=y+z_0$ and
+\[
+  K_D=\frac{16\cdot3^{3/2}|BC|}{2^{\gamma_2}3^{\gamma_3}M},
+  \qquad
+  \gamma_2=\min(v_2(A),2),\quad\gamma_3=\min(v_3(B),3).
+\]
+The exact criterion for \eqref{eq:common} is
+\begin{equation}\label{eq:D}
+           K_D>2s,\qquad (K_D-2s)^3\ge27x^2 K_D .
+\end{equation}
+In fact $Z=\exp(2R_{2,3})$ is the unique positive
+root of $Z^3=2s+3x^{2/3}Z$ by
+\jrarch{903-L920}{j28, lines 903--920}.
+Equation \eqref{eq:public} requires $K_D\ge Z^3$,
+which gives \eqref{eq:D}. For $28=27+1$ with
+$B=27$, $C=1$, the formula gives $\olf=0$.
+Its mean height is positive by
+\jrarch{1029-L1048}{j28, lines 1029--1048}.
+
+\paragraph{The family of 196 lines.}
+With $(m_0,\ell,\epsilon,B,C)=(28,7,i,5487,1)$,
+use $\gamma_2=3,\gamma_7=13/6$ from
+\jrarch{551-L589}{j28, Example 5}.
+Here $x=1$ and $y+z_0=1$, so $R_{28,7}\ge
+\tfrac12\log2$. Indeed the trace in the integral of
+\jrarch{794-L869}{j28, Theorem 8} gives
+$(\tr L_r^{14})^2$ inside the logarithm on this side.
+Keeping only the two pure diagonal products already
+gives $\tr L_r^{14}\ge y+z_0=1$.
+Consequently
+\[
+ 196(\olf-\olh)\le
+   \tfrac{85}{6}\log7+53\log2+\log(5487/5488)-98\log2<0 ,
+\]
+where $7^{85}<2^{270}$. Even the common test needs
+a change here. The minimum-width prescription can
+use the product of the given index ideals. When
+that product is the unit ideal in other examples,
+$(\zeta-\zeta^{-1})$ has positive log norm and is
+available as additional data.
+
+\Needspace{8\baselineskip}
+\ntitle{A test for every separate cubic label}
+\label{sec:individual}
+We now consider the raw scalar choice for an individual
+pair in either public family. We always mean universal
+equality of the enlarged and restricted minima as in
+Theorem~\ref{th:all}. A failed test gives a target
+where equality fails. It does not assert strict failure
+on a particular target such as the positive cut.
+
+\paragraph{The trace coordinate.}
+Write
+\begin{equation}\label{eq:trace}
+ \eta=\lambda/(\alpha\mu),\quad T=\eta+\eta^{-1},\quad
+ q=z^2,\quad Y=T^3-3T=2(1+q)/(1-q).
+\end{equation}
+These symbols refer only to this scalar calculation.
+In both families $\ell=3$ and $\eta^3=(1+z)/(1-z)$.
+Opposition replaces $\eta$ by its reciprocal, fixing
+$T$. The three phases give the three distinct roots
+of $T^3-3T-Y$, since $q\ne0,1$ and $Y\ne\pm2$.
+Let $c_0\prod_{j=1}^n(X_1-T_j)$ be the primitive
+integer polynomial of $T$, $c_0>0$. Put
+\[
+      \cB(T_j)=\frac12\left(\frac1{|T_j-2|}
+                            +\frac1{|T_j+2|}\right).
+\]
+Let $e_W,e_V$ be the two mean valuation losses at
+$3$ on applying $E_0$ to primitive generators of the
+two lines in the preimage coordinates of \eqref{eq:family}.
+Thus a loss in log units is $e_W\log3$ or $e_V\log3$,
+using $v(3)=1$ and all local weights. Put
+$e=\max(e_W,e_V)$ and $\beta=3^{1/2-2e}$.
+
+\begin{theorem}\label{th:phase}
+The test for the separate pair is exactly
+\begin{equation}\label{eq:phase}
+                      \prod_j \cB(T_j)\le c_0\beta^n .
+\end{equation}
+The signed deficit, before the multiplier $t$, is
+\[
+       a-\min(P,R)=\frac1{2n}\log
+                        \frac{\prod_j \cB(T_j)}{c_0\beta^n}.
+\]
+It is positive precisely when the test fails.
+\end{theorem}
+
+\begin{proof}
+For $\eta_j$ over a conjugate $T_j$ set
+$R_j=|\eta_j|+|\eta_j|^{-1}$, the same for the
+two reciprocal choices. Then
+\[
+   R_j=\frac{|T_j-2|+|T_j+2|}{2},\qquad
+   s_j=\frac{|1-\eta_j^2|}{1+|\eta_j|^2}
+                      =\frac{\sqrt{|T_j^2-4|}}{R_j}.
+\]
+These follow by factoring the squares of $\eta_j\pm1$
+and by taking the determinant of the ordered pair in
+\eqref{eq:family}. Thus $a$ is the mean of $-\log s_j$.
+Before the change of basis and its metric factor,
+the height of the coordinate line $(1,-\alpha\eta)$
+with Euclidean norms at infinity is
+\[
+                  H_0=\frac1{2n}
+                     \left(\sum_j\log R_j+\log c_0\right).
+\]
+Indeed $\log(1+|\eta|^2)=\log R_j+\log|\eta|$ at
+infinity. Use the product formula on the last term.
+At a finite place the remaining contribution is
+$\tfrac12|\log|\eta|_v|=\tfrac12\log\max(1,|T|_v)$.
+The weighted sum is $\log c_0/(2n)$ by multiplicativity
+of the Gauss norm applied to the primitive polynomial.
+This computation also works if a conjugate of $T$
+has only one of the two reciprocal lifts in the list
+of embeddings.
+
+The height is the same before the change of basis
+for the opposite coordinate line. The archimedean
+factor adds $\tfrac14\log3$, and the matrix $E_0$
+is unimodular away from $3$. Hence
+$\min(P,R)=H_0+\tfrac14\log3-e\log3$.
+Now use $\cB(T_j)=R_j/|T_j^2-4|$ and the raw criterion
+$f\ge\max(P,R)$, equivalent by \eqref{eq:height}
+to $a\le\min(P,R)$.
+\end{proof}
+
+\paragraph{Determining the losses.}
+Use $d_0=-B/C$, so $q=d_0$ in $D$ and $q^2=d_0$
+in $X$. For a rational argument write $v_3^+(u)=
+\max(0,v_3(u))$, where $v_3(0)=+\infty$. We obtain
+\begin{equation}\label{eq:loss}
+\begin{array}{c|l}
+ \text{case}&e\\ \hline
+ D & \min(1/2,v_3^+(q)/6)\\[2pt]
+ X,\ q\in\Q,\ -q\in\Q^{\times 2}
+            &\min(1/2,v_3^+(1+q)/3)\\[2pt]
+ X,\ q\in\Q,\ -q\notin\Q^{\times 2}
+            &\tfrac12\min(1/2,v_3^+(1+q)/3)\\[2pt]
+ X,\ q\notin\Q
+            &\tfrac14\min(1/2,v_3^+(1-d_0)/3).
+\end{array}
+\end{equation}
+Here $\Q^{\times 2}$ is the group of nonzero rational
+squares. Indeed put $U=\lambda/\mu$. At a place above
+$3$ the loss on the first axis is zero unless $U$ is
+a unit congruent to $1$, in which case it is
+$\min(1/2,v(1-U))$. This follows by subtracting
+the first coordinate times $\zeta$ from the second
+and using $v(\zeta-\zeta^{-1})=1/2$. In the minimum
+one may replace $v(1-U)$ by $v(1-U^3)/3$ by the
+three factors, whose roots are mutually at distance
+of order $1/2$ in valuation. The result is independent
+of the phase. For $D$ this gives the first line since
+$U^3=(1+z)/(1-z)$.
+
+For $X$ the loss on the first axis occurs at $z$
+congruent to $-i$, that on the other at $z$ congruent
+to $i$. They are disjoint, and the sum of the two
+losses is $\min(1/2,v(1+z^2)_+/3)$, by the two
+linear factors. If $q$ is rational and $z$ a rational
+multiple of $i$, the same axis has the loss at every
+embedding over $3$. Otherwise, for rational $q$ the
+losses have equal means. Indeed for irrational $z$
+outside $\Q(i)$ one may change its sign over $\Q(i)$.
+For rational $z$, $1+z^2$ cannot have positive order
+at $3$.
+
+If $q$ is quadratic and $v_3(1-d_0)>0$, then
+$d_0$ is not a square in $\Q(i)$. Otherwise it
+would be a negative rational square, impossible
+modulo $3$. Hence $X_1^4-d_0$ is irreducible over
+$\Q(i)$. Its splitting field there is generated
+by $z$, and a proper subgroup of the fourth roots
+of unity would fix $z^2$. Of the four roots exactly
+one is congruent to $-i$, and the other roots are
+distinct from it modulo $3$. The valuation of that
+difference is $v_3(1-d_0)$. This proves the last
+line, with both individual means equal. If there is
+no such congruence, both losses vanish.
+
+\Needspace{8\baselineskip}
+\ntitle{All labels with rational square of the root}
+\label{sec:rational}
+This covers every $D$ and both values of $q$ in $X$
+whenever $d_0$ is a rational square. Write $q=u/v$
+in lowest terms with $v>0$ and use the cubic in
+\eqref{eq:trace}. For a reducible cubic, test each
+irreducible factor with the phase that gives it.
+No splitting field computation is needed.
+
+\begin{theorem}\label{th:rat}
+For rational $q$ use $\beta$ from \eqref{eq:loss}.
+\begin{enumerate}
+\item Every rational trace passes.
+\item If a quadratic factor remains after a rational
+root $t_0=b/c$ in lowest terms with $c>0$, the two
+traces of the factor pass exactly when
+\[
+  \begin{cases}
+       4/(t_0^2-1)^2\le c^2\beta^2,&|t_0|<2,\\
+       t_0^2/(t_0^2-1)^2\le c^2\beta^2,&|t_0|>2 .
+  \end{cases}
+\]
+\item For an irreducible cubic put
+\[
+     L=|u|+v,\qquad
+     K_3=\dfrac{16|u|v\beta^3}{2^{\min(2,v_2(v-u))}} .
+\]
+All three pass exactly when
+\begin{equation}\label{eq:kc}
+ K_3>2L,\qquad (K_3-2L)^3\ge27|v-u|^2 K_3 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a real trace $t'$ one has
+\[
+ \cB(t')=
+ \begin{cases}
+   2/(4-t'^2),&|t'|<2,\\
+   |t'|/(t'^2-4),&|t'|>2 .
+ \end{cases}
+\]
+If $t'=b/c$ with $c\ge2$, then
+$\cB(t')/c\le\max(2c/(4c-1),(2c+1)/(4c+1))
+\le4/7<1/\sqrt3$. This suffices since $e\le1/2$.
+For integers, $\pm1,\pm2$ do not occur. Zero and
+integers of absolute value at least four pass even
+at this smallest $\beta$. For $\pm3$ the cubic gives
+$Y=\pm18$ and $q=4/5$ or $5/4$. Formula \eqref{eq:loss}
+gives $e=0$ in $D$ and $e\le1/4$ in $X$.
+This proves the first assertion.
+
+The quadratic factor is $X_1^2+t_0 X_1+t_0^2-3$,
+with primitive leading coefficient $c^2$.
+For $|t_0|<2$ both remaining roots are real between
+$-2$ and $2$. Use the values of this polynomial at
+$\pm2$, namely $(t_0\pm1)^2$. Otherwise the remaining
+roots are conjugate with distances $|t_0\pm1|$ to
+$\pm2$. These calculations give the second assertion.
+
+For the irreducible cubic its primitive leading
+coefficient is
+\[
+ c_0=\frac{|v-u|}{\gcd(v-u,2(v+u))}
+     =\frac{|v-u|}{2^{\min(2,v_2(v-u))}} .
+\]
+Put
+\[
+      N_0=|\sqrt v-\sqrt u|^{2/3}
+                       +|\sqrt v+\sqrt u|^{2/3},
+\]
+using a complex square root for $u<0$. The three
+$R_j$ are all $N_0/|v-u|^{1/3}$ since changing
+the phase preserves $|\eta|$ and changing $z$ to
+$-z$ inverts it. The product of $|T_j^2-4|$ is
+$|Y^2-4|=16|uv|/(v-u)^2$. Thus \eqref{eq:phase}
+is $N_0^3\le K_3$. Cubing gives
+$N_0^3=2L+3|v-u|^{2/3}N_0$ with a unique positive
+root in $N_0$. This gives \eqref{eq:kc}.
+\end{proof}
+
+\begin{example}[A strict separation at $15=16-1$]\label{ex:15}
+In $X$ take $B=-1,C=16$, $z=i/2$. Here
+$q=-1/4$, $Y=6/5$ and the cubic is irreducible.
+Indeed the reduced denominator of $t'^3-3t'$ for
+rational $t'$ is a cube. The losses at $3$ are
+$e_W=1/3$, $e_V=0$, since
+\[
+        i(2+i)/(2-i)-1=3(i-1)/(2-i).
+\]
+Using $N_0^3=40$, or the three individual sines,
+gives
+\[
+  a=\tfrac13\log5,\quad
+  P=\tfrac12\log2+\tfrac16\log5-\tfrac1{12}\log3,
+       \quad R=P+\tfrac13\log3 .
+\]
+Hence $R-f=a-P=\tfrac1{12}\log(75/64)>0$,
+whereas $P-f<0$. To obtain equality under outward
+changes the extra lattice on the negative side must
+grow by $t\log(75/64)/12$ in normalized log index.
+There is no required change on the positive side.
+The orientation above $-z$ reverses the roles of the
+two increments. The common average in
+Section~\ref{sec:average} passes without either
+increment.
+\end{example}
+
+\begin{example}[Infinitely many failures]\label{ex:inf}
+For $v=7+48j$, $j\ge0$, use $B=-1$, $C=v^2$
+and $q=-1/v$ in $X$. The reduced denominator of
+$Y=2-4/(v+1)$ is $2+12j$, of order one at $2$,
+so the cubic is again irreducible. Since $v$ is
+not a square and $3\mid v-1$, we have $e\ge1/6$.
+Thus $K_3\le4\sqrt3\,v<8(v+1)=N_0^3$. All
+the labels with that $q$ fail. In $D$ already
+$B=C=1$ gives $q=-1$, $T=0,\pm\sqrt3$. The
+rational label passes, but the quadratic factor fails
+since $4>3$ in the second test.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Nonsquare ratios for the four-root family}
+\label{sec:nonsquare}
+We finish the classification. The small finite
+enumeration in the proof is specified below and is
+included in the companion program. It uses integer
+arithmetic only.
+
+\begin{theorem}\label{th:ns}
+In $X$ suppose $d_0=-B/C$ is not a rational square.
+All labels pass the raw test except as follows:
+\[
+\begin{array}{c|c}
+ d_0 & \text{primitive polynomial of a failing trace}\\ \hline
+ 1/28 & 3X_1^2-2X_1-9\\
+ 28   & 3X_1^2+2X_1-9 .
+\end{array}
+\]
+At either exceptional ratio there are four failing
+labels among the twelve, counting both directions.
+For $d_0=1/28$ the signed sum can be taken to be
+$27=28-1$.
+\end{theorem}
+
+\begin{proof}
+Put $F=\Q(q)$, a quadratic field. The conjugate
+$Y'$ of $Y$ satisfies $YY'=4$. Also $\Q(Y)=F$.
+By \eqref{eq:loss}, $e_W=e_V=e\le1/8$, so
+$\beta\ge3^{1/4}>1$. If the cubic in \eqref{eq:trace}
+is irreducible over $F$, the six conjugates of $T$
+run over the three phases for each of $q,-q$.
+They therefore give every opposite pair once.
+The two heights agree and equal the full mean,
+and the same averaging of the sine gives the full
+mean angle. Thus \eqref{eq:common} for $X$ suffices.
+
+Otherwise take a root $l\in F$ of the cubic and
+write $l'$ for its conjugate. In fact $l\notin\Q$.
+Let its primitive polynomial be
+\begin{equation}\label{eq:poly}
+        F_l(X_1)=cX_1^2-bX_1+d_1,\qquad c>0 .
+\end{equation}
+Set $p_0=d_1/c$, $s_0=b/c$. The norm identity is
+\begin{equation}\label{eq:pell}
+            p_0\big((p_0+3)^2-3s_0^2\big)=4 .
+\end{equation}
+If necessary treat each root in $F$ separately.
+If the two remaining roots form an irreducible
+quadratic over $F$, their four conjugates give
+the factors
+\[
+           X_1^2+lX_1+l^2-3,\qquad
+           X_1^2+l'X_1+(l')^2-3 .
+\]
+The product has primitive leading coefficient $c^2$.
+Indeed its local Gauss norm at each finite place
+as a monic polynomial is the product of
+$\max(1,|l|)^2$ and $\max(1,|l'|)^2$.
+Apply multiplicativity also to \eqref{eq:poly}.
+
+\paragraph{Real quadratic field.}
+By changing both signs of $T$ if necessary and
+exchanging the two embeddings we may take $Y>2$,
+$0<Y'<2$. Changing the sign of the trace changes
+$q$ to $1/q$ and $d_0$ to $1/d_0$, and preserves
+the test. Write $l=A_0>2$ and $l'=B_0$. Either
+$\sqrt3<B_0<2$ or $-\sqrt3<B_0<0$ by the cubic.
+If $B_0>0$ then
+\[
+          \cB(A_0)\cB(B_0)
+            \le\frac1{|(A_0-2)(B_0-2)|}\le c .
+\]
+For $B_0=-b_0<0$ put $n_0=|F_l(2)|=
+c(A_0-2)(2+b_0)$. A failure for the root in $F$
+would imply
+\[
+   c<\cB(A_0)\cB(B_0)=
+        \frac{2A_0}{(A_0^2-4)(4-b_0^2)}.
+\]
+Thus $A_0<1+\sqrt5$ and
+\begin{equation}\label{eq:smalln}
+     1\le n_0<
+     \frac{2A_0}{(A_0+2)(2-b_0)}<5 .
+\end{equation}
+The integer calculation below shows that the only
+possible polynomial here is $3X_1^2-2X_1-9$.
+
+We can dispose of the remaining quadratic factor
+in the real field without the enumeration. Its
+product of the four $\cB$ is
+\[
+              \frac{4A_0^2}{(A_0^2-1)^2(B_0^2-1)^2}
+\]
+by the same calculation as for Theorem~\ref{th:rat}.
+For $B_0>0$ this is at most $4/9$.
+Otherwise $c\ge2$. Indeed for $c=1$ the negative
+integer $d_1$ divides $4$ by \eqref{eq:pell}.
+Substitution leaves only $d_1=-2$, $b=\pm1$,
+which gives rational roots. Since
+\[
+    (2-B_0)(B_0+1)^2
+            =2(A_0-2)(A_0+1)^2/Y ,
+\]
+the product divided by $c^2$ is
+\[
+ \frac{2A_0^3(A_0^2-3)}{(A_0-1)^2(A_0+1)^4}
+               \frac{(2-B_0)^2}{c n_0(1-B_0)^2}<1 .
+\]
+The first factor is less than $1/2$, by expanding
+the difference of the denominator and twice its
+numerator in $A_0-2$ with all coefficients positive.
+The second is at most $4/c$. This proves passage
+of the factor.
+
+\paragraph{Imaginary quadratic field.}
+Now $l'=\overline l$. For the root in $F$ the
+two $\cB$ have product at most $c$, since the
+smaller of $|l-2|^2,|l+2|^2$ is at least $1/c$.
+For the remaining quadratic factor, let $l_1,l_2$
+be its roots above $l$. The three $R_j$ above a
+fixed $q$ agree. Write this number as
+$R_0=(|l-2|+|l+2|)/2$. The product on the four
+roots is
+\[
+  \big(\cB(l_1)\cB(l_2)\big)^2
+                  =\left(\frac{R_0^2}{|l^2-1|^2}\right)^2 .
+\]
+This follows again by evaluation at $\pm2$.
+A failure implies $c|l^2-1|^2<R_0^2$. Replace
+both traces by their negatives if necessary so that
+$b\ge0$. Since $R_0^2\le |l|^2+4$, a failure forces
+\[
+   1\le n_0=F_l(1)=c|l-1|^2<
+                \frac{|l|^2+4}{|l+1|^2}<4 .
+\]
+The following integer calculation gives no such
+polynomial.
+
+\paragraph{Finite calculation.}
+In the real case put $f=-d_1>0$, $u=f-2c$.
+From $2b=4c+n_0-f$ and \eqref{eq:pell} one obtains
+\[
+ 24 n_0 c^2+(6n_0^2-6u^2)c+
+           3n_0^2 u-6n_0u^2-u^3=0 .
+\]
+In the imaginary case put $f=d_1>0$, $u=f-c$.
+Here $b=f+c-n_0$ gives
+\[
+ 12n_0 c^2+(18n_0u-3n_0^2-6u^2)c+
+                   6n_0u^2-3n_0^2u-2u^3=0 .
+\]
+Denote the discriminant of the relevant quadratic
+in $c$ by $D_0$. With $n=n_0$ in the next display,
+direct expansion gives
+\[
+\begin{array}{c|l|l}
+ &Q_0&9D_0-Q_0^2\\ \hline
+ \text{real} &18u^2+24nu+110n^2&-7872n^3u-11776n^4\\
+ \text{imaginary}&18u^2-30nu-7n^2&-96n^3u+32n^4 .
+\end{array}
+\]
+For $|u|\ge20000$, $1\le n\le4$ the last column
+is nonzero of absolute value less than $2Q_0-1$.
+For example $Q_0>17u^2$ and the absolute value
+is at most $7872\cdot64 |u|+11776\cdot256<33u^2$.
+Thus $9D_0$ lies strictly between adjacent squares
+and no integral root $c$ exists.
+
+For reproducibility the complete remaining loop
+is as follows. Try both signs at a nonzero square.
+\begin{enumerate}
+\item Use $1\le n\le4$ in the real case and
+$1\le n\le3$ in the imaginary case. For each
+integer $-19999\le u\le19999$ compute the three
+coefficients $(a_2,a_1,a_0)$ above.
+\item If $a_1^2-4a_2a_0$ is a nonnegative square
+$w^2$, take the positive integral values
+$c=(-a_1\pm w)/(2a_2)$. Recover $f,b$ by the
+displayed substitutions. Keep $f>0$ and $b$ integral,
+with $\gcd(c,b,f)=1$.
+\item In the imaginary case also impose $b\ge0$
+and $b^2<4cf$. The lists of $(n,u,c,b,f)$ are
+$\{(1,3,3,2,9)\}$ in the real case and empty
+in the imaginary case.
+\end{enumerate}
+The file named at the end of the paper verifies
+these small lists, including substitution back
+into the norm equation.
+
+\paragraph{Testing the candidate.}
+For $3l^2-2l-9=0$ we have $Y=2l^2/3$ and
+$q=l/(9+l)$, hence $q^2=1/28$. Conversely these
+two $l$ occur over the two square roots of $1/28$.
+Here $e=1/8$ by \eqref{eq:loss}. The ratio
+$\cB(l)\cB(l')/3$ for $l=(1+2\sqrt7)/3$ is
+\[
+          \frac{2l}{(l+2)(2+l')}>\sqrt3=\beta^2.
+\]
+For instance substitute $2.6457<\sqrt7<2.6458$
+and $\sqrt3<1.733$. Thus the candidate really
+fails. All other quadratic traces pass by the
+same enumeration, and we have dealt with a possible
+remaining irreducible factor. Reversal of both trace
+signs gives the stated reciprocal case. Each failing
+trace and its conjugate account for two directions
+each. This proves the theorem.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the old measurements on the enlarged object}
+\label{sec:application}
+There is a direct way to use the construction even
+when the raw test fails. It keeps $Z(x)$ fixed,
+allows all competing flags and recovers the original
+ordered changes with an explicit error. We state
+the calculation also for a second choice of the
+integral data. In that choice both positions carry
+all old tests.
+
+\paragraph{The two profiles.}
+For a pair of nested conditions on $X$ use $q(A)$
+as in \eqref{eq:cost}. We return to $q$ for this
+function, no longer the scalar in \eqref{eq:trace}.
+Write $\widehat q$ for the corresponding change of
+subspace costs on $\widehat X$. For the original
+choice \eqref{eq:pair} one has
+\begin{equation}\label{eq:Qone}
+ \widehat q(Z(x)_s)=q(x_s)+tf\ranko x_s+
+                        \one_{s\le0}(j_1-j_0)r .
+\end{equation}
+For comparison use
+\begin{equation}\label{eq:both}
+    K_1=W^k M_1\oplus V^k M_1,\qquad
+    K_0=I^{-k}W^k M_0\oplus I^{-k}V^k M_0 .
+\end{equation}
+Then
+\begin{equation}\label{eq:Qtwo}
+ \widehat q(Z(x)_s)=q(x_s)+tf\ranko x_s+
+                        \one_{s\le0}\big(q(X)+tfr\big).
+\end{equation}
+Indeed the two finite lattices on the two axes
+are split, and \eqref{eq:embed} takes the full
+second axis exactly on the second sign. On each
+occupied first step, passing through the full scalar
+shift changes log index by its rank times $tf$.
+The common real metric cancels in each difference.
+The rules hold with all intermediate lattice
+arrows retained and with $q(X)$ computed separately.
+On \eqref{eq:both} one still has \eqref{eq:restricted},
+but the two residual terms of \eqref{eq:lower} now
+use $C_1(u_+),C_0(u_-)$ in place of
+$\Phi(u_+),\Phi(u_-)$. Thus \eqref{eq:common} is
+not an assertion of universal equality for
+\eqref{eq:both}.
+
+\paragraph{The uniform bounds required for inversion.}
+Use the two axes as horizontal coordinates, with
+fixed generators raised to power $k$, and the unit
+reference on these coordinates before adding the
+given metrics and lattices. Write $\widehat\Phi$
+for the resulting ordinary cost. Then
+\[
+   \widehat\Phi(Z(z))=\Phi(z),\qquad
+            \widehat H_\Lambda(Z(x))=H_\Lambda(x).
+\]
+The lower bound for the second equality uses projection
+onto the first coordinate in the ordinary split pair,
+and nonnegativity on the second. The other direction
+uses the embedded witnesses. This reference is only
+used for the bound. The actual degree uses the full
+Gram \eqref{eq:gram}.
+
+For either choice, put $L_{\rm all}$ equal to the sum
+of the bounds for the old fixed places and moving
+conditions on one position. Use $L_{\rm ch}$ for the
+sum needed for the particular change of condition,
+omitting terms that agree, before scaling the axes.
+At a changed fixed place we may use the sum of the
+two weighted distances from the unit lattice. At a
+moving place use the sum of the two norms of the
+residue flags times their multiplier. The signed
+integrals on the full height axis for the two
+uniform costs minus $\widehat\Phi$, and for their
+difference, have respective Lipschitz bounds
+\begin{equation}\label{eq:lips}
+     O(L_{\rm all}+t),\qquad O(L_{\rm ch}+t)
+\end{equation}
+for fixed scalar data with $J_i$ from \eqref{eq:raw}
+or Theorem~\ref{th:width}. Constants can depend on
+these data, the chosen ideal and $r$, which are held
+fixed in this estimate.
+
+To check \eqref{eq:lips}, first work in the two
+coordinates with no scalar changes. The distances
+at most double on duplicating the positions. The
+fixed-place bounds of \jsr{636-L702}{j29, Section 4}
+apply to arbitrary competing subspaces. So do the
+moving bounds for direct sums of the prescribed
+residue flags. The metric correction is independent
+of both integral conditions, and by
+\jsr{826-L907}{j29, Lemma 6} its subspace cost is
+$O(t)$-Lipschitz in rank distance. For a finite
+scalar change at a place take an interval
+\[
+                     \pi^j M\subseteq M'\subseteq M
+\]
+where $M$ may already be modified. The two changes
+from $M$ to $M'$ and from $M'$ to $\pi^j M$
+are increasing on subspaces by inclusion of the
+actual images. Their sum is $j$ times rank, by
+translation of the whole interval. Each one is
+therefore $j$-Lipschitz in rank distance, first on
+nested subspaces and then by intersection. Use a
+common larger lattice for shifts with different
+signs. The total weighted bound after division
+by $h$ is $O(t)$. This argument works even at places
+where the scalar and original modifications overlap.
+Integration uses
+\[
+  \int_\R d_{\rm rk}(x_s,y_s)\dd s
+                        \le\sqrt{2r}\,d(x,y)
+\]
+on the enlarged space. This proves \eqref{eq:lips}
+without charging all unchanged places to the
+difference. Truncation on the positive part also
+bounds the mixed change.
+
+\begin{corollary}\label{cor:old}
+Assume the simultaneous inputs of
+\jsr{1518-L1681}{j29, Theorem 11} on the field
+carrying the chosen pair. Keep the actual cut
+$\xi$ and chosen free negative $o_\sigma^Z$,
+the inert upper polygon $u$, calibration and the
+two ordered moving changes of that theorem.
+Write $\theta=\log S$, $d_u=\norm u$, $\sigma_0=\norm\xi$.
+For any fixed labelled scalar pair as in
+\eqref{eq:family} take
+\[
+                        t=\theta d_u/\olh .
+\]
+Use either \eqref{eq:pair} with the stated scalar
+choices or \eqref{eq:both}. The integrated absolute
+error in each of the recovered profiles of j29, on
+each target separately, is
+\begin{equation}\label{eq:recover}
+              O\left(\frac{\theta\sigma_0d_u}
+                               {S^4\sqrt{\log S}}\right)
+\end{equation}
+using minimum values at the same linear penalty
+$\lmax$. The ideal correction for universal equality
+is not necessary for this estimate.
+\end{corollary}
+
+\begin{proof}
+The arithmetic hypothesis includes the same
+action and charges in the old model, with the old
+normalization. In particular we require their
+availability under the simultaneous scalar extension.
+At every $S$ take the limits defining the costs
+before varying $S$. The scalar pair is fixed, with
+$\olh>0$, so $t=O(\theta d_u)=o(\lmax)$.
+For the inert place use the common larger lattice
+of the old modification and the reference. Take
+the two quotient changes separately, keeping all
+other terms fixed and uniform in the two comparisons.
+For the moving test use the nested flags
+\jsr{1550-L1579}{of j29} on the original sample.
+These use the true translated rows and the same
+denominator marks for both centres. The single-place
+changes have $L_{\rm ch}=O(\theta d_u)$ and all the
+charges have $L_{\rm all}=o(\lmax)$.
+
+With the coefficient-one bound $B_*$ of
+\jsr{1623-L1651}{j29, lines 1623--1651},
+both ordinary heights at $\lmax$ are at most $B_*$
+and $B_*/(\lmax\sigma_0)=O(1/(S^4\sqrt{\log S}))$.
+Embedding the very same witnesses keeps both their
+costs and their errors. On the enlarged space
+use \jsr{1324-L1432}{j29, Theorem 10} with
+$\tau=\lmax^2/(2B_*)$, permitted by \eqref{eq:lips}.
+It uses the indicated range of line tensors and
+variable cutoffs at fixed $\lmax$. For clarity,
+if $\widehat y_i$ are the two quadratic minimizers
+for the uniform conditions at target $Z(x)$, the
+recovered function before removing the scalar terms is
+\[
+      \tau\int_s^\infty
+        \big(\ranko((\widehat y_0)_v)-
+                         \ranko((\widehat y_1)_v)\big)\dd v .
+\]
+Its integrated absolute error from $\widehat q(Z(x)_s)$
+is at most
+\[
+              \widehat L\,\frac{2B_*}{\lmax}
+                         +\frac{\widehat L^2}{2\tau},
+            \qquad \widehat L=O(\theta d_u),
+\]
+by \jsr{435-L519}{j29, Theorem 5} and the distance
+bound of Theorem 10 there. Remove the explicit terms
+in \eqref{eq:Qone} or \eqref{eq:Qtwo}. For a difference
+of two quotient changes the common scalar terms
+cancel. In \eqref{eq:Qtwo} one still accounts for
+the displayed whole-row term on the second axis.
+This proves \eqref{eq:recover}. In particular the
+same argument works before integrating the positive
+and negative charges or adding the two operands.
+\end{proof}
+
+\paragraph{What has been proved.}
+The two labelled powers and the measured arrows are
+constructed from the original lines. The exact universal
+price in Sections~\ref{sec:all}--\ref{sec:price} uses
+a specified additional position. The public classification
+tests this construction only. The exceptions leave
+the public source inequalities intact.
+The quantitative application keeps the two original
+readings and the reference subtraction of the row.
+It requires the original degree, simultaneous
+lattice and spectral hypotheses and the given
+height estimate. It does not derive these from
+the labels, identify two independently given real
+metrics, or supply a local auxiliary pencil or an
+adelic height bound in the public application.
+
+\paragraph{Checks.}
+The accompanying program
+{\small\texttt{opposite\_lines\_on\_arithmetic\_filtrations.py}}
+includes the finite enumeration of
+Theorem~\ref{th:ns}, tests of finite indices
+and marked flags, and checks of the algebraic
+comparisons. Only the stated finite enumeration is
+used as a calculation in a proof. There is no new
+Lean verification.
+\end{document}
