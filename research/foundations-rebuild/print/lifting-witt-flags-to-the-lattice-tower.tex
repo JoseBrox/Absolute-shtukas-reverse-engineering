@@ -1,0 +1,3166 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.15}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Witt flags and lattices}
+\hypersetup{pdftitle={Lifting Witt flags to the lattice tower},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\io}{\mathcal I^{\mathrm{op}}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\place}{Foundations/Place}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\pfile}[2]{\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/#1.lean}{\textup{#2}}}
+\newcommand{\swd}{Lift/DigitPoint}
+\newcommand{\swl}{Lift/FiltrationCone}
+\newcommand{\axref}[2]{\href{\pbase/ada4707fbd2f89ae321a4d2465e7a48b4b8e535b/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\swfn}{Lift/FullNorm}
+\newcommand{\swfp}{Zeta/FixedPrime}
+\newcommand{\redp}{\rho_v}
+\newcommand{\Sht}{\Sigma}
+\newcommand{\rbref}[2]{\href{\pbase/ada4707fbd2f89ae321a4d2465e7a48b4b8e535b/research/foundations-rebuild/print/reduction-of-digit-filtrations-at-a-fixed-prime.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\fOr}{\mathscr O}
+\newcommand{\nma}{\operatorname{N}}
+\newcommand{\equi}{\mathrel{\sim_v}}
+\newcommand{\Fo}{\Phi}
+\newcommand{\pcref}[2]{\href{\pbase/ada4707fbd2f89ae321a4d2465e7a48b4b8e535b/research/foundations-rebuild/print/the-local-lattice-pairing-and-a-prime-sum-inequality.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\euref}[2]{\href{\pbase/ada4707fbd2f89ae321a4d2465e7a48b4b8e535b/mailbox/AP-007-#1.md}{\textup{#2}}}
+\newcommand{\tow}{\mathscr D}
+\newcommand{\proj}{\Pi}
+\newcommand{\base}{\xi}
+\newcommand{\rr}{\mathscr T}
+\newcommand{\wk}{\mathfrak o}
+\newcommand{\wtmod}{\mathscr W}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\secl}{\mathfrak s}
+
+\begin{document}
+\firstpage{AP-007.34x8j24}
+{Lifting Witt flags to the lattice tower}
+{We construct a distance preserving section of the graded map
+on positive filtrations of the Witt character modules of a
+uniform tuple. The construction uses the original linear maps
+on that tuple. A single lattice at each factorial scale
+represents the resulting change of degree on all tests.
+The minimized arithmetic degree with this correction is
+submodular with the same real determinant as before.
+We compute the effect of conditioning on a quotient and
+give a lower bound for two different systems of equations.
+Any number of systems can use one modification. We optimize
+the resulting lower bound by a finite allocation of lengths.
+In the integral case the constraints come from mixed minors.
+We compare the optimum with the volumes of the rows of
+the original integer matrix.}
+
+\paragraph{A flag that needs more than one basis.}
+Let $M=(\Z/p^3)^2$ with basis $e_1,e_2$. Give weight
+two on $A$, one on $B/A$ and zero on $M/B$, where
+\[
+  A=\langle p e_1+p^2 e_2\rangle,\qquad
+  B=\langle e_1,p^2 e_2\rangle .
+\]
+The two groups cannot be made diagonal at once.
+In a diagonal presentation the cyclic group $A$ of length
+two would have to lie on the length-three summand of $B$.
+It would then lie in $pB$, which it does not.
+
+Read $e_i$ as the $i$th coordinate of one uniform pair
+of residues. We will build a change of lattice for this
+flag. Test it on the readings of $e_1$ and $e_1+e_2$
+at a sufficiently high period, using all three digits
+with weight one. Per unit of logarithmic measure the
+gains are respectively $3+1$ and $1+0$. They come from
+the lengths of the intersections with $B$ and $A$,
+on the \emph{same} change of lattice. A general test
+need not attain this intersection bound.
+
+\paragraph{Status.}
+We work in the specified arithmetic model.
+These mathematical proofs await independent review.
+The new arguments are not formalized.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{What is being lifted?}\label{sec:what}
+
+There are three different depths in this problem.
+To illustrate them, fix a rational prime $p$, an integer
+$n\ge1$ and a variable $S=(S_1,\ldots,S_r)$ uniform
+modulo $p^n$ in $\Z^r$. The elements of the character
+module are the rows naming the equations on $S$. For example, on a
+primitive row $a$, the observation $aS\bmod p^j$
+corresponds to the cyclic submodule generated by
+$p^{n-j}a$ in $(\Z/p^n)^r$. This $n$ is the
+\emph{coefficient depth}.
+
+At a place over $p$, a horizontal filtration changes the
+reference lattice. If the jumps are integral it permits
+a denominator of order $b$ on the $b$th step. To measure
+its effect, take a second filtration, intersect the new
+lattice with each step of this second filtration and
+record the change of length. This calculation takes
+place at \emph{physical depth} $d$, which tends to infinity
+at fixed scale $h$. Then $h=m!$ tends to infinity.
+An ordinary nonzero contact of depth $o(h)$ makes no
+contribution in the final units. In contrast, the first
+reduction of the horizontal filtration can retain all
+$n$ coefficient digits.
+
+Here are the three earlier results used throughout.
+\begin{description}[leftmargin=2.7em,style=nextline]
+\item[\textup{[A]}]
+\axref{1}{\emph{Arithmetic degree and the Witt action
+on marked filtrations}} constructs the simultaneous
+degree. Its Sections 16--20 describe the height obtained
+by minimizing over approximating equations.
+\item[\textup{[R]}]
+\rbref{1}{\emph{Reduction of digit filtrations at a fixed
+prime}} identifies the first reductions on the actual
+Witt columns of $S$. Its Corollary 16 computes their
+products for two different systems of equations.
+\item[\textup{[L]}]
+\pcref{1}{\emph{The local lattice pairing and a prime sum
+inequality}} estimates the actual change of degree for
+different weights on one equation, including the case
+of several periods.
+\end{description}
+
+\paragraph{Main result.}
+Write $X$ for the horizontal cone of filtrations
+in \textup{[A]}, and $\redp:X\to X_v$ for first reduction
+at the fixed place $v$. Let $\tow_v$ be the pointed
+metric limit of the filtrations on the adic quotients,
+as defined in Section~\ref{sec:tower}. It has a map
+$\rr_v:X\to\tow_v$ coming from denominator changes.
+There is also a map $\proj_v$ out of $\tow_v$ given
+by taking the graded pieces of the adic filtration.
+We identify $X_v$ with its diagonal copy in the target
+of $\proj_v$.
+
+We use the following convention for a positive filtration
+of a finite module. Its steps $B_u$, $u>0$, are decreasing
+submodules, constant just to the left of each $u$,
+and eventually zero. For $u\le0$ the step is the whole
+module. A weight zero is allowed. The inner product of
+two such filtrations is
+\begin{equation}\label{eq:coef}
+   \int_0^\infty\!\int_0^\infty
+                    \len(B_u\cap C_s)\dd s\dd u .
+\end{equation}
+The corresponding distance is determined by the cosine
+formula. One integrates over the orbits of the arithmetic
+parameter when the filtrations vary. Section~\ref{sec:modules}
+specifies the unramified coefficient ring, the measure
+and the actual positions of the submodules in $X_v$.
+In particular the preceding example over $\Z$ is allowed.
+Write $\wtmod$ for the resulting space of square integrable
+positive filtrations.
+
+\begin{theorem}\label{th:main}
+For the uniform tuple of Section~\ref{sec:modules} there
+is a specified isometric map
+\[
+  \secl:\wtmod\longrightarrow
+     \overline{\operatorname{conv}}\big(\rr_v(X)\big)
+      \ \subseteq\ \tow_v,\qquad
+          \proj_v\secl(B)=B .
+\]
+It is independent of the choices of generators and lifts
+in the construction. It agrees with the actual lattice
+change for digit points read at sufficiently high periods.
+The precise assertion is in Section~\ref{sec:section}.
+
+For each $B$ one sequence of local lattices represents
+the change of degree on all horizontal tests. The
+approximation is uniform on bounded sets of tests.
+With finitely many places, the real degree corrected
+by these changes satisfies the index inequality of
+\textup{[L]}, Lemma 10, with the norm of the
+modifications given by \eqref{eq:coef}.
+\end{theorem}
+
+\paragraph{Strategy.}
+The key is to prove the correct distance for two
+indicators on the actual tuple. The lower bound on
+distance comes from grading. To prove the upper
+bound we compare the two observations with their
+common information, using shears and an extra box of
+independent residues. This works for \emph{every}
+pair in the family with the same lifts at the endpoints.
+The CAT(0) inequality then determines distances between
+any two chains. Linearity is used on the coefficient
+side of this argument. We do not assume that lattice
+gains are linear along a geodesic of modifications.
+
+Sections~\ref{sec:stationary} and \ref{sec:degree}
+give the lattice and degree assertions. They also
+apply outside the image of the section.
+Section~\ref{sec:condition} treats a test which sees
+only part of the tuple. Sections~\ref{sec:mixed}--\ref{sec:dual}
+give the quantitative result for the original equations.
+Sections~\ref{sec:many}--\ref{sec:finite} optimize
+one modification for many systems and compare
+the answer with the real volumes of an input matrix.
+
+\paragraph{Comparison with earlier work.}
+The project had constructed a
+\euref{two-named-witt-chains-physical-metric-section}
+{section on two particular chains} and a
+\euref{phase-marked-nonscalar-Witt-seam}
+{version retaining the phase of a Witt scalar}.
+The \euref{j24-contact-and-compatible-tower-audit}
+{analysis of the interpolation argument} highlights
+two issues that are important here. One must first
+prove the crossed distances. And a representative
+of a lattice change in the metric limit does not
+identify a physically prescribed matrix between
+two lattices. We return to matrices in
+Section~\ref{sec:maps}.
+
+\Needspace{8\baselineskip}
+\ntitle{The pointed limit of the adic quotients}\label{sec:tower}
+
+Fix a number field $K$ and a finite place $v$ over $p$.
+We use the simultaneous model of \axref{3}{[A], Sections
+1--3}. The construction in this section only needs
+its integral structure at $v$. It works in any fixed
+finite number of rows. Denote the full rank by $r_0$,
+equal to one on the space of the digit points. A
+subspace has rank $\rho$. A lattice has a log volume.
+For nested lattices the difference of log volumes,
+larger minus smaller, is the length of the quotient.
+We normalize a step of the valuation to have length
+one per row.
+
+Write $\pi^a E$ for the twist by $a\in\Z$ of a lattice
+$E$. The notation records a shift of valuation by $a$.
+It lowers log volume by $ar_0$. An actual element
+$\pi$ need not be chosen. The reference lattice $L_0$
+gives balls $L_a=\pi^a L_0$, decreasing in $a$.
+See \swat{\place/Basic}{90-L149}{place modules}.
+We use the interval $[L_d,L_0]$ with rank
+\[
+           \rho_d(D)=\frac{\ell(D/L_d)}d
+                      \qquad(d\in\Z_{\ge1}).
+\]
+The primitive term $A_v(d)$ of a subspace $A$
+belongs to this interval and has rank $\rho(A)$.
+In the ordinary case it is the image of $A\cap L_0$
+modulo $L_d$. We write $A_v(0)=L_0$.
+Taking the part between depths $j$ and $j+b$
+and translating it to depth zero gives
+\begin{equation}\label{eq:ray}
+ \pi^{-j}\big((A_v(d)\cap L_j)+L_{j+b}\big)=A_v(b)
+                 \qquad(0\le j\le j+b\le d).
+\end{equation}
+This is the \swat{\place/Ray}{165-L190}{ray identity}.
+
+\paragraph{Filtration metrics.}
+In any of these lattices of subobjects use decreasing
+real filtrations with the closed upper step convention.
+The two-height measure of $x,y$ assigns to
+$[s,\infty)\times[t,\infty)$ the rank of $x_s\cap y_t$.
+For finite flags this is obtained by taking successive
+differences of the given ranks. The inner product,
+squared distance and mean are respectively the integrals
+of $uv$, $(u-v)^2$ and $u$ for the two heights $u,v$.
+We take the metric completion for finite second moments.
+The indicator $\one_A$ has jump one on $A$ and zero
+on its quotient. A shift by $b$ adds $b$ to every jump.
+
+Write $x\co y$ for twice the metric midpoint and
+$[x,y]_t=(1-t)x\co ty$ for interpolation, $0\le t\le1$.
+For two finite filtrations this adds, respectively
+interpolates, the jumps on their common grid. The
+interpolated step at $a$ for $0<t<1$ is
+\begin{equation}\label{eq:join}
+     \sum_{(1-t)b+tc\ge a} x_b\cap y_c .
+\end{equation}
+The inner product with a fixed filtration is
+superadditive for $\co$. For a fixed ordered chain
+of steps it is linear in the jumps as long as their
+order is retained. These are the
+\pfile{ValuedLattice/RealFiltration/Sum}{sum} and
+\pfile{ValuedLattice/RealFiltration/Lovasz}{integral}
+rules. We use the CAT(0) inequality
+\begin{equation}\label{eq:cn}
+ d(z,[x,y]_t)^2
+ \le (1-t)d(z,x)^2+t d(z,y)^2-t(1-t)d(x,y)^2
+\end{equation}
+and the four-point bound
+\begin{equation}\label{eq:lip}
+ |\pair ax-\pair bx-\pair ay+\pair by|
+                       \le d(a,b)d(x,y).
+\end{equation}
+
+\paragraph{Two limits.}
+Let $\cF$ be the filtration space on the horizontal
+subspaces and $\cF_d$ the filtration space on
+$[L_d,L_0]$ with rank $\rho_d$.
+Write $f_d:\cF\to\cF_d$ for taking primitive terms
+step by step. This map preserves norms and contracts
+distances. Write $\Xi_d$ for the adic flag with
+step at $c-d$ equal to $L_{\ceil c}$ for $0\le c\le d$,
+and continued by the endpoints beyond this range.
+
+At stage $m$ put $h=m!$. The points at that stage
+in the following formulas belong to
+\[
+            (\cF_d,\base_{m,d}),\qquad
+                  \base_{m,d}=\Xi_d/h .
+\]
+First take the pointed metric ultralimit in $d$
+used for the
+\swat{\place/Pairing}{109-L136}{local pairing}.
+Then take the pointed metric ultralimit in $m$
+used in \swat{\swl/LocalPairing}{275-L306}{the
+scaled pairing}. Denote the result by $(\tow_v,o_v)$.
+A representative is taken at bounded distance from
+the indicated base at each limit. Two representatives
+at limiting distance zero define the same point.
+The space is complete and CAT(0). For comparison,
+$X$ is the metric ultrapower of $\cF$ at zero in $m$,
+and $X_v$ uses the corresponding residue space.
+
+For $x=[x_m]$, $y=[y_m]$ in $X$ and
+$P=[P_{m,d}]$ in $\tow_v$, put
+\begin{align}
+  \rr_v x &= [\,\base_{m,d}\co f_d x_m\,],
+                                                    \label{eq:T}\\
+  G_y(P)&=\lim_m\lim_d
+   \big(\pair{f_d y_m}{P_{m,d}}
+                  -\pair{f_d y_m}{\base_{m,d}}\big).
+                                                    \label{eq:G}
+\end{align}
+
+These expressions are well defined. Translation
+by cone addition contracts distances and
+$d(\base,\base\co a)=\|a\|$. By \eqref{eq:lip},
+$G$ is Lipschitz in $y$ with constant $d(P,o_v)$.
+It is homogeneous for nonnegative dilations of $y$.
+As a function of $P$ it is concave on geodesics,
+vanishes at $o_v$ and is Lipschitz with constant
+$\|y\|$. On the Rees images we have exactly
+\begin{equation}\label{eq:beta}
+             G_y(\rr_v x)=\beta_v(y,x).
+\end{equation}
+Indeed, dilating \eqref{eq:T} by $h$ gives the
+Rees filtration $\Xi_d\co f_d(hx_m)$ before taking
+the limits. The second term in \eqref{eq:G} removes
+the same base at both depths.
+
+\paragraph{The graded map.}
+Take graded pieces at the $d$ successive layers of
+$\Xi_d$. On a lattice this means intersecting with
+each ball $L_j$ for $0\le j<d$ and taking the image
+modulo $L_{j+1}$. On filtrations use this prescription
+at every step. Take the product metric on the $d$
+resulting residue filtrations with squared distances
+averaged. Finally on layer $j$ shift by $-(j-d)/h$.
+The resulting map sends $\base_{m,d}$ to zero and
+is a contraction. Use the same two metric limits in
+the target, calling the resulting map $\proj_v$.
+A filtration in $X_v$ is placed in this target by
+repetition in all layers. This gives an isometric
+cone embedding.
+
+\begin{lemma}\label{lem:metric}
+For the pointed space just constructed we have
+\begin{align}
+  \proj_v\rr_v x &=\redp x,\qquad
+                   G_y(P)\le\pair{\redp y}{\proj_v P},
+                                                        \label{eq:gr}\\
+  d(\rr_v x,P)^2
+    &\le \|x\|^2+d(o_v,P)^2-2G_x(P).                    \label{eq:dist}
+\end{align}
+In particular
+\begin{equation}\label{eq:sand}
+  d(\redp x,\redp y)^2
+     \le d(\rr_v x,\rr_v y)^2
+     \le\|x\|^2+\|y\|^2-2\beta_v(x,y).
+\end{equation}
+Equality of the local pairing with the reduced
+product in either orientation makes both distances
+equal.
+\end{lemma}
+
+\begin{proof}
+Before translating, taking the graded pieces is
+a norm preserving contraction. By \eqref{eq:ray}
+the graded image of $f_d x_m$ repeats the first
+reduction. Its inner product with $\base_{m,d}$
+is unchanged, being the mean of $x_m$ times the
+average base jump. Hence the graded image of the
+midpoint of this pair is their midpoint, by
+\eqref{eq:cn} and preservation of the distance
+to zero. This proves the first assertion by scaling.
+For the inequality the graded inner product can only
+increase, and the term subtracted in \eqref{eq:G}
+is exactly removed by the layer translations.
+These computations use
+\swat{\place/Pairing}{74-L107}{the calculation of the
+graded Rees filtration}.
+
+For \eqref{eq:dist} use superadditivity to bound
+$\pair{\base_{m,d}\co f_d x_m}{P_{m,d}}$ from
+below by the two separate products. Expand the
+squared distance and use the cosine formula for
+the squared norm of the sum. This is the
+\swat{Foundations/Filtration/BusemannPairing}{224-L235}
+{metric inequality at a base point}.
+Now take limits. For \eqref{eq:sand} use
+$d(o_v,\rr_v y)=\|y\|$ and contraction by $\proj_v$.
+\end{proof}
+
+We call $a,b\in X$ preserved at $v$ when
+$\pair ab=\pair{\redp a}{\redp b}$. Then
+$\redp$ and $\rr_v$ both take the segment from
+$a$ to $b$ isometrically onto the corresponding
+segments. Indeed they are contractions preserving
+the endpoint distance. Write $a\equi b$ when the
+right arguments give equal pairings for every test.
+This is equivalent to $\rr_v a=\rr_v b$, by
+\eqref{eq:beta} and \eqref{eq:sand} applied in
+both orientations. The assertion $a\equi b$
+need not allow replacing $a$ by $b$ in the first
+argument.
+
+\begin{lemma}\label{lem:first}
+If $a,b$ are preserved at $v$, then for all $P\in\tow_v$
+\[
+             G_{a\co b}(P)\ge G_a(P)+G_b(P).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $D=G_{a\co b}-G_a$. By \eqref{eq:lip} this
+function is $\|b\|$-Lipschitz. At $Q=\rr_v(tb)$,
+$t>0$, we have
+\[
+  D(Q)\ge t\big(\pair{a\co b}b-\pair ab\big)=t\|b\|^2 .
+\]
+Here we used preservation and the bounds
+$\pair yx\le\beta_v(y,x)\le\pair{\redp y}{\redp x}$
+from \pcref{5}{[L], Lemma 2}.
+Thus
+\begin{align*}
+  t^2\|b\|^2-tD(P)
+   &\le t\|b\|\,d(Q,P)\\
+   &\le \tfrac12\big(t^2\|b\|^2+d(Q,P)^2\big)\\
+   &\le t^2\|b\|^2-tG_b(P)+\tfrac12d(o_v,P)^2 .
+\end{align*}
+Divide by $t$ and let $t\to\infty$.
+\end{proof}
+
+This extension of \pcref{6}{[L], Lemma 2(c)}
+will be useful for adding and removing a variable
+on the \emph{left} of an arbitrary modification.
+An identity about the change of variables
+on the right would not suffice.
+
+\Needspace{8\baselineskip}
+\ntitle{One lattice for all tests}\label{sec:stationary}
+
+The point of \eqref{eq:T} is initially given by
+filtrations in larger and larger quotients. We now
+recover one lattice from a finite sequence of
+interpolations of such points. The resulting
+approximation controls every test at once.
+This argument elaborates the
+\euref{j24-single-lattice-and-native-gates-feedback}
+{project calculation of the central levels}.
+
+For a lattice $E$ between $L_B$ and $L_{-B}$,
+$B$ a positive integer, put
+\begin{equation}\label{eq:single}
+ g(A,E)=\ell\big((A_v(2B)\cap\pi^B E)/L_{2B}\big)
+                                -B\rho(A).
+\end{equation}
+By \eqref{eq:ray} this is independent of increasing
+$B$. In fact on increasing it one first moves the
+upper end of the interval, which does not affect the
+intersection, and then adds a common lower strip,
+which contributes its width times $\rho(A)$.
+This is the signed gain on the primitive lattice of
+$A$. An enlarged lattice has positive sign.
+For a bounded finite flag $y$ put
+\[
+  g(y,E)=\int_\R
+  \left(g(y_t,E)-\one_{t\le0}g(\text{whole},E)\right)\dd t .
+\]
+
+\begin{theorem}\label{th:stationary}
+For every $P$ in the closed convex hull of $\rr_v(X)$
+there are lattices $E_m$ at $v$ such that
+\begin{equation}\label{eq:gall}
+           G_y(P)=\lim_m \frac{g(y_m,E_m)}{h},
+              \qquad h=m!,\quad y=[y_m]\in X .
+\end{equation}
+One may take finite flags $y_m$ representing the test.
+The convergence of the error for the chosen
+representatives of $P$ is uniform for $\|y_m\|$
+bounded. Each $E_m$ is bounded between two balls,
+with bounds allowed to depend on $m$.
+\end{theorem}
+
+\begin{proof}
+\emph{One finite construction.}
+Fix $m$. Use finitely many horizontal flags with
+integral jumps in $[-B,B]$ in the unscaled units.
+Put their Rees filtrations in $[L_d,L_0]$ and
+perform a fixed finite sequence of geodesic
+interpolations. Write $P_d$ for any resulting
+flag, still unscaled. We claim its steps have
+the following form. There is a decreasing,
+left continuous family $E(c)$ of local lattices
+with finitely many jumps on each bounded interval,
+such that
+\begin{align}
+  E(c+1)&=\pi E(c),&
+  L_{\ceil c+B}\subseteq E(c)&\subseteq L_{\ceil c-B},
+                                                 \label{eq:stat}\\
+                   (P_d)_{c-d}&=E(c)
+              &&(D\le c\le d-D).                \label{eq:central}
+\end{align}
+Here $D\ge B+1$ can depend on the construction
+but not on $d$. For every $c$, the step is
+between the steps of the adic flag shifted
+by $-B$ and by $B$. All equalities in
+\eqref{eq:central} are in the lattice interval.
+In particular the right side is independent
+of $d$.
+
+For a Rees filtration with input $x$ take
+\begin{equation}\label{eq:leaf}
+  E(c)=\sum_{b=-B}^{B}
+         \pi^{\ceil c-b}(x_b)_v(B+b).
+\end{equation}
+Indeed, by \eqref{eq:join} the summand at $b$
+in the quotient calculation uses the intersection
+of $(x_b)_v(d)$ with $L_{\ceil c-b}$.
+The term at $-B$ supplies the whole floor
+$L_{\ceil c+B}$. Adjoining this floor to each
+intersection gives \eqref{eq:leaf} by
+\eqref{eq:ray}. The bounds everywhere follow
+also by comparison with the two constant flags.
+The central equality extends the order properties
+to the whole family by translation.
+
+\emph{Interpolation.}
+For two preceding families $E',E''$ take
+\begin{equation}\label{eq:tjoin}
+          E(c)=\sum_{(1-t)a+tb\ge c}
+                  E'(a)\cap E''(b),\qquad 0<t<1.
+\end{equation}
+This expression uses only the indices within
+$2B+2$ of $c$. Indeed the term $a=b=c$
+contains $L_{\ceil c+B}$. If one index is too
+large the term lies in this floor. If one is
+too small, the other is at least $c$. Increasing
+the small index to $c-2B-2$ is allowed and still
+leaves its lattice containing that of the other
+index. This proves the restriction, also for the
+actual quotient steps when $c$ is well inside
+the interval. The sum is thus finite after
+removing repetitions. Formula \eqref{eq:join}
+gives \eqref{eq:central} with $D$ increased by
+$2B+2$ from the larger of the preceding bounds.
+The shift rule follows by translating both
+indices by one. The order bounds at all steps
+follow by monotonicity of \eqref{eq:join}.
+This proves the claim.
+
+\emph{Rounding the level.}
+Take the lattice $E=E(0)$. For the central
+integer levels one has $E(j)=\pi^j E$ for
+every integer $j$. For $j-1<c\le j$ the
+actual step is between $\pi^j E$ and
+$\pi^{j-1} E$. In particular $\pi E\subseteq E$.
+Compare $P_d$ with the flag $Q_d$ with steps
+\[
+          (Q_d)_{c-d}=(\pi^{\ceil c} E\cap L_0)+L_d .
+\]
+This prescription is independent of every test.
+
+For the two-height measure of $P_d,Q_d$ the
+jump difference is at most $2B$ in absolute
+value, and at most one away from the ends. To
+see this, a step inclusion $U_a\subseteq V_b$
+places zero mass on $[a,\infty)\times(-\infty,b)$.
+Use rational cuts and the two bounds by
+translations of the adic flag for the first
+claim. For the second, use
+\[
+           (Q_d)_{c-d}\subseteq(P_d)_{c-d}
+                         \subseteq(Q_d)_{c-d-1}
+\]
+in the central interval. The two end strips
+have mass $O((D+B+1)r_0/d)$ by the same
+comparison with the adic flag, which has
+$r_0/d$ per layer. It follows that
+\begin{equation}\label{eq:round}
+       \lim_d d(P_d/h,Q_d/h)\le\sqrt{r_0}/h.
+\end{equation}
+
+On $j-1<c\le j$ in the central interval the
+unnormalized length of the intersection of
+$A_v(d)$ with $(Q_d)_{c-d}$, less that with
+$L_j$, is exactly $g(A,E)$. Both lattices
+contain $L_{j+B}$ and lie in $L_{j-B}$.
+Use this common interval and translate by
+$B-j$ as in \eqref{eq:ray}. The end strips
+contribute $o(1)$ after division by $d$,
+because both their widths and the excess per
+level are bounded at this fixed stage.
+Thus for the point represented by $Q_d/h$ the
+inner limit in \eqref{eq:G} on $y_m$ is
+$g(y_m,E)/h$. This follows first for an
+indicator, then for a finite flag by integration
+with the full term subtracted below zero.
+
+\emph{One sequence.}
+For a fixed finite interpolation of points of
+$\rr_v(X)$ approximate its leaves at each $m$
+by finite flags to within $1/h$, and round jumps
+to multiples of $1/h$. This last change costs
+at most $\sqrt{r_0}/h$. Multiply by $h$ to use
+the construction above. The bound $B$ can be
+chosen separately at each $m$. The error of
+interpolation is at most the maximum error of
+the leaves by convexity of distance. Together
+with \eqref{eq:round}, this constructs a
+sequence of lattices representing the given
+finite interpolation.
+
+For the closure, choose finite interpolations
+at distance less than $1/i$ from $P$.
+Fix representatives of $P$ in the inner
+pointed spaces. For each $i$ there is a set
+in the outer ultrafilter on which the sequence
+constructed for interpolation $i$ is at
+distance less than $2/i$ from these representatives.
+At $m$ take the largest $i\le m$ for which the
+first $i$ conditions hold, using $L_0$ when
+none holds. This selects a single sequence
+of lattices whose associated flags in the
+inner limits converge in distance to the
+representatives of $P$ along the ultrafilter.
+By \eqref{eq:lip} the functional error is at
+most this distance times $\|y_m\|$. This proves
+\eqref{eq:gall}.
+\end{proof}
+
+The argument selects a lattice from the actual
+interval system. A horizontal filtration with
+that lattice as its Rees lattice is neither
+chosen nor needed. The order of the limits
+is essential, as the
+\euref{j22-actual-contact-on-one-period}{end terms in
+a two-dimensional example} already show.
+
+\Needspace{8\baselineskip}
+\ntitle{The real degree with the lattice changes}\label{sec:degree}
+
+Use the real determinant of \axref{3}{[A], Sections
+1--3}, with $f_0(A)$ the negative arithmetic degree
+of a definable subspace $A$ in the reference metric.
+Here definable means obtained from the generating
+cuts by finite systems of linear equations with
+auxiliary variables. We recall the two properties
+of the construction that we need.
+
+\begin{enumerate}
+\item The reference cost is nonnegative, vanishes
+on zero and the whole space, and the rank
+completion is taken for the distance
+$\rho(A+B)-\rho(A\cap B)$.
+\item Let $i_{v,d}(A,B)$ be the length of the
+quotient of $(A+B)_v(d)$ by $A_v(d)+B_v(d)$,
+and $i_v(A,B)$ its limit as $d$ increases.
+With $w_v=\log(\nma v)/[K:\Q]$ we have
+\begin{align}
+  f_0(A+B)&+f_0(A\cap B)+\sum_v w_v i_v(A,B)
+                       \notag\\
+   &\le f_0(A)+f_0(B)+(r_0/2)\log 2 .             \label{eq:real}
+\end{align}
+Here $\nma v$ is the residue field size. This
+is the determinant bound for the addition matrix
+in \axref{32}{[A], Section 17}. In particular
+each $i_v$ is finite.
+\end{enumerate}
+
+At a fixed place and stage $m$ let $P_m$ be any point
+of the inner pointed space, and denote the inner limit
+in \eqref{eq:G} by $G^m_y(P_m)$ for $y\in\cF$.
+Abbreviate $G^m_{\one_A}(P_m)$ by $g_m(A)$
+in the following lemma.
+
+\begin{lemma}\label{lem:charge}
+For definable $A,B$ one has
+\[
+        g_m(A)+g_m(B)-g_m(A+B)-g_m(A\cap B)
+                                  \le i_v(A,B)/h .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $J=A+B$, $I=A\cap B$ and, at depth $d$,
+write $A_d=A_v(d)$ and likewise for the other
+primitive terms. Then
+\[
+       D=A_d+B_d\subseteq J_d,\qquad
+       C=A_d\cap B_d\supseteq I_d .
+\]
+The two discrepancies have rank
+$\delta_d=i_{v,d}(A,B)/d$, by modularity.
+For short write $[U,z]=\pair{\one_U}z$ in
+$\cF_d$, and $\base=\base_{m,d}$.
+For fixed $z$ this expression is supermodular
+in $U$, since
+\[
+  (A_d\cap z_s)+(B_d\cap z_s)\subseteq D\cap z_s
+\]
+and the signed subtraction below zero is modular.
+The products with $\base$ on primitive terms
+are proportional to their ranks. Thus the
+difference on the left before taking the limit,
+at $z=P_{m,d}$, is at most
+\[
+                [C,z]-[I_d,z]-[J_d,z]+[D,z].
+\]
+Replacing $z$ here by $\base$ costs at most
+$2\sqrt{\delta_d}\,d(z,\base)$ by \eqref{eq:lip}.
+This tends to zero at fixed $m$.
+The resulting difference is at most
+$\delta_d d/h$ since each of the two rank
+increments has mass $\delta_d$ and the base
+jumps have range at most $d/h$. Taking the
+inner limit proves the claim.
+\end{proof}
+
+\paragraph{Minimization in the rank metric.}
+In the outer limit let $A=[A_m]$ be a class of
+subspaces in the rank metric, and put
+\[
+   \phi(A)=\min_{[A_m]=A}\lim_m f_0(A_m)/h
+\]
+using definable representatives and allowing
+$+\infty$. This is the negative degree of
+\axref{32}{[A], Section 17}. It attains the
+minimum and is lower semicontinuous by the
+diagonal argument there. For finitely many
+places with points $P_v\in\tow_v$ put
+\[
+  T(y)=\sum_v w_v G_y(P_v),\qquad
+  L=\sum_v w_v d(P_v,o_v),\qquad
+  \phi_T(A)=\phi(A)-T(\one_A).
+\]
+The term $T$ is $L$-Lipschitz. Hence $\phi_T$
+is lower semicontinuous. It is submodular. In
+fact use minimizing representatives for $A,B$,
+apply \eqref{eq:real} divided by $h$, and use
+Lemma~\ref{lem:charge} at each chosen place.
+The join and meet of these representatives
+give representatives of the limiting join
+and meet. Taking the outer limit removes
+$(r_0/2h)\log 2$ and proves
+\begin{equation}\label{eq:sub}
+   \phi_T(A+B)+\phi_T(A\cap B)
+                               \le\phi_T(A)+\phi_T(B).
+\end{equation}
+The nontrivial case has finite costs on the right.
+For points in the closed convex hull of the Rees
+images, Theorem~\ref{th:stationary} shows that this
+is the very same minimization using the modified
+degrees of \textup{[A]}, with the actual lattice
+$E_{v,m}$ in every candidate. The $\phi$ on the
+right of the definition has not been recalibrated.
+
+\paragraph{From subspaces to filtrations.}
+Call $y\in X$ tight if truncating its heights
+to $[-R,R]$ converges in distance to $y$ as
+$R\to\infty$. Such points have steps in the
+limiting rank lattice. They are the left
+continuous steps there, determined at continuity
+levels by taking limits of the actual steps in
+rank. Put
+\[
+  \Fo(y)=\int_{\R}\phi(y_s)\dd s
+\]
+for tight $y$ and $+\infty$ otherwise.
+This is the lower semicontinuous height of
+\axref{37}{[A], Section 19}. For a tight flag
+of finite height,
+\begin{equation}\label{eq:slice}
+ \Fo(y)-T(y)=\int_{\R}\!
+      \big(\phi_T(y_s)-\one_{s\le0}\phi_T(\text{whole})\big)\dd s ,
+\end{equation}
+with symmetric truncation. For the $T$ term
+this follows by linearity in the jumps of a
+finite ordered test. Indeed one can represent
+a finite chain by nested representatives
+using successive intersections. On a bounded
+window use finite approximations, continuity
+of $T$ and its bound on indicators. Then
+take the truncation limit.
+
+\begin{proposition}\label{prop:product}
+For $\Lambda\ge L$ define
+\[
+  H_\Lambda(x;T)=
+      \inf_{y\in X}\{\Fo(y)-T(y)+\Lambda d(x,y)\},
+       \qquad H_\Lambda(x)=H_\Lambda(x;0).
+\]
+Both $\Fo-T$ and $H_\Lambda(\cdot\,;T)$ are
+subadditive for $\co$. Suppose the sum of
+$y_1,\ldots,y_a$ in a specified order has an
+opposite $o$ with $\Fo(o)=0$. Then
+\begin{equation}\label{eq:prod}
+ \sum_v w_v\left(G_o(P_v)+\sum_i G_{y_i}(P_v)\right)
+                       \le\sum_i H_{2L}(y_i).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For two finite flags use the distributive lattice
+generated by their two chains. Equivalently, on the
+two-height grid take upper sets of cells to sums of
+the corresponding intersections of steps. This
+preserves unions and intersections by the two-chain
+rule. For equal step widths, adding heights on this
+grid amounts to listing all the steps, with repetitions,
+and sorting by replacing pairs with their join and
+meet. Indeed at each cell this sorts a list of zeros
+and ones. The total $\phi_T$ cost cannot increase by
+\eqref{eq:sub}. Negative jumps are handled by shifting
+both flags up by constants and using the subtraction
+in \eqref{eq:slice}. Continuity in the widths on a
+fixed grid of finite cost gives the result for all
+finite flags of finite cost. Every required join or
+intersection has finite cost by submodularity and
+the lower bound $-L\sqrt{r_0}$.
+
+For general flags of finite height, truncate and
+approximate each separately by finite flags with
+convergent height, as in \axref{37}{[A], Section 19}.
+This is possible by choosing a continuity point
+in each small interval so the sum of step costs
+times widths is within the required upper error,
+and using lower semicontinuity. Pass to the sums
+by continuity of the midpoint and lower
+semicontinuity of $\Fo-T$. Subadditivity of the
+envelope follows by adding near minimizers, since
+\[
+ d(x\co x',y\co y')\le d(x,y)+d(x',y').
+\]
+Finally $H_L(0;T)=0$ and
+$H_L(x;T)\le H_{2L}(x)-T(x)$ by the Lipschitz
+bound. Use subadditivity at the given sum plus
+$o$ and $H_{2L}(o)=0$ to obtain \eqref{eq:prod}.
+\end{proof}
+
+For $P_v=\rr_v x_v$ this gives
+\pcref{15}{[L], Lemma 10}. The zero-height
+condition in that statement is equivalent to
+$\Fo(o)=0$ by \textup{[A]}, Section 19. The
+description by largest maximizing subspaces
+in \axref{39}{[A], Section 20} also applies.
+Its hypotheses on the correction are precisely
+the continuity bound, submodularity
+\eqref{eq:sub} and the integral formula
+\eqref{eq:slice}.
+
+\Needspace{8\baselineskip}
+\ntitle{Testing an actual matrix}\label{sec:maps}
+
+There is an extra check when a matrix between
+the given rows is prescribed. We give it at one
+finite stage. Let $S$ be definable, $U$ a matrix
+integral at $v$ and
+\[
+             K_0=S\cap\ker U,\qquad D=US.
+\]
+Use bounded lattices $E$ on the source rows and
+$F$ on the target rows. Define
+\begin{equation}\label{eq:index}
+ i_v(U,S;E,F)=i_v(U,S)+g(D,F)-g(S,E)+g(K_0,E),
+\end{equation}
+where $i_v(U,S)$ is the limit of the indices
+$i_{v,d}(U,S)=\ell(D_v(d)/U S_v(d))$ of
+\axref{5}{[A], Section 3}. It is finite.
+For the following test translate both lattices
+by the same power of $\pi$ into the interval
+from depth $B$ to zero, increasing $B$ if
+necessary. This leaves \eqref{eq:index}
+unchanged since the three rank terms cancel.
+For $d\ge B$ consider in the target quotient
+\[
+       P_d=U\big(S_v(d)\cap E\big),\qquad
+       Q_d=D_v(d)\cap F .
+\]
+Here and below the notation in a quotient
+uses the images of the lattices there.
+
+\begin{proposition}\label{prop:matrix}
+The excess $\ell(P_d/(P_d\cap Q_d))$ is constant
+for $d\ge B$. Thus $P_B\subseteq Q_B$ is the
+test for inclusion at every such depth. Also
+\begin{equation}\label{eq:signed}
+  i_v(U,S;E,F)=\lim_d
+   \big(\ell(Q_d/(P_d\cap Q_d))
+                   -\ell(P_d/(P_d\cap Q_d))\big).
+\end{equation}
+In particular the index is nonnegative when
+the inclusion holds.
+\end{proposition}
+
+\begin{proof}
+Reduction to depth $B$ maps $S_v(d)\cap E$
+onto $S_v(B)\cap E$ by modularity, since $E$
+contains the floor at $B$. The same holds for
+$Q_d$, and the kernel of reduction on $D_v(d)$
+is contained in $Q_d$. This proves the first
+assertion.
+
+The kernel on $S_v(d)\cap E$ contains
+$(K_0)_v(d)\cap E$. Denote the extra length
+by $e_d$. Then for $d>B$,
+\begin{equation}\label{eq:kernel}
+        i_{v,d-B}(U,S)\ \le e_d\le\ i_{v,d}(U,S).
+\end{equation}
+The upper bound follows by inclusion into the
+kernel quotient without the restriction $E$,
+whose length is the indicated index by
+rank-nullity. For the lower bound use just
+$S_v(d)\cap L_B$. Its kernel modulo the
+corresponding part of $(K_0)_v(d)$ injects
+into the quotient defining $e_d$. Translating
+by $\pi^{-B}$ identifies this calculation
+with depth $d-B$, by \eqref{eq:ray} and
+commutation with $U$.
+
+Now $\ell(S_v(d)\cap E)=d\rho(S)+g(S,E)$,
+and likewise for $D,K_0$. Subtract the image
+length from the target length. Rank-nullity
+gives
+\[
+           \ell(Q_d)-\ell(P_d)
+          =g(D,F)-g(S,E)+g(K_0,E)+e_d .
+\]
+Use \eqref{eq:kernel} and take limits.
+\end{proof}
+
+\paragraph{The real budget.}
+For a matrix integral at every finite place,
+write $f_E(S)=f_0(S)-\sum_v w_v g(S,E_v)$,
+where only finitely many lattices are changed,
+and similarly for $F$. The identity
+\begin{align*}
+ f_E(K_0)+f_F(D)&+\sum_v w_v i_v(U,S;E_v,F_v)
+                          -f_E(S)\\
+       &=f_0(K_0)+f_0(D)+\sum_v w_v i_v(U,S)-f_0(S)
+\end{align*}
+is exact. In particular the left side is at
+most the real singular value bound of
+\axref{5}{[A], Section 2}, namely the average
+over embeddings $\sigma$ of
+$\tfrac12\tr\log_+(\sigma(U)\sigma(U)^*)$.
+Here $\log_+ x=\log\max(1,x)$ on the eigenvalues.
+The same reasoning allows the two prescribed
+real metrics of that result. The identity
+applies before minimization, also to varying
+matrices at each stage. The signed indices
+must be retained when they do not have a
+vanishing normalized cost.
+
+\paragraph{An injective map after minimization.}
+For clarity, suppose $U_m$ have fixed size,
+full column rank and coefficients of height
+$O(h)$ in the fixed field, integral everywhere.
+In the notation of \axref{35}{[A], Section 18},
+they give a map $U$ on limiting subspaces,
+with real metric change $v(U,A)$ and
+unmodified index $i(U,A)$. Let $T_E,T_F$
+be the source and target corrections from
+Theorem~\ref{th:stationary}, with a fixed
+finite set of modified places. Then
+\begin{align*}
+ i(U,A;E,F)
+   &:=\lim_m h^{-1}\sum_v w_v
+            i_v(U_m,A_m;E_{v,m},F_{v,m})\\
+   &= i(U,A)+T_F(\one_{UA})-T_E(\one_A),\\
+ \phi_{T_F}(UA)&=\phi_{T_E}(A)+v(U,A)-i(U,A;E,F).
+\end{align*}
+The limit is independent of the definable
+representatives $A_m$ by \textup{[A]}, the
+continuity of images in rank, and
+\eqref{eq:gall}. The second identity follows
+from the chart formula there.
+
+The inclusion in Proposition~\ref{prop:matrix}
+is for the indicated lattice at a stage.
+The source
+\swat{\place/Pairing}{146-L178}{condition on maps
+of Rees filtrations} tests every quotient and
+every step. We have not deduced such a condition
+from a limiting distance. The distinction matters
+for the \euref{actual-tower-maps-on-the-marked-seam}
+{example of two moving rows} which agree modulo
+each fixed coefficient power but have different
+indices on the second physical coordinate.
+
+\Needspace{8\baselineskip}
+\ntitle{The coefficient modules and the given tuple}\label{sec:modules}
+
+We now work in one physical row. The number of
+equations read on a sample can be arbitrary.
+
+\paragraph{Rings and sheets.}
+Let $R$ be a commutative ring free of finite rank
+$r_1\ge1$ over $\Z$, with a basis, and let
+$\Phi_k:R\to\cO_K$ be $r_1$ unital ring maps,
+indexed by $k\in\Sht$, with distinct reductions at
+$v\mid p$. The reduced maps are called sheets.
+Write $\varphi$ for the permutation induced by
+raising them to the $p$th power. In fact $R/pR$
+is a product of finite fields, since its extension
+to $\overline{\F}_p$ has $r_1$ distinct evaluations
+and dimension $r_1$.
+
+The $p$-adic completion of $R$ is a product of
+unramified valuation rings. Indeed lift the
+orthogonal idempotents and in each factor lift a
+generator of the residue field by its separable
+polynomial. The resulting unramified subring maps
+isomorphically to the factor by reduction and
+equality of ranks. For a sheet $k$ write $\wk_k$
+for its factor, identified by that sheet with the
+Witt vectors of the corresponding residue field.
+Thus $\wk_k$ has uniformizer $p$ even if $K_v$
+is ramified. The phases of two sheets belonging
+to this factor need not be equal.
+
+Let $S$ be a finitely determined sample with
+values in $R^r$, uniform modulo $p^nR^r$.
+Finite variables here are functions of finitely
+many independent uniform coordinates of the
+model, called sites. We use the supply of fresh
+independent coordinates with prescribed finite
+uniform laws. All extensions are made in the
+same sample space.
+
+\paragraph{Orbits and actual columns.}
+On $\Sht\times\R_{>0}$ use the orbits generated
+by $(k,\lambda)\mapsto(\varphi k,\lambda/p)$.
+For $a>0$ put
+\[
+  \fOr=\Sht\times(a,pa],\qquad
+  \dd\eta=\text{counting measure}\times\dd\lambda/\lambda,
+  \qquad M_k=(\wk_k/p^n)^r .
+\]
+This is a set of representatives with its measure.
+A cell means a measurable part with one fixed $k$.
+On a cell put $\wk=\wk_k$ and $M=M_k$.
+The rows of $M$ are the coefficient characters on
+the selected component of $S$. We use ordinary
+$\wk$-module length, so $\wk/p$ has length one.
+
+The position of a row in the residue model is fixed
+as follows. Choose $l$ divisible by the order of
+$\varphi$ and $\alpha>0$ with
+$\log_p\alpha=\lim_m\log_p(m!)$ modulo $l\Z$.
+For $(k,\lambda)\in\fOr$ set
+\[
+       b=\lfloor\log_p(\alpha\lambda)\rfloor,
+       \qquad u=\{\log_p(\alpha\lambda)\}.
+\]
+On each of the $r$ coordinates take the column
+of the values of $\Phi_{\varphi^b k}$ on the
+chosen integral basis, modulo $p^n$ in Witt
+coordinates. A row $(c_1,\ldots,c_r)$ acts on
+these columns with scalars $(F^b c_1,\ldots,F^b c_r)$,
+where $F$ denotes Witt Frobenius. The column uses
+the component at $u$ of the character module in
+\rbref{3}{[R], Section 1}. This prescription
+is applied on measurable parts where the discrete
+data are fixed. It is unchanged by replacing the
+representative of an orbit, using the corresponding
+identifications of the coefficient rings.
+
+\paragraph{Filtrations of submodules.}
+For each orbit take a positive filtration $B$
+of $M_k$ by $\wk_k$-submodules. We require
+measurability of each positive step $B_s$
+as a function of the orbit. All the modules
+at this fixed depth are finite. Define
+\begin{align}
+  (B,C)&=\int_{\fOr}\int_0^\infty\!\!\int_0^\infty
+         \len(B_t\cap C_s)\dd s\dd t\dd\eta,        \label{eq:ip}\\
+  m(B)&=\int_{\fOr}\int_0^\infty
+                        \len(B_t)\dd t\dd\eta .     \label{eq:mass}
+\end{align}
+Use the norm and distance of \eqref{eq:ip}.
+Our domain $\wtmod$ consists of these filtrations
+with finite norm, up to distance zero. The mass
+$m(B)$ is the product with the indicator of the
+whole module and is finite by Cauchy--Schwarz.
+
+The resulting map to $X_v$ is isometric.
+Indeed the column construction carries sums
+and intersections to the actual sums and
+intersections of the corresponding indicators
+by \rbref{7}{[R], Section 3} and
+\axref{12}{[A], Sections 6--7}. One can compute
+a submodule by a matrix of generators and an
+intersection by a kernel followed by an image.
+Extension from $\wk_k/p^n$ to Witt scalars over
+the algebraic closure is flat and preserves
+composition length, by the unramified extensions
+and passage to the union at finite depth.
+The valuation of the corresponding indicator
+on a cell with constant data is the length
+times the measure. Different cells give direct
+summands. Thus the product of the residue
+filtrations is \eqref{eq:ip}. This also follows
+from the proof of
+\rbref{24}{[R], Corollary 16}.
+
+For finite flags the geodesic in the coefficient
+lattice is given by \eqref{eq:join}. It is sent
+to a geodesic by the isometry, hence to the
+unique such segment in $X_v$. Equivalently, on
+a pair of chains \eqref{eq:ip} calculates all
+distances on their common grid. Bounded step
+functions with finitely many heights and cells
+are dense by truncation and rounding. The
+assertions therefore extend by completion.
+We write $B$ also for its image in $X_v$.
+Positive coefficient heights can describe points
+with \emph{signed} jumps in the underlying
+filtration of the residue model.
+
+\paragraph{Observations.}
+A cyclic generator $p^{n-j}c\in M$ of order
+$p^j$ gives the observation $cS\bmod p^j$
+in the chosen factor. More intrinsically, the
+tuple defines a uniform $\wk$-linear function
+on $M$ with values in $\wk/p^n$. Observing a
+submodule $C$ means restricting this function
+to $C$. If
+\[
+      C=\bigoplus_i\wk\,p^{n-c_i}a_i
+          \quad\text{with summand lengths }c_i>0,
+\]
+this is the tuple of $a_i S\bmod p^{c_i}$.
+The rows $a_i$ are independent modulo $p$,
+as one sees on the subgroups killed by $p$.
+Consequently these observations are jointly
+uniform. We can complete the rows to a basis
+over $\wk/p^n$ and choose arbitrary basis
+completions in the other factors. The Chinese
+remainder theorem gives integral rows over
+$R$ lifting this matrix. On $S$ they are
+jointly uniform modulo $p^nR$. These choices
+let us realize every submodule by the original
+linear observations.
+
+\Needspace{8\baselineskip}
+\ntitle{Horizontal representatives}\label{sec:rules}
+
+We recall exactly which horizontal calculations
+will be used. The digit point $\zeta_a(V)$ is the
+horizontal filtration of the integer readings
+$(\Phi_k V)_k$ with weights $a_{k,i}(\mu)$.
+The digits start at $i=1$. The weights are
+bounded, nonnegative, measurable and decreasing
+in $i$, and vanish outside finitely many digits
+and a compact set of $\mu>0$. The construction
+in \rbref{5}{[R], Section 2} reads the digits at
+auxiliary primes going to infinity and lifts
+the resulting filtration by metric projection.
+At these auxiliary primes a fixed nonzero
+scalar can be cancelled in a reading. The
+prime $v$ remains fixed in $\beta_v$.
+
+A position on the orbit $(k,\lambda)$ is a
+choice of integer $b$ and digit $i$. It has
+height $\mu=p^b\lambda$ and uses the sheet
+$\varphi^{-b}k$. A period is an interval
+$(s,ps]$. Repeated positions at the same
+height use the initial digits in order.
+We call the sum of the coefficients integrated
+against $\dd\eta$, with every position counted,
+the mass of the profile.
+
+Suppose $V$ is uniform modulo $p^dR$ and
+there are at most $d$ positive positions per
+orbit. By \rbref{4}{[R], Theorem 1} the
+reading has full norm, meaning that its
+squared norm is the integral of the sum
+of squared weights. Its reduction has the
+weights in decreasing order on the subgroups
+of successive lengths of the selected cyclic
+observation. Jointly uniform observations give
+orthogonal points both before and after reduction.
+We use coordinate lists of such readings. Their
+sum is the joint digit point and is independent
+of the order of addition, by
+\rbref{22}{[R], Section 11}. The same holds
+for parts on disjoint sets of orbits when the
+whole profile satisfies the stated bound.
+
+\paragraph{Centered tests and information.}
+A centered test is a point in the centered subcone
+of \rbref{5}{[R], Section 2} fixed by every local
+permutation fixing a given finite pattern of sites.
+We say it depends on a variable $Z$ if it is fixed
+by all such permutations fixing $Z$. Digit points
+are centered tests. For a finite variable $T$,
+$\cI(T)$ denotes the information of its partition,
+of squared norm the entropy of $T$. For $T$
+uniform there is an opposite $\io(T)$, so that
+$\cI(T)\co\io(T)=0$. These points remain opposite
+after reduction. They need not both be centered
+tests.
+
+Here are the rules we need.
+\begin{enumerate}
+\item Every full norm digit point $z$ has
+nonnegative product with every centered test.
+If $z$ depends on a reading determined by a
+uniform variable $T$, then
+$\pair{z}{\cI(T)}$ equals the mass of its profile.
+See
+\swat{\swfn/Rules}{252-L280}{nonnegativity} and
+\swat{\swfn/Rules}{91-L103}{the information identity}
+and its proof.
+For independent uniform $Y,T$ put
+\[
+             o=\cI(T)\co\io(Y,T).
+\]
+For any digit point of the type under consideration
+we have $\pair{o}{z}\ge-\mass(z)$, by the
+\swat{\swfp/Central}{81-L91}{mass bound}.
+We use $\mass(z)$ for the mass of the specified
+reading. All three product estimates extend
+to orthogonal lists, with the equality used
+for the joint reading or as a lower bound
+by superadditivity.
+
+\item $\cI(Y)$ and $o$ have opposite reductions.
+If $y$ is a centered test depending on $T$,
+their products with $y$ are both zero. The
+calculation with opposites in
+\swat{\swl/LocalPairing}{155-L214}{the local pairing}
+gives
+\[
+  W=y\co\cI(Y),\qquad W\co o=y,
+    \qquad (y,\cI(Y)),\ (W,o)\text{ preserved}.
+\]
+Indeed the two opposites split $y$ (their
+products with it sum to zero), so adding one
+and then the other cancels, also after
+reduction. If $y$ reads $V$ with weights at
+most one and $D$ is a function of $Y$, then
+\begin{equation}\label{eq:trans}
+ W=\zeta_a(V)\co\cI(Y)
+       =\zeta_a(V+D)\co\cI(Y).
+\end{equation}
+This is
+\swat{\swfn/Rules}{118-L129}{absorption of a
+translation}, applied to the joint reading.
+In particular $\cI(Y)$ can be the information
+of a whole box of residues.
+
+\item By \pcref{5}{[L], Lemma 2}, for $x,z$
+preserved,
+\[
+    \beta_v(y,x\co z)\ge\beta_v(y,x)+\pair yz .
+\]
+If also $x'\equi x$ and $x',z$ are preserved,
+then $x'\co z\equi x\co z$.
+We use this rule even for points given by very
+different horizontal representatives.
+
+\item By \pcref{7}{[L], Lemma 3}, if $x,y$
+are centered tests depending on $Z$ and
+$V\bmod p^dR$ is uniform and independent of $Z$,
+then
+\begin{equation}\label{eq:drop}
+       \beta_v(y,x\co\zeta_b(V))=\beta_v(y,x).
+\end{equation}
+Here $b$ is supported on one cell, uses a fixed
+list of $d$ positions there and is decreasing
+in a fixed order on this list. Each position
+is specified by a period $(p^j a,p^{j+1}a]$,
+with repetitions using successive digits.
+In particular zeros may pad a shorter list.
+Independence of the integral lift is not required.
+\end{enumerate}
+
+\paragraph{Associating sums.}
+Suppose each of a finite list of centered tests has
+nonnegative product with every centered test and
+their reductions are positive coefficient flags
+on modules whose sum is direct. This includes
+different cells. Every bracketing of their sum is
+preserved at every addition. Indeed the horizontal
+product between two disjoint partial sums is
+at least zero by superadditivity and at most zero
+by reduction and \eqref{eq:ip}, inductively.
+All bracketings have the same norm, with square
+the sum of the squares. They agree because their
+mutual product is at least this sum by
+superadditivity. Thus it suffices to know that
+the \emph{selected} observations are jointly
+uniform to associate such terms, provided each
+individual lift has full norm and the stated
+reduction. The ring components discarded by
+the profiles need not be jointly independent.
+
+\Needspace{8\baselineskip}
+\ntitle{Changing the presentation of an observation}
+\label{sec:present}
+
+Fix a cell $U$ of positive measure and a number
+$t>0$. For an observation of length $d$ choose
+an $R$-valued lift $V$, uniform modulo $p^dR$,
+giving this observation in the factor $\wk$
+modulo $p^d$. Such a lift exists by completing
+the remaining factors with independent finite
+variables. Use the same weight $t$ on a list
+of $d$ positions on $U$, zero elsewhere.
+Require that all the chosen heights are at
+least $t$ almost everywhere on $U$. Write
+$[V]_d$ for this horizontal point, with $U,t$
+and the list understood. The empty list gives
+zero.
+
+\begin{lemma}\label{lem:one}
+The class of $[V]_d$ under $\equi$ depends only
+on the selected observation, $t$ and $U$.
+\end{lemma}
+\begin{proof}
+\pcref{8}{[L], Proposition 5} permits changes of
+list and changes of lift preserving the residue
+modulo $p^d R$. In particular use the first $d$
+digits of one high period, so only one sheet is
+active. This sheet selects the same factor as $k$.
+
+We prove the stronger invariance by induction
+starting with $d=0$. Given $V,V'$ agreeing in
+the selected factor, choose $r\in R$ of valuation
+one there and a unit in the other factors.
+There exists an $R$-valued variable $D$ such that
+\[
+  V''=V+rD\equiv V'\pmod{p^dR},
+    \qquad D=0\bmod p^{d-1}\text{ in }\wk .
+\]
+Indeed take $D=0$ in this factor and divide by
+$r$ in the others, using the Chinese remainder
+theorem.
+
+Let $Y$ be fresh and uniform modulo $p^dR$,
+$Y'=Y-D$, and put $G=V+rY=V''+rY'$.
+Each pair $(V,Y),(V'',Y'),(G,Y),(G,Y')$ is
+jointly uniform modulo $p^dR$. Then
+\begin{align*}
+ [V]_d\co[Y]_{d-1}
+ &\equi [G]_d\co[Y]_{d-1}\\
+ &\equi [G]_d\co[Y']_{d-1}\\
+ &\equi [V'']_d\co[Y']_{d-1}.
+\end{align*}
+The middle step uses induction with a preserved
+addition. The two outer steps use
+\pcref{9}{[L], Lemma 6}. The gap $t$ is at
+most the height, the lists interlace and the
+value of $r$ on the one active sheet belongs
+to the prime at $v$. Test against $[V]_d$ and
+use \eqref{eq:drop} on both sides, given the
+original variables and $D$. This gives
+$\beta_v([V]_d,[V'']_d)=\|[V]_d\|^2$.
+The norms agree, so \eqref{eq:sand} proves
+$[V]_d\equi[V'']_d$, as required.
+\end{proof}
+
+In particular the reduction is determined,
+since $\proj_v\rr_v=\redp$. For observations
+of $S$ it is the one of Section~\ref{sec:modules},
+by using a completed matrix on the whole tuple.
+For independent selected observations we may
+always use a common uniform tuple, with additional
+digits if necessary, in this calculation.
+
+\begin{lemma}[Shears]\label{lem:shear}
+Let $V$ and $Y$ represent two independent
+observations of lengths $d,c>0$ respectively.
+For any $\wk$-linear map
+$u:\wk/p^c\to\wk/p^d$, replacing the first
+observation by $V+uY$ leaves the class of
+$[V]_d\co[Y]_c$ unchanged. Here and below
+the expression inside a bracket may specify
+just the selected observation.
+\end{lemma}
+
+\begin{proof}
+Use a common high period and jointly uniform
+lifts modulo $p^{\max(c,d)}R$. This is allowed
+by Lemma~\ref{lem:one} and preserved addition.
+The map $u$ is multiplication by a coefficient
+divisible by $p^{(d-c)_+}$. Lift it to $R$
+with this divisibility. When $d\le c$ the
+horizontal points agree, by the
+\swat{\swd/Basic}{131-L145}{linear change of
+coordinates of the joint reading}.
+On each sheet the triangular matrix has
+diagonal entries one and only adds coordinates
+with profiles at least as large. Both joint
+readings have full norm. When $d=c+1$ use
+\pcref{9}{[L], Lemma 6} as above.
+
+For $d>c+1$ factor $u$ as $p u'$ through
+length $d-1$. Adjoin a fresh observation
+$Z$ of this length. Apply the four replacements
+\[
+  Z\gets Z+u'Y,\quad V\gets V+pZ,\quad
+  Z\gets Z-u'Y,\quad V\gets V-pZ .
+\]
+They are allowed by induction. All triples
+remain jointly uniform, so the third term at
+each step can be added by preservation.
+
+The final triple is $(V+uY,Y,Z)$. Use the
+original independent lift of $Z$ at both ends,
+with the other lifts chosen before $Z$.
+Test against the original two-term sum and
+apply \eqref{eq:drop}. The norms agree, so
+\eqref{eq:sand} proves the assertion. This
+commutator argument also occurs in the project's
+\euref{different-maps-mixed-shear-contact}
+{proof for two observations}.
+\end{proof}
+
+Represent a submodule $H\subseteq M$ by cyclic
+generators of a direct decomposition as in
+Section~\ref{sec:modules}. Write $x_H(S)$ for
+the sum of the corresponding brackets. For now
+this symbol permits any of the stated choices.
+Its reduction is $t\one_H$ on the cell. The
+lemma applies to any homomorphism between
+lists of independent observations by applying
+it to one matrix entry at a time. In particular,
+if $H\subseteq B$ then the observation of $H$
+is a linear function of that of $B$. Indeed
+restriction is $\wk$-linear on the duals, in
+the coordinates of the cyclic decompositions.
+
+\begin{lemma}\label{lem:order}
+If $H\subseteq B$, for every centered test $y$
+and all choices of the two presentations,
+\[
+           \beta_v(y,x_H(S))\le\beta_v(y,x_B(S)).
+\]
+In particular $x_H(S)$ has a well-defined class
+under $\equi$.
+\end{lemma}
+
+\begin{proof}
+Choose an independent copy $S'$ of the selected
+residue tuple, fresh relative to the test and
+all original lifts. Put $D=S-S'$ in this factor.
+Use the same high period throughout. Put
+$E=x_M(D)$ in a basis adapted to the chosen
+generators of $H$, reading $x_H(D)$ on initial
+digits of the very same rows. We give the
+successive second arguments, writing $+$ in
+this display for the indicated cone additions.
+\begin{align*}
+ x_H(S)
+ &\longrightarrow x_H(S)+x_B(S')
+       \equi x_H(D)+x_B(S')\\
+ &\longrightarrow (x_H(D)+E)+x_B(S')\\
+ &\equi (x_H(D)+E)+x_B(S)
+       \longrightarrow x_B(S).
+\end{align*}
+The first addition is preserved by independence.
+The two equivalences use Lemma~\ref{lem:shear},
+first translating the $H$ observations by
+functions of the $B$ observations, then the
+$B$ observations by functions of all the
+$D$ observations. We check the use of $E$
+in detail.
+
+Write $L=x_H(D)$ and $J=x_B(S')$ or $x_B(S)$.
+The product of $L$ with $E$ is preserved and
+equals $\|L\|^2$, by the common positions.
+Both are orthogonal to $J$ before and after
+reduction, since the selected observations
+come from independent tuples. Thus all three
+bracketings of $L,E,J$ are preserved. For
+example the product of $L$ with $E\co J$
+is at least $\|L\|^2$ by superadditivity
+and at most this by reduction.
+
+The bracketings agree by taking mutual products
+as in Section~\ref{sec:rules}. Hence we can
+add $E$ to $L\co J$ by preservation and can
+also keep $L$ when translating $J$ beside $E$.
+Both additions indicated by the first two
+arrows have nonnegative cost for the test.
+
+For the last arrow choose box lifts of the
+adapted rows of $D$ completed with fresh
+independent residues in the other factors.
+Their actual values are independent given
+the original pattern and jointly uniform
+modulo $p^nR$ there, since $D$ has that
+conditional law in the selected factor.
+The point $L\co E$ uses weight $2t$ on the
+initial digits belonging to $H$ and $t$ on
+the rest, by addition on common positions.
+Use \eqref{eq:drop} one row at a time,
+conditioning also on the remaining box lifts.
+This proves the inequality.
+
+For $H=B$ the two directions give equality
+on centered tests. Use the first representative
+as test. Equality of norms and \eqref{eq:sand}
+give equality in the tower, hence equality on
+\emph{all} tests.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{An exact pairing for two systems of equations}
+\label{sec:two}
+
+On $U$ choose a submodule $C$ in cyclic
+coordinates of lengths $c_i$. Read the
+corresponding observations on lifts $V_i$,
+using $c_i$ positions per row of weight one,
+at heights at least $t$. Write $A(S)$ for this
+sum. Each $V_i$ is uniform modulo $p^{c_i}R$.
+It suffices that the selected residues be the
+stated observations on $S$. They are independent.
+Let $x_B(S)$ be any representative of $B$ of
+weight $t$ as in Section~\ref{sec:present}.
+The two lists of lengths, positions, matrices
+and lifts may all differ.
+
+\begin{theorem}\label{th:small}
+On the given tuple,
+\[
+ \beta_v(A(S),x_B(S))
+       = t\,\eta(U)\,\len(C\cap B).
+\]
+\end{theorem}
+\begin{proof}
+Reduction gives the upper bound. Put
+$H=C\cap B$. By Lemma~\ref{lem:order} it
+suffices to prove the lower bound for $H$.
+Set $m_C=\eta(U)\len C$, $m_H=\eta(U)\len H$.
+
+Choose coordinates in which the observations
+for $C$ are the initial $c_i$ digits of the
+respective coordinates of $S$ in the selected
+factor. Use a uniform pattern $T$ determining
+the original data, and a fresh independent
+box $Y$ of $r$ rows of $R$ modulo $p^nR$,
+with integral representatives. Write $D=S-Y$
+on the selected residues in these coordinates,
+and read $A(D)$ on the actual differences
+$V_i-Y_i$. They give the required observations.
+
+Put
+\[
+  W=A(S)\co\cI(Y)=A(D)\co\cI(Y),
+       \qquad o=\cI(T)\co\io(Y,T).
+\]
+To see the equality even with arbitrary lifts,
+apply \eqref{eq:trans} one row at a time,
+reassociating with $\cI(Y)$. The information
+is the reading of $n$ full periods on each
+box row by the
+\swat{\swfn/Rules}{404-L417}{box identity}.
+At any intermediate step the selected rows,
+some translated and some unchanged, are jointly
+uniform and independent of $Y$ in residue.
+Thus their modules and that of the box form
+a direct sum, and Section~\ref{sec:rules}
+applies.
+
+In the second argument of the pairing take
+\begin{equation}\label{eq:commonK}
+ K=x_H(S)\co t A(D)
+       \equi x_H(Y)\co t A(D).
+\end{equation}
+Indeed $t A(D)$ is a representative for $C$
+on $D$. The observation of $H$ on $S$ is the
+one on $Y$ plus a function of the observation
+of $C$ on $D$. These two inputs are jointly
+uniform. Lemma~\ref{lem:shear} proves
+\eqref{eq:commonK}. Choose the original
+$x_H(S)$ to depend on $T$ and $x_H(Y)$
+to depend on $Y$ by using completed matrices.
+
+Each $V_i-Y_i$ is uniform modulo $p^{c_i}R$
+given $T$ and the other box rows. Thus we may
+remove the summands of $tA(D)$ from the first
+expression for $K$ when testing against $A(S)$,
+by \eqref{eq:drop}. Since $W\co o=A(S)$
+is preserved, Lemma~\ref{lem:first} gives
+\[
+  \beta_v(A(S),x_H(S))=\beta_v(A(S),K)
+           \ \ge\ \beta_v(W,K)+\beta_v(o,K).
+\]
+In the first term use the second expression
+for $K$. Its horizontal product with $W$ is
+at least $t m_C+t m_H$. Indeed $A(D)$ pairs
+with itself, $\cI(Y)$ sees all of $x_H(Y)$,
+and the two other products are nonnegative.
+In the last term use the first expression for
+$K$. Its horizontal product with $o$ is at
+least $-t m_C$, by the mass bound and
+$\pair{o}{x_H(S)}=0$.
+This proves the required lower bound.
+\end{proof}
+
+The two uses of $K$ explain the role of the
+lattice comparison. A change of basis to adapt
+one test at a time would produce numbers of
+the right form. Here one representative of $B$
+works for every test in the theorem.
+
+\Needspace{8\baselineskip}
+\ntitle{The section for all positive flags}\label{sec:section}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Start with zero and with the points $t\one_B$
+on single cells, zero elsewhere. Send each
+such point to $\rr_v x_B(S)$ as constructed
+in Section~\ref{sec:present}. This is
+well-defined by Lemma~\ref{lem:order} and
+\eqref{eq:drop} as used in that proof. It
+grades to the given point. To compute a
+distance between two generators, choose a
+common period higher than both weights.
+Theorem~\ref{th:small} gives equality of the
+pairing with the reduced product, by homogeneity
+in the first argument. For partially overlapping
+cells apply the theorem on the intersection.
+One can discard the other parts in a lower
+bound, by Lemma~\ref{lem:first}, preserved
+addition on the right, and nonnegativity.
+Reduction then gives equality. Now use
+\eqref{eq:sand}.
+
+\paragraph{Interpolation.}
+Fix a finite partition into cells and one
+chain of submodules on each cell. The flags
+on those chains form a Euclidean cone, with
+coordinates the heights on the successive
+quotients and the lengths as metric weights.
+The inner product with \emph{any} other
+coefficient flag is linear there, by
+\eqref{eq:ip}. Consequently if $z$ is on the
+segment from $x$ to $y$ in this cone, at
+parameter $s$, then for any coefficient flag $b$
+\begin{equation}\label{eq:euclid}
+ d(z,b)^2=(1-s)d(x,b)^2+s d(y,b)^2
+                  -s(1-s)d(x,y)^2 .
+\end{equation}
+
+Suppose the lifts of $x,y$ and all previously
+constructed points preserve their mutual
+distances. Lift $z$ by the segment joining these
+two lifts. The projection $\proj_v$ preserves
+its endpoint distance, so it sends the new
+point to $z$. Therefore the distance to the
+lift of $b$ is at least $d(z,b)$. The reverse
+inequality is exactly \eqref{eq:cn} together
+with \eqref{eq:euclid}. This also proves
+independence of the construction if $z$ was
+already reached in another way.
+
+Each bounded simple coefficient flag is a
+finite convex combination of the initial
+generators for some such cone. Indeed write
+it on each cell as a sum of the indicators of
+its steps times successive differences, then
+multiply all coefficients by the number of
+summands and take the average. Subdivide the
+cells as necessary. This proves isometry on
+a dense set. The unique continuous extension
+$\secl$ has image in the closed convex hull
+asserted in the theorem. Since the domain is
+geodesic and the target CAT(0), it takes
+\emph{all} geodesics to geodesics. On a
+chain without a common diagonal basis the
+construction uses separate presentations
+only for the indicators. The interpolations
+are taken on the same adic quotients.
+
+Theorem~\ref{th:stationary} now gives one
+sequence of lattices, and
+Proposition~\ref{prop:product} gives the
+degree assertion, with
+$d(o_v,\secl(B))=\|B\|$. The agreement with
+the specified horizontal points follows from
+Proposition~\ref{prop:high} below.
+\end{proof}
+
+\paragraph{Compatibility.}
+If the character module is enlarged, the
+construction agrees on submodules with the
+same evaluation on the sample. Here an
+enlargement may add independent coordinates,
+adjoin higher uniform digits, or identify
+a finite $\wk$-module killed by $p^n$ with
+a submodule of a free $\wk/p^n$-module.
+Indeed in all cases an indicator uses the
+same list of cyclic observations, with the
+usual scaling by $p$ when increasing $n$.
+One can also start with a uniform functional
+on an arbitrary such finite module. Decompose
+it into cyclic summands, lift the readings
+to uniform independent full digits and complete
+the other factors. This constructs a free
+ambient tuple. Independence of these choices
+follows first on the indicators and then by
+interpolation. The same proof applies to a
+change of cross section, with the Frobenius
+identifications of Section~\ref{sec:modules}.
+
+\Needspace{16\baselineskip}
+\begin{proposition}[Agreement with a given digit point]
+\label{prop:high}
+On finitely many disjoint cells take lists
+of independent cyclic observations on $S$.
+On each row use a fixed list of $d$ positions,
+where $d$ is its length, and a lift uniform
+modulo $p^dR$. Order the positions by decreasing
+weight $b_1\ge\cdots\ge b_d\ge0$, with heights
+$\nu_j$ in this order. Use the original digit
+order at a repeated height. Write $b_{d+1}=0$.
+If on almost every orbit of every row
+\begin{equation}\label{eq:gaps}
+        b_l-b_{l+1}\le\min_{1\le j\le l}\nu_j
+           \qquad(1\le l\le d),
+\end{equation}
+the resulting sum $x$ of horizontal digit
+points satisfies
+\[
+             \rr_v x=\secl(\redp x).
+\]
+\end{proposition}
+
+\begin{proof}
+First take simple weights, refining cells so
+that all data and the ordering are fixed
+except for the heights. Move all lists to
+initial digits of one arbitrarily high period
+in the order stated. For a sufficiently high
+choice the result $x'$ satisfies the assertion.
+To see this, write it as the convex combination
+in the proof of the theorem, with each row
+decomposed into its prefixes. The heights can
+be taken larger than all the rescaled indicator
+weights. In this fixed order all horizontal
+interpolations are preserved, by addition on
+common positions and the identical ordering
+after reduction. Thus $\rr_v$ carries this
+convex combination to the same interpolation
+as $\secl$.
+
+To compare $x'$ to $x$ use the prefix
+replacements of \pcref{10}{[L], Section 6}
+on each row. Here are the details for an
+arbitrary order of target heights. For
+$j=1,\ldots,d$ replace the $j$th high position
+by the $j$th target, with the first $j-1$
+targets already in place. In this move replace
+the prefixes of lengths $l=d,d-1,\ldots,j$,
+in that order. Each carries weight $b_l-b_{l+1}$
+on all its positions. Every height in the
+old and new prefixes of length $l$ is at
+least that weight by \eqref{eq:gaps}.
+So Lemma~\ref{lem:one} gives equivalence
+on this term.
+
+Each shorter prefix is still old and each
+longer one is already new. The former lie
+in both choices at $l$, and the latter contain
+both choices, including the appropriate number
+of high digits. Thus each addition of the
+other terms is preserved by nesting. The
+other rows and cells are direct summands
+after reduction. This proves $x'\equi x$.
+No scaling of the equivalence relation has
+been used.
+
+For bounded measurable weights first split
+by the finitely many possible orders. Round
+the successive differences down on a common
+grid and recover the weights by summation.
+Condition \eqref{eq:gaps} still holds, and
+convergence in profile norm gives convergence
+of horizontal points by the common-position
+formula \pcref{6}{[L], (3.1)} and continuity.
+\end{proof}
+
+The assertion does not say that the pairing
+of two arbitrary digit points is their reduced
+product whenever \eqref{eq:gaps} holds for
+both. It identifies the point in the
+\emph{second} argument.
+
+\begin{corollary}\label{cor:small}
+Let $A(S)$ be as in Theorem~\ref{th:small}
+and let $B$ be any coefficient flag on this
+cell with weights at most $t$. Then
+\[
+           G_{A(S)}(\secl(B))=(\one_C,B).
+\]
+\end{corollary}
+\begin{proof}
+For a constant flag on the cell, interpolate
+on its chain between indicators all of height
+$t$ and zero. The lower bound follows from
+Theorem~\ref{th:small} by concavity, and the
+upper bound from \eqref{eq:gr}. For a finite subdivision split the
+test among the cells by Lemma~\ref{lem:first}.
+For each part we may omit all the other
+cells of $B$ in a lower bound. Indeed the
+function on the section for a centered test
+is nonnegative everywhere, by nonnegativity
+on generators and concavity in the interpolation
+above. Keeping one cell fixed and scaling the
+others together gives a geodesic ray, on which
+a nonnegative concave function is nondecreasing.
+Now approximate in norm.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Conditioning on a quotient}\label{sec:condition}
+
+On a cell use a finite $\wk$-module $M$ killed
+by $p^n$. Put $M^\vee=\Hom_\wk(M,\wk/p^n)$,
+and let $S$ be uniform on $M^\vee$. The
+word quotient refers to the surjection
+$M^\vee\to H^\vee$ given by restriction to
+a submodule $H\subseteq M$. Surjectivity
+follows by counting the kernel $(M/H)^\vee$,
+since these modules have the same size as
+their duals. Write $B(S)$ for a coefficient
+flag read on $S$ and abbreviate
+\[
+          g_y(B(S))=G_y\big(\secl(B(S))\big).
+\]
+Here $B$ may vary on the cell. For the
+restriction to $H$ we use the flag
+$(B|H)_t=B_t\cap H$ for $t>0$.
+This operation is continuous. For example
+the map from a flag to its restriction and
+its quotient on $M/H$ is grading by the
+indicator of $H$, a contraction. Restriction
+alone is therefore a contraction too.
+
+\paragraph{Symmetry.}
+A local permutation acts on the tower by
+isometries fixing $o_v$. Indeed on each
+quotient it acts by the
+\swat{\place/Pairing}{139-L155}{equivariant
+action} fixing the balls, as in
+\swat{\swl/LocalPairing}{309-L316}{the proof
+for the original pairing}. It therefore acts
+on \eqref{eq:G} by changing the test and the
+argument together. The section is equivariant,
+first on generators by transforming the readings,
+and then by uniqueness of the segment.
+
+\begin{lemma}\label{lem:copies}
+Suppose $y$ depends only on a finite variable
+$T$ determining $S|H$. Suppose conditionally
+on $T$ the functional $S$ is uniform among
+the extensions of $S|H$. Then
+\begin{equation}\label{eq:condle}
+      g_y(B(S))\le g_y\big((B|H)(S)\big).
+\end{equation}
+This direction does not require centering.
+\end{lemma}
+
+\begin{proof}
+Put $S_1=S$ and take $m-1$ further independent
+extensions given $T$, each conditionally uniform.
+For instance add independent uniform functionals
+vanishing on $H$ to $S_1$. Each $S_i$ is
+obtained from $S_1$ by a local permutation
+fixing $T$. To construct it, count patterns on a
+common finite set of sites. The fibres of
+$(T,S_1)$ and $(T,S_i)$ have equal sizes
+for every value, so choose bijections between
+corresponding fibres. Thus all $g_y(B(S_i))$
+are equal. We keep $T$ literally fixed throughout.
+Any raw label to be kept fixed must be included
+in $T$ and the conditional law must still hold.
+For example one cannot keep an additional
+nonconstant digit fixed if it was supposed
+to be resampled uniformly on the fibre.
+
+These are flags in a single module
+\[
+  N=\Big(\bigoplus_{i=1}^m M_i\Big)\Big/
+     \big\langle h_i-h_1:h\in H,\ 2\le i\le m\big\rangle ,
+\]
+where $M_i$ are copies of $M$ and $h_i$ denotes
+$h$ in the $i$th copy. Indeed $N^\vee$ is the
+set of tuples of functionals with the stated
+agreement, and our joint law is uniform on it.
+Each $M_i$ embeds and $N/H$ is the direct sum
+of $M_i/H$. Write $B_i$ for the flags, and
+$C=B|H$ for the common restriction.
+
+Let $D_m$ be the sum of these flags taken in
+this order, without dividing by $m$. For
+every $t>0$ its step is
+\begin{equation}\label{eq:copy}
+        (D_m)_t=\sum_{i=1}^m (B_i)_t+C_{t/m}.
+\end{equation}
+For the induction, the restriction of $D_{m-1}$
+to $H$ is $(m-1)C$, by directness in $N/H$.
+In \eqref{eq:join} the intersection of two
+positive steps comes from $H$. For indices
+$r,s>0$ with $r+s=t$ it is
+$C_{\max(r/(m-1),s)}$. The largest such step
+is $C_{t/m}$. The other terms supply the
+individual steps at $t$.
+
+By \eqref{eq:copy}, $D_m/m$ restricts to
+$C$, and on $N/H$ it has the direct sum
+of $m$ copies of the quotient flag scaled
+by $1/m$. Hence
+\[
+  d(D_m/m,C)^2=\frac{\|B\|^2-\|C\|^2}{m}.
+\]
+Indeed the squared norm adds over restriction
+and quotient by integrating $2t$ times the
+step lengths. The product with $C$ is exactly
+$\|C\|^2$ by \eqref{eq:ip}. Now $D_m/m$
+is the interpolation at $1/m$ between
+$D_{m-1}/(m-1)$ and $B_m$. Concavity along
+successive segments gives
+\[
+   g_y(B(S))\le g_y(D_m/m)
+      \le g_y(C)+\|y\|\sqrt{(\|B\|^2-\|C\|^2)/m}.
+\]
+Let $m$ grow.
+\end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:monotone}
+If $y$ is a centered test and $F_t\subseteq B_t$
+for all $t>0$ almost everywhere, then
+\[
+                 g_y(F(S))\le g_y(B(S)).
+\]
+\end{lemma}
+\begin{proof}
+First take bounded heights. Choose $S'$ uniform
+on $M^\vee$, independent of the original finite
+pattern determining $S$ and $y$. Put $D=S-S'$.
+Denote by $\oplus$ the direct sum of flags on
+independent coordinates. The function $g_y$
+is nonnegative and concave along geodesics,
+as in Corollary~\ref{cor:small}. We can
+therefore add an independent direct summand
+without decreasing it. We may also increase
+all heights on a full coordinate module by
+the same constant, leaving a separate direct
+summand fixed. Both operations follow
+geodesic rays, by the distance formula.
+
+Write $F+c$ for the flag obtained by adding
+$c$ to all heights on $M$, including zeros.
+For $c$ at least the maximum height of $B$,
+\begin{align*}
+ g_y(F(S))
+ &\le g_y(F(S)\oplus B(S'))\\
+ &=g_y(F(D)\oplus B(S'))\\
+ &\le g_y((F+c)(D)\oplus B(S'))\\
+ &=g_y((F+c)(D)\oplus B(S))\\
+ &\le g_y(B(S)).
+\end{align*}
+The equalities are identities of submodules
+at every positive step. The first uses $F_t\subseteq
+B_t$ and the second $B_t\subseteq (F+c)_t$.
+For the last inequality use Lemma~\ref{lem:copies}
+with the retained coordinate $S$. The omitted
+$D$ is uniform given the original pattern.
+Truncation proves the general case.
+\end{proof}
+
+\begin{theorem}\label{th:condition}
+Under the hypotheses of Lemma~\ref{lem:copies},
+for a centered test $y$,
+\begin{equation}\label{eq:cond}
+             g_y(B(S))=g_y\big((B|H)(S)\big).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The converse to \eqref{eq:condle} follows by
+monotonicity.
+\end{proof}
+
+For example, if the test uses only $S\bmod p^k$
+in a free module at depth $n$, plus independent
+data, the step at $t$ can be replaced by
+$B_t\cap p^{n-k}M$. The intersection uses
+the actual submodule. Even for a rank-one
+test it need not be obtained by cutting a
+fixed list of generators of $B$.
+
+Independence in this statement concerns the
+test itself. A digit point whose \emph{reduction}
+uses only a certain observation can arise from
+an integral lift which uses further information.
+For that reason \eqref{eq:cond} does not
+turn a formula for the first reduction into
+a formula for every lattice pairing.
+
+\Needspace{8\baselineskip}
+\ntitle{A bound for different systems of equations}
+\label{sec:mixed}
+
+We retain the positions of the left reading.
+The following bound allows the right flag to
+use different rows, a different number of rows,
+and arbitrary heights. On one cell $U$ take
+coordinates $e_i$ in $M=(\wk/p^n)^r$ and use
+$S_i$ for the corresponding integral readings.
+They are jointly uniform modulo $p^nR$.
+Initially take a left indicator $A(S)$ with
+$d_i\le n$ positions on $S_i$. Write
+\[
+  \nu_{i1}\ge\cdots\ge\nu_{i d_i}>0,\qquad
+  C=\bigoplus_i\wk p^{n-d_i}e_i .
+\]
+These are the heights in decreasing order
+and the submodule observed. A row may be
+empty. Use fixed lists on the cell. We first
+give the formulas on one orbit, suppressing
+the orbit variable.
+
+For coefficient flags put
+\[
+      L(B)=\int_0^\infty\len(B_t)\dd t,\qquad
+       (F\vee B)_t=F_t+B_t,\quad
+       (F\wedge B)_t=F_t\cap B_t
+       \quad(t>0).
+\]
+Here $\vee$ is the stepwise sum of submodules.
+It differs from addition of filtrations by
+\eqref{eq:join}. The valuation identity is
+\begin{equation}\label{eq:valuation}
+         L(F\vee B)-L(B)=L(F)-L(F\wedge B).
+\end{equation}
+
+Choose numbers $\gamma_{il}\ge0$, $1\le l\le n$.
+The auxiliary flag $F=F(\gamma)$ has step at
+$t>0$ generated by the submodules
+\[
+  E_{ij}=\wk p^{n-j}e_i,\qquad
+             b_{ij}=\sum_{l=j}^n\gamma_{il}\ \ge t .
+\]
+Thus $L(F)=\sum_{il}l\gamma_{il}$. Put
+\begin{align}
+  P_A(F)&=\sum_i\sum_{j=1}^{d_i}
+                 \sum_{l=j}^n\min(\gamma_{il},\nu_{ij}),
+                                                    \label{eq:PA}\\
+  D_A(B)&=\max_{\gamma\ge0}
+          \big\{P_A(F)-L(F\vee B)+L(B)\big\}.
+                                                    \label{eq:DA}
+\end{align}
+The maximum exists. Capping the $\gamma_{il}$
+at the largest height, or zero when there is
+none, leaves $P_A$ unchanged and can only
+improve the objective. The step lengths integrate
+to continuous functions of the finitely many
+heights. Also $D_A(B)$ is measurable, by using
+a countable dense set in taking the supremum.
+
+\begin{theorem}\label{th:mix}
+For every square integrable positive coefficient
+flag $B$ on $U$,
+\begin{equation}\label{eq:mix}
+ \int_U D_A(B)\dd\eta
+   \ \le\ G_{A(S)}(\secl(B(S)))\
+   \le \int_U\!\int_0^\infty\len(C\cap B_t)\dd t\dd\eta .
+\end{equation}
+The optimized lower bound has the integer formula
+of Theorem~\ref{th:dual}.
+\end{theorem}
+
+\begin{proof}
+The upper bound is \eqref{eq:gr}. Fix bounded
+measurable $\gamma$ and put $H=F\wedge B$.
+Take $T,Y$ as in the proof of
+Theorem~\ref{th:small}, now taking $T$ to
+determine $S$ and putting $D=S-Y$ on the
+integral representatives. Then $D$ is jointly
+uniform modulo $p^nR$ given $T$ and also
+given $Y$. Set
+\[
+  W=A(S)\co\cI(Y)=A(D)\co\cI(Y),\qquad
+  o=\cI(T)\co\io(Y,T).
+\]
+Here \eqref{eq:trans} applies without a bound
+on the heights of the positions, since the
+weights of $A$ are one. Both presentations of
+$W$ are preserved. In the second presentation
+the selected residues of $D$ and $Y$ are
+independent.
+
+Consider one coefficient flag on this joint
+system,
+\begin{equation}\label{eq:mixK}
+     K=H(S)\oplus F(D)=H(Y)\oplus F(D).
+\end{equation}
+The equality holds on every step since
+$H_t\subseteq F_t$. Theorem~\ref{th:condition}
+applied to the first presentation, with $S$
+retained, and Lemmas~\ref{lem:monotone}
+and \ref{lem:first} give
+\begin{equation}\label{eq:transfer}
+ g_{A(S)}(B(S))
+    \ge g_{A(S)}(H(S))=g_{A(S)}(K)
+    \ge g_W(K)+g_o(K).
+\end{equation}
+
+\paragraph{The term with $W$.}
+Apply Lemma~\ref{lem:first} once more and
+then monotonicity to the second presentation to get
+\[
+      g_W(K)\ge g_{A(D)}(F(D))+g_{\cI(Y)}(H(Y)).
+\]
+The information term is $m(H)$. For an indicator
+choose the horizontal lift determined by the
+box $Y$ at a sufficiently high period. Its
+horizontal product with $\cI(Y)$ is its mass.
+Reduction gives the same upper bound since
+the box gives the whole module. Interpolation
+and approximation give equality for all flags.
+
+The first term is at least
+$\int_U P_A(F)\dd\eta$. In fact, represent
+$F(D)$ on the first $n$ digits at a common
+period above all occupied heights on the left
+and all the weight differences on the right.
+Proposition~\ref{prop:high} permits this choice.
+Split $A(D)$ into its rows by
+Lemma~\ref{lem:first}, keeping only the
+corresponding row of $F(D)$ for each by
+monotonicity. The scalar estimate
+\pcref{4}{[L], Theorem 1} applies to that
+same $D_i$. Its term at index $l$ on this
+orbit is
+\[
+  \int_0^{\gamma_{il}}
+      \min(l,\#\{j:\nu_{ij}\ge u\})\dd u
+       =\sum_{j=1}^{\min(l,d_i)}
+                       \min(\gamma_{il},\nu_{ij}).
+\]
+In this use of \textup{[L]} the differences
+are separate increments of a single right
+flag. For example take $n=d_i=2$ and both
+differences one at occupied heights at least
+one. The two successive increments contribute
+one and two. The total three is the product
+with the list $(2,1)$, whereas the intersection
+at equal thresholds with the left list $(1,1)$
+would give only two. The scalar estimate
+uses the successive changes of lattice in
+\pcref{10}{[L], Section 6}. The intersection
+at equal thresholds enters here only in
+the loss for changing the right flag.
+
+\paragraph{The term with $o$.}
+For any positive coefficient flag $J$ on
+$S$, $g_o(J(S))\ge0$. Use indicators lifted
+on $T$, whose product with $o$ is zero, then
+interpolate. On $D$ we have
+$g_o(J(D))\ge-m(J)$, by the horizontal mass
+bound on those indicators and interpolation.
+These bounds use linearity of mass in a fixed
+chain. Neither uses monotonicity for $o$.
+In the first presentation of \eqref{eq:mixK},
+$K$ is the midpoint of $2H(S)$ and $2F(D)$.
+Concavity now gives $g_o(K)\ge-m(F)$.
+
+Adding the bounds in \eqref{eq:transfer} and
+using \eqref{eq:valuation} proves
+\eqref{eq:mix} before optimization. To pass to
+the integral of the maximum, use a fixed
+bounded box containing all the needed $\gamma$,
+since the positions have bounded heights.
+On each of an increasing sequence of finite
+grids take the first maximizing choice.
+The choices are measurable. Include zero
+and take dense union so the objectives
+increase to $D_A(B)$. This proves the theorem.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\paragraph{Exactly when do the bounds coincide?}
+For a fixed choice $F$, at one orbit the difference
+between the upper bound and the proposed value
+in \eqref{eq:DA} has the following decomposition into
+nonnegative terms
+\begin{align*}
+ &\sum_{i,j\le d_i}\ \sum_{l\ge j}
+                         (\gamma_{il}-\nu_{ij})_+\\
+ &\quad+\int_0^\infty
+       \len\frac{B_t\cap C}{F_t\cap B_t\cap C}\dd t\\
+ &\quad+\int_0^\infty
+       \len\frac{F_t}{(F_t\cap B_t)+(F_t\cap C)}\dd t .
+\end{align*}
+In the first sum $i$ runs over the rows and
+$1\le j\le d_i$. Indeed the first term is
+$\int\len(F_t\cap C)\dd t-P_A(F)$. Expand
+the other lengths by modularity. Thus equality
+of the bounds is equivalent to the existence,
+almost everywhere, of a choice satisfying
+\[
+ \begin{split}
+ \gamma_{il}&\le\nu_{ij}\quad (j\le\min(l,d_i)),\\
+ B_t\cap C&\subseteq F_t,\qquad
+ F_t=(F_t\cap B_t)+(F_t\cap C)\quad(t>0).
+ \end{split}
+\]
+Step conditions holding almost everywhere in $t$
+hold everywhere by left continuity. For instance
+if $C=M$, it suffices to dominate $B$ by a
+diagonal flag with the indicated differences.
+This allows heights much larger than the least
+occupied height.
+
+\paragraph{Left readings with arbitrary weights.}
+Let $y$ use bounded nonnegative profiles on
+the original rows with at most $n$ positions
+per row per orbit, as in Section~\ref{sec:rules}.
+For $s>0$ form $A_s$ on each orbit by retaining
+the positions of weight at least $s$ with
+unit weight. Write $C_s$ for the resulting
+coefficient submodule. Then
+\begin{equation}\label{eq:mixedall}
+ \int_{\fOr}\!\int_0^\infty D_{A_s}(B)\dd s\dd\eta
+     \le g_y(B(S))\le(\redp y,B).
+\end{equation}
+For simple profiles split into nested indicators
+and divide each among the finitely many cells
+needed to fix the position lists. Every split
+is preserved since each orbit uses a common
+ordering, including all the threshold sets.
+Lemma~\ref{lem:first} permits summing the
+lower bounds, and the other cells of $B$ can
+be dropped by nonnegativity on rays. Apply
+Theorem~\ref{th:mix}. For measurable profiles,
+round down on a finer and finer grid. The
+readings converge in norm and at almost
+every $(\omega,s)$ the lists eventually agree
+with the desired ones. The integrands are
+bounded by $L(B)$ on a bounded range of $s$,
+so dominated convergence applies.
+The upper bound follows directly from grading.
+This proves \eqref{eq:mixedall}. In particular,
+if $B$ has a horizontal presentation $x$
+satisfying \eqref{eq:gaps}, the middle term
+is the original lattice pairing $\beta_v(y,x)$.
+
+\Needspace{8\baselineskip}
+\ntitle{An integer minimum for the best bound}
+\label{sec:dual}
+
+We give a finite optimization result which
+also allows several systems to use one
+modification. Work on one orbit. The finite
+set $\cE$ may contain both kinds of labels.
+\begin{itemize}
+\item Variable labels $(i,j)$, one for each
+row $i$ and $1\le j\le n_i$, have heights
+$b_{ij}=\sum_{l=j}^{n_i}\gamma_{il}$ with
+$\gamma_{il}\ge0$. Row $i$ has a multiplier
+$\alpha_i\ge0$ and $d_i\le n_i$ given heights
+$\nu_{i1}\ge\cdots\ge\nu_{i d_i}>0$.
+\item Optional fixed labels $h$ have given
+heights $u_h>0$.
+\end{itemize}
+Let $J_t\subseteq\cE$ consist of the labels of
+height at least $t$. A polymatroid rank is a
+function $r$ on subsets of $\cE$ with $r(\varnothing)=0$,
+nondecreasing under inclusion and satisfying
+\[
+        r(I\cup J)+r(I\cap J)\le r(I)+r(J).
+\]
+Its polytope is
+\[
+ \cP(r)=\{w\in\R_{\ge0}^{\cE}:
+           w(J):=\sum_{e\in J}w_e\le r(J)
+                         \text{ for all }J\subseteq\cE\}.
+\]
+We write $m_{il}=\min(l,d_i)$,
+$q_{il}=\sum_{j=1}^l w_{ij}$ and
+$[z]_0^\alpha=\min(\alpha,\max(0,z))$.
+
+\begin{theorem}\label{th:dual}
+For every such rank,
+\begin{align}
+ &\max_{\gamma\ge0}\left\{
+     \sum_{i,l}\alpha_i\sum_{j=1}^{m_{il}}
+              \min(\gamma_{il},\nu_{ij})
+                       -\int_0^\infty r(J_t)\dd t\right\}
+                                                    \notag\\
+ &\qquad=\min_{w\in\cP(r)}
+   \left\{\sum_{i,l}\sum_{j=1}^{m_{il}}
+                  \nu_{ij}[j\alpha_i-q_{il}]_0^{\alpha_i}
+                           -\sum_h u_h w_h\right\}. \label{eq:dual}
+\end{align}
+If $r$ and the $\alpha_i$ are integral, the
+minimum can be taken over integer $w$.
+Rational data of this kind allow the same
+common denominator in $w$. Independently, the
+maximum has a solution with the $\gamma_{il}$
+in the additive group generated by the
+given heights $\nu_{ij},u_h$.
+\end{theorem}
+
+For $D_A(B)$ take multiplier one on each row.
+Label $(i,j)$ by $E_{ij}$ and use the distinct
+positive jumps $u_h$ of $B$ as fixed labels,
+with modules $B_{u_h}$. Use zero for an
+empty sum. The rank of a set of
+labels is the length of the sum of their
+modules. This is submodular by modularity of
+length. The integrated rank is $L(F\vee B)$.
+The integer formula is therefore
+\begin{equation}\label{eq:integer}
+ D_A(B)=\min_{w\in\cP(r)\cap\Z^\cE}
+   \left\{ L(B)-\sum_h u_h w_h+
+         \sum_{i,l}\sum_{j=q_{il}+1}^{m_{il}}\nu_{ij}\right\}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:dual}]
+Sort all labels by decreasing height. Assign
+to each its rank increment when it is added
+in this order. The resulting $w$ is feasible.
+Indeed in any subset the increments on adding
+its members in order can only be larger,
+by submodularity. This choice saturates each
+$J_t$, hence
+\[
+  \int_0^\infty r(J_t)\dd t
+    =\max_{w\in\cP(r)}\left\{
+         \sum_{i,l}\gamma_{il}q_{il}+\sum_h u_hw_h\right\}.
+\]
+This is the greedy formula for a polymatroid.
+
+Cap all $\gamma_{il}$ at the largest given
+$\nu_{ij}$, using zero if there is none.
+This cannot hurt the objective. Apply the
+finite-dimensional minimax theorem on this
+box and $\cP(r)$ to interchange maximum and
+minimum. The function is continuous, concave
+in $\gamma$ and affine in $w$. Equivalently,
+replace each minimum by a nonnegative variable
+bounded by both arguments and apply linear
+programming duality.
+
+The individual maximum in $\gamma_{il}$ is
+the integral, over $z>0$, of
+\[
+   \left(\alpha_i\#\{j\le m_{il}:\nu_{ij}\ge z\}
+                                      -q_{il}\right)_+ .
+\]
+Indeed the expression inside the positive
+part is the decreasing slope of the objective
+in that variable away from its breakpoints.
+By telescoping in the count this integral
+is $\sum_{j=1}^{m_{il}}\nu_{ij}
+[j\alpha_i-q_{il}]_0^{\alpha_i}$, as claimed.
+
+\paragraph{The minimum.}
+Suppose the rank and multipliers are integers.
+Cut the polytope by all integer levels of
+$q_{il}$. The objective is affine on each
+closed part. We show each vertex of each part
+is integral.
+
+Call a rank inequality tight if it is an
+equality at the vertex. Tight sets are closed
+under union and intersection by submodularity.
+A maximal chain of them spans all their
+incidence vectors. Indeed for any tight $J$
+and successive members $D\subset D'$ of the
+chain, $D\cup(J\cap D')$ is tight and lies
+between them. Thus $J$ takes all or none of
+$D'\setminus D$. The chain starts at the
+empty set and ends at the union of all tight
+sets, proving the span assertion.
+
+The remaining tight rows, up to sign, are
+incidence vectors of prefixes and singletons.
+These form a laminar family, meaning any
+two sets are disjoint or nested. The union
+of two laminar incidence matrices is totally
+unimodular. To see it, take any square minor.
+Within each family subtract from each selected
+row the sum of its immediate selected children,
+using the original rows. This triangular
+operation has determinant one and leaves at
+most one entry one in each column per family.
+Negate the second family. The determinant is
+zero if every column has two nonzero entries,
+by summing rows. Otherwise expand along a
+column and use induction.
+
+Take a nonsingular set of defining rows from
+the chain and the remaining tight rows. It has
+determinant $\pm1$ and integral right hand side.
+This proves the assertion. Scaling gives the
+statement about rational data.
+
+\paragraph{The maximum.}
+Use the variables $b_{ij}$, putting $b_{i,n_i+1}=0$.
+Divide the capped domain by all orders of
+the label heights and all comparisons of
+$b_{il}-b_{i,l+1}$ with the relevant $\nu_{ij}$.
+The objective is affine on each part.
+At a vertex the tight differences connect
+each variable to a fixed value. Indeed if
+a connected component were unattached it could
+move slightly in both directions. Along each
+edge of a connecting path the difference is
+zero or a signed given height. This proves
+the last assertion.
+\end{proof}
+
+All of these optimizations allow measurable
+choices when the data vary by orbit. For
+example the preceding construction of the
+maximum uses finitely many systems of tight
+differences with fixed coefficient matrices.
+Select the first feasible solution of maximal
+value. All heights of the resulting flags
+are bounded by $(\max_i n_i)\max_{ij}\nu_{ij}$
+for the variable labels. This also applies
+when some of the rows are empty, with the
+same convention about an empty maximum.
+
+\begin{example}[A strict improvement from using both rows]
+Return to the first page. Write $J$ for its
+coefficient flag with steps $B,A$ of lengths
+four and two. Take all three digits on
+\emph{each} of $e_1,e_2$ in a single period
+on the left, with weight one at the common
+height $\nu$, where $2/3\le\nu\le1$.
+These calculations are per orbit, so one
+may use any measurable cell in this interval.
+
+Choose every $\gamma_{il}=\nu$. Then
+$P_A(F)$ in \eqref{eq:PA}, with the two-row
+indicator in the subscript, is $L(F)$.
+The flag $F$ has successive steps
+$M,pM,p^2M$ for intervals of width $\nu$.
+The lengths of $F_t\cap J_t$ on the intervals
+cut out by $0,\nu,1,2\nu,2$ are $4,3,2,1$.
+This gives a lower bound $3+3\nu$.
+
+For a matching upper bound on the optimization,
+take successive rank increments in the order
+\[
+  E_{11}, E_{21}, A, E_{12}, E_{22}, B, E_{13}, E_{23}.
+\]
+They are $1,1,1,0,1,1,0,1$. Thus the two
+lists of $q_{il}$ are $(1,1,1)$ and $(1,2,3)$.
+Formula \eqref{eq:integer} gives
+$6-2-1+3\nu$. This verifies optimality within
+the stated family.
+
+If one applies the bound separately on the
+two axes, the restrictions of $J$ have height
+lists $(2,1,1)$ and $(1,0,0)$. On a single
+axis one may cap all differences at $\nu$
+and then take all equal to $\nu$, since the
+objective becomes the mass of the intersection.
+One gets $3+\nu$ and $1$, for a total of
+$4+\nu$. The extra $2\nu-1$ in the joint
+calculation comes from the interval
+$(1,2\nu]$. There $pM$ contains the entire
+cyclic module $A$, but its two axes see only
+$pA$ between them.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{One modification for any number of systems}
+\label{sec:many}
+
+It is often the right flag itself that is
+to be chosen. We now optimize it jointly,
+allowing different left systems, including
+systems with common and dependent rows.
+
+On one orbit let $M$ be the common finite
+module. Each system $a$ chooses an embedded
+copy $M_a$ of a free module over $\wk/p^{n_a}$
+with basis indexed by its rows $i$, and
+height data for an indicator $A_a$ as in
+Section~\ref{sec:mixed}. Thus a label $(a,i,j)$
+stands for the image $E_{aij}$ of the length
+$j$ cyclic submodule on this row. The maps of
+$M_a$ into $M$ are part of the data. There
+is no direct sum condition between systems.
+
+Each system has a multiplier $\alpha_a\ge0$.
+Let $\kappa$ be a nondecreasing submodular
+function on the submodules of $M$, vanishing
+at zero. For instance, for a given $H\subseteq M$
+use
+\begin{equation}\label{eq:kappa}
+           \kappa_H(U)=\len\big((U+H)/H\big).
+\end{equation}
+Define the optimal lower bound after paying
+this cost by
+\begin{equation}\label{eq:Opt}
+ \mathcal V=\max_B\left\{
+   \sum_a\alpha_a D_{A_a}(B|M_a)
+                     -\int_0^\infty\kappa(B_t)\dd t\right\},
+\end{equation}
+where $B$ ranges over positive flags on $M$.
+The use of the restriction in this formula is
+valid for actual pairings. Indeed by
+Lemma~\ref{lem:monotone} we can first decrease
+$B$ to this restriction, then apply
+Theorem~\ref{th:mix} on $M_a$ with the
+original lifts of that system. It suffices that
+each system have jointly uniform integral
+readings modulo $p^{n_a}R$ with the prescribed
+observations in the selected component.
+There is no independence hypothesis on the
+other systems. Coefficient flags on the
+submodule give the same section by the
+compatibility in Section~\ref{sec:section}.
+
+For a set $J$ of labels let
+$V_a(J)=\sum_{(a,i,j)\in J} E_{aij}$.
+
+\begin{theorem}\label{th:many}
+The function
+\begin{equation}\label{eq:rjoint}
+ r(J)=\min_{U\subseteq M}
+   \left\{\kappa(U)+
+      \sum_a\alpha_a\len\big((V_a(J)+U)/U\big)\right\},
+\end{equation}
+where $U$ is a submodule, is a polymatroid rank.
+For this rank $\mathcal V$ equals either side
+of \eqref{eq:dual}, with no fixed labels and
+multiplier $\alpha_a$ on the rows of system $a$.
+The maximum is attained by one flag $B$.
+
+If $\kappa=\kappa_H$ and all multipliers are
+one, the rank is simply
+\begin{equation}\label{eq:jointone}
+       r(J)=\len\Big(\big(H+\sum_a V_a(J)\big)/H\Big).
+\end{equation}
+For an optimal choice of the differences one
+may take the step of $B$ at $t>0$ to be
+$\sum_a V_a(J_t)$.
+\end{theorem}
+\begin{proof}
+Denote the expression being minimized by $f(J,U)$.
+It is jointly submodular on the product of the
+Boolean lattice and the submodule lattice.
+In fact the map $(J,U)\mapsto V_a(J)+U$
+takes joins to sums and meets into
+intersections. Apply modularity of length
+and subtract the modular term $\len U$.
+Adding $\kappa$ preserves submodularity.
+
+Applying this inequality to minimizers at
+$I,J$ proves submodularity of $r$. It is
+zero at the empty set and nondecreasing by
+inspection. At each $J$ the minimizers are
+closed under sum, so there is a largest
+one $U_J$. These choices are increasing
+with $J$. Indeed for $I\subseteq J$, joint
+submodularity at $(I,U_I),(J,U_J)$ makes
+$U_I+U_J$ a minimizer at $J$.
+
+Now fix all the differences $\gamma$ for
+all systems. For system $a$ let $F_a$ denote
+its diagonal flag. By \eqref{eq:valuation}
+the expression to optimize over $B$ becomes
+\[
+     \sum_a\alpha_a P_{A_a}(F_a)
+               -\int_0^\infty f(J_t,B_t)\dd t ,
+                 \qquad (F_a)_t=V_a(J_t).
+\]
+The largest minimizers for the nonempty
+$J_t$, followed by zero, form a decreasing
+left continuous flag. Thus the least possible
+integral is exactly $\int_0^\infty r(J_t)\dd t$.
+Theorem~\ref{th:dual} proves the assertion,
+including attainment. In case \eqref{eq:jointone}
+one can enlarge any $U$ by all the $V_a$.
+The increase in $\kappa_H$ is at most the
+sum of the lengths of their images modulo $U$.
+The resulting cost is at least the cost at
+their sum alone. This proves the special
+formula and the choice of flag.
+\end{proof}
+
+\paragraph{General profiles in this optimization.}
+At each orbit each left profile has finitely
+many occupied positions. Split it into its
+distinct positive threshold indicators with
+multipliers equal to successive weight
+differences, as in \eqref{eq:mixedall}.
+Give each of them its own system in
+\eqref{eq:Opt}, keeping all the original maps.
+Thus repeated labels representing the same
+submodule are allowed in different systems.
+On a cell the data can vary measurably.
+There are boundedly many labels and
+\eqref{eq:rjoint} uses a finite lattice, so
+the measurable choices after
+Theorem~\ref{th:dual} apply, as does the
+choice of largest minimizing submodule.
+Consequently the integral of the optimum
+is attainable for the lower bound. This
+optimizes the estimates, without asserting
+that all the local gains are equal to those
+estimates.
+
+\Needspace{8\baselineskip}
+\ntitle{Mixed minors and an allocation of lengths}
+\label{sec:minors}
+
+In the case \eqref{eq:jointone} there is a
+useful form entirely in terms of mixed minors
+and the heights of the original positions.
+Combine all the row indices into one index $i$.
+Write $E_{i0}=0$, and for integers
+$0\le c_i\le n_i$ let
+\[
+  R(c)=\len\Big(\big(H+\sum_i E_{i,c_i}\big)/H\Big).
+\]
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:allocation}
+In \eqref{eq:jointone} choose for each $i$
+a subset of $\{1,\ldots,n_i\}$ of size at
+most $d_i$. Write its elements in increasing
+order as $l_{ij}$ and pad the list to length
+$d_i$ by repetitions of $n_i+1$. Then
+\begin{equation}\label{eq:allocation}
+ \mathcal V=\min\sum_i\sum_{j=1}^{d_i}
+                          (l_{ij}-j)\nu_{ij}
+\end{equation}
+subject precisely to the inequalities
+\begin{equation}\label{eq:capacity}
+   \sum_i\#\{j:l_{ij}\le c_i\}\le R(c)
+                     \qquad(0\le c_i\le n_i).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The rank of a set of labels depends only on
+the greatest index present in each row.
+Thus the constraints on the integer minimum
+in Theorem~\ref{th:dual} are exactly
+$\sum_i q_{i,c_i}\le R(c)$ with $q_{i,0}=0$.
+We may discard any increments after the first
+$d_i$ units in each row. This does not change
+the objective.
+
+Moreover one can have all increments at most
+one. Otherwise move a unit of $w_{il}\ge2$
+to $w_{i,l-1}$. The case $l=1$ is impossible.
+Only constraints with $c_i=l-1$ could be
+hurt. Raising $c_i$ to $l$ increases the
+rank by at most one, but the left side by
+at least two before the move. Thus there
+is room. The objective can only decrease.
+Repeating terminates by the sum of indices.
+
+Now $q_{il}$ counts the chosen indices at
+most $l$. The term $\nu_{ij}$ is paid exactly
+for $j\le l<l_{ij}$. This proves both
+\eqref{eq:allocation} and \eqref{eq:capacity}.
+\end{proof}
+
+\paragraph{Evaluation by determinants.}
+Embed $M$ in $(\wk/p^n)^b$ and for now take
+$H=0$. A generator of $E_{i,n_i}$ is
+$p^{n-n_i}v_i$ with $v_i$ a primitive row
+over $\wk$. For a subset $I$ of rows let
+$\delta_I$ be the least valuation of an
+$|I|$-rowed minor on those rows of the matrix
+$(v_i)_i$. Use $+\infty$ if all vanish or
+$|I|>b$, and $\delta_\varnothing=0$. Then
+\begin{equation}\label{eq:mixedminors}
+           R(c)=\max_I\left(\sum_{i\in I}c_i-\delta_I\right).
+\end{equation}
+Indeed take the lattice generated by $p^n\wk^b$
+and the rows $p^{n-c_i}v_i$. Its colength
+is the least valuation of a full minor by
+Smith normal form. Completing a choice of
+the indicated rows by rows of $p^n$ times the
+identity gives the minimum
+$nb-\sum_{i\in I}c_i+\delta_I$ for that choice.
+Subtract the minimum from $nb$. For general
+$H$ append cyclic generators of $H$ to the
+list at their fixed full lengths and subtract
+$\len H$ from the result.
+
+\begin{example}[Different depths in the same inequality]
+Let $H=0$, $n_i=2$ and take three systems,
+one row each, given in $(\wk/p^2)^2$ by
+\[
+           v_1=e_1,\qquad v_2=e_1+p e_2,
+                    \qquad v_3=e_2.
+\]
+Use $(d_1,d_2,d_3)=(2,2,1)$ and take all
+occupied heights equal to $\nu$ on the orbit.
+The answer is $3\nu$. Indeed the first two
+rows give the same line at length one. Thus
+index one can occur at most twice.
+If it occurs twice, it must occur in the
+third row. Since $R(2,2,1)=3$, at most three indices
+can then be assigned in all. Otherwise the index
+one occurs at most once and we can assign
+at most four indices in all. In both cases the
+two deficits from three and five sum to at
+least three. Equality is attained by choosing
+$\{1,2\},\varnothing,\{1\}$ in the three rows.
+
+If one checked only indices of a common depth
+on each subset of rows, one could use
+$\{1,2\},\{2\},\{1\}$. This would give $2\nu$.
+It violates the mixed inequality just used.
+On the maximizing side take differences
+$(\nu,\nu),(\nu,\nu),(\nu,0)$. The three
+terms $P$ sum to $7\nu$. The joint flag
+has lengths three and one on the successive
+intervals of width $\nu$, so its cost is
+$4\nu$. Its first step already accounts for
+the $p e_2$ in the second row.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{The resulting arithmetic inequality}
+\label{sec:global}
+
+We give a form in which the cost of the
+modification is paid only on a quotient.
+
+\paragraph{One common opposite.}
+Suppose $T,Y$ are independent uniform variables
+and a specified sum of centered readings
+$y_1,\ldots,y_s$ has opposite
+\begin{equation}\label{eq:opp}
+                   o=\cI(T)\co\io(Y,T).
+\end{equation}
+This is an additional global hypothesis.
+The information points defining $o$ have
+height zero by the
+\swat{Zeta/LocalGain}{55-L69}{information
+identities} used in
+\pcref{17}{[L], Lemma 11}. Their sum has
+height zero by subadditivity.
+
+At each of finitely many places use an
+ambient tuple as in Section~\ref{sec:modules}.
+On a finite partition choose submodules $H$
+of the coefficient modules. Assume that for
+every cyclic observation in $H$ of length $j$
+there is an $R$-valued lift determined by $T$
+and uniform modulo $p^jR$. This includes the
+unused ring factors. The condition is empty
+for $H=0$.
+
+\begin{lemma}\label{lem:opp}
+For every coefficient flag $B$ of this tuple,
+\[
+ g_o(B)\ \ge\ -m(B)+m(B|H)
+     =-\int_{\fOr}\int_0^\infty\kappa_H(B_t)\dd t\dd\eta.
+\]
+\end{lemma}
+
+\begin{proof}
+The addition in \eqref{eq:opp} is preserved
+by \swat{\swl/LocalPairing}{184-L195}{the
+calculation with opposites}. The product
+of $\io(Y,T)$ with any digit reading is at
+least minus its mass by the
+\swat{\swfp/Central}{81-L91}{bound used in
+Section~\ref{sec:rules}}. Thus
+$g_{\io(Y,T)}(B)\ge-m(B)$ by interpolation
+of the generators of the section, as in the
+proof of Theorem~\ref{th:mix}.
+
+We also have $g_{\cI(T)}(B|H)\ge m(B|H)$
+by lifting the indicators on $T$ and
+interpolating. To apply Lemma~\ref{lem:monotone}
+on all cells together, take a fresh copy of the
+\emph{whole} uniform residue tuple, perform the
+two stepwise changes of variables on every
+component, and take the same constant $c$
+on all of them. The last inequality in that
+proof still holds. Indeed the omitted tuple
+is independent of the original pattern, so
+we can take independent copies of it while
+keeping the retained tuple fixed. Averaging
+as in Lemma~\ref{lem:copies} makes the squared
+distance to the retained flag equal to
+$1/m$ times the squared norm of the omitted
+part, after integration over all cells.
+Thus $g_{\cI(T)}(B)\ge m(B|H)$ by monotonicity.
+Add the two estimates by Lemma~\ref{lem:first}.
+\end{proof}
+
+\begin{theorem}\label{th:global}
+Suppose \eqref{eq:opp} and the preceding
+lift condition hold. At each chosen place
+assume the original readings have the
+presentations of Section~\ref{sec:many},
+using their threshold indicators and
+multipliers for general profiles. Use
+$\kappa_H$ and let $\mathcal V_v$ be the
+corresponding value of \eqref{eq:Opt} on
+each orbit. Choose the measurable optimal
+flags $B_v$ from Theorem~\ref{th:many} and
+put $L=\sum_v w_v\|B_v\|$. Then
+\begin{equation}\label{eq:global}
+    \sum_v w_v\int_{\fOr_v}\mathcal V_v\dd\eta_v
+                    \le\sum_{a=1}^s H_{2L}(y_a).
+\end{equation}
+In particular for height estimates
+$H_\Lambda(y_a)\le h_a+\Lambda\epsilon_a$
+at all $\Lambda\ge0$, the right side is at
+most $\sum_a h_a+2L\sum_a\epsilon_a$.
+\end{theorem}
+
+\begin{proof}
+At $v$ take $P_v=\secl(B_v)$ in
+Proposition~\ref{prop:product}. Bound the
+contribution of each reading from below by
+\eqref{eq:mixedall}, using restriction to
+its own coefficient module as in
+Section~\ref{sec:many}. If the presentation
+varies among cells, the split of the left
+reading into cells must be preserved, as it
+is for the original digit profiles in
+\eqref{eq:mixedall}. Use Lemma~\ref{lem:opp}
+for the remaining term. The resulting local
+lower bound is exactly the integral on the
+left. Isometry gives the stated $L$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Constructing the inputs by integer matrices}
+\label{sec:construct}
+
+Here is a class where all of the hypotheses on
+the local observations and the common opposite
+can be enforced simultaneously. Take $R=\Z$.
+Choose a prime $q$ and $s$ profiles $\theta_a$
+each given by $e_a\ge1$ periods of ratio $q$.
+Overlaps count with multiplicity on initial
+digits. Let $\cP$ be a finite set of rational
+primes, with chosen depths $n_p$. Require at
+most $n_p$ positions per $p$-orbit on each
+row. For each $p$ choose
+\[
+  M_p=(\Z/p^{n_p})^{r_p},\qquad H_p\subseteq M_p,
+   \qquad C_p\in\Mat_{s\times r_p}(\Z/p^{n_p})
+\]
+with each row of $C_p$ primitive. Repetitions
+and linear dependence are permitted. View $M_p$
+as row vectors, so a functional is a column.
+Let $H_p^\perp$ denote the columns annihilated
+by $H_p$.
+
+Choose an integral $s$ by $s$ matrix $D$ of
+nonzero determinant satisfying
+\begin{align}
+  D_{ab}\ne0&\ \Longrightarrow\ \theta_a\le\theta_b ,
+                                                     \label{eq:heavier}\\
+  \im(D\bmod p^{n_p})&\subseteq C_p(H_p^\perp)
+                       \qquad(p\in\cP).              \label{eq:columns}
+\end{align}
+The order in \eqref{eq:heavier} is pointwise
+order of the digit weights. For
+$Q=\prod_{p\in\cP}p^{n_p}$ one can always use
+$D=Q\,\id$. Other choices may be smaller.
+
+\begin{proposition}\label{prop:input}
+There is a single integral column $V$ of
+readings with
+\[
+ |V_a|\le \frac{Q}{2}
+          +\frac12\sum_b |D_{ab}|(q^{e_b}-1).
+\]
+Its digit points $y_a=\zeta_{\theta_a}(V_a)$
+have full norm and satisfy the hypotheses of
+Theorem~\ref{th:global} at all places over
+the chosen primes, with the rows of $C_p$
+on one uniform tuple per prime and the
+specified $H_p$. Each row is a separate
+system.
+\end{proposition}
+
+\begin{proof}
+Choose independent uniform columns $T_p$
+in $M_p^\vee$ and write $T=(T_p)_p$.
+Choose $Y$ independently, with independent
+uniform integer entries $0\le Y_b<q^{e_b}$.
+Let $\bar Y$ be its real mean. By the Chinese
+remainder theorem take $U=U(T)$ such that
+\[
+     U\equiv C_p T_p\bmod p^{n_p}
+       \quad(p\in\cP),\qquad
+     |U_a+(D\bar Y)_a|\le Q/2.
+\]
+Then $V=U+DY$ satisfies the size estimate.
+For each prime choose a matrix $J_p$ with
+columns in $H_p^\perp$ such that
+$D=C_pJ_p$ modulo $p^{n_p}$. Put
+\[
+       S_p=T_p+J_pY,\qquad
+       V\equiv C_pS_p\bmod p^{n_p}.
+\]
+The functional $S_p$ is uniform even given
+$Y$. Its restriction to $H_p$ is determined
+by $T$. Since $R=\Z$, the lift condition
+follows by taking least representatives.
+Primitivity gives the promised uniform
+observations.
+
+It remains to verify the global assertion
+on these same readings. For the joint profile
+$\theta$ the box identity on each coordinate
+and independence give
+$\zeta_\theta(Y)=\cI(Y)$ with full norm.
+Indeed the separate box readings reduce
+at a place over $q$ to the information of
+their independent residue coordinates. Hence
+\rbref{22}{[R], the corollary on several tuples}
+gives joint full norm even for varying $e_b$,
+and the
+\swat{\swfn/Rules}{91-L103}{period identity}
+applies. By \eqref{eq:heavier} and the
+\swat{\swd/Basic}{131-L145}{linear change
+of coordinates},
+$\zeta_\theta(DY)=\zeta_\theta(Y)$. Now use
+\eqref{eq:trans} with information
+variable $T$ to obtain
+\[
+  \zeta_\theta(V)\co\cI(T)
+          =\zeta_\theta(DY)\co\cI(T)
+          =\cI(Y,T).
+\]
+The distance to $\cI(T)$ gives full norm
+for the joint reading on $V$. Thus it is
+the sum of the original $y_a$, all of full
+norm. The opposite information of $(Y,T)$
+and the positive information split each
+centered summand in the display since it
+depends on the uniform pair. Cancelling gives
+\eqref{eq:opp}, as in
+\pcref{17}{[L], the proof of Lemma 11}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Comparison with the determinant of the input}
+\label{sec:finite}
+
+For the integer construction there is a second
+bound, purely finite. It compares the optimized
+local quantities directly with real volumes of
+rows of $D$. It requires only \eqref{eq:columns}
+and the bound on positions. In particular it
+works for arbitrary indicator profiles of finite
+support in the sense of Section~\ref{sec:rules}.
+
+Let $\ell_i$ be the integral of the number of
+occupied digits of row $i$ against $\dd\mu$.
+Order the rows by
+$\ell_1\ge\cdots\ge\ell_s\ge\ell_{s+1}=0$.
+Let $v_k$ be the volume of the first $k$ rows
+of $D$ in their Euclidean span and let $h_k$
+be the logarithm of the covolume of the
+integral points in that span. In particular
+$h_s=0$ for the square matrix used above.
+Write $\mathcal V_p$ for the optimum from
+\eqref{eq:jointone} on the rows of $C_p$
+with $H=H_p$.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{th:det}
+With this order and these normalizations,
+\begin{align}
+  \sum_{p\in\cP}\log p\int_{\fOr_p}\mathcal V_p\dd\eta_p
+   &\le\sum_{k=1}^s(\ell_k-\ell_{k+1})(\log v_k-h_k)
+                                                       \label{eq:finite}\\
+   &\le\sum_i \ell_i\log\|D_i\|_2 ,                     \notag
+\end{align}
+where $D_i$ is row $i$. For a common profile
+the first right hand side is
+$\ell_1\log|\det D|$.
+\end{theorem}
+\begin{proof}
+Fix $p$, abbreviate $n=n_p$, and let $r_i$
+be the length of the submodule generated by
+the first $i$ rows of $C_p$ in $M_p/H_p$,
+with $r_0=0$. Put
+\[
+           \delta_i=n-(r_i-r_{i-1}) .
+\]
+In the quotient by all preceding rows, the
+image of the cyclic submodule of length $c_i$
+in row $i$ has length $(c_i-\delta_i)_+$.
+Quotienting by just the preceding prefixes
+can only increase this length. Thus
+\[
+             R(c)\ge\sum_i(c_i-\delta_i)_+ .
+\]
+An admissible assignment in \eqref{eq:capacity}
+is $l_{ij}=\min(n+1,j+\delta_i)$. It gives
+\[
+  \int_{\fOr_p}\mathcal V_p\dd\eta_p
+       \le\sum_i\delta_i\ell_i
+       =\sum_k(\ell_k-\ell_{k+1})(kn-r_k),
+\]
+since integrating the sum of occupied heights
+against $\dd\eta_p$ gives the length with
+respect to $\dd\mu$.
+
+Let $g_k$ be the positive gcd of the maximal
+minors on the first $k$ rows of $D$. The
+image of those rows as a map to $(\Z/p^n)^k$
+has length at most $r_k$ by \eqref{eq:columns}.
+Indeed the first $k$ rows of $C_p$ on
+$H_p^\perp$ have image length $r_k$ by
+duality. Thus
+\[
+           kn-r_k\le v_p(g_k)
+\]
+by Smith normal form, since reduction at depth
+$n$ truncates each elementary divisor valuation
+at $n$. Finally $g_k$ is the index of the
+integral row lattice in its saturation, so
+$\log g_k=\log v_k-h_k$. Summing gives
+\eqref{eq:finite}. For the last bound use
+$h_k\ge0$, by the integral exterior coordinates
+of a basis of the saturated lattice, and apply
+Hadamard's inequality.
+\end{proof}
+
+The finite estimate can be exact. Take
+$D=\diag(p^{a_1},\dots,p^{a_s})$, $C_p$ the
+identity, and $H_p=\ker(D\bmod p^n)$ with
+$0\le a_i\le n$. Use a single occupied position
+in each row on the orbits in question. Then
+the first available index on row $i$ is
+$a_i+1$, including the padding convention.
+The rows are independent modulo their
+individual kernels, so these first choices
+are jointly feasible. Both inequalities in
+\eqref{eq:finite} are equalities for
+$\cP=\{p\}$.
+
+\paragraph{Scope.}
+The local section and the equality of pairings
+on the stated range use the arithmetic model
+of \textup{[A]}, the separation hypothesis on
+the sheets, and the inputs of \textup{[R]}
+and \textup{[L]}, including the degree bound
+for curves in the one-period shear.
+The section is canonical on the specified
+observations with the periods and comparison
+fixed by the construction. We have not proved
+uniqueness among arbitrary metric sections.
+
+Theorem~\ref{th:det} concerns the matrix
+$D$ of the input construction. It bounds
+the certified amount in
+Theorem~\ref{th:global}. It does not assert an
+upper bound on every actual lattice gain by
+the determinant of $D$. Nor does the construction
+identify a separately prescribed family of
+marked objects, their real metrics or their
+physical transition matrices.
+
+Source links use
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src}
+{\textup{abc-lean} at \texttt{6b1a33c1}}.
+The links to the earlier papers and project
+calculations use
+\href{\pbase/ada4707fbd2f89ae321a4d2465e7a48b4b8e535b/research/foundations-rebuild}
+{the project at \texttt{ada4707f}}.
+
+\end{document}
