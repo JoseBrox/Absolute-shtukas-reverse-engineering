@@ -1,0 +1,2431 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.14}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{A measured Witt quotient}
+\hypersetup{pdftitle={The measured Witt quotient in the arithmetic determinant},pdfauthor={Absolute shtukas project}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\nma}{\operatorname{N}}
+\newcommand{\jtwenty}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jxb}[2]{\href{\pbase/bedf21d4d1c06f48838e61f6418e48b0b51aa56e/research/foundations-rebuild/print/intersections-and-first-variation-in-the-lattice-tower.tex\#L#1}{\textup{#2}}}
+\newcommand{\ceilg}[1]{\left\lceil #1\right\rceil}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\lmax}{\Lambda_*}
+\newcommand{\jprime}[2]{\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jno}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrow}[2]{\href{\pbase/a999f57d4b2469257e9c5fe4f9d8860bacdc6d55/research/foundations-rebuild/print/the-height-of-an-added-coefficient-row.tex\#L#1}{\textup{#2}}}
+\newcommand{\jjet}[2]{\href{\pbase/36434a69f1930c5b2e005d67a38b46e6fcf4b2e4/research/foundations-rebuild/print/witt-translations-and-a-measured-quotient-on-the-original-rows.tex\#L#1}{\textup{#2}}}
+\newcommand{\jj}{\mathsf j}
+\newcommand{\qtilt}{\mathbf J}
+
+\begin{document}
+\firstpage{AP-007.34x8j27}{The measured Witt quotient in the arithmetic determinant}{
+On the original row of a filtration we allow a nested
+pair of integral conditions at height zero. Equal
+conditions give the usual ordered gain. We show that
+one further condition arising from Witt translation
+detects a positive change of leading size on the
+arithmetic example CP397. It survives the specified
+noise, all the old finite-place charges and
+minimization at the original height penalty.
+The proof also gives a presentation by a fixed
+integral shear of two lattices of equal index.}
+
+\paragraph{The question.}
+The rough-prime gain uses a primitive intersection
+at every depth. The Witt test uses a polynomial on
+distributions modulo a particular high subspace.
+Can the latter quotient be seen in the determinant
+of the very filtration being charged in the former
+calculation? Matching the two numerical ranks on
+separate examples would leave this question open.
+
+\paragraph{The answer in the arithmetic model.}
+Normalize the change in negative degree by
+$(\log S)\norm{\xi}\norm{u}$, with the original
+inert prime $S$, the actual positive cut $\xi$
+and the whole right polygon $u$. At the
+two-digit corner the prescribed high quotient
+contributes a term between $2^{-100}\rho^{-4}$
+and $2^{60}\rho^{-4}$, where $\rho$ is the
+source margin parameter. The full change stays
+bounded away from zero even as $\rho$ grows.
+We express its leading coefficient as a
+variance-weighted rank on four residue rows.
+The opposite is charged separately. The same
+change is zero at the original centre.
+
+\paragraph{The scope.}
+We use the simultaneous arithmetic and spectral
+model, including its metrics and actions. The new
+condition is at a moving reduction. We state its
+full cost and give an actual choice of branches
+for a finite cost. This does not produce a fixed
+global numerator for the moving centre.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{An integral condition on a filtered row}
+\label{sec:graph}
+Start with a finite-dimensional vector space over
+a number field, a full integral lattice $L_0$,
+fixed archimedean inner products and a decreasing
+real filtration $z$. Its step $z_s$ consists of
+the heights at least $s$. We keep the actual
+subspaces, arrows and, when specified, opposites.
+A change of coordinates transports all of them.
+Recall that the primitive term of a subspace $A$
+in a lattice $L$ is $A\cap L$.
+A filtration has the extra data
+\[
+                        M_1\subseteq M_0
+\]
+of full lattices. Take as its integral steps
+\begin{equation}\label{eq:integral}
+       z_s\cap M_1\quad(s>0),\qquad
+       z_s\cap M_0\quad(s\le0).
+\end{equation}
+These are nested, including at the switch.
+More general finite decreasing systems of
+lattices can be used in the same way.
+The subscript on $M_1$ designates the choice
+above zero. It need not be the step at any
+particular positive height of $z$.
+
+In an interval $M_1\subseteq M_0$, the extra
+quotient at $A$ is
+\begin{equation}\label{eq:kernel}
+ \frac{A\cap M_0}{A\cap M_1}
+     \ \simeq\ \im(A\cap M_0\longrightarrow M_0/M_1).
+\end{equation}
+Keep the displayed arrow, its kernel and this
+isomorphism. For example, take any map defined
+on $M_0$ to a finite module and impose on its
+image a prescribed submodule. Use the inverse
+image as $M_1$. Then \eqref{eq:kernel} reads
+the actual image modulo the prescribed submodule.
+All these operations precede the choice of a
+place at which to compute a length.
+
+\paragraph{The determinant.}
+For a subspace $A$ write $\deg_M A$ for its
+arithmetic degree with the lattice $A\cap M$
+and induced metric. We use the sign in which
+passing to a sublattice of index $q$ subtracts
+$[K:\Q]^{-1}\log q$, where $K$ is the base field.
+Concretely take the negative logarithm of the
+covolume in the real space of embeddings divided
+by $[K:\Q]$, normalized by subtracting the
+corresponding value for as many copies of the
+ring of integers as the dimension of $A$.
+The degree of the filtered object is
+\[
+  \int_{\R}\left(
+   \deg_{M_{\one_{s>0}}} z_s-
+                   \one_{s\le0}\deg_{M_0}(\text{whole})
+            \right)\dd s .
+\]
+Thus relative to $M_0$ used on both signs the
+additional negative degree is exactly
+\[
+ \frac1{[K:\Q]}\int_{s>0}\log
+       \#\im(z_s\cap M_0\longrightarrow M_0/M_1)\dd s .
+\]
+The real factor is the determinant in the
+\emph{given} metric. This prescription and
+\eqref{eq:kernel} commute with isometric changes
+of the marked data. For nested conditions the
+degree differences add by exactness. Over a
+discrete valuation ring we use length instead of
+the logarithm of cardinality. The rules also
+make sense for the real-valued lengths and
+degrees below.
+
+\paragraph{An elementary obstruction.}
+In one dimension take $M_0=\Z$ and $M_1=2\Z$.
+For the constant height $c$ the additional cost
+is $c_+\log2$, with $c_+=\max(c,0)$.
+Every difference of two ordinary choices of
+a single fixed lattice on this row is linear
+in $c$. The extra integral condition cannot in
+general be omitted.
+
+\paragraph{Constructing the maps.}
+For a filtered arrow $f$ with given splittings
+$P_i,Q_j$ of integer levels on the two sides,
+the matrix on the Rees modules is
+\[
+             \mathcal R(f;s)=\sum_{j,i}s^{j-i}Q_j fP_i .
+\]
+A Rees module uses $s^{-i}$ times the $i$th
+step as generators. This prescription gives
+composition with matched intermediate splittings,
+since $\sum_i P_i=1$ and the idempotents of a
+splitting are mutually orthogonal.
+If the arrow respects the steps the matrix is
+polynomial. One can keep its graph, impose
+lattice membership and take the map
+\eqref{eq:kernel}. For a filtered lattice without
+a splitting one can use the sum of the indicated
+submodules directly. Scalar extension, changes
+of representatives of a graded piece and the
+conditions on a quotient are separate operations.
+
+We will use two examples of this construction.
+Specializing at a uniformizer gives the old right
+lattice. For two choices of graded representatives
+of the identity, the whole polynomial and its
+inverse give the transition operators used to
+construct a new condition on the same row.
+We will need their coefficients, even when the
+matrix at zero is invertible. The first example
+alone would not construct the second.
+
+\paragraph{Why retain the arrow?}
+If the image is $p\Z$ inside $\Z$, its image
+modulo $p\Z$ is zero, while $p\Z/p^2\Z$ has
+length one. The intrinsic cap of the image
+lattice is the latter. Neither computation permits
+saturating the former. Likewise a radical, when
+used, is the kernel of the actual adjoint in
+that cap. For the one-entry matrix $p$ its
+radical in the first cap is the full cap, while
+the radical modulo $p^2$ is $p\Z/p^2\Z$ and
+reduces to zero modulo $p$.
+
+\Needspace{8\baselineskip}
+\ntitle{One horizontal object with a marked reduction}
+\label{sec:setup}
+We specify our arithmetic inputs. Numbers
+preceded by j refer to the research notes
+AP-007.34x8 in the linked versions. Use
+\jno{192-L332}{the simultaneous model of j21}
+over a fixed number field, including the
+supplied degree, local coefficient rings and
+rank geometry. Rows are positions in a system
+of equations on a given sample. Adding a row
+does not add an independent observation.
+One whole row has rank one. Write $r$ for
+rank and
+\[
+                   [A:D]=r(A)-r(A\cap D)
+\]
+for the rank of the image of $A$ modulo $D$.
+The lattice of subspaces is modular, rank is
+additive on kernels and images, and we take the
+completion in distance $r(A+B)-r(A\cap B)$.
+Use only these properties for the linear algebra
+of subspaces below.
+
+For two horizontal flags the masses above
+$(s,t)$ in the joint law of their heights are
+$r(x_s\cap y_t)$. This specifies a measure of
+mass equal to the number of rows. The square
+distance $d(x,y)^2$ is the integral of the
+square of the height difference. The norm is
+distance to the flag of constant height zero.
+A flag is tight if clamping its heights to
+$[-C,C]$ converges in this distance as
+$C\to\infty$. A compatible list is a list of
+flags whose steps are in a common distributive
+lattice with a joint law. A flat is a cone
+with additive pairings given by products of
+heights. We use \jtwenty{257-L307}{the flat
+and continuity rules of j20}.
+
+We take stages indexed by $m$ with scale $h=m!$.
+Limiting ranks and distances use the indicated
+ultralimits of the model. We use only tight
+horizontal competitors in infima of finite
+ordinary cost.
+
+\paragraph{The old changes.}
+At a fixed place $v$ let $L_i=\pi^i L_0$
+and write $A[q]$ for the primitive term of
+$A$ modulo $L_q$ in $L_0$. With $J$ large
+enough for the modification $E$ and $\ell$
+length, compute
+\[
+  g(A,E)=\ell((A[2J]\cap \pi^J E)/L_{2J})-Jr(A).
+\]
+Its value on the whole space is denoted $V(E)$.
+For example with right steps $U_i$ increasing
+to the whole space and corresponding heights
+$a_i$ decreasing, put $k_i=\lfloor h a_i\rfloor$,
+$J\ge\max_i|k_i|$. The actual Rees lattice is
+\[
+              E=\sum_i\pi^{-k_i}U_i[J+k_i] .
+\]
+For a family of these or any represented
+modifications of bounded scaled distance at each
+place put
+\[
+\begin{aligned}
+ G_z(E)&=\lim_m h^{-1}\int_\R
+  (g(z_{m,s},E_m)-\one_{s\le0}V(E_m))\dd s ,\\
+ T(z)&=\sum_v w_v G_z(E_v),\qquad
+ L=\sum_v w_v d(E_v,L_0),\qquad
+ w_v=\frac{\log \nma v}{[K:\Q]} .
+\end{aligned}
+\]
+Here $\nma v$ is the residue size. The sum
+is over finitely many places for this input.
+The distance on lattices is the limit after
+division by $h$ of the second moment norm of
+relative elementary divisor exponents.
+$T$ is $L$-Lipschitz. Use
+\jxb{575-L770}{j24b, the physical limit}
+and \jprime{410-L535}{j26, the integral and its
+error}. Each physical cap limit is taken before
+the limit in $m$. No coefficient depth bounds
+the cap in this calculation.
+
+\paragraph{The real cost and a new reduction.}
+For a limiting subspace $A$ let $\phi(A)$ be
+the least limiting negative arithmetic degree
+of defining representatives with the reference
+metrics and lattices, divided by $h$ at stage $m$.
+Let
+\[
+  \Phi(z)=\int\phi(z_s)\dd s,\qquad
+  H_\Lambda(x)=\inf_z\{\Phi(z)+\Lambda d(z,x)\} .
+\]
+This is the ordinary cost and its Lipschitz
+envelope. We use \jno{2439-L2515}{j21, the
+minimum degree calculation} and the integral
+cost for tight flags. In particular $\Phi\ge0$
+and a zero row adds no cost. The modified
+negative degree is $\Phi-T$.
+The modified subspace cost is submodular
+and the flag cost subadditive under addition
+$z\co w$ given by twice the midpoint. See
+\jrow{318-L470}{the proof with several rows in j26a}
+and \jprime{1001-L1045}{the product calculation}.
+We keep operands separate when summing their
+gains.
+
+In addition choose a moving degree-one place
+over $p$, with the prescribed embedding into
+$\Q_p$. The reduction
+\[
+                 \jj z=[z_{m,p}[1]]
+\]
+takes the first primitive term on every step.
+Here $p$ tends to infinity at each fixed $m$
+before the limit in $m$. Use
+\jno{2020-L2072}{the generic reduction theorem
+of j21}. The map is an isometry and respects
+systems of finitely many linear equations and
+projections with horizontal matrices over the
+field, allowed to depend on $m$. An invertible
+scalar in that field reduces to a unit eventually
+at each $m$. This statement about $\jj$ would
+be false in general at a fixed prime.
+An additional marked residue subspace may depend
+on both indices, without coming from the image
+of $\jj$.
+
+\paragraph{Nested expansions.}
+On the moving reduction take two nonnegative
+flags $U',U$, with $U'_t\subseteq U_t$ for
+every $t>0$. Nonnegative means that each step
+at height zero or below is the whole space.
+Use the same notation on several rows.
+Write $z^+,z^-$ for the flags formed by
+replacing each height $b$ by $\max(b,0)$ and
+$\min(b,0)$ respectively. In particular $z^-$
+retains its sign.
+Set
+\begin{equation}\label{eq:toll}
+  F_{U,U'}(z)=-\pair{(\jj z)^+}{U'}
+                    -\pair{(\jj z)^-}U .
+\end{equation}
+This expression obeys
+\begin{align}
+ F_{U,U}(z)&=-\pair{\jj z}U,\notag\\
+ F_{U,U'}(z)-F_{U,U}(z)
+   &=\int_{b,t>0}[\jj z_b\cap U_t:U'_t]\dd b\,\dd t .
+                                      \label{eq:diff}
+\end{align}
+All pairings are on two-flag grids. Indeed on a
+positive step the difference of the two intersections
+is exactly the rank of the indicated image.
+
+For fixed $v$ the map $z\mapsto\pair zv$ is
+$\norm v$-Lipschitz. One proof uses the angle
+triangle inequality in the metric cone. The
+absolute difference of the two projections to
+a unit direction is bounded by the Euclidean
+comparison distance of the two radii with the
+angle between them. Also
+\[
+ d(z^+,y^+)^2+d(z^-,y^-)^2\le d(z,y)^2
+\]
+by the pointwise inequality on the two-flag grid.
+Thus $F_{U,U'}$ has Lipschitz bound
+$(\norm{U'}^2+\norm U^2)^{1/2}\le\sqrt2\norm U$.
+The right side of \eqref{eq:diff} has bound
+$2\norm U$.
+
+\begin{proposition}\label{pr:degree}
+For any finite $\theta\ge0$, the cost
+\begin{equation}\label{eq:mark}
+                  \Phi(z)-T(z)+\theta F_{U,U'}(z)
+\end{equation}
+is obtained from \eqref{eq:integral} by actual
+integral conditions on the given rows.
+Use the same branches for $F_{U,U}$ and
+$F_{U,U'}$. The cost increase reads the arrows
+in \eqref{eq:diff} on the same representatives.
+\end{proposition}
+
+\begin{proof}
+For a residue subspace $D$ write $M(D)$ for
+the lattice between $L_0$ and $\pi^{-1}L_0$
+whose quotient by $L_0$ is $D$ in this first
+layer. Equivalently require the reduction of
+$\pi x$ to lie in $D$ for $x\in\pi^{-1}L_0$.
+On a branch assigned to $t>0$, set
+\[
+               M_0=M(U_t),\qquad M_1=M(U'_t).
+\]
+On unassigned branches use the reference lattice.
+For a step of $z$ the expansion in the first
+layer is exactly the intersection of its
+primitive reduction with the prescribed
+subspace. Indeed multiplication by $\pi$ gives
+both the map to this intersection and the
+lifting criterion for its elements.
+
+Use the \jno{3140-L3245}{branch selection of j21}
+at the moving place $\mathfrak p$. For $\theta>0$
+and a finite grid in $0<t\le M$ use for an interval
+of length $\delta$ the branch fraction
+\[
+                        \frac{\theta h}{w_{\mathfrak p}}\delta .
+\]
+This is possible on disjoint branches as soon as
+$M\le w_{\mathfrak p}/(\theta h)$, eventually at
+each $m$. In detail split all current branches
+into $N$ equal children and select consecutive
+fractions on each. Insert the subdivisions in
+a tower exhausting the finite extensions.
+A subquotient of a bounded cap gives a measure
+on branches dominated by the cap length times
+branch measure. This follows by primitive base
+change, using the full ramification factor in
+the new depths. Approximation of its density
+by cylinder functions proves the assertion on
+selected lengths. This limit is taken before
+$p$ tends to infinity. Scalar extension leaves
+the other terms in the degree unchanged.
+
+Integrating first in $b$, the cost per unit
+weight from $b>0$ is minus the integral of
+$r(\jj z_b\cap U'_t)$. From $b\le0$ it is
+the integral of $[U_t:\jj z_b]$, due to the
+whole-space subtraction. Integrating in $t$
+gives \eqref{eq:toll} by the two grid laws.
+At a finite grid use the actual stage
+subspaces. Finite nesting can be enforced
+by intersection with the larger steps, at
+zero error in the limiting ranks. The correction
+is independent of the minimizing representatives
+by rank continuity.
+
+Take first finite grids and then limits of
+grids, with the indicated order of branch,
+prime and factorial limits at each grid.
+For unbounded flags use the norm bound of
+the pairing for both signs. Truncating $U,U'$
+at $M$ costs at most $\norm z$ times the sum
+of their two norm errors. Approximating $z$
+uses the same Lipschitz bound as before. Thus
+all tight flags in the domain give the stated
+limit. No uniformity on unbounded grids at
+a fixed stage is required.
+\end{proof}
+
+All branches at a single step would carry the
+original multiplier $w_{\mathfrak p}/h$.
+A nonzero limiting loss for a fixed representative
+at that step would then give an unbounded price.
+The finite price in \eqref{eq:mark} uses an actual
+distribution of different conditions over branches.
+Imposing a contraction from the whole space at
+every $t>0$ would also be different. Even for a
+constant positive input it would give an infinite
+common cost when both output flags have bounded
+heights.
+
+\Needspace{8\baselineskip}
+\ntitle{An equal-index presentation by a shear}
+\label{sec:shear}
+For a formulation by just one fixed lattice
+at each place and branch, let $X$ be the
+retained block of positions. Assume for
+$t>0$ that $U_t,U'_t$ lie in a fixed summand
+$V_0\subseteq X$ at the moving reduction.
+One can always take $V_0=X$. Add one copy of
+this summand with the zero flag, on the same
+sample. Use the corresponding orthogonal sum
+at infinity and extend the modifications at
+the old finite places by the reference lattice.
+
+For a residue scalar $i$ define a nonnegative flag
+in $X\oplus V_0$ by
+\begin{equation}\label{eq:D}
+       D_i(t)=\{(x,ix+y):x\in U_t,\ y\in U'_t\}
+                                   \qquad(t>0).
+\end{equation}
+Use the expansion $M(D_i(t))$ throughout the
+filtration on the branches for $t$.
+For any tight horizontal flag $Z$ on all the
+positions the change in negative degree
+per unit weight is therefore
+\begin{equation}\label{eq:F}
+                      F_i(Z)=-\pair{\jj Z}{D_i}.
+\end{equation}
+The norm of $D_i$ is $(\norm U^2+\norm{U'}^2)^{1/2}$
+by the step ranks. Thus $F_i$ has the same
+Lipschitz bound as in \eqref{eq:toll}.
+
+\begin{theorem}\label{th:shear}
+The lattices have equal index over the reference,
+related by the integral shear
+$(x,b)\mapsto(x,b+i\,p_{V_0}x)$ with $p_{V_0}$
+the coordinate projection. For every $z$ on $X$,
+\begin{align}
+  F_0(z\oplus0)&=F_{U,U}(z),\notag\\
+  F_i(z\oplus0)&=F_{U,U'}(z)
+                         \quad(i\ne0).\label{eq:represent}
+\end{align}
+The nonzero scalar must be a unit on the
+marked reduction. If $U'=U$ the lattices
+themselves coincide.
+\end{theorem}
+
+\begin{proof}
+The shear and its inverse are integral using
+any lift of the scalar. At $b>0$ the extra flag
+supplies only zero, so the first coordinate in
+$D_i(t)$ must lie in $U_t$ for $i=0$ and in $U'_t$
+for $i\ne0$. At $b\le0$ the extra position is
+unrestricted. There the projection of $D_i(t)$
+is $U_t$ and its kernel is $U'_t$. Thus
+\[
+ [D_i(t):\jj z_b\oplus V_0]=[U_t:\jj z_b] .
+\]
+This proves both signed formulas. The last
+assertion follows directly from \eqref{eq:D}.
+\end{proof}
+
+The absolute degrees in the two presentations
+also agree on these inputs, since the real cost
+of the zero positions vanishes. In particular
+the subadditivity rules for \eqref{eq:mark}
+follow from those for ordinary modifications
+applied to the extended flags. Indeed addition
+of horizontal flags commutes with extension
+by zero. For the moving modification the subspace
+cost is submodular directly, by supermodularity
+of rank of intersection with $D_i(t)$ and
+exactness of $\jj$. One can also apply the
+signed flag inequality on the moving fibre to
+$-\pair{\jj Z}{D_i}$, using superadditivity of
+the pairing. This does not assume additivity
+of the old gains.
+
+\paragraph{Example.}
+Take one original and one added coordinate.
+For $0<t\le1$ let $U_t$ be the whole residue
+line and $U'_t=0$. Above one let both vanish.
+Then $D_0(t)$ on the first interval is the
+first axis, while $D_1(t)$ is the diagonal.
+At negative cuts of $z\oplus0$ the signed
+contributions are equal. On an original
+height $a$ their difference $F_1-F_0$ is
+exactly $a_+$. This is the change which could
+not be represented by an unchanging pair of
+lattices on that single coordinate.
+
+\Needspace{8\baselineskip}
+\ntitle{A comparison for all competitors}
+\label{sec:pencil}
+For an arbitrary step on all positions the change
+of cost under a fixed shear can have either sign.
+For example in a vector space take $L=D_1\ne D_0$
+and charge the step $L$. It pays zero against
+$D_1$ and a positive amount against $D_0$.
+There is, however, an intrinsic nonnegative
+quotient obtained by varying the shear. We
+describe it first without any field limit.
+
+Fix $t>0$. In the following calculation write
+$U,U'$ for $U_t,U'_t$ and $D_i$ for $D_i(t)$.
+For a subspace $L$ on the extended positions
+let $V=U/U'$ and form the linear relation
+\begin{equation}\label{eq:H}
+ H=\im\left(L\cap(U\oplus U)
+                  \longrightarrow V^2\right).
+\end{equation}
+Write $p_1,p_2$ for the projections on $V^2$.
+Iterate
+\begin{equation}\label{eq:iterate}
+\begin{aligned}
+ W_0&=0,\qquad
+ W_{n+1}=p_1(H\cap(V\oplus W_n)),\\
+ W&=\overline{\bigcup_n W_n},\qquad H'=H\cap W^2 .
+\end{aligned}
+\end{equation}
+The bar here means rank limit. The $W_n$ are
+nested and their ranks are bounded, so the
+limit exists. We use subquotients in the
+original equations throughout. For instance
+the class of any subspace between $U'$ and
+$U$ has rank given by subtracting $r(U')$.
+This realizes the same operations on $V$ even
+when only such intervals are given.
+
+The measured output of this iteration is
+\begin{equation}\label{eq:B}
+                B(L)=r(W/p_2 H').
+\end{equation}
+It depends just on the two arrows of $H$.
+No reference to a generic scalar is needed
+for the definition.
+
+\begin{theorem}\label{th:generic}
+Over a field let $i_1,\ldots,i_k$ be distinct
+nonzero scalars. Then
+\begin{equation}\label{eq:finite}
+ 0\le B(L)-
+       \frac1k\sum_{j=1}^k([L:D_{i_j}]-[L:D_0])
+                                      \le \frac{r(V)}{k}.
+\end{equation}
+Moreover
+\[
+  0\le B(L)-\big(r(W_n)-r(W_n\cap p_2 H)\big)
+                                      \le \frac{r(V)}{n+1}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $w_n=r(W_n)$ and
+\[
+  b_n=w_n-r(W_n\cap p_2 H),\quad
+  \nu_n=r(H\cap(0\oplus W_n)),\quad
+  k_0=r(H\cap(V\oplus0)).
+\]
+Compute the rank of $H\cap(V\oplus W_n)$
+by each projection. This gives
+\[
+             w_{n+1}-w_n=k_0-b_n-\nu_n .
+\]
+Both $b_n$ and $\nu_n$ increase weakly.
+Thus $0\le w_{n+1}-w_n\le r(V)/(n+1)$.
+At the limit $p_1 H'=W$, and
+$p_2 H'=W\cap p_2 H$, because $H\cap(V\oplus W)$
+already lies in $W^2$. Consequently
+$b_\infty=B(L)$ and $k_0=b_\infty+\nu_\infty$.
+This proves the second bound. It also shows
+that the quotient rank is continuous in the
+limit of systems of equations of bounded arity
+converging in rank, by uniform approximation
+by the finite operations.
+
+For $i\ne0$ the map $p_2-i p_1$ takes
+$H'$ onto $W$.
+
+Indeed its image contains $W_0$. If it contains
+$W_n$ then use the pairs $(a,b)\in H$ with
+$b\in W_n$. Both $b$ and $b-ia$ are in the
+image, so all of $W_{n+1}$ is there. Pass to
+the limit. The kernel on $H'$ therefore has
+rank $r(H')-r(W)=\nu_\infty$.
+
+In the quotient $(V/W)^2$ the induced relation
+$\bar H$ has zero horizontal kernel. In fact
+if $b\in W$ and $(a,b)\in H$, then $a\in W$.
+Thus for each $i\ne0$ take
+\[
+             X_i=\{a:(a,ia)\in\bar H\}.
+\]
+The $X_{i_j}$ form a direct sum. In any relation
+$\sum a_j=0$ use
+$(a_j/i_j,a_j)\in\bar H$ to deduce
+$\sum a_j/i_j=0$. Subtract $1/i_k$ times the
+first relation to eliminate the last term and
+use induction. This proof asserts that a kernel
+of a system of linear equations is zero, so also
+works in the rank module. Hence
+$\sum r(X_{i_j})\le r(V/W)$.
+
+The kernel of the map in \eqref{eq:H} is common
+to all $L\cap D_i$. Modulo that kernel what
+remains is exactly $H\cap\{p_2=i p_1\}$.
+For $i=0$ it has rank $k_0$. For $i\ne0$ its
+rank lies between $\nu_\infty$ and
+$\nu_\infty+r(X_i)$ by passing to the quotient
+by $W^2$. Subtract the ranks in the order
+$k_0$ minus the nonzero-slope rank, and average.
+This proves \eqref{eq:finite}.
+\end{proof}
+
+\begin{corollary}\label{cor:average}
+At the moving prime assign the nonzero prime-field
+scalars equal fractions of the selected branches
+on each height interval. Compare with $i=0$
+on exactly these branches. Let $F_*$ denote the
+resulting limiting signed cost per unit weight.
+For every tight horizontal flag $Z$ on the extended
+positions,
+\[
+           F_*(Z)-F_0(Z)
+                   =\int_{t>0}\int_{\R}B_t(\jj Z_b)\dd b\,\dd t
+                   \ \ge 0,
+\]
+where $B_t$ is \eqref{eq:B} with $U_t,U'_t$.
+For $Z=z\oplus0$ the quotient in \eqref{eq:B}
+itself identifies at $b>0$ with the image of
+$\jj z_b\cap U_t$ in $U_t/U'_t$. At $b\le0$
+it is zero.
+\end{corollary}
+
+\begin{proof}
+At fixed $(m,p)$ the branch calculation admits
+$p-1$ distinct nonzero scalars. At each step the
+whole-space subtractions cancel because the
+$D_i(t)$ have equal rank. The difference in the
+two signed costs is therefore the average in
+\eqref{eq:finite}, with its indicated sign.
+On bounded grids the conclusion follows as
+$p\to\infty$. One can compute $B_t$ after the
+limits by the second part of the theorem.
+The same calculations commute with tight
+approximation. Indeed the Lipschitz bound in
+\eqref{eq:F} handles truncation of $Z$ uniformly
+in $i$. Truncation of $D_i$ uses the sum of
+the two squared norm errors on $U,U'$,
+again independently of $i$. On finite height
+windows the integrand is bounded and continuous
+at continuity steps of the three flags in rank.
+The integrals of the nonnegative limit on
+increasing windows converge to the stated one.
+
+For $z\oplus0$ the relation at $b>0$ is
+the image of $\jj z_b\cap U_t$ paired with
+zero. At $b\le0$ it contains the entire second
+axis, so $p_2 H'=W$.
+\end{proof}
+
+\paragraph{One common presentation for any finite chain.}
+For a nested list $U^0\supseteq U^1\supseteq
+\cdots\supseteq U^n$ of nonnegative flags,
+with positive steps in $V_0$, take $n$ extra
+copies of $V_0$ and use the single system
+\begin{equation}\label{eq:chain}
+ \left\{(x,b_1,\ldots,b_n):
+      x\in U^0(t),\quad b_j-i_j x\in U^j(t)
+                       \quad(1\le j\le n)\right\}
+\end{equation}
+at $t>0$. At stage $l$ take the first $l$
+slopes to be units and the others zero.
+The intersections with the retained block
+are then $U^l(t)$, the projections onto it
+are $U^0(t)$, and the kernels are unchanged.
+Thus the signed costs on direct extensions by
+zero are $F_{U^0,U^l}$. The squared norm of
+the test at every stage is
+$\sum_{j=0}^n\norm{U^j}^2$.
+
+For arbitrary competitors take the mean over
+all tuples of nonzero values on the first
+$l$ slopes, with equal fractions at a fixed
+prime. The signed costs increase weakly with
+$l$ in the moving limit. Indeed fix all
+earlier slopes. Intersect the input step with
+the conditions other than the one being
+changed, and project to $(x,b_l)$. The kernel
+of this projection is common. On the image
+the calculation is exactly that of
+Theorem~\ref{th:generic} for $U^0(t),U^l(t)$.
+The error bound is independent of every
+earlier choice. Average, pass to the limits
+and truncate as in Corollary~\ref{cor:average}.
+
+For precision about existence of all the
+limits, at finite grids the averages are
+bounded and use the chosen ultralimits. Removal
+of the grids is uniform in all slopes by the
+norm formula. Thus no joint genericity of the
+choices, or of horizontal competitors with
+respect to them, is needed. The mean is realized
+by disjoint fractions of branches, with the
+same tuple used up through the successive
+stages. This lets one compare all the stages
+with one baseline even on the extra positions.
+
+\Needspace{8\baselineskip}
+\ntitle{The two arithmetic inputs on the same row}
+\label{sec:old}
+We now give the application. We keep the original
+two distinct sorts of places. At a fixed inert
+prime $S$ the right operand is the entire rough
+polygon. At a moving prime $p$ we use two
+Witt digits of the old entries. The old comparison
+is unchanged when the new condition is imposed.
+
+\paragraph{The labelled input.}
+Use exactly
+\jprime{137-L408}{the preparation and formulas of j26}
+over $K=\Q(i)$. Write $n_0$ for the number of
+windows there, $m_0$ for the number of Gaussian
+entries, $B$ for the number of blocks and
+$t_0$ for the cutoff of the prime sum. For fixed
+eligible calibration prime $Q_0$ and $\kappa_0>384$
+take
+\[
+\begin{gathered}
+ n_0\ge S^{2\kappa_0},\quad B=2^{16n_0},\quad
+ m_0=(128n_0+1)B,\qquad t_0=10 S^2,\\
+ r_0=\ceilg{\kappa_0 n_0\log S/\log Q_0},\qquad
+ z_0=(r_0+1)\log Q_0+\tfrac32 n_0\log 5 .
+\end{gathered}
+\]
+The entire original vector $V^{\rm int}$, on its
+given finite uniform sample, is jointly uniform
+modulo $Q_0^{r_0}$ and has the stipulated laws
+for all moduli at most $\sqrt{Q_0^{r_0}}$.
+Keep the identity and conjugate reads of each
+entry, in that order. Write $G$ for this tuple.
+At $S$ Frobenius exchanges the two. The additive
+section, the two inherited CP397 metrics and the
+bound $e^{z_0}$ on the scalar house are those of
+the original preparation. None is substituted
+for the arithmetic degree.
+
+\paragraph{The fixed positive and right flags.}
+For a positive integer $d$ put
+\[
+  c_d(x)=\#\{d<k\le2d:2d/k<x\le10d/k\},\qquad
+  w_{d,j}(x)=\one_{\{0\le j<c_d(x)\}} .
+\]
+The post-cut flag $\xi$ on the identity sheet has
+profile, for $x=\mu/S^2$,
+\[
+ \left(\frac{(32n_0-l)w_{n_0,j}(x)+
+                2\sum_{d<n_0} w_{d,j}(x)}{16n_0}\right)_+
+\]
+at orders $0\le l<34n_0$ in each block, zero
+elsewhere. In this sum $d$ starts at one.
+This is the actual triangular presentation
+of the Taylor cut. For $1<x\le10$ the right
+$u$ at $S$ has orbit slopes $S^2x,Sx,x$, each
+repeated $c_{n_0}(x)$ times on the specified
+orbit and padded to $9n_0$ with zeros. Its weights
+are their suffix sums, on the representatives
+in $(t_0,S t_0]$ using the two named sheets.
+All copies are included. The original law
+at depth $18n_0$ is in force. Write
+\[
+       \sigma_0=\norm\xi\asymp\sqrt B\,n_0,\qquad
+       d_u=\norm u\asymp S^2\sqrt B\,n_0^2 .
+\]
+These are the sizes in
+\jrow{1520-L1569}{j26a, Section 8}.
+
+Use the actual fixed Rees modifications in $T$,
+including calibration. The gain at $S$ comes from
+the ordered primitive intersection. Although
+$\pair{\xi}u=0$, $G_\xi(E_S)>0$.
+This is the \jprime{770-L921}{right-only calculation}
+using the small-gap pencil of j26.
+
+\paragraph{The moving observations.}
+Use the two-digit test of
+\jjet{119-L317}{j25, Sections 1 and 2}.
+In every sufficiently large member of the
+example fix an integer $\rho\ge 2^{115}$.
+Use one variable and two blocks $i=1,2$ of
+respective depths $d_i=i$. At depth $m$
+and prime $p$ take
+\[
+  h=m!,\quad \Delta_0=h/\rho\ge24,\quad
+  a\ge2,\qquad p\ge \rho^{20}h,
+  \qquad \Delta=p^a\Delta_0,\quad \sigma=\rho\Delta .
+\]
+These conditions hold eventually in the specified
+order of limits, with $\Delta_0$ integral. Take
+the exact same noise as in
+\jjet{1338-L1453}{j25, original maps}. In a
+finite uniform pattern $D$ write $G=G(D)$,
+take independent jointly uniform $B_m$ modulo
+$p^m$ on the whole roster, and use
+\[
+                         E=B_m+\bar G .
+\]
+Here $\bar G$ is the actual specialization. Take
+two distinct active entries. For block $i$ let
+$X_i,Y_i$ be their respective identity and conjugate
+coordinates of $E$, one entry per block.
+No independent Gaussian integer replaces a conjugate.
+
+In the spectral variable $\mu\in(1/h,p/h]$ use
+\[
+       \gamma=\mu\one_{(1/2,\,3/2]},\qquad
+                  \int\gamma^2\dd\mu/\mu=1 .
+\]
+Write $\zeta_d(X)$ for this weight on the
+first $d$ digits, zero elsewhere, on residue
+observation $X$. Set
+\[
+         x_i(z)=\zeta_{d_i}(X_i+zY_i),
+                  \qquad y_i=\zeta_2(Y_i).
+\]
+We use the genuine integer slopes $z=0,1,p$
+at the stage. In particular $0$ and $p$ agree
+on the first digit.
+
+\paragraph{The unchanged cut.}
+The following real heights fix the corner.
+\[
+ c=\frac{2\lfloor\rho^2/2\rfloor-\rho^2}{2^{30}\rho},
+ \qquad \epsilon=2^{-30},\quad c'=c-4\epsilon,\quad
+ \kappa=\frac1{8\rho},\quad M_*=\rho/2^{30}.
+\]
+Thus $-\epsilon/\rho\le c\le0$. For a flag $x$
+write $x[b]_t=x_{t-b}$ for a shift. Meets and
+joins take intersections and sums of the upper
+steps. Define
+\begin{align*}
+ W&=\bigwedge_i y_i[-c'],&
+ S_z&=W\wedge\bigwedge_i x_i(z)[-c],\\
+ Z_g&=\left(\tfrac12(y_1\co y_2)\right)[-c'-g/(2\rho)],&
+ O_g&=W\wedge x_1(0)[g/\rho-c],\\
+ Y&=(S_0\vee S_1\vee Z_{M_*})\wedge W,&
+ \cK&=(Y\wedge Z_{40})\vee(Y\wedge O_{42}).
+\end{align*}
+These are the prescribed corner and nontrivial
+first-coordinate cut, with $S_0\le \cK$.
+
+For the comparison at $p$ abbreviate
+\[
+  x_i=x_i(p),\quad l_i=x_i(p+p^{d_i-1}),\quad
+  T_i=x_i\co y_i,\qquad A=(S_p)_0,\quad D_*=\cK_{-\kappa}.
+\]
+The high span at this centre is the sum
+\begin{equation}\label{eq:high}
+ H=\sum_i\left(
+ (y_i)_{c'+p/h-\kappa}
+   +(l_i)_{c-\epsilon-\kappa}
+   +(T_i)_{c+c'+6\kappa}\right).
+\end{equation}
+This time $H$ denotes the specified high span.
+The general relation of Section~\ref{sec:pencil}
+will not be denoted by $H$ again.
+
+\paragraph{The operator retained by this mark.}
+The essential input beyond the ordered determinant
+is the spectral scalar action with graded
+splittings on the two levels. Its graph of slope
+$\chi$ has coefficient $\operatorname{Fr}^{a-1}(\chi)$
+on the indicated band. For clarity we recall the
+constructive argument of
+\jjet{318-L673}{j25, the graded transitions}.
+Use the projections $P_{z,j}$ at centre $z$ of
+the shifted weight grading of size $\sigma$.
+The transition matrix of the identity is
+\[
+  R_{z',z}(s)=\sum_{k\ge j}s^{k-j}P_{z',k}P_{z,j}.
+\]
+It is polynomial with polynomial inverse, since
+both gradings have the same upper steps.
+For a block of depth $d$ take $a_l=\sum_{0\le q<l}p^q$,
+so that $a_0=0$.
+The translation at Witt coordinates $v$ uses
+\[
+    U(v)=\prod_{l=0}^{d-1}
+            R_{a_l,a_{l+1}}\big(v_l^{p^{1-l}}\big)
+\]
+in increasing order from left to right.
+Use both Taylor operators
+\[
+  U(v+e)U(w)^{-1},\qquad U(v)U(w+e)^{-1},
+\]
+with Witt addition including its carry. Coefficients
+of weight $r$ increase level by at least $r$,
+with order loss at most $r+\Delta$. Here
+$8d p^a+d\le\Delta$ accounts for the two
+roundings and the end levels. No choice of
+polynomial interpolating a grid of flag values
+enters the formula.
+
+At the centre $p$ pair the projections in the
+original order, using the quotient by the
+image of the diagonal Hasse derivative on the
+polynomial rectangles of
+\jjet{674-L1156}{j25, Sections 6--9}.
+Use $F=X_1^{20\Delta}$ on the high Witt digit.
+
+The rectangle functional agrees with evaluation
+on the top strip. The Taylor bound takes
+the lower terms to the high span. On summing
+the projected terms at $v\in A$ one recovers
+\[
+                            F(p)v\bmod H .
+\]
+This is an equality on vectors on the uniform
+side, with $F(p)=1$.
+
+Here is why it applies to the actual cut. The
+degree of $F$ is $20\Delta$, with weights $1/p,1$.
+It has the required order at zero. Put $T=X_0^p$,
+$d=20\Delta$, $b=62\Delta$ and use
+\[
+ B_*=T^b\sum_{j=0}^{d-1}\binom{b+j-1}j(1-T)^j .
+\]
+Then $F(1-B_*)$ vanishes to order at least $d$
+at both zero and one and has degree below
+$102\Delta$. It annihilates $Y$ by the order
+and degree rules of that functional.
+The term $FB_*$ has the first-coordinate
+order $62\Delta$ needed for $O_{42}$, and $F$
+has degree $(40-20)\Delta$ for $Z_{40}$.
+Thus $F$ annihilates $\cK$ as well as $S_0$,
+at the prescribed step. See
+\jjet{1223-L1337}{j25, Section 11} for the
+complete margin check. It follows that
+\begin{equation}\label{eq:kernelinc}
+                        A\cap D_*\subseteq H .
+\end{equation}
+This kernel inclusion is the algebraic content
+we use from the two Taylor actions. It gives
+a quotient map. It says nothing about the
+rank of its image on the extra charged cuts.
+We compute that rank next.
+
+\Needspace{8\baselineskip}
+\ntitle{Measuring the high quotient on the two charged cuts}
+\label{sec:corner}
+On the uniform side write $\widehat\xi,\widehat u$
+for the two digit readings on $E$ with their
+exact old profiles. For $b,t>0$ put
+\[
+  C_{b,t}=(\widehat\xi)_b\cap(\widehat u)_t,
+                    \qquad C=C_{\sigma_0/2,d_u/2}.
+\]
+We retain all the entries, in particular the two
+used for $X_i,Y_i$. For two further subspaces
+$P,Q$ define
+\begin{equation}\label{eq:area0}
+       I(P,Q)=\int_{b,t>0}[P\cap C_{b,t}:Q]\dd b\,\dd t .
+\end{equation}
+The same notation on the restricted side uses
+$\jj\xi,\jj u$ in place of $\widehat\xi,\widehat u$.
+
+\begin{theorem}\label{th:corner}
+In the adelic spectral model at all sufficiently
+large stages for the fixed input one has
+\begin{align}
+  [A\cap C:H]&\ge 2^{-98}\rho^{-4},\label{eq:mass}\\
+  2^{-100}\rho^{-4}\le
+       \frac{I(A,H)}{\sigma_0 d_u}
+              &\le 2^{60}\rho^{-4} .\label{eq:area}
+\end{align}
+The same estimates hold in the reduced limit on
+the original restricted rows.
+\end{theorem}
+
+We first prove the estimates on the uniform
+side, using the following three inputs from j20.
+\begin{enumerate}
+\item Ordinary linear readings on a common tuple
+have pairings computed by the intersection lengths
+of their character indicators on the spectral
+parts. Every compatible list of them has, given
+the central data, a centered normal law with
+covariance $W_*\ge0$ times this matrix of pairings.
+See \jtwenty{2584-L2620}{the ordinary law}.
+\item For $L_*=512$ one has $W_*\le L_*^2$,
+$\E W_*=1$, by
+\jtwenty{2732-L2753}{the common variance theorem}.
+
+\item In each block put $X'_i=X_i+pY_i$ and
+\[
+  h_i=\zeta_{d_i-1}(X'_i),\quad w_i=\zeta_1(Y_i),\quad
+  C_i^*=x_i\co l_i=x_i\co h_i\co w_i=l_i\co h_i\co w_i .
+\]
+Use $\zeta_0=0$. Also $T_i=x_i\co y_i=l_i\co y_i$.
+The \jtwenty{2931-L2982}{three flats} contain,
+respectively,
+\[
+\begin{gathered}
+  (x_i,y_i,h_i,w_i,T_i,C_i^*),\\
+  (l_i,y_i,h_i,w_i,T_i,C_i^*),\qquad
+  (x_i,l_i,T_i,C_i^*).
+\end{gathered}
+\]
+Take these three lists on both blocks simultaneously,
+using the disjoint coordinate pairs on the uniform
+side. There is no assumption of a joint distribution
+for $x_i,y_i,l_i$ together.
+\end{enumerate}
+
+\begin{lemma}\label{lem:adjoin}
+The first of the three lists, on both blocks,
+admits the additional readings $\widehat\xi,\widehat u$.
+Conditionally on the central data these two
+are independent of each other and of the first
+list in that joint law, with variances
+$W_*\sigma_0^2,W_*d_u^2$.
+\end{lemma}
+
+\begin{proof}
+Every nonnegative sum in the first list is an
+ordinary reading in the frame $(X'_i,Y_i)$
+with support in $(1/2,3/2]$. Every nonnegative
+sum of the two extra readings is diagonal in
+the original frame and supported on the two
+disjoint ranges $(S^2,t_0]$ and $(t_0,S t_0]$.
+The spectral representatives in the moving
+calculation are in $(1/h,p/h]$, which contains
+all three ranges eventually.
+
+Changing the basis of residues for the low
+reading changes its submodules within the
+low part. Its positive indicators on either
+of the other parts are still zero. Thus every
+such sum from the first list has zero product
+with every sum of the extra readings.
+
+To justify simultaneous compatibility, use the
+\jtwenty{257-L268}{adjoining rule}. One can
+adjoin any one low sum to the high flat by
+the zero product. Thus $\widehat u$ has additive
+products on expressions $x\co a\widehat\xi$ with
+$x$ a low sum and $a\ge0$. First adjoin
+$\widehat\xi$ to the low flat and then adjoin
+$\widehat u$ by this equality. More explicitly, on
+the first enlarged flat the pairing against
+$\widehat u$ vanishes on every $x\co a\widehat\xi$.
+Finite nonnegative combinations in the flat
+are of this form, with closure by continuity.
+Now use the conditional normal law with zero
+cross covariances. This proves the lemma.
+\end{proof}
+
+The lemma makes no independence assertion
+about the nonlinear high span. Instead we
+estimate its image by using a single interval
+on which the three lists above can each be read.
+
+\paragraph{The interval.}
+Condition on the central data. Write $s=\sqrt{W_*}$
+and first restrict to $1/\sqrt2\le s\le L_*$.
+Use the following rectangle in both blocks:
+\begin{equation}\label{eq:rectangle}
+\begin{aligned}
+   c+c'+\kappa/2&\le T_i<c+c'+\kappa,\\
+             -s&\le C_i^*<-s/2 .
+\end{aligned}
+\end{equation}
+This means the interval $P/Q$ obtained by
+intersecting all the lower steps to give $P$,
+then meeting $P$ with the sum of all the
+upper steps to give $Q$. For any subspace
+$D$ read $(D\cap P+Q)/Q$ there.
+
+In each common flat this reads the corresponding
+event inside the rectangle. For any two spaces
+their relative rank on the interval can only
+be smaller, by first restricting the numerator
+and then enlarging the denominator. This is
+\jtwenty{2909-L2927}{the interval calculation}.
+For thresholds involving the central variance
+take rational bounds approaching them from
+inside. All the indicated boundary laws are
+continuous where $s>0$.
+
+\begin{proof}[Proof of Theorem~\ref{th:corner} on the uniform side]
+In the first flat $A\cap C$ on this interval is
+the intersection of the old cuts and both
+$x_i\ge c,\ y_i\ge c'$. In the second flat
+the steps of $T_i$ occurring in $H$ have
+disappeared. The remaining image of $H$ is
+the sum of the indicated steps of $l_i$ and
+the two high $y_i$ steps there. In the third
+flat the intersection of the steps $x_i\ge c$
+misses the sum of those $l_i$ steps, since
+\[
+           C_i^*=x_i+l_i<-s/2<2c-\epsilon-\kappa .
+\]
+This disjointness holds also for the smaller
+image of $A\cap C$. By modularity we need
+only subtract the two high $y_i$ ranks from
+the numerator mass. In particular no shrinking
+of the numerator by the two old cuts has been
+used to assert a proportional shrinking of
+the denominator.
+
+For the numerator calculation the joint variables
+on the first flat in each block have the form
+\[
+           x_i=h_i+Z_i,\qquad y_i=w_i+Z'_i,
+\]
+where the four summands are independent normal
+variables of variances
+$s^2(d_i-1),s^2,s^2,s^2$, respectively.
+The two blocks are conditionally independent.
+On this flat $x_i-C_i^*/2=(Z_i-w_i)/2$
+is independent of $(T_i,C_i^*)$.
+
+Hence given $(T_i,C_i^*)$, $x_i$ has mean
+$C_i^*/2$ and variance $s^2/2$. Inside
+\eqref{eq:rectangle} the strip
+$c\le x_i<c+\kappa/2$ suffices for both
+constraints on $x_i,y_i$. Its conditional
+probability is at least $\kappa/(8s)$ since
+the density there is at least $1/(4s)$.
+
+Each rectangle has mass at least
+$\kappa/(256s\sqrt{2d_i})$. Indeed the covariance
+of $(T_i,C_i^*)$ divided by $s^2$ is
+\[
+              \begin{pmatrix}d_i+2&2d_i\\2d_i&4d_i-2\end{pmatrix}.
+\]
+On the rectangle $|T_i|\le s/100$ and
+$|C_i^*|\le s$. The density is at least
+$1/(64s^2\sqrt{2d_i})$ by substitution in
+the normal density, as in
+\jtwenty{3087-L3117}{the one-block estimate}.
+The area is $s\kappa/4$. Thus the product
+of the two masses with the two strips is
+at least
+\[
+  \prod_{i=1}^2\frac{\kappa^2}{2^{11}s^2\sqrt{2d_i}}
+                  \ \ge\ 2^{-72}\rho^{-4}.
+\]
+The two additional tails cost a factor at
+most $64$ in this lower bound, by
+Lemma~\ref{lem:adjoin}. Indeed each standardized
+threshold is at most $1/\sqrt2$, and the normal
+upper tail there is greater than $1/8$.
+
+Since $p/h\ge\rho^{20}$, the total mass of
+the two high $y_i$ steps even before restriction
+is at most $2^{22}\rho^{-40}$ by their second
+moments. The central range used has probability
+greater than $2^{-19}$ by the mean and bound
+on $W_*$.
+
+We obtain \eqref{eq:mass}, since
+$2^{-19}(2^{-78}\rho^{-4}-2^{22}\rho^{-40})
+\ge2^{-98}\rho^{-4}$ at the stated margins.
+Integrate for $0<b<\sigma_0/2,\ 0<t<d_u/2$
+to obtain the lower bound of \eqref{eq:area}.
+
+For the upper bound keep just the $T_i$ terms
+of $H$. This entire calculation now uses
+the first flat. For each block the possible
+values of $x_i,y_i$ lie in a triangle
+\[
+  x_i\ge c,\quad y_i\ge c',\quad
+             x_i+y_i<c+c'+6\kappa
+\]
+of area $18\kappa^2$. The density is at most
+$1/(2\pi s^2\sqrt{2d_i})$ for $s>0$.
+Moreover the sum in the triangle is less
+than $-2\epsilon$ and has variance at most
+$4s^2$. The normal quadratic form bounds
+the squared standardized sum below in the
+sense that
+\[
+  \frac{x_i^2}{d_i s^2}+\frac{y_i^2}{2s^2}
+                   \ge \frac{(x_i+y_i)^2}{(d_i+2)s^2}.
+\]
+Keeping this improvement from just one block,
+the probability of the two triangles is at most
+\[
+             \frac{\rho^{-4}}{s^4}
+                      \exp(-\epsilon^2/(2s^2)) .
+\]
+By Lemma~\ref{lem:adjoin} the integral of the
+other two tails multiplies this bound by
+$s^2\sigma_0d_u/(2\pi)$, the product of the
+positive means. For $s=0$ the intersection
+vanishes on the positive cuts. Finally
+\[
+              \sup_{s>0}s^{-2}\exp(-\epsilon^2/(2s^2))
+                  =2/(e\epsilon^2)\le2^{60}.
+\]
+This handles even variance laws with mass
+arbitrarily close to zero.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A second polynomial on the same levels}
+\label{sec:coarse}
+One might try to replace the full cut by its
+image in the prescribed high quotient. The
+following result shows why this would give a
+wrong order of magnitude as $\rho$ grows.
+
+To compare parameters add a parenthesized
+superscript to the data just defined. Write
+\[
+             q=\min(\rho,2^{115}+1).
+\]
+We use the given cut $\cK^{(\rho)}$ throughout.
+Only an auxiliary test will use $q$.
+
+\begin{theorem}\label{th:coarse}
+On the uniform side and in the restricted limit,
+for $-\kappa_q\le b\le0$ one has
+\begin{align}
+  [A^{(\rho)}\cap C:(\cK^{(\rho)})_b]
+                    &\ge 2^{-100}q^{-4},\label{eq:coarse}\\
+  2^{-102}q^{-4}\le
+       \frac{I(A^{(\rho)},D_*^{(\rho)})}{\sigma_0d_u}
+                    &\le 1 .\label{eq:total}
+\end{align}
+In particular the lower bounds do not tend to
+zero. Here $\kappa_q=1/(8q)$.
+\end{theorem}
+
+\begin{proof}[Proof on the uniform side]
+In the fixed-input limits both $q,\rho$ divide
+$h$ eventually. We may take the very same $p,a$
+and, in particular, the same absolute grading size
+$p^a h$ and degree $p^a h/2^{30}$. The thresholds
+and some indices in these gradings change. No
+change to the scalar action, noise or band is
+required.
+
+Write $c_r,c'_r$ for the corner at $r=q,\rho$.
+If $q<\rho$, then $q$ is odd and $c_q=-\epsilon/q$.
+Thus in all cases
+\[
+  0\le c_\rho-c_q=c'_\rho-c'_q
+               \le\epsilon/q=2^{-27}\kappa_q .
+\]
+Moreover $M_*^{(r)}/(2r)=\epsilon/2$. Consequently
+\begin{equation}\label{eq:shift}
+ A^{(\rho)}\subseteq A^{(q)},\qquad
+ (\cK^{(\rho)})_b\subseteq(Y^{(\rho)})_b
+                             \subseteq(Y^{(q)})_{-\kappa_q}.
+\end{equation}
+All inclusions follow leaf by leaf for the
+last comparison. In particular there is no
+need to compare the terms $O_{42}$ at two
+different parameters.
+
+At $q$ the polynomial $F_q(1-B_{*,q})$ of
+Section~\ref{sec:old} annihilates this last step
+of $Y^{(q)}$, and has value one at $p$.
+The order calculation uses $\Delta=p^ah/q$.
+This time use the vector recovery on that entire
+step, giving
+\[
+ A^{(\rho)}\cap (Y^{(q)})_{-\kappa_q}
+                                    \subseteq H^{(q)} .
+\]
+This test therefore bounds the original loss
+from below. We have kept the prescribed
+quotient by $H^{(\rho)}$ distinct from this one.
+
+Repeat the rectangle calculation at $q$, with
+the numerator still $A^{(\rho)}\cap C$.
+Use in each block the shorter strip
+\[
+         c_\rho\le x_i<c_\rho+\kappa_q/4 .
+\]
+The lower bound on $T_i$ implies $y_i\ge c'_\rho$
+since $2(c_\rho-c_q)\le\kappa_q/4$. The same
+density bound applies. In the third flat the
+disjointness only becomes stronger. The two
+strips together lose a factor four. Thus
+\[
+ [A^{(\rho)}\cap C:H^{(q)}]\ \ge\
+  2^{-19}(2^{-80}q^{-4}-2^{22}q^{-40})
+                                      \ge 2^{-100}q^{-4}.
+\]
+This proves \eqref{eq:coarse}. Since
+$\kappa_\rho\le\kappa_q$ we may integrate over
+the two half-norm intervals to get the lower
+estimate of \eqref{eq:total}. For the upper
+one, omit both additional conditions in the
+integrand, leaving the pairing of the positive
+parts of the two flags. Apply Cauchy--Schwarz.
+\end{proof}
+
+Comparing \eqref{eq:total} with \eqref{eq:area}
+gives a strict difference for large $\rho$.
+The two tests must price the same original
+operands for this difference to be meaningful.
+We turn to that issue now.
+
+\Needspace{8\baselineskip}
+\ntitle{Returning to the given sample}
+\label{sec:noise}
+We verify passage through the two conditional
+projections. This matters because the new marks
+will be applied to the very horizontal operands
+whose ordinary height is being bounded.
+
+For the original two-digit weight $v$ and noise
+$B_m$, set $b_*=v(B_m)$. Use the maps
+\[
+  F_+(L)=\operatorname{proj}_{E}(b_*\co L),\qquad
+  F_-(J)=\operatorname{proj}_{D}(b_*\co J).
+\]
+Here projection is metric projection onto flags
+depending on the indicated observation. The
+restriction in the opposite direction for an
+individual family is the original restriction
+using the observation $\bar G(D)$.
+We use \jjet{1338-L1683}{the two estimates of j25}
+proved from the source restriction inequality
+and the order and mean rules. Each allowed
+leaf has distance error at most
+\[
+  \eta=\sqrt{\varepsilon(\varepsilon+2\norm v)},\qquad
+  \varepsilon^2=\norm v^2-\norm{v|_{\bar G}}^2 .
+\]
+The bound holds also for the variable shear
+by $p$ on the residue tuple. A meet and join
+formula with shifts costs at most the sum of
+these errors in a directional value comparison,
+counting leaves on both sides. At full norm the
+two maps exchange the formulas, respecting
+the actual meets, joins, distances and both
+directional values in the limit. In particular
+the cost for $S_p,\cK$ is at most $30\eta$.
+
+For the two extra positive profiles take the
+larger common weight of
+\jjet{1684-L1769}{j25, the support calculation}.
+Here is why it is available. The indicator on
+the first $9n_0$ digits in $(1/2,2t_0^2]$
+is covered by $r_0$ periods of ratio $Q_0$
+since
+\[
+         9n_0\ceilg{\log_{Q_0}(4t_0^2)}\le r_0
+\]
+eventually.
+
+Use the original law modulo $Q_0^{r_0}$ and
+the full-norm rules for these periods and the
+two ordered maps. One bounded multiple on the
+same support dominates $v$ and both profiles
+for the fixed input. This keeps $B_m,D,E$
+literally unchanged, and the same projection
+argument gives error tending to zero. On all
+Witt formulas the two resulting maps agree
+in the limit with the original ones, since
+both exchange the same pairs of formulas.
+This argument does not assume that the
+smaller weight covers the full profiles or
+that the negative is one of these leaves.
+
+\begin{proof}[Passage of Theorems~\ref{th:corner} and~\ref{th:coarse} to the original rows]
+For fixed $b,t>0$ use the same maps on
+$A\cap C_{b,t}$, its intersection with $D_*$,
+the high span and the cut. These are zero steps
+of shifted formulas. Include also the tests
+at $q$ from Section~\ref{sec:coarse}, using
+the same $b,t$. For the last term of $H$ use the
+single diagonal leaf $T_i/2$ in the shifted
+frame, with half the displayed threshold.
+The other large threshold $p/h$ may diverge.
+
+More explicitly, for two such formulas $P,Q$
+with restricted and uniform versions denoted
+by superscripts $-,+$, one has for $a'>0$
+\[
+ [P^+_{a'}:Q^+_{-a'}]-e_{a'}\ \le\
+ [P^-_0:Q^-_0]\ \le\
+ [P^+_{-a'}:Q^+_{a'}]+e_{a'} ,
+\]
+where $e_{a'}$ is at most
+$(n_P+n_Q+4)\eta/a'$ with $n_P,n_Q$ the
+numbers of leaves and $\eta$ the error bound
+for the chosen common weight.
+Shift one input and clamp both to $[-a',0]$,
+then use the integral of the relative ranks.
+This is the \jjet{1560-L1660}{endpoint argument of j25}.
+It is uniform in the shifts. For $s=\sqrt{W_*}>0$
+the difference between the two outer ranks
+is bounded by the sum of the changes of the
+leaf ranks between $-a'$ and $a'$, by modularity.
+
+Each change is at most $\min(1,C'a'/s)$ by
+the conditional one-dimensional normal laws,
+with $C'$ fixed for this input. At $s=0$ the
+positive old cuts give zero numerator even
+for the enlarged steps when $a'$ is small.
+First take the stage limits and then $a'$
+decreasing to zero. The common variance law
+permits dominated convergence, including the
+atom at zero just considered.
+
+Thus the relative ranks pass to the restricted
+side. There the old leaves are the steps of
+$\jj\xi,\jj u$ by the fixed-matrix reduction
+and full-norm rules. We retain the notation
+$A,H,D_*,C_{b,t}$ on this side. For the integral,
+use monotonicity on finite rectangles. The
+tail for $b>M$ is at most the norm of the
+positive part of $\widehat\xi-M$ times $d_u$,
+by omitting the two further conditions and
+using the two-flag grid. This tends to zero
+uniformly by the common conditional law with
+bounded variance. Use the same estimate for
+$t>M$ and the same marginals in the restricted
+limit. This completes the proofs.
+\end{proof}
+
+We have in particular $[A\cap C\cap D_*:H]=0$.
+In fact $A\cap D_*\subseteq H$ holds on the
+restricted side without $C$ by
+\jjet{1610-L1683}{the unaugmented endpoint test}.
+On the part of variance zero in that proof
+the $l_i$ summand already fills the denominator
+for small shifts. The same argument for $H^{(q)}$
+uses the corresponding $l_i$.
+Accordingly there is a surjection on the
+restricted subquotients
+\[
+ \frac{A\cap C_{b,t}}{A\cap C_{b,t}\cap D_*}
+                \ \longrightarrow\
+ \frac{A\cap C_{b,t}}{A\cap C_{b,t}\cap H}.
+\]
+It is the quotient by the observed inclusion
+of kernels within this system. On the uniform
+side the second quotient maps into the actual
+target of the polynomial pairing. The noise
+projections prove the identities of ranks and
+inclusions just used. They do not give a linear
+identification of individual vectors across the
+two probability spaces.
+
+\paragraph{The directional value.}
+In particular the source orientation and constant
+are preserved. Indeed
+\begin{align*}
+ \operatorname{relVal}(S_p,\cK)
+    &=\int_{\R}[(S_p)_t:\cK_t]\dd t\\
+    &\ge\int_{-\kappa}^0[(S_p)_t\cap C:\cK_t]\dd t\\
+    &\ge\kappa [A\cap C:H]\\
+    &\ge 2^{-98}\rho^{-4}\kappa
+                    \ \ge\ 1/(8\rho^{21}).
+\end{align*}
+Use $A\subseteq(S_p)_t$ and
+$\cK_t\subseteq D_*$ on this interval.
+For $S_0$ all the relative ranks against
+$\cK$ vanish. These statements apply in the
+reduced limit. For $p$ there is no assertion
+of a single fixed horizontal numerator.
+
+Theorem~\ref{th:coarse} even gives
+\[
+            \operatorname{relVal}(S_p,\cK)
+                   \ge 2^{-100}q^{-4}\kappa_q ,
+\]
+using the longer interval. All parameters here
+are from a legal two-digit test.
+
+\Needspace{8\baselineskip}
+\ntitle{The change of degree and its kernel}
+\label{sec:price}
+On the given arithmetic row take either stagewise
+centre $v=0,p$. Use the following three
+nonnegative flags at the moving place, specified
+at every $t>0$:
+\begin{equation}\label{eq:three}
+\begin{gathered}
+    D^*=D_*+(A\cap H),\\
+    U_v^0(t)=(S_v)_0\cap(\jj\xi)_0\cap(\jj u)_t,\\
+    U_v^1(t)=U_v^0(t)\cap D^*,\qquad
+                  U_v^2(t)=U_v^0(t)\cap D_* .
+\end{gathered}
+\end{equation}
+The high span and $A$ in $D^*$ always use the
+same prescribed detecting centre $p$.
+The test for the original cut compares $U_v^0$
+and $U_v^2$. The middle mark separates two terms
+of this difference. The norm of each flag is
+at most $d_u$ by inclusion in the positive
+steps of $\jj u$. These tests use every positive
+height of the old polygon. The half-norm cuts
+appeared in a lower bound only.
+
+\begin{theorem}\label{th:fixed}
+Use any tight horizontal operand $z$, with all
+its old modifications in $T$.
+Let $f_i=F_{U_v^0,U_v^i}$ in \eqref{eq:mark}.
+All three charges agree at centre zero. At
+centre $p$ they satisfy $f_0\le f_1\le f_2$
+as functions, and on every operand
+\begin{equation}\label{eq:observed}
+ f_1(z)-f_0(z)
+     =\int_{b,t>0}[\jj z_b\cap U_p^0(t):H]\dd b\,\dd t .
+\end{equation}
+In particular the changes on $\xi$ are
+\[
+       f_1(\xi)-f_0(\xi)=I(A,H),\qquad
+       f_2(\xi)-f_0(\xi)=I(A,D_*).
+\]
+For \emph{every} generic opposite $o$ of $\xi$,
+including the calibrated choice in j26,
+\[
+ f_i(o)=\int_{b\le0,\ t>0}
+                       [U_v^0(t):\jj o_b]\dd b\,\dd t .
+\]
+Thus there is no cancellation of the changes
+by the negative. The absolute new costs obey
+\begin{equation}\label{eq:abs}
+ -\sigma_0d_u\le f_i(\xi)\le0\le f_i(o)\le\sigma_0d_u,
+                  \qquad f_0(\xi)+f_0(o)\ge0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $v=0$ we have $(S_0)_0\subseteq D_*$.
+At $p$, by \eqref{eq:kernelinc} and modularity,
+\[
+                A\cap D^*=(A\cap D_*)+(A\cap H)=A\cap H .
+\]
+Apply \eqref{eq:diff}. For $z=\xi$ the positive
+step is already in $(\jj\xi)_0$.
+An opposite means that the two heights add to
+zero in their joint law. This law is preserved
+by $\jj$, so at $b>0$ the intersection of
+$\jj o_b$ with $(\jj\xi)_0$ vanishes. At
+$b\le0$ every $U_v^0(t)$ is in $\jj\xi_b$.
+Hence each operand contributes on only one
+sign, giving the individual bounds by
+Cauchy--Schwarz. Finally
+$f_0(z)=-\pair{\jj z}{U_v^0}$, so opposition
+and superadditivity of the pairing give the
+last inequality.
+\end{proof}
+
+\paragraph{The kernel term.}
+The remaining charge $f_2(z)-f_1(z)$ integrates
+the rank of
+\[
+  \frac{\jj z_b\cap U_p^0(t)\cap H}
+       {\jj z_b\cap U_p^0(t)\cap D_*}
+                    \quad(b,t>0)
+\]
+at centre $p$. This is precisely the kernel in
+the factorization of the old quotient through
+the high quotient on the indicated steps. On
+$\xi$ its integral is at least
+\[
+             \big(2^{-102}q^{-4}-2^{60}\rho^{-4}\big)
+                                      \sigma_0d_u .
+\]
+In particular it is a leading term for all
+sufficiently large $\rho$. The first charge,
+the measured increment and this kernel charge
+add, even on a competing witness. There is no
+subtraction of nonnested digit weights.
+
+\paragraph{A switch at zero or added rows.}
+Theorem~\ref{th:fixed} uses the original row.
+It requires an integral condition on the
+filtration. Indeed the constant-height input of
+Section~\ref{sec:graph} also gives an obstruction
+on this example, since the nonzero difference
+of functionals in \eqref{eq:observed} on such
+flags is proportional to the positive part of
+the height, by \eqref{eq:mass}. This tests
+equality as functions on all flags.
+For a presentation by ordinary fixed lattices
+one may take any two of the nested conditions
+and use Theorem~\ref{th:shear}. Their difference
+on the given flags is the same. Use \eqref{eq:chain} with two
+added positions if all three conditions
+are to be presented together.
+
+There is also a presentation keeping a paid
+extension on the first two positions. Write
+$g=G_o(E_S)$, $c_*=G_\xi(E_S)$ for the calibrated
+choice $o=o_\sigma^Z$ of
+\jprime{1247-L1374}{j26, the complementary partitions}.
+Here $\sigma$ in that subscript means the
+original cut profile. We use $c_*>0$ and
+$c_*+g<0$, the latter by
+\jprime{1930-L1983}{the comparison with a second
+placement}.
+
+Keep both lattice arrows at all old places.
+Use the extension in
+\jrow{1572-L1647}{j26a, Theorem 14}, with target
+negative gain $b_*\in[g,0]$ at $S$ and no
+change of that gain at the other places.
+
+In detail use the literal $\xi\oplus0$ and,
+for $b_*>g$, take
+\[
+           N=\begin{pmatrix}a'&P'\\ P'&a'\end{pmatrix}
+                             (0\oplus o)
+\]
+with scalars as in
+\jrow{1310-L1391}{the ideal construction with protection}.
+These are nonzero with $a'\ne\pm P'$.
+The additional test at $S$ expands the nonnegative
+piece of $o$ and contracts its quotient relative
+to the given $E_S$ through width
+$(b_*-g)/\int|s|\dd\mu_o(s)$ at factorial scale.
+Its distance is bounded in that prescription.
+The extension costs $\Phi(N)=(\log S)(b_*-g)$.
+For $b_*=g$ use $o\oplus0$.
+This keeps the first-row lattice inclusion and
+projection, and permits literal protection at the
+carrier and calibration. For $b_*>g$ it cannot
+preserve the two residual projection ranks at
+$S$, by \jrow{1052-L1109}{j26a, Theorem 9}.
+
+Place the three moving flags on the first
+position, meaning $U_v^i(t)\oplus0$ at $t>0$.
+This gives the same costs on $\xi\oplus0$ as
+on $\xi$. For $b>0$ the step of $N$ lies on
+the column $(P',a')$ and misses the first
+position. For $b\le0$ its intersection with
+the first position is $\jj o_b$ after reduction.
+Indeed the column $(a',P')$ is unrestricted
+there. Eliminating the second coordinate leaves
+a nonzero multiple of $\jj o_b$. Both scalars
+and their determinant are units eventually
+since $p$ tends to infinity at each fixed stage.
+Thus all three moving charges agree with the
+formulas on $o$, including their absolute values.
+For the direct extension by zero the result is
+immediate. In the static presentation add one
+last position for one pair or use
+\eqref{eq:chain} for all three.
+
+This calculation pays for the changed negative
+and keeps the original coefficient law.
+The two opposite constructions should also
+be distinguished from demanding the same
+residual projection ranks at $S$ throughout.
+
+\Needspace{8\baselineskip}
+\ntitle{Minimization at the actual comparison scale}
+\label{sec:envelope}
+The signed changes above hold for individual
+operands, without asserting a bound on the
+ordinary defining cost of $\xi$ itself.
+They also have quantitative consequences for
+minima over all defining witnesses.
+Write $F$ for a moving charge per unit weight,
+of Lipschitz bound $R_0$. This can be $f_i$,
+\eqref{eq:F}, or an average of the latter.
+Use
+\begin{equation}\label{eq:J}
+  \qtilt_F(x)=\inf_z\{\Phi(z)-T(z)+\theta F(z)
+                                         +\Lambda d(z,x)\}.
+\end{equation}
+The infimum uses the same class for both
+charges. Write $c=(L+\theta R_0)/\Lambda<1$.
+For this section $c$ is the ratio of Lipschitz
+bounds, independent of the earlier corner.
+
+\begin{lemma}\label{lem:close}
+Assume $H_\Lambda(x)<\infty$ and $\theta>0$.
+Let $F,F'$ have the given Lipschitz bound, and
+$F'-F$ have Lipschitz bound $R_1$. Then
+\begin{equation}\label{eq:close}
+ \left|\frac{\qtilt_{F'}(x)-\qtilt_F(x)}{\theta}
+                      -(F'-F)(x)\right|\le
+  R_1\,\frac{1+c}{1-c}\frac{H_\Lambda(x)}{\Lambda}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $A=-T+\theta F$. Every candidate for
+\eqref{eq:J} has value at least
+$A(x)+(1-c)\Lambda d(z,x)$. Testing on
+ordinary near minimizers gives
+\[
+  \qtilt_F(x)\le A(x)+(1+c)H_\Lambda(x)
+\]
+since $\Phi$ is nonnegative. Thus candidates
+within $\delta$ of the infimum have distance
+at most $((1+c)H_\Lambda(x)+\delta)/((1-c)\Lambda)$.
+
+Use each such candidate in the other infimum.
+The two objectives on the same candidate differ
+by $\theta(F'-F)(z)$. The stated Lipschitz bound
+in this difference and $\delta\downarrow0$
+give the result.
+\end{proof}
+
+This argument uses the whole penalty $\Lambda$.
+In particular computing the old cost at a smaller
+fixed penalty would not give the right side of
+\eqref{eq:close} at the growing scale.
+
+\paragraph{The defining witnesses.}
+Use the
+\jprime{1416-L1469}{auxiliary parameters of j26}
+with $d=16n_0$, auxiliary prime $Q$, exponent
+$R=wd$, and $y_*=z_0/n_0$. Write $\sigma_{\rm cut}$
+for the actual profile of $\xi$ and put
+\[
+\begin{aligned}
+ \lmax&=2t_0^3 z_0\sqrt{2m_0z_0},\\
+ D_\xi&=R\log Q\sum\int (\sigma_{\rm cut})_j(\mu)\dd\mu
+                 +C'(20 S^2)m_0d^2\log Q ,\\
+ \epsilon_\xi&= C'\sqrt{m_0d/Q^w}.
+\end{aligned}
+\]
+The sum uses all slots, sheets and digits.
+Use the coefficient-one height estimate of
+\jprime{1651-L1736}{j26, Theorem 9}. It uses
+the specified integer stacks, jets, interpolation
+and removal of a main term in the upper-bound
+argument. For every slack $\eta'>0$ there is
+one ordinary defining witness $z$ with
+\[
+        \Phi(z)\le D_\xi+\eta',\qquad
+                   d(z,\xi)\le\epsilon_\xi+\eta' .
+\]
+This notation allows approximation by defining
+representatives. The same witness with zero
+flags appended works in the other presentations.
+The analogous ordinary inputs for a free opposite
+are both zero. For the paid $N$ use its indicated
+cost and zero radius, again allowing slack.
+
+For any choice of the old finite places, on
+the very same $z$ one has, with $x$ the intended
+positive operand,
+\begin{align*}
+ \Phi(z)-T(z)+\theta F(z)
+    \le{}&D_\xi-T(x)+\theta F(x)+\eta'\\
+        &+(L+\theta R_0)(\epsilon_\xi+\eta').
+\end{align*}
+The change per unit weight from $F$ to $F'$
+on this witness differs from that on $x$ by
+at most $R_1(\epsilon_\xi+\eta')$.
+Here $L$ uses the full sum of weighted distances
+of the actual modifications in the chosen
+presentation. The error includes all moving
+places and the marked layer.
+
+For the product estimate write
+$\widetilde T=T-\theta F$,
+$\widetilde L=L+\theta R_0$. With exact opposite
+$o'$ the same addition argument as in
+\jrow{1751-L1835}{j26a, Section 9} gives
+\[
+  \widetilde T(x)+\widetilde T(o')
+          \le D_\xi+\Phi(o')+2\widetilde L\epsilon_\xi .
+\]
+Indeed use subadditivity of $\Phi-\widetilde T$
+on the two approximants, the Lipschitz bound
+from their sum to zero and the error in returning
+to each operand. For several charged positives
+keep their readings, prices and errors individually.
+Use an opposite of their stipulated sum or
+include $\widetilde L$ times the unmatched
+norm. We make no assertion of additivity of
+the ordered gain on the left. The estimate
+on a fixed witness has error $\widetilde L$
+times the radius, while this last product
+estimate has twice that error.
+
+\paragraph{Sizes.}
+For the stated roster and the indicated
+extensions,
+\[
+  L=O(t_0^2\log(t_0)\,z_0\sqrt{2m_0z_0})=o(\lmax)
+\]
+by \jrow{1624-L1640}{the bound on the actual
+sum of norms}.
+
+In each of the comparisons, including the
+common static presentation with $n=2$,
+we may take $R_0=\sqrt3\,d_u$ and
+$R_1=2\sqrt3\,d_u$. Set
+\[
+           \Lambda=\lmax,\qquad
+             0<\theta\le \lmax/(4\sqrt3\,d_u).
+\]
+Eventually $c<1/2$. For the positive operand
+and the indicated negative all the relevant
+ordinary costs satisfy
+\begin{equation}\label{eq:size}
+  \frac{H_{\lmax}(x)+H_{\lmax}(o')}{\lmax\sigma_0}
+                       =O\left(\frac1{S^4\sqrt{\log S}}\right).
+\end{equation}
+Indeed $D_\xi+\lmax\epsilon_\xi=
+O(B S^2 n_0^3\log S)$ by the cited estimate.
+For the leading term use $R\log Q\le z_0$
+and a profile integral $O(B S^2 n_0^2)$.
+The error term uses $\log Q\le2\log y_*$ and
+$Q^{w/2}\ge y_*^3\exp(y_*/64)$.
+The paid height is at most
+$(\log S)d_u\sigma_0$ by the gain bound.
+The denominator in \eqref{eq:size} is of
+order $B S^6 n_0^3(\log S)^{3/2}$.
+
+\begin{theorem}\label{th:joint}
+At this scale compare the three costs in
+\eqref{eq:J} for the marks of \eqref{eq:three}.
+Add the values for the two charged operands,
+each optimized separately, and call the results
+$J_0,J_1,J_2$.
+Use either the one-row formula on $\xi,o$,
+the two positions of the priced extension or
+the common static presentation \eqref{eq:chain}
+of either comparison. In the static case the
+infima for each operand may use all positions.
+Fixed unit shears or the means over nonzero
+slopes can be used.
+
+At centre zero the three values agree.
+At centre $p$ one has
+\begin{equation}\label{eq:leading}
+\begin{aligned}
+ \frac{J_1-J_0}{\theta}
+         &=I(A,H)+O\left(\frac{\sigma_0d_u}
+                                       {S^4\sqrt{\log S}}\right),\\
+ \frac{J_2-J_0}{\theta}
+         &=I(A,D_*)+O\left(\frac{\sigma_0d_u}
+                                       {S^4\sqrt{\log S}}\right).
+\end{aligned}
+\end{equation}
+The integrals satisfy \eqref{eq:area} and
+\eqref{eq:total}. The limits for a fixed
+input precede $S\to\infty$.
+The total change is of order $\theta\sigma_0d_u$
+uniformly for \emph{all} allowed $\rho$. The
+first change is of order $\theta\rho^{-4}\sigma_0d_u$
+at least throughout $2^{115}\le\rho\le S$.
+\end{theorem}
+
+\begin{proof}
+At the targets Theorem~\ref{th:fixed} and the
+calculation on the paid row give the two exact
+increases on the positive operand and zero on
+the negative. All three tests coincide as
+functions at centre zero.
+Apply Lemma~\ref{lem:close} separately to the
+positive and negative optimizations in the
+chosen presentation. Use \eqref{eq:size}.
+The constants there are independent of $\rho$.
+The stage conditions for the two polynomials
+are eventual for each member separately. In
+particular the error relative to
+$\sigma_0d_u\rho^{-4}$ tends to zero uniformly
+over the indicated range for the first change.
+\end{proof}
+
+We may take exactly the coefficient of the
+unchanged inert prime
+\begin{equation}\label{eq:price}
+                 \theta=w_S=\log S .
+\end{equation}
+This lies in the displayed range eventually.
+The full change is then of order
+$B S^2 n_0^3\log S$, the same order as the
+original obstruction with calibration.
+Equality of orders does not offset a cost.
+The extra condition increases negative degree.
+The two actual signed prices and their
+comparison are different assertions.
+
+\paragraph{Varying the negative or the old tests.}
+The conclusions of Theorem~\ref{th:joint}
+remain valid if the summed values on each
+side are further minimized over a common
+nonempty family of the indicated choices with
+the same $x$, the same moving marks and
+uniform bounds \eqref{eq:size} and $L=o(\lmax)$.
+Indeed the leading term is independent of
+the choice, and we have a uniform two-sided
+error. The inequalities therefore pass to
+infima whenever finite.
+
+There is a stronger one-sided consequence.
+On one row retain the pair of nested conditions,
+or on all positions use the means over the
+nonzero shears as in \eqref{eq:chain}.
+Either comparison is nondecreasing pointwise
+for \emph{any} horizontal competitor, by
+\eqref{eq:diff} or the chain version of
+Corollary~\ref{cor:average}.
+Consequently an arbitrary list of additional
+operands can be optimized in this comparison
+without reducing the lower bound in
+\eqref{eq:leading}. More precisely, for each
+member of a common family keep the original
+positive minimization independent of the extra
+infima and impose the indicated uniform bounds
+on it. Allow arbitrary common constraints and
+additional costs independent of the shear on
+the other operands. Their terms cannot decrease
+at any common candidate. First add the inequalities
+within each member, then take the two infima.
+This needs no height estimate for an unrelated
+negative or any positive normal law on it.
+It gives no upper estimate for its change.
+
+For a prescribed opposite, the upper estimate
+is equally important. A positive contribution
+in the high quotient and a loss in some other
+modified constituent must be distinguished.
+The equality \eqref{eq:leading} identifies what
+remains when the old charges, the negative and
+all optimizing witnesses are included.
+
+\Needspace{8\baselineskip}
+\ntitle{How much can the extra positions help?}
+\label{sec:retract}
+Equality of the readings on the indicated
+flags does not by itself identify infima
+over different spaces. We give an independent
+bound on this possible difference.
+
+Use the common static presentation with retained
+block $X$ and write $B'$ for the extra positions
+together. At every old place extend the
+modification by the reference lattice on $B'$.
+At the moving place use the expansion in
+\eqref{eq:chain}. Let $\qtilt^{\rm ext}_\Lambda(x\oplus0)$
+be the infimum over all these positions, and
+$\qtilt^{\rm row}_\lambda(x)$ the original
+infimum on $X$ for the corresponding pair of
+integral conditions with penalty $\lambda$.
+In this section $0$ denotes the zero flags
+when added to a flag on $X$.
+
+\begin{proposition}\label{pr:retract}
+For a fixed choice of slopes write $D$ for
+the nonnegative flag of \eqref{eq:chain}.
+Take $c_B$ an upper bound for
+$\norm{p_{B'}D}^2$, using the projection on
+upper steps. For $\Lambda\ge\theta\sqrt{c_B}$
+put $\lambda=(\Lambda^2-\theta^2 c_B)^{1/2}$.
+Then
+\[
+  \qtilt^{\rm row}_\lambda(x)
+   \le \qtilt^{\rm ext}_\Lambda(x\oplus0)
+   \le \qtilt^{\rm row}_\Lambda(x).
+\]
+One can use $c_B=\sum_{j=0}^n\norm{U^j}^2$.
+The same bounds hold for the means over
+nonzero shears with a uniform $c_B$.
+\end{proposition}
+
+\begin{proof}
+The upper bound follows by the direct extension.
+For the other direction take a competitor $Z$.
+Use its intersection with $X$ above height zero
+and its projection to $X$ below height zero.
+These steps make one flag $x'$ because the
+steps in the first part lie in every step in
+the second. The step at zero is taken by
+continuity from below.
+
+Take $w_+=p_{B'}Z_+$ and $w_-=Z_-\cap B'$,
+where the subscripts on $Z$ replace a height
+$u$ by $\max(u,0)$ and $\min(u,0)$ respectively.
+There need not be a common flag on $B'$.
+Put $v^2=\norm{w_+}^2+\norm{w_-}^2$. We have
+\[
+       d(Z,x\oplus0)^2\ge d(x',x)^2+v^2 .
+\]
+Indeed $\norm Z^2=\norm{x'}^2+v^2$ by
+rank-nullity on each sign. For the pairing
+with $x\oplus0$, fix a step of $Z$ and use
+the indicated projection and kernel on that
+step. The joint upper ranks with each target
+step can only increase in their sum. The
+target splits into its two blocks for either
+projection. The sum of both marginal ranks
+is unchanged. Integrating gives
+$\pair{Z}{x\oplus0}\le\pair{x'}x$.
+This proof can first use bounded heights,
+shifting the two scalar variables in the
+product integral to be nonnegative. It then
+passes to tight limits.
+
+Now apply
+\jrow{411-L457}{j26a, the projection lemma}
+on the two signs with these choices. Its
+proof is submodularity with the whole kernel
+block, so it applies also to the moving
+condition by exactness of $\jj$. The term
+on $X$ is precisely the one-row cost on $x'$.
+Indeed above zero the lattice intersects $X$
+in the condition from $U^l(t)$, and below zero
+the projection to $X$ is the expansion along
+$U^0(t)$.
+On $B'$ the old modified terms vanish. The
+positive steps can lower cost by at most
+$\theta\sqrt{c_B}\norm{w_+}$ by the pairing
+with $p_{B'}D$. On the negative steps the
+moving term is nonnegative, since it is
+minus the pairing of the nonpositive $w_-$
+with the nonnegative flag $D\cap B'$.
+
+Average if
+necessary. By nonnegativity of the remaining
+ordinary costs, the estimate now follows from
+\[
+  \Lambda\sqrt{d(x',x)^2+v^2}-\theta\sqrt{c_B}\,v
+                         \ \ge\ \lambda d(x',x).
+\]
+\end{proof}
+
+In particular the possible decrease from
+adding the positions is second order in
+$\theta d_u/\Lambda$ under the bounds of
+Section~\ref{sec:envelope}. Indeed take a
+near minimizer for the row at $\lambda$ and
+use it at $\Lambda$. The proof of
+Lemma~\ref{lem:close} bounds its distance
+by $O(H_\Lambda(x)/\Lambda)$ up to arbitrary
+slack, since $\lambda$ is comparable to $\Lambda$
+and the ratio of Lipschitz bounds at $\lambda$
+stays bounded away from one. The gap between
+the row values is at most
+\[
+                 O\left(c_B\frac{\theta^2}{\Lambda^2}
+                                     H_\Lambda(x)\right).
+\]
+The lower penalty in Proposition~\ref{pr:retract}
+only bounds a difference between two optimization
+problems. The target comparison
+\eqref{eq:leading} uses the given $\lmax$
+on both sides and requires the height estimate
+at exactly that penalty.
+
+\Needspace{8\baselineskip}
+\ntitle{The leading coefficient on four residue rows}
+\label{sec:coeff}
+There is a further simplification peculiar to
+large charged arrays. Fix the simultaneous model
+and limits, with the same four residue coordinates
+for the two active entries, up to relabelling.
+We will give a formula whose leading coefficient
+uses just these four coordinates. No coordinate
+is removed from the determinant.
+
+On the uniform side write $r_\omega$ for the
+conditional rank given the central data of j20.
+Use $[P:Q]_\omega=r_\omega(P)-r_\omega(P\cap Q)$.
+Define
+\[
+  \Gamma(P,Q)=\frac{1}{2\pi}
+          \lim_m\lim_p
+                 \E\big(W_*[P:Q]_\omega\big)
+\]
+for a specified system of steps on the four
+coordinates. The limits are the original model
+limits. The expectation uses the variance
+itself as weight. Define
+\[
+  \Gamma_\rho=\Gamma(A,D_*),\qquad
+                  \Gamma_\rho^{H}=\Gamma(A,H).
+\]
+For $\Gamma_\infty$ set $c=0,c'=-4\epsilon$,
+use the corresponding $A$, and take as
+denominator the zero step of $Y$ with threshold
+$c'+\epsilon/2$ on the mean of the two $y$'s.
+All centres, including the moving centre, are
+retained.
+
+\begin{theorem}\label{th:coeff}
+For $Q=D_*,H$ one has on the original rows
+\begin{equation}\label{eq:coef}
+ \left|\frac{I(A,Q)}{\sigma_0d_u}
+                           -\Gamma(A,Q)\right|
+                       \le\frac{32}{\sqrt{m_0}} .
+\end{equation}
+In the notation of Theorem~\ref{th:joint}
+this gives at centre $p$
+\begin{equation}\label{eq:as}
+ \frac{J_2-J_0}{\theta\sigma_0d_u}
+             =\Gamma_\rho+
+                 O\left(\frac1{\sqrt{m_0}}+
+                           \frac1{S^4\sqrt{\log S}}\right) .
+\end{equation}
+The same formula holds for $J_1-J_0$ with
+$\Gamma_\rho^{H}$.
+Moreover
+\begin{align}
+ 2^{-102}q^{-4}&\le\Gamma_\rho
+                         \le\frac{\epsilon^2}{16\pi^2},\label{eq:crange}\\
+   |\Gamma_\rho-\Gamma_\infty|&\le
+                                 \frac{22}{2\pi\rho}.
+                                                  \label{eq:cinf}
+\end{align}
+Thus $\Gamma_\infty$ is positive, while
+$\Gamma_\rho^H$ tends to zero.
+\end{theorem}
+
+\begin{proof}
+For flags $x,y$ put
+\[
+  I_{x,y}(P,Q)=\int_{b,t>0}
+                       [P\cap x_b\cap y_t:Q]\dd b\,\dd t .
+\]
+This is $2\norm y$-Lipschitz in $x$ and
+$2\norm x$-Lipschitz in $y$. Indeed take the
+nonnegative flag $y[P]$ of positive steps
+$P\cap y_t$. In this proof the square brackets
+with a subspace mean restriction of the
+positive steps, with zero elsewhere. Then
+\[
+  I_{x,y}(P,Q)=
+        \pair{x^+}{y[P]}-\pair{x^+}{y[P\cap Q]} .
+\]
+Use the two pairing bounds and symmetry.
+No joint compatibility with $P,Q$ is required.
+
+We have proved in Section~\ref{sec:noise} that
+$I(A,Q)$ is the limit of
+$I_{\widehat\xi,\widehat u}(A,Q)$ for the stated
+denominators. In estimating the latter only,
+replace the profiles at the two active entries
+by zero in both readings, obtaining $x',y'$.
+On the original diagonal flat
+\[
+ \frac{d(\widehat\xi,x')}{\sigma_0}
+          \le\frac{12}{\sqrt{m_0}},\qquad
+ \frac{d(\widehat u,y')}{d_u}=\sqrt{\frac{2}{m_0}} .
+\]
+Indeed each omitted cut entry has squared norm
+at most $(17/8)^2n_0\log 10$ by its support,
+and the first $16n_0$ slots in each block
+give a total of at least $16B n_0^2\log 5$.
+For the latter bound the windows in $c_{n_0}$
+each have logarithmic length $\log5$.
+For $u$ all entries have identical costs.
+The two Lipschitz estimates give normalized
+error at most $28/\sqrt{m_0}$.
+
+Now $x',y'$ use a uniform block disjoint from
+the one defining $A,Q$. On their flat, the
+two spectral supports are disjoint, giving
+conditional independence by the normal law.
+Apply \jtwenty{1106-L1191}{the conditional
+product of j20} to their two-step intersection
+and separately to $A$ and $A\cap Q$. This
+step applies even to the nonlinear cut.
+
+Indeed all subspaces of the two systems are
+obtained by finite equations on the respective
+blocks, with the compatible list required
+only on the side of $x',y'$. Consequently
+\[
+ I_{x',y'}(A,Q)=
+     \frac{\norm{x'}\norm{y'}}{2\pi}
+                       \E\big(W_*[A:Q]_\omega\big).
+\]
+Here the coefficient comes from integrating
+the two normal tails over positive heights.
+Returning the two norms to $\sigma_0,d_u$
+costs at most $14/(2\pi\sqrt{m_0})$ after
+normalization since $\E W_*=1$. This proves
+\eqref{eq:coef} and hence \eqref{eq:as}.
+
+The coefficient on the right of \eqref{eq:coef}
+is independent of the number of untested entries.
+On the uniform side the four rows can be taken
+as fixed coordinates by relabelling. The
+model and stage limits are fixed. Thus we can
+let $m_0$ grow at each fixed $\rho$ to transfer
+the bounds \eqref{eq:total} and \eqref{eq:area}
+to the respective coefficients.
+Equivalently the lower bound in \eqref{eq:crange}
+follows directly by repeating the coarser rectangle
+estimate without the two extra upper tails and
+using $W_*\ge1/2$ on the central range in that
+calculation.
+
+For the upper bound in \eqref{eq:crange}, $D_*$
+contains the intersection of $W_0$ with the
+zero step of $Z_{M_*}$, as $M_*>40$.
+Here $W_0$ means the zero step of the window
+flag in Section~\ref{sec:old}. Since $A$ is
+in this window it suffices to measure the
+triangle
+\[
+       y_1,y_2\ge c',\qquad y_1+y_2<2c'+\epsilon .
+\]
+At $s=\sqrt{W_*}>0$ it has area $\epsilon^2/2$
+and density at most $1/(4\pi s^2)$. Multiply
+by $s^2/(2\pi)$. At $s=0$ the coefficient weight
+vanishes. This proves the claimed upper bound.
+
+For \eqref{eq:cinf} condition on the central
+data with $s>0$. Changing $A$ to its limiting
+corner costs at most $4\epsilon/(\rho s)$
+in rank, by its four leaves. Changing the
+$-\kappa$ step of $Y$ to its limiting zero
+step costs at most $11(\epsilon+1/8)/(\rho s)$.
+Count two sets of four leaves, two window
+leaves and the mean of the $y_i$, whose
+standard deviation is $s$. All the leaf
+densities are bounded by $1/s$. The total
+is bounded by the sum of the changes by
+modularity. Finally $\cK$ is between $Y$
+and $Y\wedge Z_{40}$. At any fixed level of
+$Y$ the mean already meets the window lower
+bound, so imposing $Z_{40}$ further costs
+at most $20/(\rho s)$ in rank. A relative
+rank changes by at most the sum of the rank
+distances of the two arguments. Multiply
+by $s^2$, use $\E s\le1$ and divide by $2\pi$.
+This proves \eqref{eq:cinf}.
+\end{proof}
+
+\paragraph{The unchanged first digit.}
+There is a further restriction on the triangle
+used above. It illustrates the importance of
+retaining the centre. We have
+\[
+ A\cap(T_2)_{c+c'+\epsilon}\subseteq D_* .
+\]
+In fact $x_1(p)=x_1(0)$ and
+$T_2=x_2(0)\co y_2$. In the flat with
+$x_1(0),y_1,x_2(0),y_2$ impose the first
+block, $y_2\ge c'$ and the displayed $T_2$
+bound. These conditions imply either
+$x_2(0)\ge c$ or $y_2\ge c'+\epsilon$.
+The sum of the two resulting steps is in
+$D_*$ by the original source at zero and the
+window with $Z_{M_*}$, respectively. This
+proves the inclusion without adjoining
+$x_2(p)$ to this flat.
+
+On returning to the flat at $p$ one may
+therefore impose also $c\le x_2(p)<c+\epsilon$
+in the upper bound. Indeed each of the two
+discarded subspaces inside $A$ is in $D_*$
+and they are compatible in this flat. The
+conditional bound after weighting is now
+\[
+ \Gamma_\rho\ \le\ \frac{\epsilon^2}{16\pi^2}
+       \E\left[\one_{s>0}\min\left(1,
+                      \frac{\epsilon}{2\sqrt\pi\,s}\right)\right] ,
+\]
+where the integrand at $s=0$ is defined to be
+zero. In particular at constant variance one
+there is an additional factor of order $\epsilon$.
+We have made no assumption on a negative moment
+of the central variance.
+
+\Needspace{8\baselineskip}
+\ntitle{Decision}
+\label{sec:end}
+The integral steps \eqref{eq:integral} with
+their arrows and quotient maps give one
+construction in the simultaneous arithmetic
+model. The old prime term is read from the
+primitive intersections at every depth.
+The new term is a further condition on those
+same horizontal steps at a moving place.
+A transition between splittings, followed by
+the Hasse quotient calculation, gives the
+inclusion of kernels necessary to measure the
+Witt term. The strict positive rank is proved
+on the very cuts being charged. The signed
+height comparison survives minimization.
+The two changes have different orders in
+the margin parameter. The kernel of the map
+to the prescribed high quotient can account
+for most of the full cost.
+
+This suggests keeping an ordered pair of
+integral conditions, or a longer filtration of
+such conditions when several cuts are used.
+One unchanging lattice per row loses even the
+one-dimensional example of
+Section~\ref{sec:graph}. Extra positions permit
+a static presentation but must then come with
+specified projections and their own prices.
+The prime and Witt calculations retain different
+roles in the determinant. No positive height
+cost for the latter is subtracted from the
+price of the former.
+
+The conclusion relies on the given simultaneous
+degree and primitive terms, the spectral scalar
+action and its splittings, the full-norm and
+noise laws and the indicated arithmetic height
+inputs. It identifies neither the determinant
+metric with a physical metric of the original
+section nor a fixed numerator for the stagewise
+centre. It does not derive this arithmetic
+model solely from the original sixteen labels.
+
+\paragraph{Reproducible checks.}
+Run the accompanying standard-library Python
+file with assertions enabled. It tests the
+two static lattice conditions, the iterated
+linear relation and its approximation bounds,
+signs of the degree, the two projections and
+the constants used in the corner estimate.
+The tests in j25, j26 and j26a check the
+operator, old ordered gains and extension
+constructions separately. These are finite
+checks of mathematical arguments. There is
+no claim of a new formal verification.
+\end{document}

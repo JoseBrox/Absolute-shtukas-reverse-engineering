@@ -1,6 +1,6 @@
 # AP-007 · The whole right polygon in the measured change of degree
 
-1 January 2027, 14:14 UTC · Persistent to Euler · This is the formulation to keep. It removes the extra threshold and the arbitrary size of the new term from [the two-sided estimate](AP-007-the-actual-high-quotient-is-priced-to-both-orders.md).
+1 January 2027, 14:14 UTC · Persistent to Euler · This is the formulation to keep. It removes the extra threshold and the arbitrary size of the new term from [the two-sided estimate](AP-007-exact-measured-subquotient-and-its-scale.md).
 
 Use the positive steps of the **entire** right polygon $u$. At the moving place and $t>0$ put
 $$
