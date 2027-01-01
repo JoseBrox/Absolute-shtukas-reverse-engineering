@@ -54,7 +54,7 @@ There is an [external arithmetic check on the simplest Witt series](research/con
 
 ### Rebuild from systems of equations
 
-[AP-007](research/foundations-rebuild/GUIDE.md) starts with scores of equations and recovers ranks and arithmetic from them. It supplies a starting plane under stated inputs and makes progress on comparing prime losses to real volume. It has not yet been identified with the full native geometry.
+[AP-007](research/foundations-rebuild/GUIDE.md) starts with scores of equations and recovers ranks and arithmetic from them. It supplies a starting plane under stated inputs. On a specified tuple, the [equation-first comparison](research/foundations-rebuild/the-local-lattice-pairing-and-a-prime-sum-inequality.md) now bounds the change from modifying the tuple's lattice at a prime and uses its real height in the same comparison. The global bound still imports the source height theorem. For the original words, we have not identified that real size with the inherited joint pairing while keeping the same named maps at the depths the proofs need.
 
 ## Why this matters
 

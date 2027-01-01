@@ -1,6 +1,6 @@
 # The joint law of arithmetic filtrations
 
-**AP-007.34x8j20, 31 December 2026.** [Paper, 44 pages](print/the-joint-law-of-arithmetic-filtrations.pdf) · [TeX](print/the-joint-law-of-arithmetic-filtrations.tex) · [Exact checks](../../computations/support/joint_law_of_arithmetic_filtrations.py). Mathematical proofs awaiting independent review. The references to Lean identify the source results used. The new theorems are not formalized.
+**AP-007.34x8j20, 31 December 2026.** [Paper, 44 pages](print/the-joint-law-of-arithmetic-filtrations.pdf) · [TeX](print/the-joint-law-of-arithmetic-filtrations.tex) · [Exact checks](../../computations/support/joint_law_of_arithmetic_filtrations.py). [Independent edition audit](../../mailbox/AP-007-34x8j20-exact-edition-audit.md). The references to Lean identify the source results used. The new theorems are not formalized.
 
 For two independent bits $A,B$, each pair in $A,B,A+B\bmod 2$ is independent. The information in each pair is the same. In the geometry of filtrations, each pair has an ordinary joint normal law in the construction by means of slopes. But the three pairwise sums, formed by doubling a midpoint in the space of filtrations, agree. No three jointly distributed real random variables could satisfy both properties.
 
