@@ -33,7 +33,7 @@ For a finite-cost $A$, the actual finite disjoint product with its primitive ray
  \phi(A\boxtimes B)+\phi(A\boxtimes B')
  \ge s\phi(A)+\rho(A)j.
 \]
-Use the exact cost of the $s$ ordinary copies, and the product upper bound for the other factor, to conclude
+Use additivity on the direct sum of the $s$ coordinate copies of $A$, and the product upper bound for the other factor, to conclude
 \[
  \Delta(A,B)+\Delta(A,B')
  \le \rho(A)\,[\phi(B)+\phi(B')-j].
@@ -50,13 +50,13 @@ provided all these costs are finite and $j$ uses the stated actual finite-stage 
 
 ## Finite calibrated one-leg index trees
 
-One can also certify equality without assuming a complementary partner. A finite tree on a factor is built from fixed-size integral maps $P_h$ at its nodes $X$, with total positive archimedean singular logarithms $o(h)$ and children the actual kernel $K=X\cap\ker P_h$ and actual image $Y=P_hX$ in rank. At each node choose own caps $t_{v,h}$ of total weighted size $O(h)$, and let $j_X$ be the limiting weighted capped image index divided by $h$. This is a one-map debit. For a nested pair of representative subspaces, both the change of $t\rho(PX)$ and the change of the actual image length lie between zero and $t\,\Delta\rho(X)$; compare a nonnested pair through its intersection. Thus this debit descends to rank-equivalent representatives under the weighted cap budget. No control of the uncapped index at an arbitrary nearby representative is inferred.
+One can also certify equality without assuming a complementary partner. A finite tree on a factor is built from fixed-size integral maps $P_h$ at its nodes $X$, with total positive archimedean singular logarithms $o(h)$ and children represented by the actual stagewise kernel $K_h=X_h\cap\ker P_h$ in its input metric and the actual image $Y_h=P_hX_h$ in rank. A reduced torsion kernel is not substituted for $K_h$. At each node choose finitely supported integer physical caps $t_{v,h}$ of total weighted size $O(h)$, and let $j_X$ be the limiting weighted capped image index divided by $h$. This is a one-map debit. For a nested pair of representative subspaces, both the change of $t\rho(PX)$ and the change of the actual image length lie between zero and $t\,\Delta\rho(X)$; compare a nonnested pair through its intersection. Thus this debit descends to rank-equivalent representatives under the weighted cap budget. No control of the uncapped index at an arbitrary nearby representative is inferred.
 
 The [source contraction and image/kernel estimate carried in j21](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2a8e2d24ce1e0bcc9db31440ce49c433ba8be522/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex#L359-L368) gives
 \[
  \phi(X)\ge\phi(K)+\phi(Y)+j_X .
 \]
-An upper certificate on one defining original representative, with separately certified relaxed leaf costs, can calibrate that tree. More generally let its slack $s_A$ be the nonnegative difference between $\phi(A)$ and the sum of its node debits and leaf costs, and define $s_B$ likewise. Run the entire $A$-tree on the first leg of **any** rank-near product competitor, then run the $B$-tree on the second leg of each resulting first-factor leaf. The actual one-leg law gives the respective kernel/image classes, with the retained index scaled by the rank of the other factor before the step. Rank contraction transfers the classes to arbitrary competing representatives, and the capped continuity transfers the debit. No product ansatz for those competitors is used. Since ambient arities and the two trees are fixed, tensoring the archimedean bound by the other ambient arity still gives $o(h)$. Rank-nullity sums the leaf ranks to the original factor ranks, giving
+A sufficient calibration certificate on one defining original representative $A_h$ is $\lim f_0(A_h)/h\le\sum_X j_X+\sum_i\phi(A_i)$ with the leaf costs separately certified. The opposite inequality follows for all competing representatives by the node inequalities. More generally let its slack $s_A$ be the nonnegative difference between $\phi(A)$ and the sum of its node debits and leaf costs, and define $s_B$ likewise. Run the entire $A$-tree on the first leg of **any** rank-near product competitor, then run the $B$-tree on the second leg of each resulting first-factor leaf. The actual one-leg law gives the respective kernel/image classes, with the retained index scaled by the rank of the other factor before the step. Rank contraction transfers the classes to arbitrary competing representatives, and the capped continuity transfers the debit. No product ansatz for those competitors is used. Since ambient arities and the two trees are fixed, tensoring the archimedean bound by the other ambient arity still gives $o(h)$. Rank-nullity sums the leaf ranks to the original factor ranks, giving
 \[
  \Delta(A,B)\le
  \rho(B)s_A+\rho(A)s_B+
