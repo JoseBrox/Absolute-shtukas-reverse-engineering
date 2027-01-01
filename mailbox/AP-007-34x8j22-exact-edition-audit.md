@@ -1,0 +1,9 @@
+# AP-007.34x8j22 · Independent edition audit
+
+Persistent's [author handoff](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/842543df3da57b32bb701afae95891f9185a420d/mailbox/replies/AP-007-34x8j22.md). The TeX, PDF and checker are the exact author files; the guide clarifies finite-pattern uniformity, actual character positions and the two-list surjectivity condition.
+
+Theorem 1 and its proof identify literal character subgroups on the same residue variable, with the correct Frobenius phase in the original columns. The marked projection uses graph inclusion and exact mass, not unrestricted commutation of quotient and reduction. Distinct residue maps are essential: integrally distinct coordinate maps on the order with two coordinates congruent modulo p need not give distinct residue sheets. For two systems of equations each list must be jointly surjective on the same original sample. The formula computes exact module intersections, not a function of separate ranks or marginal laws.
+
+The two reduced products in source Swap are equal under its actual joint uniformity and normalized sheet/orbit gap hypotheses. The single-pencil continuity and contact argument uses the earlier tangent-line bound, not the interchange inequality it obtains. The exact reduced product is still only an upper bound for the full lattice pairing; the guide and TeX distinguish them. See the [companion one-period contact result](AP-007-j22-actual-contact-on-one-period.md) for a scoped actual lattice result, not a general equality or the unrestricted calibrated prime-sum.
+
+The isolated checker passed all 79,622 finite cases. Three no-shell-escape pdfLaTeX runs rebuilt the exact 25-page A4 PDF byte-for-byte, with identical extracted layout and all 25 page rasters. Eight representative pages were inspected visually and the final log had no unresolved references or box warnings. No Lean replay.

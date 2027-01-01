@@ -1,0 +1,2040 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.14}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Reduction at a fixed prime}
+\hypersetup{pdftitle={Reduction of digit filtrations at a fixed prime},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swpar}{ModP/ParabolicBundle}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\swK}{\overline{\mathbf F}_p}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\gmod}{Model/Gaussian/Model}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\paper}[2]{\href{\pbase/388cebf6b631ce68d2bef1420c24471a63218950/research/foundations-rebuild/print/#1.tex}{\textup{#2}}}
+\newcommand{\swf}[1]{\paper{degree-and-contact-of-witt-flags}{#1}}
+\newcommand{\swd}{Lift/DigitPoint}
+\newcommand{\swl}{Lift/FiltrationCone}
+\newcommand{\Pp}{\mathfrak P}
+\newcommand{\axref}[2]{\href{\pbase/e2c5469ac265c727311e4878bdad89c55d2bb852/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\swsat}{ModP/Saturation}
+\newcommand{\swfn}{Lift/FullNorm}
+\newcommand{\swfp}{Zeta/FixedPrime}
+\newcommand{\fk}{\mathbf k}
+\newcommand{\Nat}{\mathsf N}
+\newcommand{\redp}{\rho_v}
+\newcommand{\hact}{\mathsf K}
+\newcommand{\haux}{\mathsf J}
+\newcommand{\Sht}{\Sigma}
+\newcommand{\Ca}{\mathfrak C}
+\newcommand{\pf}[1]{\|#1\|_{\mathrm{pr}}}
+\newcommand{\pn}[2]{\langle #1,#2\rangle_{\mathrm{pr}}}
+
+\begin{document}
+\firstpage{AP-007.34x8j22}
+{Reduction of digit filtrations\\at a fixed prime}
+{Take a random integer uniform modulo $p^n$. Give each
+digit a weight depending on a real variable $\mu>0$.
+In the arithmetic construction these weights first define
+a filtration using auxiliary primes tending to infinity.
+We calculate its reduction at the \emph{fixed} prime $p$.
+Collect the weights on each orbit of $\mu\mapsto p\mu$,
+sort them and read them on the successive subgroups of a
+single character module. For a finite free ring the orbit
+also permutes the embeddings by Frobenius. The same
+calculation works as soon as the embeddings are distinct
+at the place and each orbit has room for its positive
+weights. In particular we need no common covering by
+$n$ periods. We prove the formula by determining the
+equality case of a parabolic degree bound. It gives the
+fixed-prime interchange inequality and identifies the
+actual subspaces to which the Witt scalars apply.}
+
+\paragraph{Example.}
+Let $V$ be uniform modulo $4$, with arbitrary integer
+representatives. Take weights $2$ and $5$ on the
+\emph{units} digit over $(1,2]$ and $(2,4]$,
+respectively. At the prime $2$, the result is the
+weight $5$ on the information of $V\bmod 2$, extended
+by weight $2$ to the information of $V\bmod 4$.
+If we reverse $2$ and $5$ we get the same reduction.
+Over the number field the two filtrations have
+squared distance $18\log 2$. At the prime this distance
+is zero. Even for a fixed choice of $V$, reduction
+can identify distinct filtrations of the same norm.
+
+\paragraph{Scope.}
+The paper uses the arithmetic and parabolic models
+specified in Sections~\ref{sec:setup}--\ref{sec:inputs}.
+The new arguments are mathematical proofs, pending
+independent review. The links into Lean give the
+inputs and the source of the question.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The formula}\label{sec:setup}
+
+Let $K$ be a number field and let $v$ be a place
+above the rational prime $p$. Fix the reduction into
+$\fk=\swK$. Let $R$ be a commutative ring, free of
+finite rank $r\ge1$ over $\Z$, with a basis $b_1,\ldots,b_r$.
+Take $r$ unital homomorphisms $\Phi_j:R\to\cO_K$.
+The index set is denoted by $\Sht$ and its members
+are called sheets. Throughout we assume
+\begin{equation}\label{eq:sep}
+   \bar\Phi_i\ne\bar\Phi_j\quad(i\ne j),
+ \qquad \bar\Phi_j:R\longrightarrow\fk .
+\end{equation}
+This holds for the coordinate maps on $\Z^r$ at
+every place. It also holds for all the embeddings
+of an order into a splitting field at primes away
+from its discriminant.
+
+Let $n\ge1$ and let $V$ take values in $R$ on a
+finite uniform probability space. Write
+\[
+  \Gamma=(\Z/p^n\Z)^r,\qquad
+  D=(\text{coordinates of }V)\bmod p^n .
+\]
+We assume $D$ uniform on $\Gamma$. No condition is
+placed on the choice of lift within each fibre.
+As in the arithmetic model, one may adjoin fresh
+independent uniform variables. More precisely all
+our random variables are functions of finitely
+many sites of the sample space of
+\swcite{\swl/Defs}{the filtration cone}. Only
+the joint partitions on those sites and the
+permutations preserving them will matter.
+
+\paragraph{Input.}
+For each $j\in\Sht$ we have a digit profile
+\[
+ a_{j,i}:(0,\infty)\to[0,\infty),\qquad i=0,1,\ldots,
+ \qquad a_{j,i}\ge a_{j,i+1}.
+\]
+The functions are bounded and measurable. Only
+finitely many are nonzero and all are supported on
+a compact subset of $(0,\infty)$. We work up to
+null sets for $\dd\mu/\mu$ and write
+\[
+ \pn{a}{b}=\sum_{j,i}\int_0^\infty a_{j,i}(\mu)b_{j,i}(\mu)
+          \frac{\dd\mu}{\mu},\qquad \pf a^2=\pn aa .
+\]
+The input filtration is $\zeta_a(V)$, the
+horizontal digit point of the tuple $(\Phi_j V)_j$.
+Section~\ref{sec:inputs} recalls the construction.
+Here and below $\redp$ is the fixed-place reduction
+of this filtration, step by step using primitive
+lattices.
+
+\paragraph{The orbits.}
+By \eqref{eq:sep} the maps $\bar\Phi_j$ give all
+the geometric points of $R/pR$. Indeed after tensoring
+with $\fk$ their kernels are distinct maximal ideals,
+so the map to $\fk^r$ is surjective and the dimensions
+agree. Thus $R\otimes\Z_p$ is finite \'etale over
+$\Z_p$ and is a product of unramified valuation rings.
+This follows also by lifting the residue idempotents
+and then a primitive element of each finite field
+by its separable polynomial. In particular there is
+a permutation $\varphi$ of $\Sht$ given by
+$\bar\Phi_{\varphi j}=(\bar\Phi_j)^p$.
+Using the chosen reduction, write
+\[
+  W_n=W_n(\fk),\qquad C_j=(\Phi_j(b_i))_{1\le i\le r}
+                                  \pmod {p^n}\in W_n^{1\times r}.
+\]
+Here each component of the completed homomorphism
+lands in the unramified part of $K_v$. We have
+$FC_j=C_{\varphi j}$ for Witt Frobenius $F$,
+by uniqueness of the lifts. The matrix of rows $C_j$
+is invertible, since it is so modulo $p$.
+
+Choose $t>0$. Each orbit of
+\[
+   (j,\mu)\longmapsto(\varphi j,\mu/p)
+\]
+has one representative $(k,\lambda)$ with
+$\lambda\in(t,pt]$. Write $\mathscr O_t=\Sht\times(t,pt]$
+with measure $\dd\eta$ equal to counting measure
+times $\dd\lambda/\lambda$. At this representative
+form the list
+\begin{equation}\label{eq:list}
+         a_{\varphi^{-m}k,i}(p^m\lambda),
+                  \qquad m\in\Z,\quad i\ge0 .
+\end{equation}
+A position $(m,i)$ in the list will be called a slot.
+For a fixed $m$ the positive slots are an initial
+segment of the digits. We require
+\begin{equation}\label{eq:cap}
+  \#\{\text{positive slots of \eqref{eq:list}}\}\le n
+                        \quad\text{for almost every }(k,\lambda).
+\end{equation}
+Sort the positive entries in decreasing order and
+append zeros to get $a^\downarrow_1,\ldots,a^\downarrow_n$.
+In particular $\pf a^2=\int_{\mathscr O_t}
+\sum_{d=1}^n(a^\downarrow_d)^2\dd\eta$.
+
+\paragraph{The phase of the arithmetic scale.}
+The horizontal construction uses $h_q=q!$ and a
+fixed nonprincipal ultrafilter on $q$.
+Take $L\ge1$ divisible by the order of $\varphi$ and
+choose $h>0$ with
+\begin{equation}\label{eq:h}
+   \log_p h=\lim_q\log_p h_q \pmod{L\Z}.
+\end{equation}
+We will use
+\[
+ u=\{\log_p(h\lambda)\},\qquad
+ \ell=\lfloor\log_p(h\lambda)\rfloor,\qquad
+ \omega(u)=p^u,\qquad h\lambda=p^\ell\omega(u),
+\]
+where braces mean fractional part. The coordinate
+$u$ identifies the interval of representatives,
+up to endpoints, with $I=[0,1)$, with measure
+$\dd\nu=(\log p)\dd u$. The sheet to use at $u$ is
+$\varphi^\ell k$. It is independent of the choices.
+For example if we replace $\lambda$ by $p\lambda$,
+the new representative has sheet $\varphi^{-1}k$
+and the exponent increases by one. An enlargement of
+$L$ to a multiple, or a change of lift in \eqref{eq:h},
+has no effect.
+
+\paragraph{A flag on the original residues.}
+Write $E_n$ for the character module of one uniform
+coordinate modulo $p^n$ in the Gaussian model at $v$.
+It has components $E_n(U)$ for measurable $U\subset I$.
+On a component, its submodule $p^{n-d}E_n(U)$ has
+valuation $d\,\nu(U)$. Valuation is the real dimension
+used in this model. Section~\ref{sec:families} gives
+the conventions and references for this description.
+For $s>0$ set
+\[
+ d_s(k,\lambda)=\#\{d:a^\downarrow_d(k,\lambda)\ge s\}.
+\]
+Define $\Nat_a(D)$ by the following positive steps
+on the character module $E_n^r$ of $D$:
+\begin{equation}\label{eq:native}
+    \text{at }u,\qquad
+       \bigoplus_{k\in\Sht}
+        C_{\varphi^\ell k}\tp\,p^{\,n-d_s(k,\lambda)}E_n .
+\end{equation}
+This notation means to partition $I$ according to
+the finitely many values of $\ell$ and of the $d_s$,
+and use $E_n(U)$ on each part $U$. It makes no
+assumption about a module at an individual point
+of measure zero. The steps are decreasing and left
+continuous in valuation by bounded convergence.
+
+\begin{theorem}[Fixed-place reduction]\label{th:main}
+Assume \eqref{eq:sep} and \eqref{eq:cap}.
+The generic digit filtration has full norm.
+The reduction of its horizontal lift is the
+\emph{constant} point in the residue ultrapower
+given by \eqref{eq:native}:
+\begin{equation}\label{eq:main}
+    \|\zeta_a(V)\|=\pf a,\qquad
+                   \redp\zeta_a(V)=\Nat_a(D).
+\end{equation}
+For two such profiles, with the same $V$,
+\begin{equation}\label{eq:sort}
+  \pair{\redp\zeta_a(V)}{\redp\zeta_b(V)}
+      = \int_{\mathscr O_t}
+               \sum_{d=1}^n a^\downarrow_d b^\downarrow_d
+                                      \dd\eta .
+\end{equation}
+In particular the reduction depends on the lifts
+only through the actual residue variable $D$ and
+on the profiles only through the sorted lists.
+\end{theorem}
+
+A reduction is normally a sequence of residue
+filtrations in a metric ultrapower. Equality to a
+constant point means that the distances to the
+indicated filtration tend to zero in the specified
+limit. We do not pass to isometry classes of isolated
+flags. Formula~\eqref{eq:native} fixes their position
+relative to every other reading on $D$.
+
+\begin{example}[Different intervals on the same orbit]\label{ex:free}
+Take $R=\Z$, $p=2$, $n=1$. Put weight one on
+the units digit on $(1,3/2]$ and $(6,8]$, zero elsewhere.
+Dividing the second interval by $4$ gives $(3/2,2]$.
+Each orbit has exactly one entry, although no interval
+$(t,2t]$ covers the two pieces. The reduced flag is
+exactly the information of $V\bmod 2$. With the
+second interval replaced by $(4,6]$, the two pieces
+would instead use the same half-open interval of
+representatives. The hypothesis on the number of
+entries is essential for a uniform assertion,
+as we show in Section~\ref{sec:capacity}.
+\end{example}
+
+\paragraph{Strategy.}
+A result of the source identifies the reduction
+when every sheet carries the same $n$ complete
+periods with weight one. We lower the weights
+one period at a time. At each change, a curve of
+filtrations attains a sharp parabolic degree bound.
+This forces a system of equations on the reduction.
+Projection onto a convex set of families on $D$
+allows us to solve just the necessary part of
+these equations in characteristic $p$. One extra
+evaluation of the curve distinguishes two sheets.
+A distance equality then leaves no component outside
+the families on $D$.
+
+This gives all weights constant on the slots of
+a given orbit. Tests by the sums of the largest
+$d$ entries recover the other weights. A final
+orthogonality argument removes the common periods.
+
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic objects and the inputs}\label{sec:inputs}
+
+\paragraph{The cone and its two reductions.}
+We use the \swat{\swl/Defs}{124-L140}{adelic
+filtration cone} over $K$ with its actual reductions.
+The determinant description is in
+\axref{3}{\emph{Arithmetic degree and the Witt action
+on marked filtrations}}, hereafter \textup{[A]}.
+At one stage the points are decreasing real filtrations
+of the model vector space. The valuation of a subspace
+is its normalized dimension. Two finite flags have a
+joint distribution of jumps, obtained by taking the
+two successive differences of the dimensions of
+intersections of steps. Integrating the product of the
+jumps gives their inner product. The formulas extend
+by completion and metric ultralimit. In the resulting
+complete CAT(0) cone we use
+\[
+   \pair xy=\tfrac12\big(\|x\|^2+\|y\|^2-d(x,y)^2\big),
+   \qquad x\co y=2\,\text{midpoint}(x,y).
+\]
+Thus $\co$ adds jumps in a common adapted basis for
+two ordinary flags. The inner product is superadditive
+in either argument, and
+\[
+ \|x\co y\|^2=\|x\|^2+2\pair xy+\|y\|^2,\qquad
+                  d(x\co z,y\co z)\le d(x,y).
+\]
+The sum need not be associative. A norm-preserving
+contraction increases inner products weakly.
+If a pair retains its inner product, all distances
+on the segment between its members are retained,
+so the midpoint and hence the sum are preserved
+for a positively homogeneous map.
+
+The horizontal cone uses the metric ultrapower in
+$q$. At $v$ intersect each step with the reference
+lattice before reducing. This gives
+$\redp$ into the metric ultrapower of the filtration
+cone of the \emph{fixed} residue model. It is a
+positively homogeneous norm-preserving contraction
+and commutes with the action of local permutations
+by \swat{\swl/LocalPairing}{41-L97}{the reduction laws}.
+On the other hand, reducing at auxiliary degree-one
+primes $\Pp$ with residue characteristic $P$ tending
+to infinity, first for each $q$ and then taking the
+limit in $q$, gives an isometry $j$. For this order
+of limits see \axref{26}{[A], Sections 14 and 15}.
+
+\paragraph{The given filtrations.}
+For a uniform finite variable $T$ the information
+point $\cI(T)$ is the given centered filtration
+of its partition. Its squared norm is the logarithm
+of the number of values. Independent information
+points add to the information of the pair. For a
+nonuniform variable one projects from a uniform
+pattern determining it. Here centered refers to
+the class generated from the given partition
+filtrations by nonnegative dilations, parabolic
+fibres away from the inputs, and closure.
+A point depends on $T$ if every local permutation
+preserving $T$ fixes it. Write $\pi_T$ for nearest
+point projection onto these fixed points. This
+definition works both in the model and in its
+ultrapower, using the same permutations throughout.
+The Gaussian projection results we need are
+recalled below.
+
+\paragraph{Construction of the digit point.}
+At $(q,\Pp)$ take the map
+\[
+  \psi:\Theta\longrightarrow(\Z/P^q\Z)^\Sht,
+           \qquad \psi=(\Phi_j V\bmod P^q)_j
+\]
+on a uniform pattern $\Theta$ determining $V$.
+The reduction uses the specified degree-one
+embedding. Let $B$ be an independent uniform vector
+in the target. For a uniform vector $E$ in that group
+write $u_a(E)$ for the filtration with weights $a$
+on its successive digits, in unit $h_q$. This uses
+the same character construction as in
+Section~\ref{sec:families} below, with the full
+coordinate interval $(1/h_q,P/h_q]$ and depth $q$.
+It retains the given compact support and all
+specified digits eventually. Define
+\begin{equation}\label{eq:tau}
+   \tau_a(V)=\lim_q\lim_\Pp
+      \pi_\Theta\big(u_a(B)\co u_a(B+\psi)\big)
+\end{equation}
+in the metric ultralimit. The common variable $B$
+in the two terms is essential. For the precise
+construction see \swat{\swd/DigitFiltration}{196-L251}
+{the limit digit filtration} and
+\axref{22}{[A], Section 12}.
+We have $\|\tau_a(V)\|\le\pf a$.
+Equality is called \emph{full norm}.
+The horizontal point $\zeta_a(V)$ is the centered
+point whose image under $j$ is nearest to
+$\tau_a(V)$. It depends on $V$.
+We use the substantial
+\swat{\swfn/Main}{469-L480}{horizontal lifting theorem}:
+\begin{equation}\label{eq:lift}
+  \|\tau_a(V)\|=\pf a
+       \quad\Longrightarrow\quad j\zeta_a(V)=\tau_a(V).
+\end{equation}
+
+\paragraph{Periods and their arithmetic meaning.}
+For positive $t_1,\ldots,t_d$ put
+\[
+  \theta_i(\mu)=
+       \one_{\{\,i<\#\{l:t_l<\mu\le pt_l\}\,\}},
+                        \qquad i=0,1,\ldots .
+\]
+This is called a sum of $d$ periods. Repetitions
+give successive digits. Use $\theta$ also for
+the same list on all sheets. A profile is supported
+in $\theta$ if it vanishes wherever $\theta$ vanishes.
+It can have arbitrarily large bounded weights there.
+For $d\le n$, use $D_d=D\bmod p^d$.
+The \swat{\swfn/Rules}{364-L427}{period theorems}
+and \swat{\swfn/Rules}{455-L474}{their inner product
+formulas} give
+\begin{equation}\label{eq:period}
+  \redp\zeta_\theta(V)=\cI(D_d)
+                       \qquad\text{in the residue model},
+\end{equation}
+\begin{equation}\label{eq:flat}
+ \begin{gathered}
+   \|\tau_a(V)\|=\pf a,\qquad
+   \pair{\zeta_a(V)}{\zeta_b(V)}=\pn ab,\\
+      \zeta_{a+b}(V)=\zeta_a(V)\co\zeta_b(V)
+ \end{gathered}
+\end{equation}
+where $a,b$ are supported in $\theta$.
+In particular $\zeta$ is isometric for this entire
+set of profiles. If $V$ is the box of representatives
+$0,\ldots,p^d-1$ in each coordinate of the basis,
+then already $\zeta_\theta(V)=\cI(D_d)$
+horizontally. For arbitrary lifts we use only
+\eqref{eq:period}.
+The basis and the invertibility of the matrix
+of embeddings suffice for the splitting homomorphisms
+of the source. Its period results even allow bad
+reduction of that matrix.
+
+The first input for passing beyond a common $\theta$
+is \swat{\swfn/Rules}{250-L280}{nonnegativity}.
+A full norm $\zeta_a(V)$ has nonnegative product
+with every centered point depending on finitely
+many sites. The second input is
+\begin{equation}\label{eq:absorb}
+    \pair{\tau_a(V)}{\tau_b(V)}\ge\pn ab
+        \quad\text{if }\|\tau_a(V)\|=\pf a .
+\end{equation}
+There is no full norm assumption here on $b$.
+Indeed $\tau_b(V)$
+\swat{\swd/DigitFiltration}{466-L483}{absorbs
+translation by the tuple} with these weights.
+Apply the \swat{\swd/DigitFiltration}{681-L706}
+{full norm absorption bound} for $a$.
+
+\Needspace{8\baselineskip}
+\ntitle{Families on uniform variables}\label{sec:families}
+
+We now work over $\fk$ in the Gaussian model at $v$.
+A centered family on a finite abelian group $G$
+assigns a centered point $x(E)$ to a uniform variable
+$E$ in $G$, equivariantly under changes of sample
+labels. Evaluation at any such $E$ is an isometry.
+For $f:G'\to G$ additive, write $x\le_f y$ when
+for independent uniform $E$ in $G$ and $U$ in $G'$
+one has
+\begin{equation}\label{eq:along}
+    x(E+fU)\co y(U)=x(E)\co y(U).
+\end{equation}
+Write $\le$ when $f$ is the identity and $I_G$ for
+the information family on $G$. In this section
+a family is required to be \emph{self-absorbing},
+that is, $x\le x$ and $x\le b I_G$ for some $b\ge0$.
+This gives a partial order. The mass of a family
+is $\pair{x}{I_G}$. An indicator is a family
+$B\le I_G$ with mass $\|B\|^2$. We denote this
+number by $\val B$.
+These are the definitions in
+\swcite{\swfam/Basic}{Family.Basic},
+\swat{\swfam/Order}{45-L82}{Order},
+\swat{\swfam/Lattice}{38-L49}{Lattice} and
+\swcite{\swfam/Indicator}{Indicator}.
+
+\paragraph{The character module.}
+For a residue group $(\Z/p^n\Z)^m$ the indicators
+are realized as submodules of $E_n^m$.
+Their lattice is modular. There are represented
+maps, meaning linear maps whose graphs are such
+subobjects. Sums, intersections, kernels, images
+and inverse images for these maps are computed
+as for modules, with $\val$ additive in exact
+sequences and strictly increasing on inclusions.
+One need not represent every abstract submodule.
+A family $x$ is specified by its positive steps
+$x_s$, the largest indicators $B$ such that
+$s B\le x$ for $s>0$. These steps encode the weights
+on characters. They are distinct from the possibly
+signed jumps of the underlying filtration $x(E)$.
+
+The \swcite{\swfam/Steps}{step laws} give
+\begin{equation}\label{eq:layers}
+  \pair{x}{I_G}=\int_0^\infty\val x_s\dd s,\qquad
+  \pair{x}{y}=\int_0^\infty\!\!\int_0^\infty
+                      \val(x_s\cap y_b)\dd b\dd s .
+\end{equation}
+All bounded decreasing flags of indicators, left
+continuous at positive levels in the indicator
+metric, occur. In particular every inclusion of
+families with equal masses is equality. For matrices
+the meaning of $x\le_f y$ is $f^\mathsf T x_s
+\subset y_s$ at every positive level. The transpose
+is important. The weight given to $E+aU$ in the
+variables $(E,U)$ is on the graph of $a^\mathsf T$
+in their character modules.
+
+We use the following results of
+\swf{\emph{Degree and contact of Witt flags}},
+hereafter \textup{[W]}, Sections 2--7.
+\begin{enumerate}
+\item Every indicator $B$ splits over each
+measurable $U\subset I$, by intersection with
+$E_n(U)^m$ and $E_n(I\setminus U)^m$.
+Multiplication by $p^{n-d}$ on $E_n(U)$ has image
+$E_n(U)[p^d]$, identified with $E_d(U)$ of
+valuation $d\,\nu(U)$. The components agree at
+different depths under these identifications.
+\item The canonical $W_n$-action on $E_n$ is by
+represented maps. Each indicator is stable under
+the same scalar on every coordinate. Every
+represented map respects the action. In particular
+the columns in \eqref{eq:native} give a direct
+sum decomposition on every component.
+\item Harder--Narasimhan fibres respect inclusions
+of positive steps along a represented map. In detail,
+if it takes each input step into the corresponding
+one of a second problem with the same marked points,
+it does this for the output steps at every evaluation
+point. This is the graph argument of [W], Theorem 3.
+Only inclusion is asserted for a quotient.
+\end{enumerate}
+
+\paragraph{Consequences.}
+For two flags presented as in \eqref{eq:native},
+the intersection at levels $s,b$ takes the
+smaller of the two counts on each component.
+Hence \eqref{eq:layers} gives
+\begin{equation}\label{eq:Npair}
+   \pair{\Nat_a(D)}{\Nat_b(D)}
+       =\int_{\mathscr O_t}\sum_{d=1}^n
+                       a^\downarrow_d b^\downarrow_d\dd\eta.
+\end{equation}
+This proves the isometry of the prescription from
+the convex cone of sorted lists, before any
+identification with actual reductions. In particular
+the sum of two such families adds their sorted
+weights position by position. The result follows
+from the midpoint characterization even when the
+two original unsorted profiles disagree in order.
+
+More generally a module $C\subset W_n^m$ on a set
+$U$ represents the sum of the images of $E_n(U)$
+by its columns in any generating set. The operations
+and valuations for these scalar submodules can be
+calculated over $W_n$. A module of length $d$ has
+valuation $d\,\nu(U)$. Indeed a Smith basis reduces
+the assertion to the multiplication formula for
+$p^i$. This gives the claim for intersections too,
+since there is inclusion in the intersection of
+the represented images and equality of valuations
+by additivity for sums. In particular independent
+linear forms on the residue coordinates give the
+usual direct sums.
+
+\paragraph{The point of the proof.}
+These facts concern families already known to be
+of this form. We cannot start by treating the
+reduction $\redp\zeta_a(V)$ as a family on $D$.
+It is initially only a point of the ultrapower
+fixed by the permutations preserving $V$.
+Even for $R=\Z$, the latter condition is weaker
+than being fixed by all permutations preserving
+$D$. Moreover it supplies neither self-absorption
+nor a constant representative.
+
+\Needspace{8\baselineskip}
+\ntitle{Parabolic degree at the arithmetic scale}\label{sec:HN}
+
+A parabolic problem specifies a filtration at each
+of finitely many distinct marked points of a
+projective line. For integral jumps it modifies the
+trivial bundle by allowing poles of order $b$ along
+the step of weight $b$ at each mark. Negative orders
+impose vanishing. Its Harder--Narasimhan filtration,
+abbreviated HN, is obtained by taking successive
+subbundles of maximal slope. We use its fibres
+in the convention of
+\swcite{\swpar/HNFiltration/Basic}{HNFiltration.Basic}.
+For real jumps we use the extension by scaled
+integral approximations in the same model.
+
+Let $H$ denote the HN filtration for inputs $x_i$
+at $z_i$, and $H_z$ its fibre at $z$. A test curve
+$\Omega$ is a filtration by subbundles, or a limit
+of these in the bundle cone. Its degree $\Delta$
+uses the convention that a varying subspace of
+Pl\"ucker degree $d$ with weight $b$ above weight
+zero contributes $bd$. The contact $c_z(\Omega,x)$
+is the local parabolic degree at $z$. In the
+integral model it measures the gain on the steps
+of $\Omega$ from the prescribed change of lattice
+$x$ at $z$, integrated in the step parameter.
+For the limit definitions see
+\swcite{\swpar/HNFiltration/Basic}{the variational
+principle and its inputs}.
+We need the following inequalities for a finite
+degree test, with $\ulcorner y\urcorner$ denoting
+the constant curve:
+\begin{align}
+  \sum_i c_{z_i}(\Omega,x_i)-\Delta
+     &\le\pair{\Omega}H\le\|\Omega\|\|H\|,\label{eq:var}\\
+ \pair{\Omega}{\ulcorner y\urcorner}
+     &\le c_z(\Omega,y)
+                     \le\pair{\Omega_z}y , \label{eq:contact}\\
+  c_z(\Omega,y)-\Delta
+     &\le\pair{\Omega}{\ulcorner y\urcorner}.
+                                                    \label{eq:single}
+\end{align}
+
+Here \eqref{eq:var} is the
+\swat{\swpar/HNFiltration/Basic}{208-L225}{HN bound},
+\eqref{eq:single} applies it with just one weight,
+and \eqref{eq:contact} follows from the
+\swat{\swpar/LocalParabolicDegree}{124-L162}{local
+inequalities}, taking zero as the initial weight
+for the lower bound. Each fibre has norm at most
+the curve norm. Equality holds throughout the full
+ultrapower. It also holds for HN fibres in the
+characteristic $p$ model.
+
+For $p$ inputs $A_i/p$ at the prime field points
+$0\le i<p$ and one input $Y$ at infinity we use
+\begin{equation}\label{eq:budget}
+ p\|H\|^2+\sum_{i=0}^{p-1}
+            d(H_i,A_i\co Y)^2
+                  \le\sum_{i=0}^{p-1}\|A_i\co Y\|^2.
+\end{equation}
+This is the \swat{\swpar/HNFiltration/Basic}{470-L505}
+{one point against the others bound}. To see its
+role, apply \eqref{eq:single} to the term at
+infinity in the parabolic degree of $H$, which
+equals $\|H\|^2$. Bound the remaining contacts
+by \eqref{eq:contact}. Then $p\|H\|^2$ is at
+most the sum of $\pair{H_i}{A_i\co Y}$. Expand
+the distances. In particular if $Y$ is orthogonal
+to each $A_i$ and these have a common norm,
+the largest possible squared norm of $H$ is
+$\|A_0\|^2+\|Y\|^2$. Reaching that value identifies
+every $H_i$ in the sum.
+
+\paragraph{Changing scale.}
+For inputs $x$ in the ordinary residue model, use
+$H^b_z(x)=b^{-1}H_z(bx)$ for a positive real unit
+$b$. The marked points will always be the prime
+field points and infinity. Frobenius pullback gives
+\begin{equation}\label{eq:scale}
+           H^{p^a b}_z(x)=H^b_{F^a z}(x)
+                                    \qquad(a\in\Z).
+\end{equation}
+This is \swat{\swpar/HNFiltration/Basic}{141-L153}
+{pullback along a cover} for $a\ge0$, and follows
+by substitution for $a<0$. Frobenius fixes infinity.
+
+\begin{lemma}[Constant inputs]\label{lem:phase}
+On constant inputs in the fixed-place ultrapower
+the HN fibre at $z$ is constant, with value
+$H^h_z(x)$ for \eqref{eq:h}, provided $F^L z=z$.
+For general inputs every fibre is Lipschitz with
+respect to the sum of input distances, with
+constant one.
+\end{lemma}
+\begin{proof}
+Use \swat{\swl/Defs}{84-L119}{integral approximation
+in the full ultrapower}. For the constant inputs
+approximate $h_q x$ by integral weights, with
+errors tending to zero after division by $h_q$.
+One can first truncate to bounded jumps and then
+round. The resulting fibres, divided by $h_q$,
+represent the desired fibre. For integral inputs
+the ordinary HN fibre agrees with that in the real
+weight model by
+\swat{\swpar/HNFiltration/Frobenius}{143-L164}{the
+integral comparison}. The
+\swat{\swpar/HNFiltration/Basic}{189-L207}{Lipschitz
+bound} allows us to undo the approximation in
+the ordinary model. Thus we get $H^{h_q}_z(x)$.
+Choose integers $b_q$ so that
+$h_q p^{-L b_q}\to h$ in the given ultrafilter.
+By \eqref{eq:scale} these new units give exactly
+the same fibres as $h_q$. Continuity in the positive
+unit, again by the Lipschitz bound, proves the
+claim. The Lipschitz bound itself holds also in
+the full ultrapower by the same source theorem.
+\end{proof}
+
+From now on choose $L$ large enough to fix the
+residue field of $v$ pointwise under $F^L$. This
+works for every evaluation used to distinguish
+sheets. No assertion about commuting the HN
+operation with reduction at $v$ was used.
+
+\Needspace{8\baselineskip}
+\ntitle{Forcing equality by a linear polynomial}\label{sec:pencil}
+
+Take two profiles $a,c$ supported in the same sum
+of $n$ periods. We assume they interlace:
+\begin{equation}\label{eq:inter}
+             a_{j,i}\ge c_{j,i}\ge a_{j,i+1}.
+\end{equation}
+Call the positions $(j,i,\mu)$ with $a_{j,i}(\mu)>
+c_{j,i}(\mu)$ the gaps. For some $l>0$ assume
+\begin{equation}\label{eq:gap}
+      \mu\in(l,pl],\qquad a_{j,i}(\mu)/p\le \mu
+                      \le c_{j,i}(\mu)
+               \quad\text{on the gaps}.
+\end{equation}
+Choose an independent $X$ in $R$ uniform modulo
+$p^n$, with coordinate residue $E$. Use
+\[
+  A_b=\redp\zeta_a(X+bV)\quad(b\in R),\qquad
+  W=\redp\zeta_c(V).
+\]
+Here $W$ is a filtration, as distinct from the
+ring $W_n$. For this section assume
+\begin{equation}\label{eq:known}
+             A_b=\Nat_a(E+bD)
+               \quad\text{for the elements }b\text{ used}.
+\end{equation}
+In the notation $bD$ the element $b$ acts on
+coordinates by its multiplication matrix.
+Assumption \eqref{eq:known} will come by induction.
+No similar assumption on $W$ is made.
+
+\paragraph{Projection to the original variable.}
+If a constant input $z$ in the ultrapower is
+projected by $\pi_V$, the result is the constant
+projection in the original model. In fact projection
+to the closed convex subcone of constants is
+equivariant for local permutations, so it takes
+every $V$-fixed competitor to a $V$-fixed constant
+no farther from $z$. If a constant $z$ depends on
+$(E,D)$, then
+\begin{equation}\label{eq:proj}
+      \pi_V z=\pi_D z .
+\end{equation}
+This is the \swat{\gmod/ConditionalProjection}{321-L339}
+{conditional projection theorem}, since $E$ is
+independent of $V$ and $D$ is a function of $V$.
+On a family on the pair, $\pi_D$ takes the
+marginal by \swat{\swfam/Basic}{314-L330}{the
+formula for a balanced map}. In characters it
+intersects each step with the second summand.
+
+Each $E+bD$ is uniform and independent of $V$.
+Hence $\pi_V A_b=0$, since the projection of
+a centered family from an independent variable
+is zero. Thus $\pair{A_b}Y\le0$ for every $V$-fixed
+$Y$, by comparing to all nonnegative multiples of $Y$.
+In particular $\pair{A_b}W=0$, the reverse inequality
+following from nonnegativity before reduction.
+
+\begin{lemma}[An extra evaluation]\label{lem:extra}
+Let $H$ have inputs $A_i/p$ at the prime field
+points and $W$ at infinity. Then
+\[
+  \|H\|^2=\pf a^2+\pf c^2,\qquad
+                   H_i=A_i\co W\quad(0\le i<p).
+\]
+In addition, suppose $b\in R$ and $w\in\cO_K$ satisfy
+$\Phi_j(b)=w$ on every sheet having gaps.
+For $z=\bar w$ we have
+\begin{equation}\label{eq:extra}
+                         H_z=A_b\co W .
+\end{equation}
+The additional evaluation need not be at a prime
+field point. The HN problem is unchanged.
+\end{lemma}
+
+\begin{proof}
+First suppose the gaps are contained in
+$[l',pl]$ for $l'>l$. The input from the source
+is the \swat{\swfn/Shear}{60-L106}{construction of
+a narrow pencil} for $X+TV$ and
+\swat{\swfn/Shear}{217-L246}{its good reduction}.
+To use the construction with a cutoff take any
+cut strictly between $l$ and $l'$. The cutoff
+leaves $a$ unchanged. Denote the reduced curve by
+$\Omega$. Write $\pn{a-c}\mu$ for the integral
+of the gaps times $\mu$ against $\dd\mu/\mu$,
+summed over sheets and digits. We have
+\[
+        \|\Omega\|^2=\pf a^2+\pf c^2=:N,\qquad
+        \Delta(\Omega)\le\pn{a-c}\mu=:\Delta_0 .
+\]
+The curve uses the interlacing in \eqref{eq:inter}.
+Its degree is finite and the bound follows from
+the degree of the linear polynomial with these
+weights. See \swat{\swfn/Curve}{63-L86}{the norm
+calculation} and
+\swat{\swfn/Shear}{123-L139}{the reduced degree}.
+
+The contact estimate used here is the
+\swat{\swfp/Swap}{156-L251}{tangent line estimate}
+preceding the interchange argument in the source.
+A line $X+bV$ has parameter $\Phi_j(b)$ on
+sheet $j$. For any profile $e$ supported in our
+period sum, the estimate gives
+\[
+  c_z(\Omega,\redp\zeta_e(X+bV))\ge
+             \pn ce+\pn{a-c}{\min(e,\mu)}
+\]
+when the parameters coincide with $w$ on the gap
+sheets. At infinity it gives the same formula
+with $V$ in place of $X+bV$. The first term
+comes from the common weights on both coefficients.
+The extra contribution counts contact up to the
+smaller of the test weight and the order $\mu$.
+Indeed the source estimate allows any auxiliary
+profile bounded by both on the gaps and zero
+on gaps with other parameters. Our choice is
+$\min(e,\mu)$, with $\mu$ read in each slot.
+
+At the $p$ marks take $b=i$, $e=a/p$. At infinity
+take $e=c$. By \eqref{eq:gap},
+\begin{equation}\label{eq:tangent}
+  c_i(\Omega,A_i/p)\ge \pf a^2/p,\qquad
+  c_\infty(\Omega,W)\ge\pf c^2+\Delta_0 .
+\end{equation}
+The entire degree cost has been provided at infinity.
+Consequently
+\[
+     N\le\pair{\Omega}H\le\sqrt N\|H\|,\qquad
+                   \|H\|^2\le N
+\]
+by \eqref{eq:var}, \eqref{eq:budget} and orthogonality.
+Thus $H=\Omega$ and \eqref{eq:budget} identifies
+the indicated fibres. The same contact estimate
+at $z$ with $e=a/p$ gives
+\[
+ \pair{\Omega_z}{A_b}\ge\pf a^2,\qquad
+ \pair{\Omega_z}W\ge
+       \pair{\Omega}{\ulcorner W\urcorner}
+       \ge\pf c^2 .
+\]
+The second inequality uses \eqref{eq:single} at
+infinity and \eqref{eq:contact} at $z$.
+By superadditivity the product with $A_b\co W$ is
+at least $N$. The norms give \eqref{eq:extra}.
+
+For general gaps replace $a$ by $a^\epsilon$, equal
+to $c$ for $\mu\le l+\epsilon$ and to $a$ elsewhere.
+We make no assumption \eqref{eq:known} for this
+cut profile. All inputs and extra tests converge by
+\eqref{eq:flat} and contraction. The cut HN
+filtrations $H^\epsilon$ converge to $H$ by the
+Lipschitz bound, and the cut curves satisfy
+\[
+  N^\epsilon:=\pf{a^\epsilon}^2+\pf c^2
+       =\|\Omega^\epsilon\|^2
+       \le\pair{\Omega^\epsilon}{H^\epsilon}.
+\]
+Thus $\|H\|^2\ge N$. The upper bound
+\eqref{eq:budget} applies to the limit with
+orthogonal inputs. It gives $\|H\|^2=N$, the
+claimed fibres at the marks and
+\[
+     d(\Omega^\epsilon,H^\epsilon)^2
+            \le\|H^\epsilon\|^2-N^\epsilon\to0 .
+\]
+Evaluation \swat{\swpar/LimitBundleFiltration}{177-L190}
+{does not increase distances}. Hence both extra
+product inequalities for $\Omega^\epsilon_z$
+pass to $H_z$ and give \eqref{eq:extra} as before.
+\end{proof}
+
+The proof used the pencil and its contact estimate.
+It did not use the subsequent comparison of two
+pencils in the source. In particular no assumption
+that two sheets with a given relation to Frobenius
+have the same action on the horizontal reduction
+enters the calculation.
+
+\Needspace{8\baselineskip}
+\ntitle{Projection onto families stable under the ring}\label{sec:fixed}
+
+We give the argument that places the reduction
+in the character module. Fix a bound $M>0$ for
+$a$, and write $A=\Nat_a$ as a family on $\Gamma$.
+It is stable under transpose multiplication by
+every $b\in R$, since on the $j$th column in
+\eqref{eq:native} the action is by the scalar
+$\Phi_j(b)$. Let $\Ca$ be the set of constant
+points $y(D)$ for families on $\Gamma$ satisfying
+\[
+           y\le M I_\Gamma,\qquad
+           y\le_b y\quad(b\in R).
+\]
+Here and below the map in $\le_b$ is multiplication
+by $b$. We do not restrict to units. This set
+contains zero. It is closed and convex. Indeed
+families evaluated at $D$ form a complete cone,
+the defining conditions are closed by \eqref{eq:along},
+and comparisons along the same map are preserved
+by \swat{\swfam/Order}{142-L186}{scaling and sums}.
+These comparisons include $y\le y$.
+
+\paragraph{Why the ring is useful.}
+Each step of any $y\in\Ca$ splits over the columns
+$C_j\tp$. To see this, the transpose multiplication
+matrices preserve the step and the step is stable
+under $W_n$. Their $W_n$-linear combinations contain
+all the diagonal projections in the column basis
+since $(\Phi_j(b_i))$ is invertible over $W_n$.
+Together with the measurable projections in
+Section~\ref{sec:families}, this separates all
+sheets on every component. No classification of
+the remaining subobjects in one column is needed.
+
+\paragraph{The equations.}
+Let $H(Y)$ have the same finite inputs as in
+Lemma~\ref{lem:extra}, with $Y$ at infinity.
+Consider the maps
+\begin{equation}\label{eq:KJ}
+  \hact(Y)=\pi_V H_0(Y),\qquad
+  \haux_{z,b}(Y)=\pi_V\big(H_z(Y)\co A_b\big).
+\end{equation}
+Use one $\haux_{z,b}$ for each extra evaluation
+of the lemma that will be needed. We have
+identified $y$ with $y(D)$ when the ambient
+space is the ultrapower.
+
+\begin{lemma}\label{lem:fixed}
+The maps in \eqref{eq:KJ} are nonexpansive,
+preserve $\Ca$ and fix $W$. Therefore the nearest
+point $y$ of $\Ca$ to $W$ satisfies
+\[
+           \hact(y)=y=\haux_{z,b}(y)
+\]
+for all the chosen evaluations.
+\end{lemma}
+\begin{proof}
+Nonexpansiveness follows from Lemma~\ref{lem:phase},
+the contraction bound for addition of a fixed term
+and nearest point projection. By Lemma~\ref{lem:extra},
+the points before projection at $W$ are $A_0\co W$
+and $2A_b\co W$. The latter identity uses just
+the flat sector of two rays. For $c\ge0$ the point
+$cA_b\co W$ is at distance $c\|A_b\|$ from $W$.
+Its distance to every $V$-fixed point is at least
+this, by testing the difference of the two products
+with $A_b$. Here we used $\pair{A_b}W=0$ and
+$\pi_V A_b=0$. Hence $W$ is fixed.
+
+For $y\in\Ca$ the HN fibres are constant by
+Lemma~\ref{lem:phase}. In unit $h$ the operations
+on families are the same as those in the ordinary
+model after multiplying inputs by $h$ and dividing
+outputs by $h$. They preserve the ring comparisons
+on both coordinates, since the maps giving the
+translates commute with multiplication in $R$.
+To see this also for the marginal, the intersection
+with the second summand of a stable step remains
+stable. This marginal is the projection in
+\eqref{eq:KJ} by \eqref{eq:proj}. The same
+arguments show that the maps on these families
+are increasing in the order of steps.
+
+It remains to check the bound at $Y=M I_\Gamma(D)$.
+For every $b$ we have $A_b\co Y=A_0\co Y$
+by \eqref{eq:along}, since $A\le_b M I_\Gamma$.
+Call this common value $P$. The constant curve
+at $P$ attains \eqref{eq:budget}. Indeed
+$\pair{A_i}P=\|A\|^2$ and $\pair YP=\|Y\|^2$,
+so the sum of its contacts equals $\|P\|^2$.
+Thus every fibre is $P$. Both maps give $Y$,
+as follows either by projection or by taking the
+marginal of the indicated independent sums.
+Finally nonexpansiveness takes any nearest point
+to another nearest point, since $W$ is fixed.
+Uniqueness of metric projection proves the lemma.
+\end{proof}
+
+\paragraph{Recovering the full equations.}
+The next argument takes place entirely among
+families. For a family $Z$ on a pair write
+$\ker Z$ for the intersection of its steps with
+the second summand of characters and $\im Z$
+for their projection to the first. Then
+\begin{equation}\label{eq:null}
+   \mass Z=\mass(\im Z)+\mass(\ker Z),\qquad
+   \|Z\|^2=\|\im Z\|^2+\|\ker Z\|^2 .
+\end{equation}
+Apply additivity of valuation at each step and use
+\eqref{eq:layers}. For the norm the integrating
+weight at level $s$ is $2s$.
+
+For $Z=H_z(y)$ with $y$ as in Lemma~\ref{lem:fixed}
+we have at every $z$
+\begin{equation}\label{eq:bounds}
+      \ker Z\ge y,\qquad \im Z\le A,\qquad
+      \mass Z=\mass A+\mass y.
+\end{equation}
+This is the \swat{\swsat/Basic}{97-L140}{kernel
+and image calculation}. The first two inequalities
+compare by inclusion and projection with the problem
+on the second summand alone and that on the first
+alone, respectively. The last statement is mass
+additivity of HN on families.
+
+\begin{proposition}\label{prop:transfer}
+The family $y$ satisfies
+\[
+  \|H(y)\|^2=\|A\|^2+\|y\|^2,\qquad
+  H_i(y)=A_i\co y\quad(0\le i<p),
+  \qquad H_z(y)=A_b\co y
+\]
+for each extra pair $(z,b)$ in \eqref{eq:KJ}.
+\end{proposition}
+\begin{proof}
+At zero, $\hact(y)=y$ says that the kernel is $y$.
+The image is then $A$ by \eqref{eq:null} and
+\eqref{eq:bounds}. Equality of the norms follows.
+This is the saturation test of
+\swat{\swsat/Basic}{191-L229}{Saturation.Basic}.
+The prime field evaluations follow also from
+\eqref{eq:budget}.
+
+For an extra pair fix $Z=H_z(y)$.
+The identity $\haux_{z,b}(y)=y$ says that
+$Z\co A_b$ has kernel $y$. Its mass is
+$2\mass A+\mass y$ by additivity for sums of
+families. Its image is at most $2A$, since both
+summands have image at most $A$ and comparisons
+along the projection add. Hence the image is
+$2A$. The second identity in \eqref{eq:null}
+gives
+\[
+ \|Z\co A_b\|^2=4\|A\|^2+\|y\|^2,\qquad
+           \pair Z{A_b}=\|A\|^2 .
+\]
+We have also $\pair Zy\ge\|y\|^2$ from the
+kernel inclusion at $z$. Therefore
+$\pair{Z}{A_b\co y}\ge\|A\|^2+\|y\|^2$.
+The two norms give the claimed equality.
+\end{proof}
+
+\begin{corollary}[Passing to an image]\label{cor:q}
+Let $q$ now denote a represented map out of the
+character module, used on both factors. For each
+indicated $b$ assume it intertwines transpose
+multiplication by $b$ with a represented operator
+$T_b$ on the target. For the ordinary translates
+$i$ take $T_i=i$. Write $A'=qA$, $y'=qy$ by
+taking images of the positive steps. Use the same
+HN problem with $A',y'$ and write $A'_b$ for the
+flag on the graph of $T_b$ with weights from $A'$.
+Then the new problem is saturated, and
+$H'_z=A'_b\co y'$ at all the indicated evaluations.
+\end{corollary}
+\begin{proof}
+The direct image of $A_b\co y$ is $A'_b\co y'$.
+Indeed the steps are the graph on the first input
+step plus the vertical second step. This follows by
+applying the invertible shear to the formula for a
+direct sum. The two parts of such a sum have zero
+inner product. By the graph comparison from [W],
+$H'_z$ contains this image. Both have mass
+$\mass A'+\mass y'$, so they coincide.
+At zero this also proves saturation. If the range
+is described inside an ambient module, use the
+same comparison along the inclusion to work on
+that module. All steps stay in the indicated
+ambient summands by comparison with their caps.
+\end{proof}
+
+In general HN need not commute with a quotient.
+Here the known fibre above the quotient maps to a
+flag of the full required mass below it. This is
+why it was useful to keep the extra evaluation in
+Proposition~\ref{prop:transfer}.
+
+\Needspace{8\baselineskip}
+\ntitle{Two constraints from depth one}\label{sec:constraints}
+
+We shall apply the preceding argument with a
+period $(l,pl]$ singled out. On the fixed circle
+$I$ let $\mu=\mu(u)$ be the unique representative
+of that period such that
+\[
+             h\mu=p^e\omega(u),\qquad e\in\Z .
+\]
+Thus $e$ depends on $u$. Put $M=pl$ in this section.
+For a nonnegative function $g$ on $I$, the expression
+$g E_n^r$ means the flag whose positive step at $s$
+is $E_n(\{g\ge s\})^r$. Use the same convention
+on a single column.
+
+\begin{lemma}[The lower bound on every column]\label{lem:round}
+Suppose $A$ in Section~\ref{sec:fixed} has weight
+strictly greater than $\mu$ on every digit in every
+column almost everywhere. Then $y\ge\mu E_n^r$.
+\end{lemma}
+\begin{proof}
+Apply Corollary~\ref{cor:q} to multiplication by
+$p^{n-1}$, with range identified with $E_1^r$.
+Denote the images by $A',y'$. We get
+\begin{equation}\label{eq:ceiling}
+             h y'\ge\lceil h A'/p\rceil .
+\end{equation}
+Here $\lceil f\rceil$ is the least family at
+infinity giving saturation for the translates
+of $f$ at the prime field points, in unit one.
+It exists, is increasing along homomorphisms
+and commutes with scaling of weights by integral
+powers of $p$ by
+\swat{\swsat/Least}{96-L164}{the least saturation
+theorem}. Negative powers follow by substitution.
+
+We include the rounding detail in \eqref{eq:ceiling}.
+For a one-coordinate indicator $B$ killed by $p$ use
+\[
+       T_{a,b}B=(\lceil p^{b-1} B\rceil)_{p^a}.
+\]
+For $0<a<b<1$ and any measurable $U\subset(a,b)$
+we have
+\begin{equation}\label{eq:arc}
+                  T_{a,b} E_1(U)=E_1(U).
+\end{equation}
+
+Indeed $T_{0,1}$ fixes $B=E_1(U)$, and
+$B$ lies in the sum of the three results for
+$[0,a],[a,b],[b,1]$ by
+\swat{ModP/Arc/KeepArc}{84-L107}{the full interval}
+and \swat{ModP/Arc/KeepArc}{201-L211}{the subdivision
+bound}. The possible error $pB$ is zero.
+The outer two results lie in $B$ and in the
+corresponding closed interval components by
+\swat{ModP/Arc/ArcPart}{201-L225}{the outer part bound}.
+Both vanish, proving \eqref{eq:arc}.
+
+On a part of $I$ where $e$ is fixed, let $f$ be
+the smallest of the $r$ weights of $h A'/p$.
+The image under $p^{n-1}$ retains the smallest
+weight in each column. Thus
+\[
+                        f(u)>p^{e+u-1}.
+\]
+Take $U=\{a<u<b,\ e\text{ as fixed},\
+f(u)\ge p^{e+b-1}\}$ for rational $0<a<b<1$.
+On $U$ every ordinary coordinate at height
+$p^{e+b-1}$ lies under $h A'/p$. By monotonicity
+along the coordinate maps and \eqref{eq:arc},
+$h y'$ contains the whole $E_1(U)^r$ at height
+$p^{e+a}$. Taking this countable collection
+with $a$ approaching $u$ from below gives
+$y'\ge\mu E_1^r$. More explicitly, for any
+threshold strictly below $p^{e+u}$ there are
+rational $a,b$ enclosing $u$ giving this lower
+bound at that threshold. Use countable unions
+and left continuity for the closed steps.
+
+Finally take a step $B$ of $y$ at $s>0$.
+On $U=\{\mu\ge s\}$ it maps onto $E_1(U)^r$,
+since the steps split on $U$.
+Writing $P=E_n(U)^r$ gives
+$P=(B\cap P)+pP$. Iterating and using $p^n P=0$
+proves $B\supset P$. This is the elementary form
+of Nakayama's argument.
+\end{proof}
+
+\begin{lemma}[Separating a sheet]\label{lem:color}
+Keep the assumptions of Lemma~\ref{lem:round}.
+Suppose all gaps of the pencil are on sheet $j_0$.
+Let $j\ne j_0$ and suppose $A$ has the full
+weight $M$ on all digits of the column
+$C_{\varphi^e j}\tp$ on a measurable set $U$.
+Choose $b\in R$ with
+$\bar\Phi_{j_0}(b)\ne\bar\Phi_j(b)$ and impose
+the equation $\haux_{z,b}(y)=y$ with
+$z=\bar\Phi_{j_0}(b)$. Then $y$ has the full
+weight $M$ on that column over $U$.
+\end{lemma}
+\begin{proof}
+Work on a part of $U$ where $e$ is fixed.
+Take the coordinate of the indicated column
+in the basis $C_i\tp$, restrict to this set,
+and multiply by $p^{n-1}$. These are represented
+maps. On the image, transpose multiplication by
+$b$ is the scalar $\xi=F^e\bar\Phi_j(b)$.
+By Corollary~\ref{cor:q}, for this scalar problem
+$A'=M E_1(U)$ and the fibre at $z$ is the sum
+of the graph of $\xi$ at height $M$ and the
+vertical family $y'$. We have
+$y'\ge\mu E_1(U)$ by Lemma~\ref{lem:round}.
+
+We claim that the fibre contains the graph of
+$F^e z$ with height $M$. By monotonicity we may
+decrease the vertical family to $\mu E_1(U)$.
+Divide all actual weights in unit $h$ by $p^e$.
+By \eqref{eq:scale} we must then evaluate at
+$F^e z$. In these units the data are
+\[
+  \frac{\omega B}p\ \text{on the line }(1,i)
+       \ (0\le i<p),\qquad
+  \omega\ \text{on }(0,1)\ \text{at infinity},
+       \qquad B=M/\mu\in[1,p] .
+\]
+
+For constant $B$ take the moving flag at
+parameter $T$ of height $\omega B$ on $(1,T)$
+and height $\omega$ on the whole plane. Its
+line at infinity is vertical. Use [W], Theorem 1
+at depth one and denominator one. In units
+$c_U=\int_U\omega^2\dd\nu$ the calculation is
+\[
+\begin{array}{c|c|c|c}
+ \text{squared norm}&\text{degree}&
+ \text{contact at each }i&\text{contact at }\infty\\ \hline
+ B^2+1 & B-1 & B^2/p & B .
+\end{array}
+\]
+For the degree, the line of linear polynomials has
+section loss one and persists through an interval
+of weights of length $B-1$ above the background.
+For contact, at each mark the input in units
+$\omega$ has height at most one. Hence only
+the constant term of a section is tested.
+The line is the specified one at that mark,
+so each contact is the product with the fibre.
+The parabolic degree is therefore $B^2+1$
+in these units. By \eqref{eq:var} and
+\eqref{eq:budget} this curve is the HN filtration.
+Its fibre gives the claimed graph.
+
+For variable $B$, restrict the inputs to any
+measurable subset on which $B\ge b_0$, replacing
+$B$ there by the constant $b_0\in[1,p]$ and
+putting zero off the subset. The output of this
+smaller problem lies below the desired fibre.
+Apply this for a countable dense set of $b_0$
+including $1$, and use left continuity as in
+Lemma~\ref{lem:round}. This proves the claim
+with the actual weights.
+
+Now $F^e z-\xi$ is a unit. Subtract the two
+graphs inside the step at $M$. The resulting
+vertical component is all of $E_1(U)$.
+The kernel of the displayed graph plus $y'$
+is precisely $y'$. Thus $y'$ has height $M$.
+Since the steps of $y$ split by columns as well
+as by measurable sets, Nakayama's argument on
+this column proves the result.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Lowering the weights one period at a time}\label{sec:lower}
+
+Call periods aligned if they are the intervals
+\[
+        p^{m_l}(t,pt],\qquad 1\le l\le n ,
+                   \qquad m_l\in\Z .
+\]
+They may coincide and need not be consecutive.
+Let $\theta$ be their sum. To each $l$ attach one
+slot of \eqref{eq:list} at $m=m_l$. Among repeated
+exponents give the earliest $l$ the largest digit
+index, then take the remaining digits in reverse
+order. Thus we change the last remaining digit
+of a stack first. Put $M=pt$, and let $g$ be
+a measurable function of $\lambda\in(t,pt]$
+with $t\le g\le M$.
+
+Choose either all representative sheets or one
+of them, say $k_0$, as active. Write $P_d(g)$
+for the profile with weights
+\[
+  \begin{cases}
+     g(\lambda)& l\le d\text{ and }k\text{ active},\\
+     M&\text{otherwise}
+  \end{cases}
+\]
+on the listed slots of $\theta$, zero elsewhere.
+The physical sheet for slot $l$ is
+$\varphi^{-m_l}k$. The chosen digit order makes
+$P_d(g)$ a decreasing profile. In particular
+$P_0(g)=M\theta$. Write $P_d^{\rm all}$ when
+all sheets are active.
+
+\begin{proposition}\label{prop:lower}
+Fix $b:(t,pt]\to[t,M]$ measurable. Suppose the
+reduction formula holds for all the profiles
+$P_d^{\rm all}(b)$, $0\le d\le n$, for every
+uniform input as in Theorem~\ref{th:main}.
+Then it holds for all $P_d(g)$, for either choice
+of active sheets, with $g(\lambda)=\max(b(\lambda),\lambda)$.
+\end{proposition}
+
+\begin{proof}
+Induct on $d$ for all uniform inputs at once.
+The start is \eqref{eq:period}. Fix $d\ge1$
+and $0<\delta<1$. Set
+\[
+  g_\delta=(1-\delta)g+\delta M,\qquad
+  a=P_{d-1}(g_\delta),\quad c=P_d(g_\delta).
+\]
+The case of $a$ follows from the preceding step
+and $M\theta$ by interpolation. Indeed these two
+profiles have the same product before and after
+reduction by \eqref{eq:flat} and \eqref{eq:Npair},
+since the second is constant on all slots.
+Hence reduction preserves their segment, and
+sorting commutes with the interpolation. This
+applies in particular to every $X+b'V$ for
+$b'\in R$ as in Section~\ref{sec:pencil}.
+
+Let $m=m_d$. To apply Sections~\ref{sec:pencil}--%
+\ref{sec:constraints} multiply \emph{both} $a,c$
+by $p^m$. Their gaps are on the single period
+\[
+       (l,pl]=p^m(t,pt],\qquad \mu=p^m\lambda .
+\]
+They interlace since we change one digit in a
+stack and do so in reverse order. On any gap
+the upper weight divided by $p$ is $l\le\mu$,
+and the lower weight is $p^m g_\delta\ge\mu$.
+Every weight on the $n$ sorted positions of
+the upper flag is strictly greater than $\mu$
+apart from a null set. The bound used in the
+projection is $p^m M$.
+
+For a single active $k_0$ all gaps are on the
+physical sheet $j_0=\varphi^{-m}k_0$. Include one
+extra equation for every $j\ne j_0$ as in
+Lemma~\ref{lem:color}. The key compatibility is
+\begin{equation}\label{eq:match}
+  e=\lfloor\log_p(h\mu)\rfloor=\ell+m,\qquad
+       C_{\varphi^e(\varphi^{-m}k)}=C_{\varphi^\ell k}.
+\end{equation}
+Thus all the inactive columns have full upper
+weight throughout. If all sheets are active we
+need no extra equations.
+
+Divide back by $p^m$. Nearest point projection
+commutes with this simultaneous change of scale
+of the point and the convex set. Write
+\[
+  W_\delta=\redp\zeta_c(V),\qquad
+  y_\delta=\text{projection of }W_\delta
+                     \text{ onto }\Ca\text{ with bound }M .
+\]
+By Lemmas~\ref{lem:fixed}, \ref{lem:round} and
+\ref{lem:color}, $y_\delta$ dominates the weight
+$L$ on the whole of each indicated column, where
+\[
+ L(k,\lambda)=
+  \begin{cases}
+      \lambda& k\text{ active},\\
+      M& k\text{ inactive}.
+  \end{cases}
+\]
+Denote this lower bound, as a family, by $J$.
+Put
+\[
+   B=\Nat_{P_d^{\rm all}(b)}(D),\qquad
+   C=\Nat_{P_d(g)}(D).
+\]
+They belong to $\Ca$. In sorted coordinates $B$
+has the first $n-d$ entries equal to $M$ and the
+last $d$ equal to $b$ on every column. The steps
+of $C$ are those of $B$ enlarged by $J$, equivalently
+the componentwise maximum with $L$.
+
+We claim
+\begin{equation}\label{eq:pyth}
+        d(y_\delta,B)^2
+            \ge d(y_\delta,C)^2+d(C,B)^2.
+\end{equation}
+For $Z=y_\delta$ compare the differences
+\[
+        \val(Z_s\cap C_r)-\val(Z_s\cap B_r)
+\]
+to the same expression with $Z=C$ for $r,s>0$.
+Split by column and by the sets defined by the
+thresholds of $L$ at $r,s$. If $L<r$, then
+$C_r=B_r$. If $L\ge s$, both $C_s$ and $Z_s$
+are full. In the remaining case $s>L\ge r$,
+we have $C_s=B_s\subset B_r$, so the expression
+for $C$ is zero and that for $Z$ is nonnegative.
+By \eqref{eq:layers},
+$\pair{Z}C-\pair{Z}B\ge\|C\|^2-\pair CB$.
+This proves \eqref{eq:pyth}.
+
+Projection and \eqref{eq:pyth} now give
+\begin{align*}
+ &d(W_\delta,y_\delta)^2+d(y_\delta,C)^2+d(C,B)^2\\
+ &\hspace{20mm}\le d(W_\delta,B)^2
+                  \le\pf{P_d(g_\delta)-P_d^{\rm all}(b)}^2.
+\end{align*}
+For the last inequality we used the hypothesis
+on $B$, contraction and \eqref{eq:flat}.
+The right side tends to $d(C,B)^2$. Indeed sorting
+the two limiting profiles puts the same $n-d$
+weights $M$ first and compares only the remaining
+$d$ positions, so by \eqref{eq:Npair} the distance
+is unchanged. Both other squared distances tend
+to zero. Continuity gives
+$\redp\zeta_{P_d(g)}(V)=C$ and closes the induction.
+\end{proof}
+
+The strict inequality in the rounding argument explains
+the perturbation by $\delta M$. It costs a vanishing
+amount in the last estimate. In particular we need
+no convention for splitting an indicator exactly at
+a rounding threshold.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering each measurable part}\label{sec:meas}
+
+We record two rules for using a formula already
+proved. Throughout, the profiles considered together
+are supported in the same period sum $\theta$.
+
+\begin{enumerate}
+\item Suppose the formula is known for $a,b$ and
+on almost every orbit the slots admit a simultaneous
+decreasing ordering for $a$ and $b$, allowing ties.
+Then the formula holds for all their nonnegative
+linear combinations. Indeed the horizontal product
+in \eqref{eq:flat} is the sorted product in
+\eqref{eq:Npair}. Thus reduction preserves addition
+for this pair. The rule extends to limits in the
+profile norm, since sorting finite lists does not
+increase distances.
+\item If the formula holds for $a+c\theta$ with a
+constant $c\ge0$, then it holds for $a$.
+For clarity we give the cancellation argument.
+Two points $z,z'$ are opposite if $z\co z'=0$.
+They split $x$ if $\pair xz+\pair x{z'}=0$.
+In this case $(x\co z)\co z'=x$.
+If their reductions are opposite and they split
+$x$, both products are preserved, since they can
+only increase and their sum after reduction is
+at most zero. See
+\swat{\swl/LocalPairing}{117-L180}{the splitting
+identities}.
+\end{enumerate}
+
+For the second rule take $z=\zeta_\theta(V)$
+and $z'=\cI^-(D)$, the opposite information point.
+Their reductions are opposite by \eqref{eq:period}.
+They split $\zeta_a(V)$. Indeed the first product
+is $\pn a\theta$ by \eqref{eq:flat}; the second
+is at least $-\pn a\theta$ by the
+\swat{\swfp/Central}{77-L94}{mass bound} for
+opposite information, using a constant auxiliary
+variable. Hence
+\[
+  \redp\zeta_{a+c\theta}(V)
+       =\redp\zeta_a(V)\co c\cI(D).
+\]
+
+The family $\Nat_a(D)$ is split by $\cI(D)$ and
+$\cI^-(D)$ over the residue field, by
+\swat{\swfam/Basic}{264-L277}{the opposite
+information identity for a family}. These are the
+reductions of $z,z'$. Adding $c\cI^-(D)$ in the
+residue model to the known result therefore recovers
+both $\redp\zeta_a(V)$ and $\Nat_a(D)$. This proves
+the rule.
+
+\begin{proposition}[Weights equal along an orbit]\label{prop:all}
+For aligned periods, give all $n$ slots over
+$(k,\lambda)$ the same weight $f_k(\lambda)$,
+where the $f_k$ are arbitrary bounded measurable
+nonnegative functions. Then \eqref{eq:main} holds.
+\end{proposition}
+\begin{proof}
+First take $b\in[t,M]$ constant. Let
+$\theta^{>d}$ be the sum of the periods still
+unchanged after $d$ steps, taken from the bottom
+of each stack. Then
+\[
+           P_d^{\rm all}(b)
+                = b\theta+(M-b)\theta^{>d}.
+\]
+The two terms are known by \eqref{eq:period}
+with depths $n,n-d$. Indeed the information of
+$D_{n-d}$ on $D$ is the indicator
+$p^d E_n^r$, exactly as required by sorting.
+Their orders are compatible, so the first rule
+gives the hypothesis of Proposition~\ref{prop:lower}.
+
+We obtain $\max(\lambda,b)$ on all $n$ slots of
+every orbit. Subtract $b\theta$ by the second
+rule. This gives $(\lambda-b)_+$. The conclusion
+holds for every choice of starting point $t$.
+For any $t\le b<d\le pt$, use $d/p$ in place
+of $t$, retaining the same integers $m_l$.
+Since $d/p\le b$, the resulting weights on the
+original physical positions are exactly
+\begin{equation}\label{eq:ramp}
+                (\lambda-b)\one_{(b,d]}(\lambda)
+\end{equation}
+on all the slots. The actual intervals are
+$p^{m_l}(b,d]$ with the original multiplicities.
+Changing the representative does not change
+\eqref{eq:native}.
+
+Write $r_{b,d}$ for \eqref{eq:ramp}. For
+$0<\epsilon<d-b$ we have
+\[
+  \frac{r_{b,d}}{d-b}+
+       \int_{b+\epsilon}^{d}
+             \frac{r_{b,w}}{(w-b)^2}\dd w
+   = \one_{(b,d]}(\lambda)
+           \min\big(1,(\lambda-b)/\epsilon\big).
+\]
+This follows by integrating from
+$\max(b+\epsilon,\lambda)$ on $(b,d]$.
+For fixed $\epsilon$ use Riemann sums in $L^2$.
+All the sums are positive with compatible orders
+inside the original $\theta$. Let $\epsilon$
+decrease to zero. This proves the formula for
+the indicator of every interval and hence, by
+positive simple approximation, for any common
+weight on the sheets. This conclusion applies at
+\emph{every} depth.
+
+Now $b=b(\lambda)$ may be measurable with
+$t\le b\le M$. The identity
+\[
+  P_d^{\rm all}(b)
+            = b(\lambda)\theta+(M-b(\lambda))\theta^{>d}
+\]
+shows that the hypothesis of Proposition~\ref{prop:lower}
+still holds. Choose a measurable $U$ on which
+$\lambda\le M-\epsilon$, and take
+$b=M-\epsilon\one_U$ with $\epsilon\le M-t$.
+For each chosen active sheet $k$ the result at
+$d=n$ is
+\[
+              M\theta-\epsilon e_k(U),
+\]
+where $e_k(U)$ is one on its $n$ slots over $U$
+and zero elsewhere. To get $\epsilon e_j(U)$,
+add these known profiles over $k\ne j$ and add
+the common profile $\epsilon\one_U\theta$.
+The sum equals $(r-1)M\theta+\epsilon e_j(U)$.
+Cancel the constant term by the second rule.
+The calculation used no cancellation of a
+nonconstant orbit weight. Exhaustion by sets
+away from the endpoint and simple approximation
+now give every $f_j$ separately. All such profiles
+have compatible orders. This proves the proposition.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Tests by the largest entries}\label{sec:tests}
+
+We first treat $a$ supported in an arbitrary sum
+$\theta$ of $n$ periods. No alignment is assumed.
+This implies \eqref{eq:cap}, since a period
+$(t_l,pt_l]$ selects exactly one representative
+of each orbit at its physical position.
+In \eqref{eq:list} only finitely many exponents
+can occur for the support of $\theta$.
+
+\begin{proposition}\label{prop:test}
+For every profile supported in $\theta$ we have
+$\redp\zeta_a(V)=\Nat_a(D)$.
+\end{proposition}
+\begin{proof}
+Put $W=\redp\zeta_a(V)$. Fix $s>0$.
+Let $f$ be the indicator of the entries of $a$
+at least $s$. This is a digit profile supported
+in $\theta$. Partition $\mathscr O_t$ into
+finitely many measurable parts by the following
+data:
+\begin{itemize}
+\item the sheet $k$ of the representative,
+\item for each exponent $m$, the count $c_m$
+of entries of $f$ equal to one there.
+\end{itemize}
+On one such part let $d=\sum_m c_m$.
+If $d>0$, the restriction $f'$ of $f$ to that
+part is a weight of the kind treated in
+Proposition~\ref{prop:all} at depth $d$.
+Indeed take $c_m$ copies of the period
+$p^m(t,pt]$. All their $d$ slots have weight
+one on the selected part and zero elsewhere.
+Since $V$ is uniform modulo $p^d$ the reduction
+of this reading is the indicated column on that
+part to depth $d$, embedded into $E_n^r$.
+This embedding commutes with the Witt action
+and the measurable projections by [W].
+When $d=0$ the term is zero.
+
+The individual reductions have sum $\Nat_f(D)$
+in the cone of sorted lists. Thus
+\begin{align*}
+ \pair W{\Nat_f(D)}
+    &\ge\sum_{f'}\pair W{\redp\zeta_{f'}(V)}
+          \ge\sum_{f'}\pn a{f'}\\
+    &=\int_{\mathscr O_t}
+               \sum_{l=1}^{d_s(k,\lambda)}
+                                  a^\downarrow_l\dd\eta .
+\end{align*}
+Here we used contraction and the \emph{original}
+common support $\theta$ in \eqref{eq:flat},
+even though the proof for $f'$ used fewer,
+possibly different periods. In particular at a
+tie we test all the entries at the threshold.
+
+Add these inequalities over a mesh of positive
+levels $s$ up to a common bound for $a$, with
+coefficients the mesh widths. The sorted lists
+of the tests add to lower step approximations of
+$a^\downarrow$. Their sum converges to $\Nat_a(D)$
+by \eqref{eq:Npair}. Another application of
+superadditivity proves
+\[
+           \pair W{\Nat_a(D)}
+               \ge\int_{\mathscr O_t}
+                        \sum_{l=1}^n(a^\downarrow_l)^2\dd\eta
+               =\pf a^2 .
+\]
+Both points have norm $\pf a$ by \eqref{eq:flat}
+and \eqref{eq:Npair}, so they coincide.
+\end{proof}
+
+This use of the largest entries avoids any
+assumption that a prescribed permutation of the
+slots can be made in the horizontal cone.
+
+\Needspace{8\baselineskip}
+\ntitle{Removing the common periods}\label{sec:capacity}
+
+The last step uses both reductions of the same
+horizontal point. We state it in a form that also
+allows different variables to be joined.
+
+\begin{lemma}[Full norm from orthogonality]\label{lem:join}
+Suppose finitely many digit filtrations $\tau_i$
+of integral tuples have full norm $r_i$, and their
+horizontal lifts $z_i$ have reductions at a fixed
+place such that each is orthogonal to the sum of
+the preceding reductions, in a specified order.
+Let $\tau$ be a generic digit filtration with
+\[
+  \|\tau\|^2\le\sum_i r_i^2,\qquad
+                  \pair{\tau}{\tau_i}\ge r_i^2 .
+\]
+Then $\tau=jz$, where $z$ is the successive cone
+sum of the $z_i$ in that order. Its reduction
+is the corresponding sum and
+$\|\tau\|^2=\sum_i r_i^2$.
+\end{lemma}
+\begin{proof}
+At every addition the product of the preceding
+horizontal sum with the new summand is nonnegative
+by superadditivity and the nonnegativity in
+Section~\ref{sec:inputs}. It is at most zero by
+reduction. Thus each sum is preserved, and
+$\|z\|^2=\sum_i r_i^2$. The isometry $j$ carries
+$z$ to the sum of the $\tau_i$ by \eqref{eq:lift}.
+Finally
+\[
+       \|z\|^2\le\pair{\tau}{jz}
+                  \le\|\tau\|\|z\|\le\|z\|^2 .
+\]
+The two points agree by the distance formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Partition $\mathscr O_t$ by $k$ and by the counts
+of positive slots at each exponent $m$. Let
+$a_i$ be the restriction of $a$ to one of the
+parts. The partition is finite by compact support.
+The counts on each part provide a sum of at most
+$n$ aligned periods covering $a_i$, exactly as
+in Proposition~\ref{prop:test}. If necessary add
+arbitrary periods to reach $n$.
+Thus $\tau_i=\tau_{a_i}(V)$ has full norm $r_i=\pf{a_i}$
+and its lift has reduction $\Nat_{a_i}(D)$.
+The sorted lists on the distinct parts have
+disjoint supports, so these reductions are
+orthogonal to the preceding sums in any order.
+Take $\tau=\tau_a(V)$. We have
+\[
+  \|\tau\|^2\le\pf a^2=\sum_i r_i^2,\qquad
+           \pair{\tau}{\tau_i}\ge\pn a{a_i}=r_i^2
+\]
+by \eqref{eq:absorb}. Lemma~\ref{lem:join} gives
+full norm and the required lift. Its reduction
+is $\Nat_a(D)$ by addition in the sorted lists.
+Equation \eqref{eq:Npair} proves \eqref{eq:sort}.
+\end{proof}
+
+\begin{corollary}[Several tuples]\label{cor:joint}
+Suppose finitely many integral tuples on the same
+uniform pattern have full norm for their respective
+profiles. If their reductions at some fixed place
+are orthogonal to the preceding sums as in
+Lemma~\ref{lem:join}, the concatenated tuple has
+full norm with these profiles. Both the horizontal
+lift and its reduction are the indicated sums.
+\end{corollary}
+\begin{proof}
+The squared profile norm of the concatenation
+is the sum of the individual ones. Projection
+to a block of the tuple gives the required lower
+product bound by
+\swat{\swd/Basic}{255-L268}{absorption on a
+subtuple}. Apply the lemma.
+\end{proof}
+
+For instance take $p=2$, $n=1$ and let $V$ be
+uniform on $\{0,1\}$. Read $V$ and $3V$ on the
+units digit on $(1,3/2]$ and $(3/2,2]$,
+respectively. Both residues are the same bit.
+The two reduced flags are complementary on the
+circle. They give full norm jointly, even though
+the integer variables determine one another.
+In general, if the positive steps are represented
+in one character module, it suffices that the
+largest supports (the joins of the positive steps)
+form a direct sum there. The successive sums of
+the flags then have steps the direct sums of
+their steps, by \eqref{eq:layers} and the midpoint
+criterion. Pairwise zero intersections of more
+than two subobjects alone would not give this
+condition.
+
+\paragraph{The uniform depth bound is sharp.}
+Take instead the full box representing $D$ in $R$,
+and try the weight one on $n+1$ complete periods
+on every sheet. Full norm would imply
+\[
+  \|\zeta_a(V)\|^2=(n+1)r\log p
+           =\pair{\zeta_a(V)}{\cI(D)}
+\]
+by the \swat{\swd/Basic}{275-L292}{information
+product}. But $\|\cI(D)\|^2=nr\log p$, contradicting
+Cauchy--Schwarz. Thus a general sufficient bound
+on the number of positive entries per orbit cannot
+be increased to $n+1$ for inputs uniform only to
+depth $n$. We do not claim a necessary criterion
+for full norm of each individual profile.
+
+\Needspace{8\baselineskip}
+\ntitle{Interchange, equality and loss}\label{sec:swap}
+
+The reduction formula yields quantitative versions
+of three comparisons. They concern different uses
+of the inner product.
+
+\paragraph{One variable, two profiles.}
+For profiles supported in a common sum of $n$
+periods let $a_\alpha,b_\alpha$ denote their values
+on the $n$ slots of that sum at an orbit. Then
+\begin{equation}\label{eq:loss}
+ \pair{\redp\zeta_a(V)}{\redp\zeta_b(V)}
+             -\pair{\zeta_a(V)}{\zeta_b(V)}
+  =\int_{\mathscr O_t}
+   \left(\sum_{d=1}^n a^\downarrow_d b^\downarrow_d
+              -\sum_\alpha a_\alpha b_\alpha\right)\dd\eta.
+\end{equation}
+The integrand is nonnegative by rearrangement.
+It vanishes exactly when
+$(a_\alpha-a_\gamma)(b_\alpha-b_\gamma)\ge0$
+for all pairs of slots. Indeed exchanging a strict
+inversion strictly improves the product. If there
+is none, order first by $a$ and break ties by $b$.
+
+In particular for a full period sum $\theta$ a
+profile of the form $g_j(\mu)\theta_i(\mu)$ is
+central in the sense of
+\swat{\swfp/Central}{139-L157}{the source} exactly
+when its weights agree on all the slots of almost
+every orbit. Here central means that for some
+constant $M$ the complementary profile in
+$M\theta$ gives a preserved pair for all inputs
+uniform modulo $p^n$. Take $M$ at least the largest
+weight. The differences of complementary weights
+are the negatives of the differences of the original
+ones, so \eqref{eq:loss} proves both directions.
+For a general decreasing profile to have a decreasing
+complement it must already have equal values in each
+stack. Thus this criterion also covers the general
+definition.
+
+\paragraph{Two variables.}
+Suppose $(V,U)$ is jointly uniform modulo $p^n$
+in $R^2$. No independence of the full lifts is
+required. Put
+\[
+  Z(a,c;V,U)=\redp\big(\zeta_a(V)\co\zeta_c(U)\big)
+\]
+for any profiles satisfying \eqref{eq:cap}.
+This is the direct sum of the two flags
+\eqref{eq:native}. Indeed they are orthogonal
+on the residue pair and we can use
+Corollary~\ref{cor:joint}. For another pair
+$a',c'$ put $Z=Z(a,c;V,U)$ and let
+$\delta_d=a^\downarrow_d-c^\downarrow_d$,
+$\delta'_d=(a')^\downarrow_d-(c')^\downarrow_d$.
+Direct expansion gives
+\begin{align}
+  &\pair{Z}{Z(a',c';V,U)}-\pair{Z}{Z(a',c';U,V)}
+       \notag\\
+  &\hspace{35mm}=\int_{\mathscr O_t}
+                       \sum_{d=1}^n\delta_d\delta'_d\dd\eta.
+                                                   \label{eq:swap}
+\end{align}
+If the gaps of the two pairs are on disjoint
+sets of orbits, the products are equal.
+This proves in particular the inequality of
+\swat{\swfp/Swap}{681-L706}{the interchange theorem}
+with equality under its hypotheses. Its two
+conditional uniformity assumptions give joint
+uniformity, its separating element condition
+implies \eqref{eq:sep}, and its opposite sides
+of a cut give disjoint orbit sets. No interlacing
+is needed in \eqref{eq:swap}. If $a\ge c$ and
+$a'\ge c'$, the right hand side is nonnegative.
+Without the orbit restriction the inequality
+in the direction of the source need not hold.
+For instance take $a=a'$ a single full period
+and $c=c'=0$.
+
+\begin{example}[Separation by different elements]
+The distinction between separating homomorphisms
+and separating values is real. Take the unique
+cubic subfield $K$ of $\Q(\zeta_{31})$, $R=\cO_K$,
+and its three automorphisms. The group modulo $31$
+is cyclic of order $30$, and $2$ has order $5$ in
+it. Thus the Frobenius of $2$ belongs to the subgroup
+of order $10$ and acts trivially on $K$. At a place
+above $2$ the three residue maps are distinct, since
+$2$ splits completely. Their values belong to
+$\F_2$. Any element distinguishing even one of the
+three embeddings from the other two is nonrational,
+so generates the cubic field and has three distinct
+conjugates. Their reductions cannot all be distinct.
+Hence the
+\swat{\swd/Frobenius}{39-L53}{separating element
+condition} in the source fails. Lemma~\ref{lem:color}
+uses only one pair of sheets at a time.
+\end{example}
+
+\paragraph{Different systems of equations.}
+Take $S$ uniform modulo $p^n$ in $R^m$. At a
+sheet $k$ use the same basis as in \eqref{eq:native}.
+For $a=(a_i)\in R^{1\times m}$ write
+$V_a=\sum_i a_i S_i$ and suppose this row is
+surjective modulo $p^n$. The image of the
+column reading for $V_a$ in the character module
+on $S$ has scalar coefficients
+\begin{equation}\label{eq:row}
+       \big(F^\ell\Phi_k(a_1),\ldots,
+                    F^\ell\Phi_k(a_m)\big)\pmod {p^n}
+\end{equation}
+on the corresponding $m$ columns. In fact applying
+the transpose of the integral map on the original
+coordinates acts by these scalars on the indicated
+eigenvectors. This also verifies compatibility
+under a change of integral basis in $R$.
+
+\begin{corollary}[Intersection by ordinary lengths]\label{cor:matrix}
+Consider two sets of rows on $S$, each set giving
+a surjection modulo $p^n$ to its own tuple of
+outputs. Give each row a profile satisfying
+\eqref{eq:cap} and form the two horizontal digit
+points $x,x'$ of the tuples.
+On orbit $(k,\lambda)$ use each row of
+\eqref{eq:row} multiplied by $p^{n-d_s}$, with
+$d_s$ the count for the profile of that row.
+Write $B_s,B'_s\subset W_n^m$ for the submodules
+generated for the two sets. Then
+\begin{equation}\label{eq:matrix}
+  \pair{\redp x}{\redp{x'}}
+    =\int_{\mathscr O_t}\int_0^\infty\!\!\int_0^\infty
+         \len_{W_n}(B_s\cap B'_b)\dd b\dd s\dd\eta.
+\end{equation}
+The two systems need not be simultaneously
+diagonalizable. Frobenius may be omitted from
+both lists of coefficients when computing the
+length, but is needed for their actual positions.
+\end{corollary}
+\begin{proof}
+Within each list the rows give independent uniform
+residues. Apply Corollary~\ref{cor:joint}. The
+description \eqref{eq:row} and the scalar
+intersection formula in Section~\ref{sec:families}
+give \eqref{eq:matrix} by \eqref{eq:layers}.
+At fixed positive levels only finitely many
+different submodules occur, so the use of
+ordinary lengths is on measurable parts throughout.
+\end{proof}
+
+For $R=\Z$, the two full-depth rows $(1,0)$ and
+$(1,p^b)$ with $b\ge0$, both of weight one on
+$n$ periods, have reduced product
+$\min(n,b)\log p$. Replacing $p^b$ by any integer
+of the same valuation gives the same answer.
+This calculation distinguishes congruences to all
+depths, even though the operation on the horizontal
+filtration was reduction of primitive steps modulo
+the place \emph{once}.
+
+\begin{example}[A moving sheet]\label{ex:twist}
+Let $R=\Z[\alpha]$ with $\alpha^2=\alpha+1$,
+$K=\Q(\alpha)$, $p=2$. This prime is inert.
+The two rows in the basis $(1,\alpha)$ are
+$(1,\alpha)$ and $(1,1-\alpha)$ at every depth.
+Frobenius interchanges them. Over the interval
+$(1/h,2/h]$, choose just the first embedding
+and one digit. Its reduced direction is the
+first row. Doubling the interval and using the
+same embedding gives the second direction,
+whereas doubling the interval and changing
+embedding preserves the first. On the full
+interval the corresponding inner products with
+the initial reduced reading are $0$ and $\log 2$
+respectively. This is an instance where keeping
+the orbit of the parameter but ignoring the
+orbit of the embedding would reverse the answer.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Relation to the arithmetic degree}\label{sec:scope}
+
+At a fixed place let $\beta_v(y,x)$ be the
+lattice contribution to the degree of $y$ when
+changing the lattice according to $x$.
+This uses the whole lattice, at jumps multiplied
+by $q!$, in the convention of
+\axref{29}{[A], Section 16}. We have
+\[
+  \pair yx\le \beta_v(y,x)
+           \le\pair{\redp y}{\redp x}
+\]
+by the \swat{\swl/LocalPairing}{274-L307}{local
+pairing theorem}. The last member is now given
+by \eqref{eq:matrix} for the stated inputs.
+For example it determines the actual term when
+\eqref{eq:loss} vanishes for two profiles on one
+variable with a common covering. A positive
+difference in \eqref{eq:loss} does not on its own
+give the gain in degree. Determining that gain
+requires a comparison in the lattice before
+passing to its first residue layer.
+
+\paragraph{Dependencies and limitations.}
+The linked Lean inputs are from
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+{\textup{abc-lean}, revision \texttt{6b1a33c1}}.
+The application of its fixed-prime arguments
+in Lemma~\ref{lem:extra} stops with the estimate
+for a tangent line. We do not appeal to the
+conclusion of the interchange theorem or the
+later construction of central profiles on
+Frobenius orbits. The other project inputs are
+[A] for the interpretation of the arithmetic
+objects and [W] for the character action and
+degree of the moving residue line. These inputs
+include the actual Gaussian model, the period
+theorems, good reduction of a narrow pencil,
+and the variational principle. The argument
+does not reconstruct those theorems from the
+ring $R$ alone.
+
+The hypothesis \eqref{eq:sep} is a condition
+on $R$ and the specified maps at $v$. It does
+not require $K_v$ itself to be unramified.
+When different maps from $R$ coalesce at $v$,
+the column projections used in
+Section~\ref{sec:fixed} need not exist.
+The theorem makes no claim in that case.
+
+\end{document}

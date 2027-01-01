@@ -1,0 +1,3957 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.09}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Arithmetic degree and the Witt action}
+\hypersetup{pdftitle={Arithmetic degree and the Witt action on marked filtrations},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swpar}{ModP/ParabolicBundle}
+\newcommand{\swspec}{ModP/SpectralMeasure}
+\newcommand{\sworb}{ModP/SpectralMeasure/Orbit}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\swK}{\overline{\mathbf F}_p}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\const}{\operatorname{const}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\dR}{d_{\rho}}
+\newcommand{\rmod}{Foundations/RankModule}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\paper}[2]{\href{\pbase/388cebf6b631ce68d2bef1420c24471a63218950/research/foundations-rebuild/print/#1.pdf}{\textup{#2}}}
+\newcommand{\gsf}{ModP/CenteredPoint}
+\newcommand{\pfile}[2]{\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/#1.lean}{\textup{#2}}}
+\newcommand{\tD}{\mathscr D}
+\newcommand{\smprod}{\mathbin{\boxtimes}}
+\newcommand{\tl}{\widetilde}
+\newcommand{\gsref}[2]{\href{\pbase/64654e2eb4980bea2981ba2480120ff0a6ec738c/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\adet}[1]{\paper{one-arithmetic-determinant-over-all-number-fields}{#1}}
+\newcommand{\rbc}[1]{\paper{ramified-base-change-for-the-gaussian-lattices}{#1}}
+\newcommand{\swf}[1]{\paper{degree-and-contact-of-witt-flags}{#1}}
+\newcommand{\aprel}[1]{\paper{determinants-of-maps-and-complexes-of-arithmetic-relations}{#1}}
+\newcommand{\ajet}[1]{\paper{a-joint-determinant-for-ordered-equations-and-jets}{#1}}
+\newcommand{\swa}{Model/Adelic}
+\newcommand{\swd}{Lift/DigitPoint}
+\newcommand{\swl}{Lift/FiltrationCone}
+\newcommand{\Kbar}{\overline{\Q}}
+\newcommand{\Zbar}{\overline{\Z}}
+\newcommand{\Adeg}{\widehat{\deg}}
+\newcommand{\av}{\mathop{\mathrm{av}}\nolimits}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\HT}{\mathsf h}
+\newcommand{\Pp}{\mathfrak P}
+\newcommand{\eul}{\mathrm e}
+
+\begin{document}
+\firstpage{AP-007.34x8j21}{Arithmetic degree and the Witt action\\ on marked filtrations}{%
+We give a comparison on one arithmetic system of
+linear equations. Its real determinant gives the degree
+of the presentations used for heights. The change of
+degree under a finite modification measures the
+subspaces on which the Witt action is constructed.
+We identify its scalars on the arithmetic quotients
+and on the character modules, including the normalization
+of length. A single conditional projection in each
+direction transports whole systems of equations through
+the change of random variables used to read the digits.
+The comparison commutes with Harder--Narasimhan fibres,
+including at the marked points. At a fixed prime the
+failure of a system of equations to reduce as written
+is measured by indices in the same determinant.}
+
+\paragraph{The last digit.}
+Let $X,Y$ be independent uniform residues modulo $p^d$
+with $d\ge2$. Compare the readings
+\[
+                        X,\qquad X+p^{d-1}Y.
+\]
+They have the same law, even jointly with $Y$.
+They have $d-1$ low digits in common. Replacing
+$p^{d-1}$ by zero would preserve both separate laws
+and change that overlap. The arithmetic cost of imposing
+$p^{d-1}Y=0$ on the entire residue row is $\log p$.
+The part of the second reading missed by the first
+has exactly this size in the character module.
+
+We shall compute both numbers, retain the two original
+maps and compare them also in the presence of other
+equations. This last assertion needs a further argument.
+A calculation with the elementary divisors of the
+coefficient matrix does not determine its effect on a
+given collection of subspaces.
+
+\paragraph{Where the three measurements meet.}
+Keep a space of solutions over the number field
+and a condition on its reduction. The real degree
+of this pair changes by the amount of the condition
+lost at each prime. For ordinary linear subspaces
+\eqref{eq:both} expresses all these losses by the
+pairings of Witt indicators, even at ramified places.
+For general filtrations Theorem~\ref{th:whole}
+uses a single maximum over such pairs. Its first
+entry gives a height with the prescribed prime
+terms. Its second entry recovers the subspaces
+carrying the Witt action. Theorem~\ref{th:many}
+shows why the second entry can be indispensable.
+
+\newpage
+\begingroup\footnotesize
+\setlength{\parskip}{0pt}
+\makeatletter
+\let\oldsectiontoc\l@section
+\renewcommand{\l@section}[1]{\vspace{-.37em}\oldsectiontoc{#1}}
+\makeatother
+\renewcommand{\contentsname}{Contents}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\endgroup
+
+\paragraph{Guide.}
+The arithmetic input is one of the simultaneous
+determinants of \adet{\emph{One arithmetic determinant
+over all number fields}}. We specify what we use from
+that construction and from the Lean sources. All the
+links to the latter refer to one revision of
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{\emph{abc-lean}}.
+The arguments here are mathematical proofs.
+
+For the comparison at one place, follow
+Sections~\ref{sec:deg}--\ref{sec:wm}. For the change
+of random variables, the key calculation is in
+Sections~\ref{sec:exchange}--\ref{sec:commute}.
+Section~\ref{sec:whole} puts the constructions together.
+There is an important distinction between a mark
+specified at each prime and a mark coming from a
+single equation over the number field.
+\clearpage
+\Needspace{8\baselineskip}
+\ntitle{One arithmetic system}\label{sec:deg}
+
+Use number fields $K$ in a fixed algebraic closure
+$\Kbar$ of $\Q$, and put
+\[
+       w_v=\frac{\log N v}{[K:\Q]},\qquad
+       \av_\sigma g_\sigma=\frac1{[K:\Q]}
+                     \sum_{\sigma:K\to\C}g_\sigma.
+\]
+Here $N v$ is the residue size at a finite place $v$.
+For $v\mid p$ let $e_v=\ord_v p$, with a uniformizer
+having order one. In particular
+\begin{equation}\label{eq:primeunit}
+                 \sum_{v\mid p} w_v e_v=\log p .
+\end{equation}
+
+\paragraph{The objects to be compared.}
+There are countably many sites of each positive
+alphabet size, each carrying an independent uniform
+letter. A local permutation permutes the words on
+finitely many sites. One uses this \emph{same}
+permutation on every occurrence of those variables
+when changing coordinates. A profile is obtained
+by assigning finitely supported real coefficients
+to the sites, taking at each level the partition
+given by the letters of at least that coefficient,
+and applying one local permutation to all partitions.
+We identify descriptions giving the same partitions.
+
+The construction associates to each profile a
+decreasing filtration on a row $M$ of rank one over
+$K$. Its steps will be called cuts. The rank above
+height $a$ is the upper tail at $a$ of a centered normal
+of variance $\sum_i \xi_i^2\log q_i$, where $\xi_i$
+are the coefficients and $q_i$ the alphabet sizes.
+This includes the constant zero height. The level
+of a partition and the height of a cut play different
+roles.
+
+We use subspaces of $M^r$ for finite $r$ in the sense
+of a \swcite{\rmod/Defs}{rank module}. Thus one
+can impose scalar linear equations, restrict variables
+to specified subspaces and project to any coordinates.
+The rank $\rho$ is additive for a kernel and its image,
+and strictly increasing on inclusions. In particular
+the distance between subspaces is
+\[
+              \dR(A,B)=\rho(A+B)-\rho(A\cap B).
+\]
+We use the completion. For example, taking an image
+under a fixed matrix is a contraction. This follows
+for nested subspaces by rank-nullity, then for any pair
+by comparison with their intersection. Sums and
+intersections with a fixed subspace are also contractions.
+
+A \emph{definable} subspace $S$ has a presentation by
+a finite system of the above equations starting with
+cuts. Equivalently it is $B(D\cap\ker A)$ for a direct
+sum $D$ of cuts and matrices $A,B$ over $K$. Auxiliary
+variables may impose several conditions on the same
+unknown. We keep the indices of all sites, scalar
+graphs, marks and specified maps, and call such data
+\emph{marked}. All equalities of subspaces below
+refer to the original coordinates.
+
+\paragraph{The arithmetic input.}
+We take the simultaneous model of
+\rbc{\emph{Ramified base change for the Gaussian lattices}}
+with one choice of $f$ in the
+\adet{determinant theorem, Sections 1 and 14}.
+We recall its properties. They include the following
+lattices, with no freeness assumption on a choice of
+generators of $S$.
+
+At $v$ write $H$ for the unit row, $H[-t]$ for its
+ball of depth $t\ge0$, and $\tD_v(t)=H/H[-t]$ for the
+corresponding quotient, of length $t$. A subobject
+of $\tD_v(t)^r$ is a lattice in the interval
+$[H^r[-t],H^r]$. Length $\ell_v$ means volume above
+the lower endpoint. The primitive lattice
+$\Lambda_v S$ of a subspace is specified by its
+terms $S_v(t)$ in these quotients. The terms have
+length $t\rho S$, project onto one another and agree
+on translated intervals. The term is defined also
+for rank limits. We use the notation of actual
+elements for systems of equations in these intervals.
+For example $\Lambda_v S\cap L$ for
+$H^r[-t]\subseteq L\subseteq H^r$ means the lattice
+on $S$ obtained by imposing membership in $L$ on its
+term at $t$.
+
+For an integral matrix $A$ put
+\begin{align}
+  i_{v,t}(A,S)&=t\rho(AS)-\ell_v(A S_v(t)),\notag\\
+  i_v(A,S)&=\sup_{t\ge0}i_{v,t}(A,S),\qquad
+  I(A,S)=\sum_v w_v i_v(A,S).                  \label{eq:index}
+\end{align}
+The image at depth $t$ in this equation is the actual
+image, contained in $(AS)_v(t)$. The indices increase
+with $t$. For definable $S$, the sum is finite. For
+a rational matrix over $K$ clear a positive integer
+denominator $q$ and set $i_v(A,S)=i_v(qA,S)-
+(\ord_v q)\rho(AS)$, so $I(A,S)=I(qA,S)-(\log q)\rho(AS)$.
+
+\paragraph{Degree.}
+Use conjugate positive definite Hermitian covariances
+$G=(G_\sigma)_\sigma$ in the output rows, so squared
+norms use $G_\sigma^{-1}$. On definable $S$ with
+primitive lattices the degree is $-f(S,G)$. Write
+$f_0(S)=f(S,1)$. The function $f_0$ is nonnegative,
+invariant under local permutations and additive on
+direct sums even with shared sites. Extension of the
+number field preserves $f$. On full rows $f$ is
+$-\tfrac12\av_\sigma\log\det G_\sigma$.
+
+A finite modification of the primitive lattices
+amounts, for example, to a prescription at finitely
+many places $v$ of subobjects $A_v\subseteq S_v(t_v)$.
+Take their inverse images as lattices $L_v$ on $S$.
+Use
+\begin{equation}\label{eq:deg}
+ \boxed{\quad \Adeg(S,G,L)=-f(S,G)
+        -\sum_v w_v\big(t_v\rho S-\ell_v(A_v)\big).\quad}
+\end{equation}
+More generally use the signed colength of $L_v$
+relative to $\Lambda_v S$, namely the difference
+of their colengths inside a common larger lattice.
+Take summable changes when required. For lattices
+inside $\Lambda_v S$ of finite colength use increasing
+depths, as in \eqref{eq:index}. Additivity of
+colength shows independence of the intermediate
+lattice or depth used. We write $\Adeg(S,G)$ when
+there is no change.
+
+An invertible change $C$ of coordinates carries
+$(S,G,L)$ to $(CS,CGC^*,CL)$ with the same degree.
+Indeed the determinant theorem gives
+\[
+           f(CS,CGC^*)=f(S,G)-I(C,S).
+\]
+The change of signed colength is $i_v(C,S)$, by the
+index formula for composition, or by comparing both
+lattices with $C\Lambda_v S$.
+
+For $S,T$ on disjoint sites let $S\smprod T$ mean the
+array subject to $S$ on each column and $T$ on each
+row. Then
+\begin{align}
+  \rho(S\smprod T)&=\rho(S)\rho(T),\notag\\
+  \Adeg(S\smprod T,G\otimes J)
+     &=\rho(T)\Adeg(S,G)+\rho(S)\Adeg(T,J).
+                                                     \label{eq:product}
+\end{align}
+There is a useful stronger assertion when imposing
+one local condition. At integral depth $t$ one has
+\begin{equation}\label{eq:oneleg}
+  (S\smprod T)_v(t)=S_v(t)\smprod T_v(t),\qquad
+  \ell_v(S_v(t)\smprod A)=\rho(S)\ell_v(A)
+\end{equation}
+for \emph{any} subobject $A$ in the second block, by
+\paper{exact-products-on-the-original-gaussian-degree-family}{\emph{Exact products
+on the original Gaussian degree family}, Section 2}.
+Thus \eqref{eq:product} holds also with this modification
+on $T$, and the displayed intersection on the product.
+The disjointness convention puts the two systems
+on disjoint copies of the sites, also for rank limits.
+One cannot freely multiply lengths of two arbitrary
+local conditions. They could both select the same
+branch above $v$.
+
+\Needspace{8\baselineskip}
+\ntitle{The real degree of a presentation}\label{sec:box}
+
+For a matrix $B$ over $K$ applied to a definable $S$
+put $Z=S\cap\ker B$, $T=BS$. We shall use the following
+part of the \adet{singular value bound} for each choice
+of covariances $G,J$ on the two spaces of rows. With
+$D_\sigma=J_\sigma^{-1/2}\sigma(B)G_\sigma^{1/2}$
+one has
+\begin{equation}\label{eq:contraction}
+ f(Z,G)+f(T,J)+I(B,S)\ \le\
+ f(S,G)+\tfrac12\av_\sigma\tr\log_+(D_\sigma D_\sigma^*).
+\end{equation}
+Here $\log_+ u=\log\max(1,u)$ on the eigenvalues.
+The last term vanishes for contractions.
+
+\begin{proposition}\label{prop:box}
+On the simultaneous model take $\eta(S)=f_0(S)$.
+This gives an \swat{\swa/Defs}{52-L93}{adelic model}
+with exactly the following degree for a definable
+subspace $U$ of one row,
+\[
+                    \mathrm{boxDeg}(0,U)=-f_0(U).
+\]
+More generally, on any number of rows the supremum
+of the presentation degrees over maps contracting
+from the identity metric into $J^{-1}$ is $-f(U,J)$.
+\end{proposition}
+
+\begin{proof}
+The density, action, coefficient filtrations and
+lattices are those of
+\rbc{the simultaneous construction, Section 9}
+and the
+\paper{exact-products-on-the-original-gaussian-degree-family}{verification of the global equations}.
+For the tail condition let $Z$ be the normal height
+of a profile, with variance $V$. Its squared truncation
+error at $R\ge0$ is
+$\E (|Z|-R)_+^2\le\E\exp(|Z|-R)\le 2\exp(V/2-R)$,
+which implies the required bound.
+
+For an integral matrix $B$ apply \eqref{eq:contraction}
+with both covariances the identity. Discard $f_0(T)$
+and decrease the index to any finite sum at any depth.
+The last term on the right is bounded by the average
+of $\tfrac12\log\det(1+\sigma(B)\sigma(B)^*)$.
+Hadamard's inequality bounds this by
+$\sum_j\log(1+\sum_i\max_\sigma|\sigma B_{ji}|)$,
+the \pfile{NumberField/House/RowNorm}{required row estimate}.
+The other two conditions on $\eta$ are additivity
+and invariance as above.
+
+The \swat{\swa/Degree/SlopeInequality}{60-L90}{presentation}
+of $U$ as the image of $S$ under $B=A/q$ with integral
+$A$ has degree
+\[
+                     f_0(Z)+I(B,S)-f_0(S).
+\]
+For a scalar output row, fitting the unit box means
+$\sum_i\max_\sigma|\sigma A_i|\le q$. This implies
+contraction, so the upper bound follows from
+\eqref{eq:contraction}. The identity attains it.
+
+For the last assertion only attainment in the limit
+needs proof. Choose invertible matrices $B$ over $K$
+approaching $J_\sigma^{1/2}$ at all embeddings, with
+$BB^*\preceq J$. Use weak approximation to approach
+slightly smaller positive multiples. Present from
+$B^{-1}U$ with zero kernel. The chart formula gives
+$-f(U,BB^*)$ for the degree. It tends to $-f(U,J)$
+by monotonicity and the scalar metric rule
+$f(U,c^2J)=f(U,J)-\rho(U)\log c$ for $c>0$.
+Here and below a subspace of rank zero has degree zero.
+\end{proof}
+
+The last assertion uses ellipsoids. It makes no claim
+about a product of boxes in higher dimension.
+In particular the scalar degree used here is that of
+the linked definition, with no truncation at a fixed
+height.
+
+\paragraph{Consequences for a system of equations.}
+The cost of using the actual lattice image $B\Lambda S$
+on $T$, in place of its primitive lattice, is precisely
+$I(B,S)$. Equation \eqref{eq:contraction} thus compares
+the degree of the input with those of the kernel and
+the \emph{actual} output. It is an inequality. One
+must not infer that a metric given on $T$ is the
+quotient metric. For a determinant identity including
+the possible nonnegative error, see
+\aprel{\emph{Determinants of maps and complexes of
+arithmetic relations}, Sections 2--5}.
+
+\Needspace{8\baselineskip}
+\ntitle{Measuring the failure of reduction}\label{sec:error}
+
+At a fixed place and depth there are two meanings
+of applying a system of equations. One can take the
+primitive term of the answer over $K$, or solve the
+equations on the given terms at that depth. We will
+call the second answer the \emph{solution at depth
+$t$}. The following identities compare them without
+assuming that any two conditions are independent.
+
+\begin{lemma}\label{lem:pp}
+Take a direct sum $D$ of definable subspaces and
+matrices $A,B$ integral at $v$. Put
+\[
+  Z=D\cap\ker A,\quad T=BZ,\qquad
+  E=D_v(t)\cap\ker A,\quad Q=BE.
+\]
+Write $P=T_v(t)$, $C=B Z_v(t)$
+and let $\partial(R,L)=\ell_v(R+L)-\ell_v(R\cap L)$.
+Then
+\begin{align}
+  Z_v(t)&\subseteq E,\qquad \ell_v(E/Z_v(t))=i_{v,t}(A,D),
+                                                \label{eq:kern}\\
+  C&\subseteq P\cap Q,\notag\\
+  \partial(P,Q)+2\ell_v((P\cap Q)/C)
+     &\le i_{v,t}(B,Z)+i_{v,t}(A,D).          \label{eq:ip}
+\end{align}
+The difference between right and left in \eqref{eq:ip}
+is the length of $(E\cap\ker B)/(Z_v(t)\cap\ker B)$.
+\end{lemma}
+
+\begin{proof}
+Reduction preserves inclusion and carries the values
+of an integral matrix into the term of its image.
+Rank-nullity gives \eqref{eq:kern}. The left side of
+\eqref{eq:ip} is $\ell_v(P/C)+\ell_v(Q/C)$. Its
+first summand is the index of $B$ at depth $t$.
+For the second, apply $B$ to the inclusion in
+\eqref{eq:kern} and subtract the kernel difference.
+\end{proof}
+
+\paragraph{Ordered equations.}
+Begin with a definable $S_0$ and use a list of matrices
+$T_i$ integral at $v$, and definable subspaces $U_i$
+of the output rows. Over $K$ form
+\[
+ S_i=\{x\in S_{i-1}:T_i x\in U_i\},\qquad
+ V_i=T_i S_{i-1}+U_i\qquad(1\le i\le l).
+\]
+At depth $t$ start with $E_0=(S_0)_v(t)$ and put
+\[
+      E_i=\{x\in E_{i-1}:T_i x\in (U_i)_v(t)\}.
+\]
+Form three subspaces in the same interval for each test,
+\begin{align*}
+ P_i&=(V_i)_v(t),&
+ Q_i&=T_i E_{i-1}+(U_i)_v(t),\\
+ C_i&=T_i(S_{i-1})_v(t)+(U_i)_v(t)
+                                 &&\subseteq P_i\cap Q_i .
+\end{align*}
+We use the row $p_i=[T_i,1]$ on $S_{i-1}\oplus U_i$.
+Set
+\[
+   \delta_i=i_{v,t}(p_i,S_{i-1}\oplus U_i),\qquad
+   b_i=\ell_v(E_i/(S_i)_v(t)).
+\]
+In particular $b_0=0$.
+
+\begin{theorem}\label{th:debit}
+The sum of the truncated indices is
+\begin{equation}\label{eq:debit}
+ \boxed{\quad\sum_i\delta_i
+  =\frac12\sum_i\partial(P_i,Q_i)
+      +\sum_i\ell_v((P_i\cap Q_i)/C_i)+\frac12 b_l .\quad}
+\end{equation}
+The corresponding sum of full indices is the right
+side plus $\sum_i(i_v(p_i,S_{i-1}\oplus U_i)-\delta_i)$.
+Every term on these right sides is nonnegative.
+\end{theorem}
+
+\begin{proof}
+Certainly $\ell_v(P_i/C_i)=\delta_i$. In computing
+$Q_i$ the input gains $b_{i-1}$ in length and the
+kernel gains $b_i$, since the kernel is the graph
+$x\mapsto(x,-T_i x)$ on $E_i$. This gives
+\[
+                \ell_v(Q_i/C_i)=\delta_i+b_{i-1}-b_i.
+\]
+Add to the preceding formula, use modularity and sum.
+\end{proof}
+
+For $S_0=M^r$ and $S_l=0$ the full sum is precisely
+the finite determinant $\Gamma_{i_v}$ of
+\ajet{\emph{A joint determinant for ordered equations
+and jets}, Section 3}. Indeed the subtracted graph
+in that definition has index zero here. The integral
+map onto the graph has the coordinate projection as
+an integral inverse. Thus the arithmetic determinant
+accounts for the changes of the actual output
+subspaces, including comparisons made before all
+conditions have been imposed.
+
+\begin{example}
+Over $\Q$ take a single scalar unknown, the two
+successive rows $p,1$, and both prescribed spaces
+zero. At the prime $p$ and depth one the first
+outputs are full and zero, and the second outputs
+zero and full. There is one unit of cost and the
+two differences together have length two.
+For a different effect use the rows $(p,0),(1,p),(0,1)$
+in two unknowns at the same depth. At the second test
+both outputs are full. Its common image $C_2$ is zero.
+The second term on the right of \eqref{eq:debit}
+detects the whole difference there. Merely comparing
+the two outputs would miss it.
+\end{example}
+
+\begin{corollary}\label{cor:good}
+Take any fixed finite list of systems over $K$
+involving the same named subspaces and maps. Off
+finitely many primes ensuring the given coefficients
+are integral, let $Q_{v,t}$ be a solution at depth
+$t$ with $P_{v,t}$ its primitive comparison. Then
+\[
+            \sum_v w_v\sup_{t\ge1}\partial(P_{v,t},Q_{v,t})
+                                      <\infty
+\]
+for definable inputs. This includes the joint system
+with any of its intermediate variables retained.
+\end{corollary}
+
+\begin{proof}
+Write the entire system as in Lemma~\ref{lem:pp}
+and use \eqref{eq:index}. We sum over the allowed
+places only. The same proof works with any positive
+lower bound on $t$.
+\end{proof}
+
+Thus along distinct places going to infinity the
+normalized distance $\partial/t$ tends to zero
+even for variable $t$ provided $t w_v$ stays bounded
+below. In particular this holds at depth one, the
+main case of interest. For inputs in the rank
+completion the conclusion on normalized distance
+continues to hold. The maps to primitive terms are
+$t$-Lipschitz by inclusion and length. Every finite
+system is Lipschitz for the sum of input distances,
+counting each occurrence of a variable restriction.
+Approximate the inputs before passing to the limit.
+No summability assertion for the approximation error
+is needed.
+
+\Needspace{8\baselineskip}
+\ntitle{A degree on the actual residue subspaces}\label{sec:finite}
+
+Let $W_v=H/H[-1]$. As in
+\swat{\swa/Reduction}{32-L72}{the construction of the special fibre},
+fix the action of $k=\swK$ on $W_v$ extending the
+residue map of $\cO_K$. Its rank is $\ell_v$.
+A scalar in $k$ need only act through the quotient
+of the ring of all algebraic integers by the
+annihilator of this interval. In particular the
+interval need not be a vector space of finite
+dimension over $k$.
+
+\paragraph{A common measurement.}
+For a subspace $A\subseteq W_v^r$, let $L(A)$
+be its inverse image in the $r$ unit rows at $v$,
+with the other lattices unchanged. Then
+\begin{equation}\label{eq:income}
+ \Adeg(M^r,1,L(A))-\Adeg(M^r,1,L(0))
+                                    =w_v\rho A .
+\end{equation}
+The same formula holds in the interval of depth $t$
+with $\ell_v(A)$ on the right. The inverse images
+respect intersections and sums.
+
+For a matrix $C$ over $k$ choose any representative
+$\tl C$ acting on the unit rows. An image in the
+quotient lifts to the sum of $\tl C L(A)$ and the
+floor $H^m[-1]$ in the target rows. An inverse image
+lifts to the corresponding inverse image inside the
+unit rows. These assertions follow by the definitions
+of the quotient operations. In particular every
+auxiliary variable and every matrix can be retained.
+
+With a simultaneous horizontal condition on a
+definable $S\subseteq M^r$ the formula is
+\begin{equation}\label{eq:mixed}
+ \Adeg(S,G)-\Adeg(S,G,\Lambda S\cap L(A))
+              =w_v\big(\rho S-\rho(S_v(1)\cap A)\big).
+\end{equation}
+This holds for \emph{every} $A$, including one
+constructed from those very same sites and matrices.
+It follows directly from \eqref{eq:deg}. More generally
+one may take any finite system on the reductions and
+the specified $A$'s, then use \eqref{eq:income} on its
+space of solutions or its image. Measuring that image
+only requires a change on the full output rows.
+If one wants the primitive term of the horizontal
+answer, Section~\ref{sec:error} gives the comparison
+for its equations.
+
+\paragraph{Flags.}
+Use decreasing filtrations $x=(x_a)_{a\in\R}$ with
+$x_a=\bigcap_{b<a}x_b$, limits full and zero at
+$-\infty$ and $+\infty$ and finite second moment.
+We also call them flags. The tail $\rho x_a$ defines
+a measure of heights of total mass the ambient rank
+$r$. For two flags use the joint measure with tails
+$\rho(x_a\cap y_b)$. Indeed two chains in a modular
+lattice generate a distributive lattice. Each rectangle
+has nonnegative mass given by a subquotient of the
+intersection at its lower corner. See
+\gsref{3}{\emph{The joint law of arithmetic filtrations},
+Section 1}.
+
+Writing $X,Y$ for the two height coordinates and
+$\E$ for integration with this mass, put
+\[
+   \tr x=\E X,\qquad \pair xy=\E(XY),\qquad
+   \|x\|^2=\E X^2,\qquad d(x,y)^2=\E(X-Y)^2.
+\]
+All four quantities on $W_v^r$ are therefore
+determined by the changes in the \emph{same} real
+degree \eqref{eq:deg}. In particular $d$ is
+determined on the complete system, including flags
+having no horizontal representatives. Let
+$c(A)=\Adeg(M^r,1,L(A))-\Adeg(M^r,1,L(0))$.
+For a single flag we obtain
+\begin{equation}\label{eq:moment}
+  w_v\|x\|^2
+  =\int_0^\infty 2a\big[
+       c(x_a)+w_v r-c(x_{-a})\big]\dd a.
+\end{equation}
+This is the tail formula for the square. The convention
+at an atom does not change the integral.
+
+We use the complete $\mathrm{CAT}(0)$ cone of
+filtrations, where $x\co y$ is twice the midpoint.
+On a pair of chains this adds the two heights.
+On any distributive system of steps it adds heights
+on the common grid. It need not be associative on
+three flags. Nonnegative multiples scale heights.
+We use $x[c]$ for a shift of all heights by $c$.
+Join and meet of flags, denoted $\vee,\wedge$, take
+sums and intersections of corresponding steps.
+For these operations, order and the metric see
+\swcite{Foundations/Filtration/Split}{the filtration theory}
+and the references in
+\gsref{3}{the two-chain calculation}.
+
+\paragraph{A useful way of comparing equations on flags.}
+For two flags in the same ambient rows,
+\begin{equation}\label{eq:stepcont}
+ \rho x_a-\rho(x_a\cap y_{a-h})\le h^{-2}d(x,y)^2
+                                         \qquad(h>0).
+\end{equation}
+Use the two-height measure. Thus at continuity points
+metric approximation gives approximation of steps in
+rank. At any remaining height approach from below.
+All scalar systems on finitely many steps persist under
+this approximation by the contraction observations in
+Section~\ref{sec:deg}. This applies without a common
+distribution for three or more flags.
+
+\Needspace{8\baselineskip}
+\ntitle{The scalars of the arithmetic quotients}\label{sec:scalar}
+
+Fix a rational prime $p$, $v\mid p$ and the same
+residue field action as before. Let $\Zbar$ be the
+ring of all algebraic integers. Set
+\[
+  D_n=\tD_v(ne_v),\qquad
+  A_n=\Zbar/\operatorname{Ann}(D_n),\qquad R_n=W_n(k).
+\]
+Here $n\ge1$ and $R_n$ is the ring of length-$n$
+$p$-typical Witt vectors on $k=\swK$. Equivalently
+it is the union of the rings of integers in the
+finite unramified extensions of $\Q_p$ modulo $p^n$,
+with compatible residue identifications. It has
+a multiplicative representative $[t]$ of each residue
+$t$, the Teichm\"uller lift. These are zero and the
+roots of unity of order prime to $p$. Each element
+has a unique expansion $\sum_{j=0}^{n-1}p^j[t_j]$.
+
+\begin{proposition}\label{prop:unram}
+There is a unique compatible action of $R_n$ in
+$A_n$ inducing the given $k$ on $W_v$. It is
+faithful. On a suitable finite extension of $K$
+the action of every finite list of Teichm\"uller
+representatives is given separately above $v$
+by roots of unity and zero. The representatives
+can be used simultaneously at every depth.
+\end{proposition}
+
+\begin{proof}
+For $\gamma\in\Zbar$ choose a finite extension $L$
+containing it. In the
+\rbc{branch decomposition, Sections 1--3}, a lattice
+at $v$ is a tuple of lattices at the $w\mid v$.
+The depth $t$ becomes $e(w/v)t$, and $w_v$ times
+length becomes the sum of $w_w$ times branch length.
+The decomposition respects matrices and the primitive
+terms of all named global subspaces.
+
+On a branch, a scalar of order $b$ maps the unit
+onto the ball of depth $b$, by the one-column
+valuation formula and inclusion in that ball.
+Equivalently, on a quotient of depth $a$ the image
+has length $(a-b)_+$. The kernel has length
+$\min(a,b)$ and is the last interval of this length.
+This is immediate also by adjoining the floor as a
+second column. Consequently the annihilator of the
+interval of depth $t$ consists of $\gamma$ with
+$\ord_w\gamma\ge e(w/v)t$ on every branch. In
+particular $p^n=0$ on $D_n$ and
+\begin{equation}\label{eq:Dchain}
+      D_n[p^d]=p^{n-d}D_n \quad(1\le d\le n).
+\end{equation}
+The kernel of the map $A_n\to
+\Zbar/\operatorname{Ann}(W_v)$ is nilpotent, since
+a product of $ne_v$ elements in it vanishes.
+
+Take a finite subfield of $k$ of size $q$. Each
+nonzero $t$ in it has a unique lift satisfying
+$u^{q-1}=1$ in $A_n$. Indeed the derivative is
+a unit, so lifting through the successive powers
+of the nilpotent kernel uses only the linear correction.
+To see the action of the whole unramified ring, choose
+a generator of the finite field and lift its monic
+irreducible polynomial to $\Z_p$. The simple root
+lifts by the same argument. The resulting map from
+the unramified ring modulo $p^n$ is unique and carries
+all Teichm\"uller representatives to the specified
+roots or zero.
+
+These actions agree on overlaps by uniqueness.
+They are faithful, since a unit times $p^j$ with
+$j<n$ has nonzero image by \eqref{eq:Dchain}.
+The argument uses the given $k$ even if its choice
+in the special fibre is not unique.
+
+For finitely many $t$ take a common $q$. Include in
+$L$ integral representatives of the given residues
+on $W_v$ and all roots of unity of order $q-1$.
+On each branch the representative of a nonzero $t$
+has $(q-1)$-st power one modulo the ball of depth
+$e(w/v)$. Exactly one root of unity has that residue
+there. In fact distinct roots have unit difference
+and one can factor the polynomial. These branch
+roots, fixed independently of $n$, act by algebraic
+integers modulo each specified depth by the Chinese
+remainder theorem. By uniqueness their action is the
+one just obtained.
+\end{proof}
+
+This supplies global coefficients for any fixed
+finite calculation, branch by branch. It does not
+assert that one root in $K$ works simultaneously
+on all branches. For
+$\alpha=\sum_{j<n}p^j[t_j]$ a single branch uses
+the algebraic integer
+\[
+           a=\sum_{j<n} p^j\zeta_j,\qquad
+           \zeta_j=0\ \text{or a root of unity}.
+\]
+It has $|\sigma a|\le(p^n-1)/(p-1)$ at every
+embedding. Thus its graph has an actual real metric
+and a degree in \eqref{eq:deg}. For example the
+negative degree of the column $(1,a)$ in the
+identity metric is $\tfrac12\av_\sigma
+\log(1+|\sigma a|^2)$, by the induced metric formula
+in the \adet{determinant theorem}. This calculation
+prices that presentation. It is not a minimality
+assertion about lifts of a truncated scalar.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the character action}\label{sec:char}
+
+We now construct the other occurrence of these scalars.
+The entire calculation will use the \emph{one}
+interval $W_v$ of Section~\ref{sec:finite}. The depth
+of the digit string can be arbitrarily large.
+
+\paragraph{Families and indicators.}
+In the special fibre start with the profile flags,
+namely the primitive terms at depth one of their
+horizontal steps. Close under nonnegative multiples,
+Harder--Narasimhan fibres on the projective line and
+metric limits. These are the centered flags of the
+\swcite{\gsf/Main}{residue model}. The fibre
+operation is described by linear equations in
+Section~\ref{sec:hn}. A centered flag has mean zero.
+
+A variable here is a function of finitely many
+letters. Dependence of a flag on a variable means
+invariance under the local permutations fixing the
+variable. Write $\pi_X$ for metric projection to
+the closed convex cone of such flags for a variable
+$X$. A uniform variable in a finite abelian group
+$A$ has an information flag $I(X)$, obtained from
+the profile of coefficient one at a letter of
+size $|A|$ by relabelling. Add another independent
+site of that size if necessary. In particular
+$\|I(X)\|^2=\log|A|$.
+
+A centered family $x$ on $A$ assigns a centered
+flag $x(X)$ to each such uniform $X$, equivariantly
+under relabelling. One value determines the family,
+since two uniform variables are carried to one another
+by a permutation of the words on a common finite
+enlargement. Pairings are those of the values at the
+same variable. Denote the information family by $I_A$.
+
+For a homomorphism $f:B\to A$ define $x\le_f y$ on
+families on $A,B$ by the equality
+\begin{equation}\label{eq:shear}
+          x(X+fY)\co y(Y)=x(X)\co y(Y)
+\end{equation}
+on independent uniform $X,Y$. For the identity map
+write simply $\le$. A family is self-absorbing if
+$x\le x$ and $x\le c I_A$ for some nonnegative $c$.
+An indicator is a self-absorbing $P\le I_A$ with
+\[
+                  \val(P):=\pair P{I_A}=\|P\|^2.
+\]
+We distinguish this indicator, an entire family of
+flags, from the two-step flag $1_L$ of an ordinary
+subspace $L$.
+
+\paragraph{Linear operations.}
+We recall how the character representation is used.
+Put $S_n=\Z/p^n\Z$. On $S_n^m$ the indicators form
+the specified submodules of a character module
+$E_n^m$. They have a complete modular lattice with
+strictly increasing valuation. For any two of them
+\begin{equation}\label{eq:ind}
+  \pair PQ=\val(P\cap Q),\qquad
+  d(P,Q)^2=\val(P+Q)-\val(P\cap Q).
+\end{equation}
+All these assertions and the operations below can be
+used in the given rank module. See
+\swat{\swfam/Indicator}{32-L155}{indicator calculus},
+\swcite{\sworb/Characters}{the character representation}
+and \gsref{28}{the review of families}.
+
+For clarity, if $z=x(X+fY)\co y(Y)$ the meet and
+join along $f$ are given respectively by
+\[
+                   \pi_X z,\qquad
+                   \pi_Y(z\co x(X)).
+\]
+See the \swat{\swfam/Order}{326-L341}{meet} and
+\swat{\swfam/Lattice}{260-L280}{join} formulas. Taking
+the other input zero gives the kernel and image
+operations along the dual maps. A product in separate
+variables uses $x(X)\co y(Y)$. In particular a matrix
+on the character variables acts contravariantly to
+its transpose on sample variables. The graph of
+$a\in S_n$ on $E_n$ is the family
+\begin{equation}\label{eq:ordinary}
+                         I(X+aY)
+\end{equation}
+on the pair, by the
+\swat{\swfam/Lattice}{341-L355}{image formula for
+a surjective homomorphism}. The same pair is used on
+the two sides of \eqref{eq:ind} when comparing graphs.
+
+\paragraph{The spectral parts.}
+In the \swat{\swspec/Main}{91-L139}{spectral measure theorem}
+use the circle coordinate $u\in(0,1)$ up to null sets,
+with $D(u)=p^u=\mathfrak h\mu$ for the given positive
+unit $\mathfrak h$. Thus
+$d\mu/\mu=(\log p)\,du$. For a measurable subset $U$
+of the circle let $E_n(U)$ denote the indicated part
+of $E_n$. With $|U|$ its Lebesgue measure we have
+\begin{align}
+  \val E_n(U)&=n(\log p)|U|,\notag\\
+  E_n(U)[p^d]&=p^{n-d}E_n(U)=E_d(U)\qquad(1\le d\le n).
+                                                     \label{eq:e}
+\end{align}
+The inclusion of the lower level is dual to reducing
+the sample variable modulo $p^d$. Every specified
+submodule splits over $U$ and its complement. See
+\swf{\emph{Degree and contact of Witt flags}, Theorems
+4 and 7} and \gsref{32}{the spectral comparison}.
+These parts and the following scalar calculation
+use the arithmetic filtration on $W_v$.
+
+\paragraph{Computing the scalar graph.}
+Let $\Frob$ be the automorphism of $R_n$ sending
+$[t]$ to $[t^p]$. To implement $[a]$, $a\ne0$, on
+$E_n(U)$, choose $t$ with $t^{p^n}=a$. Start with
+the diagonal of $E_n(U)$ in the two coordinates.
+Use it as a family at height one. Use the grading
+\[
+               (0,p^nD(u))\quad\text{on }U,
+                          \qquad 0\quad\text{elsewhere}
+\]
+on the full two-coordinate system. A variable height
+on spectral parts is defined first on finite partitions
+and then by uniform approximation. Put the opposite
+grading, the diagonal and the grading at $0,1,\infty$.
+Take the Harder--Narasimhan fibre at $t$.
+
+The result is the indicator of the graph of $[a]$.
+Here the opposite grading can be made by subtracting
+the grades from one upper bound and adding by $\co$
+this bound times the opposite information profile in
+the given frame. The latter is the profile with
+coefficient $-1$ on the letters and zero elsewhere.
+The fibre assertion is the
+\swat{\sworb/Scalars}{159-L190}{Teichm\"uller action theorem}
+with compatible scalars at all depths, as explained
+in \gsref{33}{the computation of Frobenius}.
+The bound there at $j=0$ is $D$ and admits the
+height one. The scalar is $\Frob^n[t]$, which explains
+the required root. The case $t=1$ also follows from
+the identity graph.
+
+This describes a map from the arithmetic scalars of
+Proposition~\ref{prop:unram} into the endomorphisms
+of the character systems using their marked graphs.
+Send zero to the zero map and $p$ to the sum of $p$
+identity maps. For a general $\alpha$ use its expansion
+in that proposition and combine the graphs. For a sum
+take the same input in both graphs and add their
+outputs. For composition impose equality of the
+intermediate variables and project them away.
+These are submodule operations. The
+\swf{compatible action theorem} gives the ring law.
+This also gives uniqueness among actions inducing
+\eqref{eq:ordinary} and the displayed fibre rule.
+A turn around the circle acts on the graphs by
+$\Frob$, by \gsref{33}{the change of grading formula}.
+In this statement a turn refers to the dilation
+of the initial profiles by $p$ followed by division
+of the final heights by $p$. It need not fix a
+nonrational scalar.
+
+\Needspace{8\baselineskip}
+\ntitle{One length calculation in the two systems}\label{sec:wm}
+
+For a submodule $C\subseteq R_n^m$ write $C(D_n)$
+for the image in $D_n^m$ of a matrix generating $C$,
+and similarly $C(E_n(U))$. Let $\lambda(C)$ be
+composition length over $R_n$, with $\lambda(k)=1$.
+
+\begin{theorem}\label{th:wm}
+Both operations on $C$ are independent of generators.
+They carry any finite system of linear equations on
+the indicated submodules, with projections, to the
+same system on the new modules. They respect the
+inclusion of lower levels and multiplication by $p$.
+For $|U|>0$ they are faithful on the subspace systems
+generated by scalar matrices. The comparison of
+lengths is
+\begin{equation}\label{eq:wm}
+ \boxed{\quad
+     \frac{\ell_v(C(D_n))}{e_v}=\lambda(C)
+           =\frac{\val(C(E_n(U)))}{|U|\log p}.\quad}
+\end{equation}
+One can use the same coefficient labels over all
+$v\mid p$ after choosing the residue identifications.
+Then the total change of degree from the floor for
+$C(D_n)$ at those places is exactly
+$\val(C(E_n(U)))/|U|$ computed at any one place.
+\end{theorem}
+
+\begin{proof}
+Two generating matrices factor through one another.
+For a scalar matrix $T$ choose its Smith form over
+the principal ideal ring $R_n$. On $D_n$ the image
+of a diagonal entry $p^j$, $0\le j\le n$, has length
+$(n-j)e_v$ and its kernel is the image of
+$p^{n-j}$ by \eqref{eq:Dchain}. On $E_n(U)$ the
+same argument uses \eqref{eq:e} with $|U|\log p$
+in place of $e_v$. Thus on the full free modules
+both kernel and image are obtained from the scalar
+kernel and image by the stated construction.
+
+Write each membership condition as equality with
+the image of a matrix on new variables. A solution
+with prescribed outputs is an image of a kernel on
+all the variables. This proves the assertion about
+equations and gives \eqref{eq:wm} by taking $T$ to
+generate $C$. Apply it to a sum and an intersection
+to get faithfulness. The level identifications are
+the ones in \eqref{eq:Dchain} and \eqref{eq:e},
+or equivalently the inclusion on free rows induced
+by $p^{n-d}$ from length $d$ to length $n$.
+The last assertion follows by \eqref{eq:income}
+and \eqref{eq:primeunit}.
+\end{proof}
+
+\paragraph{Ramified coefficients.}
+There is a version with \emph{all} the local
+coefficients of $K$. Write $\cO_v$ for the
+valuation ring of $K_v$ and $\cO_v^0$ for the ring
+of integers of its maximal unramified subfield.
+Use the chosen residue identification on $\cO_v^0$
+and put
+\[
+             R_{v,n}=\cO_v\otimes_{\cO_v^0}R_n .
+\]
+This is free of rank $e_v$ over $R_n$.
+In a basis, let it act by multiplication matrices
+on $E_{v,n}(U)=E_n(U)^{e_v}$. A change of basis is
+the corresponding Witt matrix throughout. Use its
+scalar action on $D_n$ from Proposition~\ref{prop:unram}
+and the action of $\cO_v$ by local reduction.
+These two actions agree on $\cO_v^0$ by uniqueness
+of the unramified lift, since they agree modulo
+the annihilator of $W_v$.
+
+\begin{corollary}\label{cor:ramified}
+The assertions on linear equations in
+Theorem~\ref{th:wm} hold over $R_{v,n}$ with
+$E_{v,n}(U)$ in place of $E_n(U)$. For a submodule
+$C\subseteq R_{v,n}^m$ we have, for $|U|>0$,
+\begin{equation}\label{eq:ramified}
+ \ell_v(C(D_n))=\len_{R_{v,n}} C
+           =\frac{\val(C(E_{v,n}(U)))}{|U|\log p}.
+\end{equation}
+In particular the comparison keeps matrices with
+entries in $\cO_K$ at ramified places. A local
+condition at an integer depth $h\le ne_v$ is
+allowed, using the quotient by $\pi^h$ for a
+uniformizer $\pi$.
+\end{corollary}
+\begin{proof}
+A uniformizer has an Eisenstein polynomial of degree
+$e_v$ over $\cO_v^0$ and generates $\cO_v$ over it.
+The polynomial stays Eisenstein over $W(k)$, the
+complete unramified ring with residue field $k$.
+Thus $R_{v,n}$ is a discrete valuation ring modulo
+$\pi^{ne_v}$. Its simple module $k$ has length
+one also over $R_n$. On $D_n$ the image of
+$\pi^j$ has length $ne_v-j$ for $0\le j\le ne_v$,
+with kernel $\pi^{ne_v-j}D_n$. This follows from
+the branch calculation in Proposition~\ref{prop:unram}.
+One may represent $\pi$ to the required precision
+by an element of $\cO_K$. Use Smith form as before.
+On the character side write every equation in the
+chosen basis over $R_n$ and apply
+Theorem~\ref{th:wm}. The two scalar lengths agree
+by a composition series. Reduction to depth $h$
+is an operation on these same equations.
+\end{proof}
+
+\paragraph{One degree with both terms.}
+Let $S$ be an ordinary $K$-subspace of $K^r$, acting
+on the rows by its scalar equations. At each of
+finitely many $v$ choose a depth $ne_v$, where $n$
+may depend on $v$, and a submodule $C_v$ of
+$R_{v,n}^r$. Use the full circle. In the character
+system put
+\[
+    P_v=A_v(E_{v,n}),\qquad Q_v=C_v(E_{v,n}),
+\]
+where $A_v$ is the scalar reduction of
+$S_{K_v}\cap\cO_v^r$, extended to $R_{v,n}$.
+Use on $S$ the lattices $L$ imposing $C_v(D_n)$
+on its primitive terms. Then
+\begin{equation}\label{eq:both}
+ \boxed{\quad
+   -\Adeg(S,G,L)=f(S,G)+
+       \sum_{v}\frac{w_v}{\log p}
+          \big(\|P_v\|^2-\pair{P_v}{Q_v}\big).\quad}
+\end{equation}
+Here the sum runs over the chosen places and $p$
+denotes the prime below each. Indeed a local
+integral basis change makes the primitive subspace
+a coordinate summand. It can be taken over the
+localization of $\cO_K$ at $v$ by extending
+a basis of the saturated module there. Both it and
+its inverse preserve the unit lattice. The primitive
+term is therefore $A_v(D_n)$. Use
+\eqref{eq:ramified} on its intersection with the
+prescribed module and then \eqref{eq:ind}.
+
+Over $\Q$ take a primitive integral vector $a$ in
+two coordinates and impose at each chosen prime
+the line of a primitive integral vector $b_p$
+modulo $p^{n_p}$. In the identity metric this gives
+\begin{align*}
+  -\Adeg(\Q a,1,L)
+      &=\log\|a\|_2+\tfrac12\sum_p d(P_p,Q_p)^2\\
+      &=\log\|a\|_2+\sum_p
+          (n_p-\min(n_p,\ord_p\det(a,b_p)))\log p.
+\end{align*}
+Use $\ord_p(0)=+\infty$. The two indicators have
+equal length. Their intersection is computed by
+the determinant in the \emph{given} coordinates,
+since a primitive vector extends to a local basis.
+Thus the real price and the distinct prime costs
+of the same line are read together. Neither line
+needs to be the graph of a slope in one fixed
+affine coordinate at every prime.
+
+In particular every operation given by a finite
+list of linear conditions on Taylor coefficients,
+with scalar submodules prescribed, has this
+comparison. This includes operations retaining
+some coefficients as variables against further
+conditions. The proof with Smith forms conjugates
+back to the original matrix before taking further
+intersections.
+
+\paragraph{The last digit revisited.}
+Take $n=d$, $U$ the whole circle. On the two
+arithmetic rows the intersection of the graphs
+of $0,p^{d-1}$ has length $(d-1)e_v$. The two
+character indicators on the original pair are
+$I(X)$ and $I(X+p^{d-1}Y)$. Their pairing is
+$(d-1)\log p$ by \eqref{eq:ind} and
+\eqref{eq:wm}. The squared distance is $2\log p$.
+The change of degree from imposing $p^{d-1}Y=0$
+on the full arithmetic row has magnitude
+$\sum_{v\mid p}w_v e_v=\log p$.
+
+The row itself has the integral lift $(1,p^{d-1})$.
+The primitive line of its transpose has negative
+degree $\tfrac12\av_\sigma\log(1+p^{2d-2})$.
+Any integer lift of the second coefficient has
+absolute value at least $p^{d-1}$. These two costs
+concern different operations. One uses a line at
+the infinite places, the other a condition in an
+interval at the finite places. They are obtained
+by using \eqref{eq:deg} on the indicated objects.
+
+\paragraph{More than scalar submodules.}
+For a specified indicator $P\subseteq E_n^m$ write
+$x=P(X)$ on the actual uniform tuple. Here specified
+means belonging to the indicator lattice, which
+can contain more than the images of constant matrices.
+Then
+\begin{equation}\label{eq:Px}
+ w_v\val(P)=
+   \int_0^\infty 2a\big[c(x_a)+w_v-c(x_{-a})\big]\dd a.
+\end{equation}
+The coefficient of $w_v$ inside the brackets is
+one even when $m$ is large. The value of the family
+on the entire tuple is a filtration of one row.
+
+\begin{proposition}\label{prop:specified}
+On arbitrary specified indicators, including several
+on the same variables, all images, kernels, sums and
+intersections given by the Witt action are determined
+with their valuations by the arithmetic system
+\eqref{eq:deg}, the named permutations and the
+residue scalar action. The computations admit
+approximation by finite equations on the original
+primitive cuts and changes of degree on the full
+rows. One may keep extra horizontal conditions on
+those cuts, with their actual ranks of intersection
+with the steps of the resulting flags.
+\end{proposition}
+
+\begin{proof}
+The graphs for multiplication are constructed in
+Section~\ref{sec:char}. Use graph operations and
+the meet, join, product and projection formulas
+there, with the original inputs. For any resulting
+indicator, \eqref{eq:Px} is \eqref{eq:moment}.
+This also computes overlaps by \eqref{eq:ind}.
+
+For the approximation, in each arity take the
+rank closure of the finite systems on the primitive
+cuts of $W_v$. The flags all of whose steps are in
+these closures form a closed system by
+\eqref{eq:stepcont}. It is closed under geodesic
+interpolation, first by the two-chain grid for
+finite flags, then by approximation, and under
+the fibre by the polynomial description in
+Section~\ref{sec:hn}. It therefore contains every
+centered flag. It also contains metric projections
+by stabilizers of variables. Indeed for any finite
+subgroup the barycentre of the orbit lies in its
+closed convex hull and equals the nearest fixed
+point. For the stabilizer take increasing finite
+subgroups exhausting it. The projections converge,
+by the squared distance inequality for nested closed
+convex sets. See also \gsref{24}{the conditioning
+argument}. Thus this computation can use just the
+degree metric and the labelled action.
+
+Use truncations, finite grids of continuity points
+and \eqref{eq:stepcont} to compute the integrals,
+taking limits from below for specified steps.
+For an integral involving the square of a height,
+the discarded tails tend to zero by the finite
+second moment. Each finite system uses finitely
+many residue coefficients, which may be represented
+as in Proposition~\ref{prop:unram}. It takes place
+in the actual residue interval, also when the
+system uses auxiliary variables. Apply
+\eqref{eq:income} or \eqref{eq:mixed} to include
+the extra conditions. This proves the claim.
+\end{proof}
+
+A finite calculation here can use the same presentation
+twice. Extend to the fields of the indicated
+representatives and take the given equations over
+those fields. For their reductions on a branch
+$w\mid v$ use depth $e(w/v)$, retaining the original
+input cuts by
+\rbc{the primitive base change formula}.
+Lemma~\ref{lem:pp} measures the comparison of this
+solution with the primitive term of the horizontal
+answer. The errors need not be small for coefficients
+or systems changing with the prime. Crucially, one
+can always use the solution on that interval for
+the valuation in \eqref{eq:Px}.
+
+Theorem~\ref{th:wm} concerns two representations
+of the scalar equations. Proposition~\ref{prop:specified}
+uses actual flags of $W_v$ for the further subobjects.
+It would be unwarranted to infer an identification
+of the entire lattice of length $ne_v$ with the
+entire character lattice from the scalar calculation.
+
+\Needspace{8\baselineskip}
+\ntitle{Exchange by one common summand}\label{sec:exchange}
+
+We turn to an issue about the marks. At a large prime
+a uniform tuple of residues is often used to compute
+with an integer tuple on the original letters. Adding
+uniform noise produces the right marginal. Retaining
+the equations on the original letters requires a map
+back. We first give a geometric criterion for such
+a comparison.
+
+Let $X,Y$ be closed convex subcones of a complete
+$\mathrm{CAT}(0)$ cone with vertex $0$, projections
+$\pi_X,\pi_Y$ and polarization
+\[
+             \pair xy=(\|x\|^2+\|y\|^2-d(x,y)^2)/2.
+\]
+Use the usual cone metric, so positive multiples of
+two points span a Euclidean sector. The cone of
+filtrations and its metric ultralimits have this
+property. In particular $a\co b$ is addition in
+this sector. The midpoint inequality gives
+\begin{equation}\label{eq:super}
+ \pair z{a\co b}\ge\pair za+\pair zb,\qquad
+ d(z\co a,z\co b)\le d(a,b).
+\end{equation}
+The pairing with $z$ is $\|z\|$-Lipschitz. For the
+last fact divide the difference of the squared
+distances from $tz$ by $2t$ and let $t\to\infty$.
+
+Suppose that $b$ satisfies $\pi_X b=\pi_Y b=0$.
+This means $\pair bu\le0$ on $X\cup Y$, by
+minimizing over each ray. For $r>0$ put
+\[
+                  F_r x=\pi_Y(rb\co x),\qquad
+                  G_r y=\pi_X(rb\co y).
+\]
+Call $x\in X$ and $y\in Y$ exchanged at $r$ if
+$F_r x=y$ and $G_r y=x$.
+
+\begin{theorem}\label{th:ex}
+For $x\in X$, $y\in Y$, $r>0$ the following are
+equivalent.
+\begin{enumerate}
+\item They are exchanged at $r$.
+\item $F_r x=y$ and $\|y\|=\|x\|$.
+\item
+\begin{equation}\label{eq:same}
+       rb\co x=rb\co y,\qquad \pair bx=\pair by=0 .
+\end{equation}
+\end{enumerate}
+The same pair is then exchanged at every $s\ge r$.
+The union of these correspondences over $r>0$
+is the graph of an isometry between subsets of $X,Y$.
+Its closure is an isometry as well.
+\end{theorem}
+
+\begin{proof}
+Both maps are contractions fixing zero, giving the
+first implication. Absorb $r$ into $b$. With
+$P=b\co x$ one has $\pair Py=\|y\|^2$ by nearest
+projection and minimization on the ray. Also
+$\pair Pb=\|b\|^2+\pair xb$ by the sector law.
+Consequently
+\begin{align}
+ d(P,b\co y)^2
+ &\le\|P\|^2+\|b\co y\|^2-2\pair Pb-2\pair Py\notag\\
+ &=\|x\|^2-\|y\|^2+2\pair by.                     \label{eq:angle}
+\end{align}
+In the second case the right side is nonpositive.
+This proves equality of the two sums and vanishing
+of $\pair by$. The equality of their norms now
+forces $\pair bx=0$.
+
+Conversely $P=b\co x$ with $\pair bx=0$ is at
+distance $\|b\|$ from $x$, and for any $u\in X$
+\[
+                \|b\| d(P,u)\ge\pair Pb-\pair ub
+                                      \ge\|b\|^2 .
+\]
+This gives $\pi_X P=x$ also when $b=0$. Apply the
+same proof on the other side. Finally, add $(s-r)b$
+to the common sum in \eqref{eq:same}. On each side
+this is an operation inside one sector. Thus a
+finite list of pairs can always use one common
+$s$, which proves the assertions on distances by
+applying the two contractions. The extension to the
+closure follows from completeness.
+\end{proof}
+
+This argument never cancels $b$. The equality of the
+sums in \eqref{eq:same} is the useful conclusion.
+It permits operations on the flags before their
+projection back to $X,Y$.
+
+\Needspace{8\baselineskip}
+\ntitle{A bound for fibres of systems of equations}\label{sec:hn}
+
+Work first on any rank module of finite rank over
+$k=\swK$. For a finite list $z=(z_i)$ of flags at
+distinct marks $t_i$ of the projective line write
+$H_s(z)$ for the fibre of the Harder--Narasimhan
+filtration at any $s$. We need the following properties,
+with no separation between a new point and an old
+mark.
+\begin{align}
+ \tr H_s(z)&=\sum_i\tr z_i,\qquad
+ d(H_s(z),H_s(z'))\le\sum_i d(z_i,z'_i),
+                                                \label{eq:hl}\\
+              \pair b{H_s(z)}&\ge\sum_i\pair b{z_i}
+                                  \quad\text{for every flag }b.
+                                                \label{eq:contact}
+\end{align}
+We recall the proof and the linear conditions that
+give this operation. This will also specify which
+fibre to reduce at a marked point.
+
+For integral jumps in $[-R_i,R_i]$ put $R=\sum_i R_i$,
+choosing integer bounds. Take an affine coordinate
+$T$ containing all marks and $s$. Let $S_j$ be the
+polynomials of degree at most $j$ in the given rows,
+subject to the Taylor conditions
+\[
+          [U^a]f(t_i+U)\in (z_i)_{R_i-a}
+                               \qquad(0\le a<2R_i).
+\]
+Put $D(T)=\prod_i(T-t_i)^{2R_i}$. For $j\ge0$ use
+\begin{equation}\label{eq:old}
+ (H_s(z))_{R-j}=\ev_s
+  \left\{f:\deg f\le j,\quad
+      D f\in\sum_{b=0}^{2R} T^b S_j\right\}.
+\end{equation}
+The jumps lie in $[-R,R]$. One may use $\ev_s S_j$
+off the marks. At a mark the condition on $Df$
+takes the fibre of the saturated span. For example
+if every permitted section vanishes once at $s$,
+raw evaluation would see zero even if division by
+$T-s$ gives a nonzero leading term.
+
+These are the equations of
+\gsref{7}{the polynomial fibre formula} and
+\swat{Foundations/Sections/HarderNarasimhan}{279-L342}{the
+section theorem}. To recall why the finite test suffices,
+in $\sum_{b\ge0}T^b S_j$ a polynomial of degree
+$\le j+l$ can be written with $b\le l$, for $l\ge0$.
+If the top exponent is larger, its coefficient
+polynomial has degree less than $j$ and can be
+multiplied by $T$ in $S_j$ by nesting of the Taylor
+constraints. Reduce the exponent successively.
+The factor $D$ clears all prescribed Taylor
+conditions. The proof of the saturated formula works
+over every infinite field for integral jumps.
+
+For real weights over $k$ use the
+\swat{\swpar/HNFiltration/Basic}{189-L203}{distance estimate}
+in \eqref{eq:hl}. Truncate, multiply the jumps by
+$q=p^{l!}$, round down to integers, apply the
+integral construction and divide heights by $q$.
+Take $l\to\infty$ and remove the truncations.
+This works by
+\swat{\swpar/HNFiltration/Frobenius}{95-L115}{Frobenius
+scaling}, since the indicated Frobenius fixes all
+marks and $s$ for large $l$. The mean formula
+follows from the degree formula for integral jumps
+and this approximation.
+
+For a subspace $A$, restriction $z|_A$ means
+intersecting each step with $A$. Inclusion carries
+the witnesses of \eqref{eq:old} on $A$ into the
+original system. Therefore
+\[
+        H_s(z|_A)\le H_s(z)|_A,\qquad
+        \tr(H_s(z)|_A)\ge\sum_i\tr(z_i|_A).
+\]
+Here the order is inclusion at every height. This
+passes to real jumps by the same approximation.
+Restriction is a contraction by the grid inequality
+for subspaces and quotients in
+\gsref{8}{the restriction argument}. For a bounded
+$b$ integrate the last trace inequality over its
+steps $A=b_a$. On $[-L,L]$ this integral for a
+flag $u$ gives $\pair b u+L\tr u$ when $b$ is
+bounded by $L$ in absolute height. The mean terms
+cancel. Truncating $b$ proves \eqref{eq:contact}.
+
+All properties in \eqref{eq:hl}--\eqref{eq:contact}
+hold for
+\begin{equation}\label{eq:scale}
+                      H(z)=h^{-1} H_s((h z_i)_i)
+                                      \qquad(h>0).
+\end{equation}
+We keep $h$ in the notation when it matters.
+The unscaled operation is not presumed homogeneous
+in the fixed marks.
+
+\Needspace{8\baselineskip}
+\ntitle{Transporting the whole fibre}\label{sec:commute}
+
+The next result only needs the Lipschitz and pairing
+inequalities. It works for the fibre with arbitrary
+marks and arbitrary positive scale varying from stage
+to stage. The number of arguments is fixed.
+
+\begin{lemma}\label{lem:def}
+Let $H$ satisfy the distance estimate in \eqref{eq:hl}
+and \eqref{eq:contact} in a cone as in
+Section~\ref{sec:exchange}. Put $r_i\ge0$, $r=\sum_i r_i$
+and $Z=H(z)$. Then
+\begin{equation}\label{eq:mainH}
+ \boxed{\quad
+ d\big(H((z_i\co r_i b)_i), Z\co rb\big)^2
+ \le 2r\left(\pair b Z-\sum_i\pair b{z_i}\right).\quad}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $P=H((z_i\co r_i b)_i)$. Then $d(P,Z)\le r\|b\|$
+and
+$\pair bP\ge r\|b\|^2+\sum_i\pair b{z_i}$
+by \eqref{eq:contact} and the sector law. Thus by
+\eqref{eq:super}
+\[
+ d(P,Z\co rb)^2
+ \le d(P,Z)^2+r^2\|b\|^2+2r\pair bZ-2r\pair bP .
+\]
+Substitution proves the result.
+\end{proof}
+
+\begin{theorem}\label{th:transport}
+Assume the setup of Theorem~\ref{th:ex}, and that
+$H$ as above carries lists from $X$ into $X$ and
+lists from $Y$ into $Y$. If $x_i,y_i$ are exchanged
+at $r_i>0$, then $H(x),H(y)$ are exchanged at
+$\sum_i r_i$. This also holds for the closed
+correspondence when $H$ is continuous.
+\end{theorem}
+
+\begin{proof}
+For $Z=H(x)$, since $Z\in X$, one has
+\[
+       0\ge\pair b Z\ge\sum_i\pair b{x_i}=0.
+\]
+The same is true for $W=H(y)$. By \eqref{eq:mainH}
+and \eqref{eq:same},
+\[
+    Z\co rb=H((x_i\co r_i b)_i)
+           =H((y_i\co r_i b)_i)=W\co rb .
+\]
+Apply Theorem~\ref{th:ex} and pass to limits.
+\end{proof}
+
+We give a quantitative version to specify the kind
+of approximation allowed here. With both projections
+of $b$ still zero, take arbitrary $x_i\in X,y_i\in Y$.
+Write
+\[
+ L=\sum_i d(x_i\co r_i b,y_i\co r_i b),\qquad
+ a_x=-\sum_i\pair b{x_i},\qquad a_y=-\sum_i\pair b{y_i}.
+\]
+Then
+\begin{equation}\label{eq:robust}
+ \max\{d(F_r Z,W),d(G_r W,Z)\}
+               \le L+\sqrt{2r a_x}+\sqrt{2r a_y}.
+\end{equation}
+Indeed, with $P=H((y_i\co r_i b)_i)$,
+$d(P,W)\le r\|b\|$ and
+$\pair bP\ge r\|b\|^2-a_y$. For $\|b\|>0$ the
+distance of $P$ to $Y$ is at least
+$(r\|b\|-a_y/\|b\|)_+$ by the argument in
+Theorem~\ref{th:ex}. Pythagoras gives
+$d(\pi_Y P,W)^2\le2r a_y$. Now apply the Lipschitz
+bound to the two lists with $r_i b$ added and
+\eqref{eq:mainH} to the first list. Interchange the
+sides for the other assertion. The case $b=0$ is
+immediate.
+
+\paragraph{Ultralimits.}
+We take bounded sequences of flags modulo distance
+tending to zero along an ultrafilter. A bound on a
+set belonging to the ultrafilter suffices. The
+metric, norms and pairings are their limits. Projection
+to a sequence of closed convex subcones through zero
+gives metric projection to the ultralimit of the
+subcones, by the projection inequality. In this
+application the subcones can be the fixed flags of
+two different groups of permutations at each stage.
+The fibre is equivariant for each group because all
+the equations \eqref{eq:old} are. The bounds
+\eqref{eq:hl} imply that \eqref{eq:scale} induces an
+operation on these ultralimits. In particular
+Theorem~\ref{th:transport} applies when the projections
+of the common summand only \emph{tend} to zero.
+There is no uniform bound required on $h$ or on
+the degrees of the polynomial witnesses in that
+assertion.
+
+\Needspace{8\baselineskip}
+\ntitle{All linear equations on the same variables}\label{sec:linear}
+
+Continue to take $X,Y$ to be the flags fixed by two
+given groups acting on the rank module by linear
+symmetries. On $m$ rows take their diagonal actions,
+denoting the fixed cones by $X^{(m)},Y^{(m)}$.
+Use $b^{(m)}$, the direct sum of $m$ copies of $b$.
+These choices also apply stagewise in an ultralimit.
+We first show that the comparison in any arity is
+compatible with the one in arity one.
+
+\begin{lemma}\label{lem:maps}
+In all arities the projections of $b^{(m)}$ are
+zero if those of $b$ are zero in arity one.
+The closed isometry of Theorem~\ref{th:ex} preserves
+direct sums, changes by invertible scalar matrices,
+shifts, nonnegative multiples, $\co$, meets and
+joins. It fixes the two-step flag $1_L$ for every
+subspace cut out by scalar linear equations without
+any further conditions. Scalar matrices here may
+vary with the stage.
+\end{lemma}
+
+\begin{proof}
+The direct sums for a given decomposition form a
+closed convex subcone. Distances squared add and
+geodesics are componentwise. The cone is preserved
+by each group. Projecting an arbitrary group-fixed
+flag to this subcone produces a group-fixed flag
+at least as near any given direct sum. Consequently
+nearest projection of a direct sum to the fixed
+flags is componentwise, proving the first assertion
+and compatibility of direct sums.
+
+An invertible scalar change is an isometry preserving
+$b^{(m)}$ and commuting with the group actions. It
+therefore intertwines the projections. Both maps
+commute with shifts, since addition of a common
+constant commutes with the projection and
+$(x[c])\co y=(x\co y)[c]$. Thus constants are fixed,
+as is $1_L$ by using coordinates with $L$ a coordinate
+subspace. This uses arbitrary invertible changes,
+including ones with entries varying with the stage.
+Nonnegative multiples use the same multiples of the
+parameter $r$ in \eqref{eq:same}. Midpoints are
+preserved since each map is a contraction preserving
+the endpoint distance. This gives $\co$ as well.
+
+For completeness the squared distance has the
+sorting inequality
+\[
+ d(u\wedge v,u'\wedge v')^2+d(u\vee v,u'\vee v')^2
+                         \le d(u,u')^2+d(v,v')^2.
+\]
+At two heights let the four steps be $A,B,C,D$.
+The sum of ranks of $(A\cap B)\cap(C\cap D)$ and
+$(A+B)\cap(C+D)$ is at least the sum of ranks of
+$A\cap C,B\cap D$, by modularity. Integrate for
+bounded flags and use truncations. This proves the
+inequality, which implies continuity, and it passes
+to the ultralimit.
+
+Each projection is monotone. For $u\le v$ sort the
+two projections by meet and join. They are still
+fixed and the sum of squared distances to $u,v$
+cannot go up. Uniqueness forces them to be already
+ordered. Addition of $b^{(m)}$ is monotone by the
+two-flag sum rule. Thus $F_r,G_r$ are monotone.
+A monotone contraction keeping the distance of two
+points preserves their meet and join. Indeed the
+squared distances from the first to the meet and
+join add to the squared distance of the pair.
+In an ordered triple the two squared distances to
+the middle add to at most the squared distance of
+the extremes, by sorting. Apply this to the images
+of the meet and join, with the meet and join of
+the images as the respective middle points. All
+extra distances must vanish. See also the
+\pfile{ValuedLattice/RealFiltration/Metric}{sorting lemma}.
+Use a common $r$ for each finite list and take
+closures.
+\end{proof}
+
+\paragraph{Which step is meant in an ultralimit.}
+Use the rank ultraproduct of the subspace systems
+in each arity, that is, sequences modulo rank distance
+tending to zero. Subspaces form complete metric
+spaces here and $A\mapsto 1_A$ is isometric for
+the square root of the rank distance. For a flag
+$x$ represented by $x_j$ we call
+\begin{equation}\label{eq:intr}
+            x_a^{\,*}=\lim_{c\uparrow a}[(x_j)_c]
+\end{equation}
+its step at $a$ in this system. The limit exists
+by nesting and bounded ranks. It is independent of
+the representative by \eqref{eq:stepcont}, applied
+at separated levels on either side. At a continuity
+point of $\rho x_a^{\,*}$ it is the literal sequence
+$[(x_j)_a]$, by squeezing. At a jump this need not
+hold. For example heights $-1/j$ and $0$ have zero
+limiting distance but give different literal steps
+at zero. Where no limit is taken use $x_a^*=x_a$.
+
+\begin{theorem}\label{th:ppx}
+Take any collection of pairs in the closed
+correspondences of Lemma~\ref{lem:maps}. In all
+arities the rank-closed systems generated by their
+steps \eqref{eq:intr} under finite linear equations
+and projections are isomorphic, by a map carrying
+each given step to its partner. It is an isometry
+for rank distance and preserves every specified
+scalar graph. One can adjoin the outputs of
+Theorem~\ref{th:transport}, also for varying scales
+and marks, before taking the steps. No distributivity
+of the list is required.
+\end{theorem}
+
+\begin{proof}
+First the marginal measures of an exchanged pair
+agree. Apply the isometry to $x$ clamped between
+constants, using the meet and join. The mean is
+preserved by pairing with the constant one.
+Differences of such means give integrals of the
+tails on all bounded intervals. These determine
+the left continuous tails of \eqref{eq:intr}. To
+see the integration assertion for varying flags,
+bracket each integral by endpoint sums on a
+partition. The gap is bounded by the mesh times
+the total rank. This argument requires no assertion
+about second moments in a weak limit.
+
+At a continuity point $a$ consider
+\[
+     \frac1\epsilon
+     \left(\big(x[-a+\epsilon]\vee 0\big)\wedge
+                                      \const(\epsilon)\right)
+                                     \qquad(\epsilon>0).
+\]
+Here $\const(c)$ is the constant height $c$. The
+squared distance to $1_{x_a^*}$ is bounded by the
+limiting mass between $a-\epsilon$ and $a$, with
+the upper endpoint excluded. It tends to zero.
+Thus the two-step flags are exchanged in the closed
+correspondence. Pass to the limit from below at
+the remaining levels.
+
+On two-step flags one now has intersection and
+sum. A system on several input subspaces is obtained
+by taking products and intersecting with scalar
+graphs, with further full coordinates for extra
+variables. To project a subspace to the visible
+coordinates, add the entire hidden coordinate space
+and intersect with the visible space. This uses
+only the operations in Lemma~\ref{lem:maps}.
+The identity for the distance between two-step
+flags proves preservation of all ranks and all
+equalities of presentations. Apply the reverse
+map and take completions.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The comparison on the original letters}\label{sec:noise}
+
+Here is the summand $b$ that makes this argument
+applicable. We work first at one place. Let $\Theta$
+be a uniform pattern of letters determining all the
+given variables. Let $\psi$ be a map from the set of
+patterns into a finite abelian group $G$. Choose
+a uniform $B$ in $G$ independent of the \emph{whole}
+pattern, and write
+\[
+                       S=B+\psi(\Theta).
+\]
+In particular $S$ too is uniform and independent
+of $\Theta$. We keep $B$ and this equation.
+
+For a centered family $u$ on $G$ define its
+restriction to the indicated variables by
+\begin{equation}\label{eq:R}
+            R_\psi u=\pi_\Theta\big(u(B)\co u(S)\big).
+\end{equation}
+This depends on $\psi(\Theta)$ and agrees with the
+\swat{ModP/NearlyUniform/Extension}{82-L118}{restriction
+in the source}. In particular replacing the description
+of the pattern by a refinement does not change it.
+It is a centered flag. Take a self-absorbing family
+$v_0$ on $G$. Its loss on this pattern is given by
+\[
+         \epsilon^2=\|v_0\|^2-\|R_\psi v_0\|^2,\qquad
+         \epsilon\ge0.
+\]
+It is well defined by the
+\swat{\swfam/Lattice}{296-L312}{restriction bound}.
+Put $b=v_0(B)$ and take for $X,Y$ the fixed flags
+for $\Theta,S$ respectively.
+
+\begin{proposition}\label{prop:angle}
+For every self-absorbing $u\le v_0$ in the order
+\eqref{eq:shear}, write $x=R_\psi u$, $y=u(S)$.
+Then
+\begin{gather}
+ \pi_X b=0,\qquad \|\pi_Y b\|\le\epsilon,\qquad
+ \pair bx=0,\quad 0\le\pair by\le\epsilon\|y\| ,
+                                                    \label{eq:almost}\\
+ d(b\co x,b\co y)^2+\|y\|^2-\|x\|^2
+                                    \le 2\pair by.  \label{eq:loss}
+\end{gather}
+\end{proposition}
+
+\begin{proof}
+A centered flag is orthogonal to centered flags
+on an independent variable, and pairs nonpositively
+with arbitrary flags on it, by
+\swat{\gsf/Main}{36-L71}{the independence laws}.
+This gives the first equality and $\pair bx=0$.
+Put $p'=\pi_Y b$. The projection onto $X$ of
+$p'\co v_0(S)$ is zero, since both summands are
+centered and depend on $S$. The projection of
+$b\co v_0(S)$ onto $X$ is $R_\psi v_0$. Thus
+$d(b,p')\ge\|R_\psi v_0\|$, and projection onto
+the ray of $p'$ gives $\|p'\|\le\epsilon$.
+Also $\pair by\le\pair{p'}y\le\epsilon\|y\|$ by
+the projection inequality.
+
+The key absorption inequality from
+\swat{ModP/NearlyUniform/Extension}{190-L211}{the source proof}
+is
+\[
+                      \pair{b\co x}y\ge\|y\|^2 .
+\]
+Indeed $v_0$ absorbs the change by $B$ in $u$,
+and the restriction absorbs the change by
+$\psi(\Theta)$. Their product absorbs the change
+by $B+\psi(\Theta)$. This map has equal fibres, so
+the \swat{\swfam/Order}{403-L427}{pairing inequality
+for absorption} applies to $u$ itself. Now repeat
+\eqref{eq:angle} using this lower bound instead of
+the projection equality. This proves \eqref{eq:loss}.
+Finally $\|x\|\le\|y\|$ by the restriction bound,
+so the pairing on the right is nonnegative.
+\end{proof}
+
+\begin{corollary}\label{cor:anchor}
+Take any ultralimit of such systems with $\|v_0\|$
+bounded and $\epsilon\to0$. For every sequence
+$u\le v_0$ of self-absorbing families the restrictions
+and the uniform values are exchanged at $1$.
+This holds simultaneously for the whole interval,
+allowing $u$, the finite groups, the primes and the
+maps $\psi$ to vary at every stage. A bound by
+$c v_0$ for fixed $c>0$ gives exchange at $c$.
+\end{corollary}
+
+\begin{proof}
+Equations \eqref{eq:almost}--\eqref{eq:loss}
+give \eqref{eq:same} and the projection hypotheses.
+The norms are bounded since $\|u\|\le\|v_0\|$ by
+the order inequality. Apply Theorem~\ref{th:ex},
+also with $cv_0$.
+\end{proof}
+
+This is the limit form of the
+\swat{ModP/NearlyUniform/Extension}{177-L241}{noise estimate}.
+Theorems~\ref{th:transport} and \ref{th:ppx}
+now apply to \emph{all} these values together.
+In particular one can evaluate an entire expression
+of fibres, clamp the final heights, and impose an
+equation on several of the resulting subspaces.
+No separate choice of noise for the subexpressions
+is made.
+
+\paragraph{Why the coupling is marked.}
+For two maps $\psi,\psi'$ on the same pattern,
+the total variation distance of the two laws of
+$(B,\Theta,S)$ is $\Pr(\psi(\Theta)\ne\psi'(\Theta))$.
+Condition on $(B,\Theta)$ and compare the two point
+masses. Forgetting $B$ would make the distance
+zero. Similarly two independent noises would give
+two independent $S$'s, and the pairing of the same
+nonzero centered reading on those two copies would
+be zero. With the common noise it is its squared
+norm.
+
+\Needspace{8\baselineskip}
+\ntitle{The Witt action on the original pattern}\label{sec:bands}
+
+We give a precise consequence for arbitrary subobjects
+of the character systems, including ones whose matrices
+depend on the prime. The order used in this section
+on families is \eqref{eq:shear}. It is distinct from
+stepwise inclusion of filtrations.
+
+In Corollary~\ref{cor:anchor} suppose $G=S_n^m$ at
+each stage and that the upper family dominates
+\begin{equation}\label{eq:band}
+                    c\,E_n(U)^m\le v_0 .
+\end{equation}
+The number $c>0$, set $U$, prime $p$ and depth $n$
+may vary. We take $m\ge1$ fixed. The left side is
+the indicator of the whole indicated part in the
+$m$ positions, with heights multiplied by $c$.
+For example one may take a common positive weight
+on a spectral window on the lowest $n$ digits in
+every position. A deeper ambient level is allowed,
+using the lower-level inclusions \eqref{eq:e}.
+
+In $a$ positions, take sequences of specified
+indicators $P\subseteq E_n(U)^a$. Use the normalized
+valuation and distance
+\begin{align}
+          L(P)&=\lim c^2\val(P),\notag\\
+          \Delta(P,Q)&=\lim c^2
+                      \big(\val(P+Q)-\val(P\cap Q)\big).
+                                                    \label{eq:delta}
+\end{align}
+Here and for the rest of the comparison the limit
+is the indicated ultralimit. The expressions are
+bounded by \eqref{eq:band}. Identify sequences of
+distance zero. Take a single marked tuple for
+$a\le m$, and as many disjoint copies of the tuple
+and its whole pattern as needed for larger arities.
+Pad unused positions by zero in the character module.
+Denote by
+\[
+                        X_P=[R_\psi(cP)]
+\]
+the resulting flag on the original patterns, with
+the product map $\psi$ on copies.
+
+\begin{theorem}\label{th:action}
+The map $P\mapsto X_P$ is faithful after the
+identification in \eqref{eq:delta}. One has
+\begin{equation}\label{eq:coeff}
+   \|X_P\|^2=L(P),\quad
+   \pair{X_P}{X_Q}=L(P\cap Q),\quad
+   d(X_P,X_Q)^2=\Delta(P,Q).
+\end{equation}
+Its image in all arities carries the Witt action
+with the actual scalar labels at the stages. It
+preserves the specified submodule lattice, products,
+graphs, images and inverse images. All can be
+computed from the pairings on these images together
+with the positions of the variables and the scalar
+graphs. At a fixed arity, any further systems on
+the underlying \emph{steps} of these flags have
+the comparison of Theorem~\ref{th:ppx} with the
+uniform tuple.
+\end{theorem}
+
+\begin{proof}
+First work in the given tuple. Every $cP$ with
+$P\subseteq E_n(U)^m$ satisfies the hypothesis of
+Corollary~\ref{cor:anchor}. Equation \eqref{eq:coeff}
+follows from \eqref{eq:ind} and Theorem~\ref{th:ex}.
+For the passage to copies we check the loss condition.
+Use $r$ disjoint copies of the whole setup, and for
+the upper family use their product. Its values are
+the sums by $\co$ of the individual values on the
+separate blocks. Write $b_j=v_0(B_j)$,
+$y_j=v_0(S_j)$ and $x_j=R_{\psi_j}v_0$ on block $j$.
+
+The point whose projection defines the restriction
+of the product is the sum of the $b_j\co y_j$ by
+the isometric product of centered cones on independent
+blocks, as in \gsref{5}{the disjoint-copy calculation}.
+It pairs with the sum of the $x_j$ to give
+$\sum_j\|x_j\|^2$, by projection in each block.
+This test belongs to the fixed cone of all the
+patterns and has squared norm $\sum_j\|x_j\|^2$.
+Hence projection to that cone has squared norm
+at least this large. The squared loss on the
+product is at most $r\epsilon^2$.
+Adding dummy positions does not change the restrictions,
+by \eqref{eq:R} or the
+\swat{ModP/NearlyUniform/Extension}{98-L118}{restriction
+rule for projections of variables}. We therefore
+obtain \eqref{eq:coeff} in every fixed arity.
+
+The submodule operations pass to the indicated
+quotient by rank-nullity. For example changing
+one input of an intersection or changing the domain
+of an image costs at most that input distance.
+For the order we have the exact test
+\[
+       P\subseteq Q
+       \quad\Longleftrightarrow\quad
+                 \pair{X_P}{X_Q}=\|X_P\|^2
+\]
+in the quotient, since this is equivalent to
+$\Delta(P,P\cap Q)=0$. Thus meet and join are
+recovered as greatest lower and least upper bounds
+within the image. Their existence follows by
+applying the operations at each stage. For example
+the rank escaping the intersection of two upper
+bounds is at most the sum of the ranks escaping
+the two bounds.
+
+For products in separate positions take $\co$
+of the two corresponding flags, padded in the
+common list of positions. On the uniform side this
+is the product formula for families, and on the
+original side it follows by Lemma~\ref{lem:maps}.
+The original variables themselves need not be
+independent in those positions. Copies enter only
+when more positions are wanted. The padded values
+in this formula always refer to the displayed
+positions.
+
+A coordinate projection is computed with the
+corresponding full and zero factors by addition
+and intersection. The scalar graphs are given by
+Section~\ref{sec:char} before restriction and are
+themselves in \eqref{eq:band} in the required
+positions, using copies when necessary. In particular
+the displayed graph for $a\in S_n$ uses the actual
+sum of the two variables in \eqref{eq:ordinary},
+restricted to the indicated spectral part. Once
+the graphs have been placed on the pattern, all
+linear operations follow by imposing graph
+conditions and projecting away auxiliary variables.
+This proves the claim about the action. The last
+assertion is Theorem~\ref{th:ppx} applied to this
+same list, now using the underlying flags.
+\end{proof}
+
+The action in this theorem uses the image of the
+indicator lattice with the order in \eqref{eq:coeff}.
+In particular its meet is not defined by intersecting
+steps at equal heights in $W_v$. The latter operation
+is available separately by Theorem~\ref{th:ppx}.
+In computing a scalar graph, an intermediate grading
+such as $p^nD$ can be much larger than the upper
+family. The theorem transports the graph. It does
+not require the exchange of such an intermediate
+grading.
+
+For example, for $a,a'\in R_n$ the squared distance
+on the original pair between the two graphs in the
+limit is
+\begin{equation}\label{eq:precision}
+   \lim 2c^2(\log p)|U|
+               \big(n-\min(n,\ord_p(a-a'))\big).
+\end{equation}
+Use $\ord_p(0)=+\infty$. This follows by computing
+their intersection with Theorem~\ref{th:wm}. In
+particular, when the mass $c^2(\log p)|U|$ per digit
+stays bounded below, the action distinguishes the
+full precision, including a change in the last digit.
+
+\Needspace{8\baselineskip}
+\ntitle{Reduction of the horizontal equations}\label{sec:gen}
+
+Return to the number field $K$. Write $\cA$ for
+the metric ultrapower of the filtrations on $M$
+and similarly in each finite arity. Use positive
+integers $m$ tending to infinity along a free
+ultrafilter and put $h_m=m!$. We call the points
+of $\cA$ horizontal. For the residue comparison
+take the stages
+\[
+            (m,\Pp),\qquad \Pp\mid P,\qquad K_\Pp=\Q_P
+\]
+with a specified embedding, as in the
+\swat{\swl/GenericReduction}{45-L77}{stage construction}.
+The limit is $\lim_m\lim_{\Pp}$, with $P$ tending
+to infinity first. Let $\cB$ be the corresponding
+ultralimit of the flags over $W_\Pp$. We call data
+specified there vertical. They can depend on both
+indices.
+
+For $z=[z_m]\in\cA$ define $jz$ by taking the
+primitive term at depth one of every step of $z_m$
+at $\Pp$. At every fixed place the operation on
+steps preserves rank and inclusion, hence also the
+marginal law, the mean and the norm. It is a
+contraction on flags. Indeed the primitive term
+of an intersection lies inside the intersection
+of the terms, so the two-flag pairing can only
+increase, by integration of joint upper tails.
+This defines $j$ on metric classes.
+
+\begin{theorem}\label{th:generic}
+The map $j$ is an isometry. On the rank
+ultraproducts the same operation on subspaces
+preserves arbitrary finite systems of linear
+equations and projections, with the matrices
+over $K$ allowed to depend on $m$. It carries
+the steps \eqref{eq:intr} to the corresponding
+steps of the images.
+
+For fixed marks $t_i\in\PP^1(K)$ and evaluation
+point $s$, one has
+\begin{equation}\label{eq:jH}
+       j\HH_s(z)=
+       \left[\,h_m^{-1}
+           H_{\bar s}\big((h_m z'_{i,m,\Pp})_i\big)\right]
+\end{equation}
+for any representatives $z'_i$ of $jz_i$, with
+the marks reduced to $\bar t_i$ on the right.
+Here $\HH_s$ is the horizontal fibre at scale
+$h_m$ of the \swat{\swl/Defs}{84-L119}{source}.
+The rule includes $s=t_i$. The same identity
+defines the comparison for marks and evaluation
+points depending on $m$, using on the left the
+sequence of integral section constructions divided
+by $h_m$.
+\end{theorem}
+
+\begin{proof}
+For fixed $m$ clear denominators of every equation
+and retain the places at which they are units.
+Apply Corollary~\ref{cor:good} at depth one,
+including its rank-completion assertion. Every
+finite calculation is preserved in the inner
+limit. There is no uniform bound needed on the
+size of this calculation as $m$ varies. In
+particular apply this to finite pairs of chains
+and their entire grids, obtaining equality
+of distances in the inner limit. Approximation
+by bounded finite chains and the contraction above
+give the assertion for arbitrary flags. Taking the
+outer limit proves the isometry. The assertion
+about steps follows from the construction at
+separated thresholds and rank continuity.
+
+For the last part take bounded integral flags
+$w_{i,m}$ such that $[w_{i,m}/h_m]=z_i$.
+Such flags exist by truncating sufficiently far for
+each $m$ and rounding. The truncation bounds may
+depend on $m$. In characteristic zero take the
+integral section calculation \eqref{eq:old} with
+these inputs and divide by $h_m$. By the
+\swat{\swl/Defs}{105-L119}{integral approximation
+theorem} this computes the indicated $\HH_s$
+for fixed marks.
+
+For fixed $m$, choose the affine coordinate and
+reduce it as well. Bad determinants and collisions
+exclude only finitely many places. Each output
+step is given by the same finite equations
+\eqref{eq:old} at the reduced marks, including
+the multiplication by $D$. Thus the reduction
+of the output and the output of the reduced
+inputs have distance tending to zero in the
+inner limit. The reduced inputs are representatives
+of $jz_i$ after division by $h_m$. Use
+\eqref{eq:hl} in the form \eqref{eq:scale} to
+replace them by arbitrary representatives.
+This proof also proves independence of the
+approximation for moving marks, since $j$ is
+isometric.
+\end{proof}
+
+The use of the inner limit is essential. For example,
+in \eqref{eq:old} the number of linear equations
+can grow with $m$. The proof uses the actual reduced
+marks, with the same coordinate changes. For a
+comparison with the source assertion at a new mark,
+see \swat{\swl/GenericReduction}{168-L252}{the generic
+fibre estimate}.
+
+\Needspace{8\baselineskip}
+\ntitle{From integer tuples to the uniform readings}\label{sec:integers}
+
+Let $V$ be a vector of algebraic integers in $K$
+determined by the fixed uniform finite pattern
+$\Theta$. At a stage use the map
+\[
+          \psi_{m,\Pp}(\Theta)=V\bmod P^m
+                     \quad\text{in }(\Z/P^m\Z)^r
+\]
+through the given embedding. Use independent uniform
+noise $B$ and $S=B+\psi_{m,\Pp}(\Theta)$ as before.
+Here $r$ is the number of positions.
+
+A \swat{ModP/DigitProfile/Basic}{50-L81}{digit profile}
+assigns bounded measurable nonnegative weights
+$a_j(\mu)$ to the successive digits, for $\mu>0$.
+They satisfy $a_j(\mu)\ge a_{j+1}(\mu)$ at each
+parameter. Digit zero is the units digit.
+Use compactly supported profiles, so that only a
+fixed finite number of digits and a compact interval
+in $(0,\infty)$ occur.
+
+For a list $a$ of such profiles denote the associated
+family on the stage group by $u_a$. Write
+\[
+ \|a\|_{\rm pr}^2=\sum_{i,j}\int a_{i,j}(\mu)^2
+                  \frac{\dd\mu}{\mu},\qquad
+                   \tau_a(V)=[R_\psi u_a].
+\]
+The indices are position $i$ and digit $j$, counted
+from the units digit. The stage unit $\mathfrak h$
+is $h_m$, so the available window is
+$(1/h_m,P/h_m]$. It eventually contains the given
+support, and the specified digits belong to the
+first $m$. Thus $\|u_a\|=\|a\|_{\rm pr}$ eventually.
+For the precise family and normalization see
+\swat{\swd/DigitFiltration}{177-L251}{the definition of
+the limit digit filtration}.
+
+We require \emph{full norm} for the upper profile $a$,
+meaning
+\begin{equation}\label{eq:full}
+                        \|\tau_a(V)\|=\|a\|_{\rm pr}.
+\end{equation}
+This is an equality on the original variables.
+It is not a uniformity hypothesis on $V\bmod P^m$.
+By definition it gives the loss condition in
+Corollary~\ref{cor:anchor} for $v_0=u_a$.
+
+\paragraph{The horizontal input from the source.}
+Write $\zeta_a(V)$ for the horizontal centered point
+whose image under $j$ is nearest to $\tau_a(V)$
+among the images of centered points. Here centered
+points in characteristic zero are generated from
+profiles by nonnegative multiples, fibres off the
+marks and metric closure. We use the
+\swat{Lift/FullNorm/Main}{469-L480}{full norm lifting
+theorem}
+\begin{equation}\label{eq:lift}
+                 j\zeta_a(V)=\tau_a(V).
+\end{equation}
+This is a substantial arithmetic input. Equation
+\eqref{eq:full} suffices for it, with the given
+compact support and finite pattern. No additional
+norm hypothesis on a lift is needed.
+
+For example take $K=\Q$, any fixed prime $q$, and
+a uniform tuple of the least integers representing
+the residues modulo $q^d$. Use weight one on the
+first $d$ digits over $(t,qt]$ for any $t>0$.
+This has full norm by the
+\swat{Lift/FullNorm/Rules}{394-L427}{period and uniform box
+theorems}. Here $q$ is fixed, whereas $P$ is the
+auxiliary prime of the stages. For the entire box
+the lifted point is its information flag.
+
+\begin{theorem}\label{th:integer}
+Assume \eqref{eq:full}. Use a fixed integral matrix
+$T$ over $K$ mapping the coordinates of $V$ onto
+a list of output coordinates over $K$. At output
+$i$ use a profile $d_i$ below every $a_j$ for
+which $T_{ij}\ne0$. Then the three entries
+\[
+  \zeta_d(TV)
+         \quad\xrightarrow{\ j\ }\quad
+  [R_\psi(u_d\circ T)]
+         \quad\longleftrightarrow\quad
+  [u_d(TS)]                                          \tag{*}
+\]
+give an isometric comparison on the entire collection
+of readings. The matrix inside the last two entries
+always means its actual reduction modulo $P^m$.
+The comparison retains all the following operations.
+\begin{enumerate}
+\item It intertwines the fibres in \eqref{eq:jH}
+on any finite list of the readings, using the
+\emph{same} reduced marks in both vertical entries.
+It also preserves shifts, nonnegative multiples,
+cone sums, flag meets and joins and the operations
+on block direct sums.
+\item In every fixed arity, any finite system of
+linear equations with conditions on steps of the
+above flags has the same ranks in the three entries,
+using \eqref{eq:intr}. This includes ranks with
+intermediate variables retained, and scalar matrices
+over $K$ depending on $m$.
+\item On the last two entries one may also use
+all the indicated vertical families and actions
+of Corollary~\ref{cor:anchor} and
+Theorem~\ref{th:action}, jointly with the displayed
+readings. Scalar equations on the steps there
+can have coefficients depending on both stage
+indices.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A nonzero maximal minor of $T$ is a unit cofinally,
+so the reduction has equal fibres. The
+\swat{\swd/DigitFiltration}{166-L177}{profile comparison
+for a matrix} gives $u_d\circ T\le u_a$ in the
+sense of \eqref{eq:shear}. The former is a
+self-absorbing family, as an equal-fibre pullback
+of one. Its restriction is the restriction for
+$TV$ by the rule for composition. Apply
+Corollary~\ref{cor:anchor}. The norm of the
+restriction in the limit equals the profile norm
+of $d$, so $TV$ itself has full norm for $d$.
+Equation \eqref{eq:lift} proves the first arrow.
+This recovers the
+\swat{\swd/DigitFiltration}{707-L767}{noise comparison}
+for the initial readings.
+
+For the first arrow now use Theorem~\ref{th:generic}.
+An isometry of cones preserving nonnegative multiples
+preserves midpoints and hence $\co$. For flag meets
+and joins one can either use monotonicity and the
+sorting lemma or use the two-chain grids. For the
+second arrow use Theorems~\ref{th:transport} and
+\ref{th:ppx}. The groups needed there are the two
+stabilizers at each stage. All the indicated vertical
+inputs share those groups and the same summand $b$.
+This proves the assertion even for intersections
+between steps of horizontal readings and steps of
+additional vertical readings in the middle entry.
+\end{proof}
+
+All these statements remain true on metric closures
+with the convention \eqref{eq:intr}. A bound by a
+fixed multiple of the relevant upper profile works
+as well, by scaling. The theorem does not assign
+a fixed scalar in $K$ to an arbitrary matrix in the
+last entry.
+
+\Needspace{8\baselineskip}
+\ntitle{The real height with the prime terms}\label{sec:price}
+
+Here we put a degree calculation on the comparison
+itself. There are two kinds of limits. A finite
+vertical modification has the actual degree
+\eqref{eq:deg}. To compare the heights of entire
+points, heights and jumps each have the unit $h_m$.
+
+For an integral flag $w$ with bounded jumps and
+definable steps in one row use
+\begin{equation}\label{eq:price}
+            a(w)=\int_{\R} f_0(w_t)\dd t
+                         =\sum_{b\in\Z} f_0(w_b).
+\end{equation}
+This is finite since both the zero and full subspaces
+have $f_0=0$. It is exactly the
+\swat{\swa/Degree/SlopeInequality}{399-L405}{height}
+by Proposition~\ref{prop:box}. A witness $(z,c)$
+means there are such $w_m$, with jumps bounded by
+$R h_m$ in absolute value for some integer $R$,
+such that
+\begin{equation}\label{eq:wit}
+        z=[w_m/h_m],\qquad a(w_m)/h_m^2\le c
+                              \quad\text{for almost all }m .
+\end{equation}
+Throughout this section, almost all for an ultrafilter
+means a set belonging to it. This is the
+\swat{Lift/Height/Limit}{136-L152}{source definition}.
+The zero flag gives a witness of cost zero.
+
+\paragraph{The local terms at fixed places.}
+Write $\beta_v(z,l)$ for the local pairing at $v$,
+with the second argument specifying a lattice move.
+We recall its interpretation so as to distinguish
+this number from the pairing at depth one.
+At a finite stage a move with integral jumps $l$
+allows the denominators of order $b$ on its step
+$l_b$. More precisely use the sum of the primitive
+step lattices translated by $[b]$. For a definable
+subspace $A$, intersect with the resulting lattice
+and take the gain of volume on $A$ relative to
+$\Lambda_v A$. Call it $g_v(A,l)$.
+
+For $[w_m/h_m]=z$ and integral $[l_m/h_m]=l$,
+the pairing is
+\begin{equation}\label{eq:beta}
+ \beta_v(z,l)=\lim_m h_m^{-2}\sum_{b\in\Z}
+   \big(g_v((w_m)_b,l_m)-1_{b\le0}\,g_v(M,l_m)\big).
+\end{equation}
+One uses bounded jumps at each individual stage.
+The correction subtracts the contribution of the
+full row at negative heights. Indeed this is the
+\swat{\swa/LocalPairing}{5-L45}{integral of the
+changes of degree} divided by $w_v h_m^2$.
+The \swat{\swl/LocalPairing}{284-L304}{scaled local pairing}
+is independent of the approximations, and satisfies
+\[
+           \pair z l\le\beta_v(z,l)
+               \le\pair{\red_v z}{\red_v l}.
+\]
+Here $\red_v$ means taking the primitive terms at
+depth one at this \emph{fixed} $v$ and passing to
+the limit in $m$. The three quantities can differ.
+For instance two distinct one-dimensional subspaces
+may have equal reductions at depth one.
+
+Use a finite sum $T(z)=\sum_v w_v\beta_v(z,l_v)$
+and put $G=\sum_v w_v\|l_v\|$. The empty sum is
+allowed. This is a $G$-Lipschitz function vanishing
+at zero, by the
+\swat{Lift/Height/Limit}{210-L266}{local sum theorem}.
+Equations \eqref{eq:price} and \eqref{eq:beta}
+show that $a(w_m)/h_m^2$ minus the corresponding
+finite term $T_m(w_m)$ is the normalized integral
+of the negatives of the modified degrees
+\eqref{eq:deg}, with the same full-row convention.
+Here $T_m$ uses the expression before taking the
+limit in \eqref{eq:beta}, summed with weights $w_v$.
+
+\paragraph{One formula for all vertical points.}
+For a vertical flag $x\in\cB$ and $\Lambda\ge G$ put
+\begin{equation}\label{eq:priceall}
+     \HT_\Lambda(x;T)=
+        \inf_{(z,c)\ {\rm witness}}
+             \big\{c-T(z)+\Lambda d(x,jz)\big\}.
+\end{equation}
+For a flag in the uniform coordinates exchanged with
+$x$ on the original letters, use this expression on
+$x$. The inverse is unambiguous by
+Theorem~\ref{th:ex}. A separate extension using the
+uniform flag directly in place of $x$ would measure
+its proximity to a different list of horizontal
+points.
+
+\begin{theorem}\label{th:height}
+The function \eqref{eq:priceall} is finite, is
+$\Lambda$-Lipschitz and is the largest such function
+whose value at $jz$ is at most $c-T(z)$ for each
+witness. At $jz$ for any horizontal $z$ it is exactly
+the \swat{Lift/Height/Lipschitz}{92-L105}{Lipschitz height}
+of $z$ with local sum $T$.
+
+Given representatives $x_{m,\Pp}$ it can be computed
+by the following order of operations. At each $m$
+and for a fixed positive integer $R$, minimize in the
+sense of an infimum over definable integral flags
+$w$ with jumps in $[-Rh_m,Rh_m]$ the expression
+\begin{equation}\label{eq:order}
+       \frac{a(w)}{h_m^2}-T_m(w)+
+        \Lambda\lim_{\Pp}
+             d\big(x_{m,\Pp},\red_\Pp(w/h_m)\big).
+\end{equation}
+Here $\red_\Pp$ uses primitive terms at depth one.
+Take the limit of these infima in $m$, then the
+infimum in $R$.
+\end{theorem}
+
+\begin{proof}
+The zero witness gives the upper bound
+$\Lambda\|x\|$. The lower bound $-G\|x\|$
+follows from $c\ge0$, $|T(z)|\le G\|z\|$
+and the triangle inequality. The envelope assertion
+is immediate from the definition. At a horizontal
+image use the isometry of Theorem~\ref{th:generic}
+and Proposition~\ref{prop:box}.
+
+For each witness take its $w_m$ in \eqref{eq:order}.
+This gives one direction by \eqref{eq:beta}.
+Conversely, fix $R$ and choose within $1/m$ of
+each infimum. The quantities $T_m(w)$ are bounded
+on the given range along the ultrafilter by the
+pairing bound, with $R$ fixed. The value at zero
+is bounded along the ultrafilter. One may change
+representatives to zero on exceptional sets to
+ensure bounded distances in the inner limits.
+It follows that the chosen $a(w)/h_m^2$ have a
+finite limit. Take $z=[w/h_m]$ and any $c$ strictly
+larger than this limit. This gives a witness.
+Decrease $c$ to the limit to get the reverse
+inequality.
+\end{proof}
+
+All terms in \eqref{eq:order} use the degree
+\eqref{eq:deg}. In particular the distance in the
+last term can be calculated from \eqref{eq:income}
+on the intersections of the steps, with the factor
+$w_\Pp$ divided out. The horizontal candidate is
+chosen for the entire inner limit. A different
+choice of that candidate separately at each prime
+could conceal the failure of a horizontal lift.
+
+\Needspace{8\baselineskip}
+\ntitle{A degree on limiting subspaces}\label{sec:limdeg}
+
+We can remove flags of witnesses from the height
+calculation. This will give a construction by
+maximal subspaces, valid in the presence of the
+fixed prime terms and a vertical test.
+
+Let $\cL^r$ be the rank ultraproduct of horizontal
+subspaces in $r$ rows, using $m$ alone. The field
+acting by matrices is the field ultraproduct of
+copies of $K$. Rank takes values in $[0,r]$.
+For $A\in\cL^r$ put
+\begin{equation}\label{eq:phi}
+ \phi(A)=\inf_{[A_m]=A}
+                       \lim_m f_0(A_m)/h_m ,
+\end{equation}
+using definable $A_m$ and allowing $+\infty$.
+For the sign convention, $-\phi$ is a degree.
+
+\begin{lemma}\label{lem:phi}
+The infimum is attained. The function $\phi$ is
+lower semicontinuous in rank distance. It is
+nonnegative, vanishes on zero and the full space,
+adds on direct sums, and satisfies
+\[
+           \phi(A+B)+\phi(A\cap B)\le\phi(A)+\phi(B).
+\]
+In one row the function
+\[
+                    \phi_T(A)=\phi(A)-T(1_A)
+\]
+is again lower semicontinuous and submodular.
+\end{lemma}
+
+\begin{proof}
+Every class has definable representatives by density.
+If $A^{(j)}\to A$ with finite costs converging to
+$c<\infty$, pass to a subsequence and choose
+definable representatives with limiting costs at
+most $c+1/j$ and limiting distances at most $1/j$
+to a fixed representative of $A$. For each $j$
+there is a set in the ultrafilter on which the
+two bounds hold with $2/j$ instead of $1/j$.
+Intersect the first $j$ such sets and $\{m\ge j\}$.
+At $m$ take the largest available $j$, using an
+arbitrary default on the exceptional set. This
+gives cost at most $c$ for $A$. It proves both
+lower semicontinuity and attainment, using a
+constant sequence of classes for the latter.
+
+At the finite stage take the addition matrix on
+$A_m\oplus B_m$. Its kernel is the signed diagonal
+of $A_m\cap B_m$, whose $f_0$ is at least that of
+$A_m\cap B_m$ by the contraction to the first
+coordinate. Use \eqref{eq:contraction} for the
+addition matrix with identity metrics. This gives
+\begin{align}
+  &f_0(A_m\cap B_m)+f_0(A_m+B_m)+\sum_v w_v i_v\notag\\
+  &\hspace{25mm}\le f_0(A_m)+f_0(B_m)+
+                                      \tfrac r2\log 2 ,
+                                                   \label{eq:add}
+\end{align}
+where $i_v$ is the colength of the sum of the
+two primitive lattices in the primitive lattice of
+the sum. Indeed the kernel graph projects back
+with zero index. Divide by $h_m$ and take minimizing
+representatives. This proves submodularity, with
+room for the indices. For direct sums the upper
+bound is immediate, and the same method gives the
+lower bound. Namely project any minimizing representative
+of $A\oplus B$ to the second block. Its kernel,
+read in the first block, and image represent $A,B$,
+and the projection has norm one and nonnegative
+index.
+
+For the assertion about $T$, modify the unit lattice
+by $l_{v,m}$ at the places in \eqref{eq:beta}.
+With $g=g_v(\,\cdot\,,l_{v,m})$, the modified
+colength $i'_v$ for addition satisfies
+\[
+ i'_v=i_v+g(A_m\cap B_m)+g(A_m+B_m)-g(A_m)-g(B_m).
+\]
+Indeed compare volumes in the source, the kernel
+and the image for addition. The kernel uses the
+same modified lattice on the intersection since both
+entries are constrained by the same lattice. This
+argument is the additivity of relative length in an
+exact sequence. One may compare first with a smaller
+common lattice by taking a sufficiently deep ball.
+
+Therefore \eqref{eq:add} holds with $i'_v\ge0$
+and $f_0$ replaced by $f_0-\sum_v w_v g_v$ with
+the specified moves. Divide by $h_m$ and use
+\eqref{eq:beta} with first flag $h_m1_{A_m}$,
+and likewise for the other three flags. This
+proves the assertion, including lower semicontinuity
+since $A\mapsto 1_A$ is continuous.
+\end{proof}
+
+We give two precise checks on this subspace degree.
+
+\paragraph{Prime costs retained at the limiting scale.}
+For each $m$ choose finitely many places and positive
+depths $t_{v,m}$, possibly real, with
+$\sum_v w_v t_{v,m}\le C h_m$ for some fixed $C$.
+The sum
+\begin{equation}\label{eq:indexlim}
+ \lim_m \frac1{h_m}\sum_v w_v
+ i_{v,t_{v,m}}\big([1,1],A_m\oplus B_m\big)
+\end{equation}
+depends only on $A,B$. Indeed both the lengths
+of terms and the ranks of sums are Lipschitz
+with a bound at most $t_{v,m}$ on each input
+in the formula for a truncated index. Passing
+to minimizing representatives in \eqref{eq:add}
+shows that \eqref{eq:indexlim} can be added to
+the left side of the submodular inequality for
+$\phi$. This includes depths proportional to
+$h_m$ at several fixed primes with their distinct
+costs. Charges at smaller scales remain available
+in the unscaled \eqref{eq:deg}. The limit in
+\eqref{eq:indexlim} alone need not detect them.
+
+\paragraph{The degree of a scalar is forced.}
+For $a=[a_m]$ in the field ultraproduct set
+\[
+ H_K(u)=\av_\sigma\log^+|\sigma u|
+              +\sum_v w_v(-\ord_v u)_+,
+                   \qquad H_K(0)=0 .
+\]
+This is the absolute logarithmic height. Let $L_a$
+denote the graph of multiplication by $a$ on one row.
+
+\begin{proposition}\label{prop:field}
+In the notation of \eqref{eq:phi},
+\[
+       \phi(L_a)=\lim_m H_K(a_m)/h_m ,
+\]
+including an infinite value. The elements with
+finite value form a subfield $K^\circ$. In all
+arities subspaces of finite $\phi$ are closed under
+systems of finitely many linear equations and
+projections over $K^\circ$. Their rank closures
+give a complete system of subspaces over this field.
+\end{proposition}
+
+\begin{proof}
+Put $A_m=a_m$ temporarily for the coefficient and
+let $C_m$ be the exact graph. The induced metric and
+index formulas for the column $(1,A_m)$ give
+\[
+  f_0(C_m)=\tfrac12\av_\sigma\log(1+|\sigma A_m|^2)
+                      +\sum_v w_v(-\ord_v A_m)_+ .
+\]
+This differs from $H_K(A_m)$ by at most
+$\tfrac12\log 2$. For the reverse bound let $S_m$
+be any definable representative of the graph in
+the limit. Apply the row $B=(-A_m,1)$ to $S_m$.
+Write $d_m=\rho(B S_m)$, so $d_m\to0$, and put
+$Z_m=S_m\cap C_m$. With $U_m$ the projection of
+$Z_m$ onto the first coordinate, \eqref{eq:product}
+gives
+\[
+         f_0(Z_m)=f_0(U_m)+\rho(U_m) f_0(C_m).
+\]
+Here the column uses no sites. At infinity choose
+the target norm so $B$ contracts, taking covariance
+$1+|\sigma A_m|^2$. At $v$ clear just the denominator
+of this row, so $i_v(B,S_m)\ge-d_m(-\ord_v A_m)_+$.
+Equation \eqref{eq:contraction} gives
+\[
+              f_0(S_m)\ \ge\ (\rho(U_m)-d_m) f_0(C_m).
+\]
+Since $\rho(U_m)\to1$, this proves the formula.
+
+The field assertion now follows by the sum, product
+and inverse bounds for the absolute height.
+More generally, for a matrix of fixed size with
+entries of height $O(h_m)$ along the ultrafilter,
+\eqref{eq:contraction} bounds both the kernel cost
+and the image cost by the input cost plus $O(h_m)$.
+Indeed one uses the positive part of the logarithm
+of the operator norm at infinity, and the maximum
+denominator order of an entry at each finite place,
+multiplied by the number of output rows. Their
+weighted sum is bounded by a constant depending
+only on the sizes times one plus the sum of the
+entry heights. Apply this to minimizing representatives
+and use direct sums. The closure assertion follows
+by continuity.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Covariance and the product law in the limit}\label{sec:chart}
+
+We record an exact formula that prevents approximation
+in rank from changing the determinant of a scalar
+change of variables. It also distinguishes a global
+coefficient from one chosen independently in every
+residue system.
+
+Use the notation $F_P(S)=f(S,P^{-1})$ for a tuple
+of precision matrices $P$. The squared metric is now
+$x^* P x$. Write $v_P(S)=F_P(S)-f_0(S)$.
+
+\begin{lemma}\label{lem:twometric}
+For definable $T\subseteq S$ in $r$ rows and
+$P\succeq Q>0$,
+\begin{equation}\label{eq:twometric}
+             F_P(S)-F_Q(S)\ \ge\
+                   F_P(T)-F_Q(T)-\tfrac r2\log2 .
+\end{equation}
+Consequently if
+$\eul^{-2L}1\preceq P\preceq\eul^{2L}1$ then
+\[
+   |v_P(S)-v_P(T)|
+         \le L(\rho S-\rho T)+\tfrac r2\log2.
+\]
+\end{lemma}
+
+\begin{proof}
+On $S\oplus T$ take addition with source precision
+$P\oplus Q$. It contracts to precision
+$(P^{-1}+Q^{-1})^{-1}$ and has index zero. On the
+kernel the precision is $P+Q$ by the induced metric
+formula and the integral inverse to the graph map.
+Thus
+\[
+    F_P(S)+F_Q(T)\ge
+       F_{(P^{-1}+Q^{-1})^{-1}}(S)+F_{P+Q}(T).
+\]
+The two precisions on the right dominate $Q/2$ and
+$P$ respectively. This proves \eqref{eq:twometric}.
+Compare $P$ with each of the scalar bounds and
+use the scalar metric rule for the last assertion.
+\end{proof}
+
+\begin{theorem}\label{th:chart}
+Let $C$ be a full-column matrix over $K^\circ$,
+represented by $C_m$. For any $A$ in the limiting
+subspace system and any definable representatives
+$A_m$ the limits
+\[
+   v(C,A)=\lim_m v_{C_m^* C_m}(A_m)/h_m,\qquad
+   i(C,A)=\lim_m I(C_m,A_m)/h_m
+\]
+are finite and independent of those representatives.
+One has
+\begin{equation}\label{eq:chart}
+                 \phi(CA)=\phi(A)+v(C,A)-i(C,A).
+\end{equation}
+The total weighted absolute change of the separate
+finite indices divided by $h_m$ also tends to
+zero upon changing representatives. For an ordinary
+subspace $L$ over $K^\circ$, viewed on the rows
+by its scalar equations, the product has
+\begin{equation}\label{eq:pro}
+        \phi(A\smprod L)=
+                    \rho(L)\phi(A)+\rho(A)\phi(L).
+\end{equation}
+Use the convention that a zero factor gives zero.
+\end{theorem}
+
+\begin{proof}
+First suppose the matrix is square invertible, with
+inverse $B_m$. All entries of $C_m,B_m$ have height
+$O(h_m)$ because the size is fixed. The field $K$
+is fixed too, so both Archimedean operator norms
+are at most $\exp(O(h_m))$ uniformly in the embeddings.
+Lemma~\ref{lem:twometric}, through the intersection
+of any two representatives, proves independence
+at infinity. The scalar metric bounds give finiteness.
+
+At $v$ let $b_v,c_v$ be the largest denominator
+orders in $B_m,C_m$ respectively, with zero included
+in the maximum. Clear $C_m$ locally by a scalar
+of order $c_v$. Its integral image on the primitive
+domain contains the primitive target shifted down
+by $t=b_v+c_v$, by the inverse matrix. Thus its
+index is read at depth $t$ alone. For nested domains
+the increase of this cleared index is in
+$[0,t\,\Delta\rho]$, where $\Delta\rho$ is the rank
+increase. Indeed the target term gains $t\,\Delta\rho$
+and the image term gains between zero and this
+amount by rank-nullity. Undoing the clearance gives
+absolute difference at most $t\,\Delta\rho$.
+The sum $\sum_v w_v(b_v+c_v)$ is $O(h_m)$.
+Use intersections again. This proves the claimed
+independence and boundedness at finite places.
+
+For each representative the chart formula for $f$
+gives
+\[
+         f_0(C_m A_m)=f_0(A_m)+v_{C_m^* C_m}(A_m)
+                                      -I(C_m,A_m).
+\]
+Since $C_m$ and its inverse take the two classes
+of representatives onto one another, this proves
+\eqref{eq:chart}. For a rectangular matrix complete
+it by coordinate columns to a square invertible
+one. Pad the input with zero rows. The primitive
+index is unchanged and the metric on this coordinate
+subspace uses the indicated compression of the
+precision by the induced metric formula. The cost
+is unchanged by padding by Lemma~\ref{lem:phi}.
+
+Finally choose a basis matrix for $L$. Its tensor
+product with the identity acts on a direct sum of
+$\rho(L)$ copies of $A$ to give $A\smprod L$.
+For representatives made from one minimizing
+sequence for $A$, this direct sum is minimizing by
+Lemma~\ref{lem:phi}. Equation \eqref{eq:chart}
+and its proof say that its image is still minimizing.
+Use \eqref{eq:product} on these representatives.
+Using the same argument on a full input shows
+that the scalar subspace representatives for $L$
+are minimizing. This proves \eqref{eq:pro}.
+\end{proof}
+
+For two arbitrary finite-cost subspaces the same
+choice of representatives gives the upper bound
+by the right side of \eqref{eq:pro}, on disjoint
+copies. The exact product \eqref{eq:product}
+always holds before taking the infimum. The
+argument in this section only proves equality
+after that infimum when one factor has the
+indicated scalar presentation.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering height by integrating the subspace degree}\label{sec:integral}
+
+Write $z^{[R]}$ for the flag obtained by clamping
+the heights to $[-R,R]$. Call $z\in\cA$ tight if
+$d(z,z^{[R]})\to0$. This condition on second
+moments defines a closed set, since clamping is
+a contraction. It matters in a metric ultrapower.
+Height $m$ on rank $m^{-2}$ and zero elsewhere
+can leave norm one while every fixed positive
+step has limiting rank zero.
+
+For a tight flag define
+\[
+           \Phi(z)=\int_{\R}\phi(z_a^*)\dd a ,
+\]
+using \eqref{eq:intr}, and set $\Phi(z)=+\infty$
+for the other flags. The integral is measurable
+by lower semicontinuity and the left continuity
+of the steps in rank. The system of tight flags
+identifies isometrically with the filtrations on
+$\cL^1$ with finite second moment. Indeed a finite
+chain of classes has nested representatives by
+taking successive intersections. The two-chain
+grids on finite flags agree and bounded flags can
+be approximated by finite grids. Apply truncation
+and metric completion. For the inverse description
+the steps are precisely \eqref{eq:intr}.
+
+\begin{theorem}\label{th:relaxed}
+The closure of the set of witnesses \eqref{eq:wit}
+in $\cA\times\R$ is exactly
+\[
+                         \{(z,c):\Phi(z)\le c\}.
+\]
+Consequently, with no choice of approximating
+flags in the formula,
+\begin{equation}\label{eq:relax}
+       \HT_\Lambda(x;T)
+         =\inf_{z\in\cA}
+                \big(\Phi(z)-T(z)+\Lambda d(x,jz)\big).
+\end{equation}
+In particular $\Phi(z)=\sup_{\Lambda\ge0}
+\HT_\Lambda(jz;0)$, allowing $+\infty$.
+\end{theorem}
+
+\begin{proof}
+First, $\Phi$ is lower semicontinuous. For a convergent
+sequence of tight flags the limit is tight and
+the steps converge in rank at all continuity
+points of the limiting marginal by
+\eqref{eq:stepcont}. Apply Fatou's lemma to $\phi$.
+
+We show $\Phi(z)\le c$ for a witness. Put
+$z_m=w_m/h_m$ with range $[-R,R]$. A direct
+interchange of an ultralimit with a height integral
+would require justification. Instead partition
+$[-R,R]$ into intervals $I$. In each open interval
+choose at stage $m$ a step $A_m^I$ of $z_m$
+minimizing $f_0$ there. This uses just finitely
+many values. Then for this fixed partition,
+\[
+   \sum_I |I|\,\phi([A_m^I])
+                \le\lim_m a(w_m)/h_m^2\le c.
+\]
+Use a sequence of partitions of mesh tending to
+zero. At almost every $a$ the class for the interval
+containing $a$ tends in rank to $z_a^*$. Indeed
+all the selected steps lie between steps at any
+fixed two continuity points straddling $a$ once
+the mesh is small. This gives the claim at every
+continuity point apart from the countably many
+partition endpoints. Apply ordinary Fatou to
+these simple functions. This proves one inclusion.
+
+For the other inclusion suppose $\Phi(z)<\infty$.
+Clamp to $[-R,R]$ and divide this interval into
+equal parts of length $\delta$. In each part choose
+a continuity point $a_i$ so that
+\[
+             \delta\sum_i\phi(z_{a_i}^*)
+                               \le\Phi(z)+\epsilon .
+\]
+This is possible by averaging, for any $\epsilon>0$.
+Put $A_i=z_{a_i}^*$ in order of increasing height.
+Using $A_i$ throughout its part makes a finite
+flag within $\delta$ of $z^{[R]}$. Indeed each
+jump moves by at most $\delta$.
+
+Choose minimizing representatives for the $A_i$
+separately. They can be made nested without
+increasing the sum of their limiting costs. Insert
+each new term into an already decreasing list by
+replacing the first term and the new term by their
+join and meet, keeping the join and carrying the
+meet on to the next comparison. This gives a
+decreasing list by induction. It leaves the
+ordered limiting classes unchanged. Each comparison
+costs at most $\tfrac12\log 2$ before normalization
+by \eqref{eq:add}. The number of comparisons is
+fixed while $m$ tends to infinity. This is the
+reason for equal lengths of the parts.
+
+Take these nested representatives and round the
+endpoints after multiplication by $h_m$ to integral
+heights. The resulting $w_m/h_m$ represent the
+finite flag. The limit of $a(w_m)/h_m^2$ is the
+sum with weights $\delta$ of the limiting costs,
+since the normalized widths tend to $\delta$ and
+all individual costs are bounded after normalization.
+Any strictly larger bound is a witness bound.
+Let $R\to\infty$, $\delta,\epsilon\to0$.
+This proves the closure assertion.
+
+Taking the infimum of a continuous affine cost
+in the bound variable plus the continuous distance
+and local terms gives \eqref{eq:relax}. For the
+last assertion, a bounded sequence of values of
+$\HT_\Lambda(jz;0)$ as $\Lambda\to\infty$ forces
+near minimizers to converge to $z$. Apply lower
+semicontinuity. The other inequality follows by
+testing $z$.
+\end{proof}
+
+For a tight flag with $\Phi$ finite one can also
+write
+\begin{equation}\label{eq:totphi}
+ \Phi(z)-T(z)
+     =\int_{\R}\big(\phi_T(z_a^*)-
+                   1_{a\le0}\phi_T(M)\big)\dd a .
+\end{equation}
+Use a bounded finite flag first. The identity
+for $T$ follows from \eqref{eq:beta} by slicing
+at its finite list of jumps. It extends on bounded
+windows by approximation, since $T(1_A)$ is
+continuous in rank. Then take symmetric truncations,
+using continuity of $T$ on flags. We use this
+truncation convention whenever necessary in
+signed integrals.
+
+\Needspace{8\baselineskip}
+\ntitle{Computing the comparison by maximal subspaces}\label{sec:prox}
+
+There is an alternative to the infimum over
+filtrations in \eqref{eq:relax}. For each level
+$a\in\R$ we shall make one choice of a subspace.
+The choices give a filtration automatically. This
+is the Harder--Narasimhan construction for the
+following degree, with a vertical flag $x$ and
+a real parameter $s>0$,
+\begin{equation}\label{eq:coefdeg}
+          b_s(A)=\pair{x}{j1_A}-s\phi_T(A)
+                    \qquad(A\in\cL^1).
+\end{equation}
+The allowed value $-\infty$ rules out a subspace
+of infinite cost. The first term tests the subspace
+against the original flag, including when that flag
+has no horizontal lift. If $x$ is the image on
+the pattern of a Witt graph, it is computed by
+\eqref{eq:mixed} on its steps.
+
+\begin{theorem}\label{th:prox}
+For each $a$ there is a largest maximizer $U_a$
+of $b_s(A)-a\rho A$. The $U_a$ are the steps of
+a tight horizontal flag $z_s$ of finite $\Phi$,
+with
+\begin{equation}\label{eq:cert}
+      b_s(A)\le\pair{z_s}{1_A}
+       \quad\text{for all }A,\qquad
+      b_s(U_a)=\pair{z_s}{1_{U_a}},\qquad
+      \tr z_s=b_s(M).
+\end{equation}
+For $J_s(z)=\tfrac12 d(x,jz)^2+s(\Phi(z)-T(z))$
+one has
+\begin{align}
+  J_s(z_s)&=\tfrac12(\|x\|^2-\|z_s\|^2),\notag\\
+  J_s(z)&\ge J_s(z_s)+\tfrac12 d(z,z_s)^2.         \label{eq:prox}
+\end{align}
+
+Consequently the required Lipschitz height is
+\begin{equation}\label{eq:proxheight}
+ \boxed{\quad \HT_\Lambda(x;T)=
+            \inf_{s>0}\left\{
+             \frac{\|x\|^2-\|z_s\|^2}{2s}
+                    +\frac{s\Lambda^2}{2}\right\}.\quad}
+\end{equation}
+Thus one can obtain the real height from subspaces,
+their unmodified degrees, the finite-place changes
+and the intersections of the actual marked tests.
+\end{theorem}
+
+\begin{proof}
+Write $b=b_s$ and $C=\|x\|+sG$. The function
+$b$ is upper semicontinuous and supermodular, with
+$b(0)=0$ and $b(A)\le C\sqrt{\rho A}$. For the
+term involving $x$, supermodularity follows by
+intersecting $jA,jB$ with a step of $x$ and using
+\[
+  (jA\cap x_t)+(jB\cap x_t)\subseteq j(A+B)\cap x_t .
+\]
+First integrate for bounded flags at every stage,
+then truncate and take limits for each flag
+before the ultralimit. The map $j$ preserves the
+two subspace operations by Theorem~\ref{th:generic}.
+Equivalently apply the inequality at each stage
+to the actual sum and intersection of the images.
+Replacing those by the primitive terms in the
+limit costs zero by Cauchy's inequality. Continuity
+in $A$ follows from the same inequality. Use
+Lemma~\ref{lem:phi} for the other terms.
+
+\paragraph{Largest maximizers.}
+For a fixed $a$ let $g(a)$ be the supremum.
+It is finite. Among the subspaces within $\epsilon$
+of the supremum take the supremal rank, and let
+$r_*$ be its limit as $\epsilon\downarrow0$.
+Choose a maximizing sequence with ranks tending
+to $r_*$. The join of two members is within the
+sum of their errors of $g(a)$, by supermodularity.
+Thus the rank of the join tends to $r_*$ as both
+indices tend to infinity. The sequence is Cauchy
+in rank. Its limit is a maximizer by upper
+semicontinuity, and contains every other maximizer
+by taking the join.
+
+At $a<a'$ the comparison of the join and the
+intersection with the two maximizers gains at least
+\[
+                 (a'-a)\rho\big(U_{a'}/(U_a\cap U_{a'})\big)
+\]
+in the sum of the two objectives. Thus $U_{a'}$
+is contained in $U_a$. The limit from below is
+again a maximizer by upper semicontinuity and the
+continuity of $g$, and hence is $U_a$. This proves
+left continuity. Comparison with $0,M$ respectively
+at the two ends gives
+\[
+    \rho U_a\longrightarrow0\quad(a\to+\infty),
+    \qquad \rho U_a\longrightarrow1\quad(a\to-\infty).
+\]
+
+\paragraph{Second moment.}
+Clamp this chain to $[-R,R]$ to give a tight flag
+$u$. The equality $b(U_a)=g(a)+a\rho U_a$
+shows that the values of $\phi$ on this bounded
+window are bounded. Integrate the maximum inequality,
+testing against the constant zero height, whose
+steps are $M$ for $a\le0$ and $0$ for $a>0$.
+We obtain
+\begin{equation}\label{eq:boundmom}
+    \tfrac12\|u\|^2+s\Phi(u)
+                  \le\pair x{ju}+sT(u)\le C\|u\|.
+\end{equation}
+Indeed the integral of
+$a(\rho u_a^*-1_{a\le0})$ is half the second
+moment. For $\pair x{ju}$ use integration of
+$\pair x{j1_{u_a^*}}-1_{a\le0}\pair x{j1_M}$.
+This identity holds for finite flags by the
+two-chain formula and then for bounded flags
+by grid approximation. It holds for arbitrary
+$x$ in the metric ultralimit since the finite-flag
+identity does. Use \eqref{eq:totphi} for the rest.
+The bounds are uniform in $R$. Increasing $R$
+gives a finite second moment and a finite integral
+of $\phi$. We have constructed $z_s$.
+
+\paragraph{The supporting inequality.}
+By comparing maximizers at any two levels, the
+convex function $g$ has derivative $-\rho U_a$
+at every continuity point of the rank. As
+$a\to+\infty$ we have $0\le g(a)\le C^2/(4a)$.
+At the other end $g(a)+a\to b(M)$ by comparison
+with $M$ and upper semicontinuity at $M$.
+Therefore
+\[
+       g(a)=\int_a^\infty \rho U_t\dd t,\qquad
+       b(M)=\tr z_s.
+\]
+It follows from $b(U_a)=g(a)+a\rho U_a$ that
+equality holds on the steps in \eqref{eq:cert}.
+
+For arbitrary $A$ of finite cost and $a<a'$,
+supermodularity and maximality give
+\begin{align*}
+ b(A\cap U_a)-b(A\cap U_{a'})
+ &\le b\big(U_{a'}+(A\cap U_a)\big)-b(U_{a'})\\
+ &\le a'\big(\rho(A\cap U_a)-\rho(A\cap U_{a'})\big).
+\end{align*}
+The terms are finite by submodularity of $\phi$.
+Sum on a subdivision of $[-R,R]$. At the low end
+one can also use $M$ in place of $U_a$ with
+$a'=-R$. At the high end the remaining
+$b(A\cap U_R)$ is at most $C\sqrt{\rho U_R}$.
+Let the mesh go to zero and then $R$ tend to
+infinity. The sums on the right integrate height
+on the restriction of $z_s$ to $A$, using the
+upper endpoint on each interval. The omitted
+first moment beyond $R$ tends to zero by
+\eqref{eq:boundmom}. This proves \eqref{eq:cert}.
+
+Integrate \eqref{eq:cert} on the steps of a
+finite-cost flag $z$ with full-row correction.
+The mean identity makes the corrections agree.
+Consequently
+\[
+        \pair x{jz}-s\big(\Phi(z)-T(z)\big)
+                                      \le\pair{z_s}z ,
+\]
+with equality at $z=z_s$. Expanding the squared
+distance proves \eqref{eq:prox}. Finally use
+$\Lambda d=\inf_{s>0}\big(d^2/(2s)+s\Lambda^2/2\big)$
+for $d\ge0$. Both operations are infima, so one
+may minimize over $z$ first. This gives
+\eqref{eq:proxheight}.
+\end{proof}
+
+In particular the maximizing construction is stable
+in the input. For two inputs $x,x'$ with the same
+local moves let the two outputs be $z_s,z'_s$.
+Add the two inequalities \eqref{eq:prox} with
+the opposite output substituted. The four-point
+Cauchy inequality in a $\mathrm{CAT}(0)$ space gives
+\[
+          d(z_s,z'_s)^2\le d(x,x')d(z_s,z'_s).
+\]
+Thus the comparison by maximal subspaces does
+not increase distances.
+
+\Needspace{8\baselineskip}
+\ntitle{One subspace with its marked reduction}\label{sec:pair}
+
+We can now include a residue subspace in the very
+same maximization. There is a normalization issue.
+At a moving place $\Pp$ the weight $w_\Pp/h_m$
+tends to infinity. Imposing a nonzero proportion
+of a layer on every branch there may cost more than
+any of the horizontal bounds. We retain the full
+layer and give a second calculation at any finite
+scale using actual finite modifications.
+
+Let $\cV^r$ be the rank ultraproduct of subspaces
+of $W_\Pp^r$ over the stages. In $r$ rows form
+the pairs
+\begin{equation}\label{eq:pairs}
+          (A,B),\qquad A\in\cL^r,\quad B\in\cV^r,
+                         \qquad B\subseteq jA .
+\end{equation}
+Thus $A$ is a space of horizontal solutions, and
+$B$ records a further condition on their reduction.
+Order the pairs by the two inclusions. Sums and
+intersections are componentwise. So are the matrix
+operations on scalar graphs over $K^\circ$ using
+their actual reductions, by Theorem~\ref{th:generic}.
+The interval from $(M^r,0)$ to $(M^r,W^r)$, where
+$W$ denotes the whole vertical row, carries all
+the additional residue equations. For example
+the intersection of $(A,jA)$ and $(M^r,D)$ is
+$(A,jA\cap D)$.
+
+Use $r=1$ when including $T$. For any $\theta>0$
+define the cost
+\begin{equation}\label{eq:J}
+       \Psi_{\theta,T}(A,B)=\phi_T(A)+
+                                      \theta(\rho A-\rho B).
+\end{equation}
+For $T=0$ this is defined in every arity. Its
+negative is a degree. It is lower semicontinuous
+and submodular for the sum of the two rank distances
+by Lemma~\ref{lem:phi}. The coefficient of $\theta$
+is the loss of length in the original full layer.
+We next prove that the entire formula arises from
+the unscaled determinant.
+
+\begin{lemma}\label{lem:select}
+Fix $K,v$ and let $0\le\lambda\le1$. There are
+selections of branches above $v$ in a sequence
+of finite extensions such that the selected
+fraction of the length of \emph{every fixed}
+subquotient of a bounded interval tends to
+$\lambda$, in the sense that the selected length
+tends to $\lambda$ times the whole length.
+One sequence of subdivisions works for all
+$\lambda$ with nested selections. The selection
+commutes with every fixed finite system of
+equations in the intervals.
+\end{lemma}
+
+\begin{proof}
+Enumerate the finite extensions in $\Kbar$, taking
+successive composita along a tower, and insert a
+further extension at step $N$ in which all the
+current places over $v$ split completely into $N$
+places each. Such an extension exists. Take a monic
+polynomial of degree $N$ sufficiently close over
+each of these completions to one with $N$ distinct
+roots in the completion, and Eisenstein at one
+other place. Use weak approximation on the
+coefficients and stability of simple roots. Above
+each current place keep the first
+$\lfloor N\lambda\rfloor$ children in a fixed order.
+
+Here is why one selection suffices even for objects
+depending on infinitely many branches. Let $\Omega_v$
+be the inverse limit of the finite sets of places
+above $v$ with the usual weights
+$[L_w:K_v]/[L:K]$ on the $L$-level. A subquotient
+in the depth $t$ interval in $r$ rows defines a
+positive measure on the cylinder sets of $\Omega_v$.
+At $w$ take its branch length times $w_w/w_v$.
+These numbers add on refinement by the
+\rbc{branch decomposition}. They are bounded by
+$rt$ times the corresponding probability weights,
+since depths are multiplied by $e(w/v)$. The
+measure therefore has a bounded density relative
+to the probability measure. For example the
+functional on cylinder functions extends to $L^1$
+by this bound.
+
+The selected sets occupy fraction
+$\lfloor N\lambda\rfloor/N$ in every fixed cylinder
+for all large $N$. Approximation of the density
+in $L^1$ by cylinder functions proves the assertion.
+At each finite stage the selection is simply
+projection in a product of lattices with all
+matrix operations. Alternatively, bounded depth
+allows one to implement it by a scalar that is
+one modulo the required powers on the selected
+branches and zero on the others, using the
+Chinese remainder theorem.
+\end{proof}
+
+\begin{theorem}\label{th:pricepair}
+The cost \eqref{eq:J} is the limit of negative
+degrees \eqref{eq:deg} divided by $h_m$, minimized
+over representatives of $A$, with the following
+moves. Use the fixed-place moves of \eqref{eq:beta}.
+On the moving prime impose $B$ on the fraction
+\[
+                  \min(1,\theta h_m/w_\Pp)
+\]
+of its branches given by Lemma~\ref{lem:select},
+and leave the others unchanged. Take the branch
+limit first, then $\Pp$, then $m$.
+The same selections work on every original
+calculation. No changes are made to the marks
+or to the space entering the local calculation.
+\end{theorem}
+
+\begin{proof}
+Take representatives $A_m$ and $B_{m,\Pp}$.
+Intersect the latter with the primitive terms of
+$A_m$ at depth one, which preserves the limiting
+class by \eqref{eq:pairs}. On a branch $w$ of the
+finite extension apply this same condition at
+depth $e(w/\Pp)$, with the original matrices, by
+the primitive base change formula. In the limit
+of the selections the extra normalized cost is
+\[
+   \min(w_\Pp/h_m,\theta)
+                      \big(\rho A_m-\rho B_{m,\Pp}\big)
+\]
+by \eqref{eq:mixed} and Lemma~\ref{lem:select}.
+The moving prime avoids each of the fixed primes
+eventually. The other contributions are independent
+of these selections by base change. Take the stage
+limits. The local terms give $-T(1_A)$ by
+\eqref{eq:beta}. The remaining cost has minimum
+$\phi(A)$, attained by Lemma~\ref{lem:phi}.
+\end{proof}
+
+In particular this realizes \eqref{eq:J} within
+the original arithmetic system even when the
+whole charge divided by $h_m$ diverges. The other
+calculation, imposing $B$ on all branches, always
+has its original cost by \eqref{eq:mixed}. The
+two values are related by a known factor at
+each stage for the moving term alone. The extra
+limit above does not give a new full-depth
+reduction theorem.
+
+\Needspace{8\baselineskip}
+\ntitle{A common maximum for the horizontal and vertical flags}\label{sec:whole}
+
+For a vertical test $x$ on the original letters,
+take $s,\theta>0$, $a,b\in\R$ and form
+\begin{equation}\label{eq:common}
+ \boxed{\quad\max_{B\subseteq jA}
+     \left\{\pair{x}{1_B}-s\Psi_{\theta,T}(A,B)
+                  -a\rho A+b(\rho A-\rho B)\right\}.\quad}
+\end{equation}
+The test can be the restriction of a family of
+Witt graphs by Theorem~\ref{th:action}, an output
+of a fibre calculation, or an arbitrary flag.
+All terms concern subspaces of \eqref{eq:pairs}.
+The two rank coefficients allow the total rank
+and the rank lost in the reduction to be tested
+separately. The following formula computes the
+largest maximizer, with its variables in the
+original rows.
+
+\begin{theorem}\label{th:whole}
+Put $d=b-s\theta$ and $x^{\ge d}=x\vee\const(d)$.
+The largest maximizing pair in \eqref{eq:common} is
+\begin{equation}\label{eq:whole}
+              A=U_a(x^{\ge d}),\qquad
+              B=jA\cap x_d^* ,
+\end{equation}
+where $U_a$ is the construction of
+Theorem~\ref{th:prox} for the displayed test and
+the specified $T,s$.
+
+In particular the following are two evaluations
+of this same maximum.
+\begin{enumerate}
+\item For $T=0$ and $a<d$ one obtains $(M,x_d^*)$.
+All the vertical steps are recovered.
+\item With any specified $T$, taking $d$ below the
+heights for bounded $x$ gives $(U_a(x),jU_a(x))$.
+For general $x$ the flags of first entries converge
+to $z_s$ as $d\to-\infty$. Their norms in
+\eqref{eq:proxheight} give the real height, with
+all the indicated fixed-place costs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For fixed $A$ put $D=jA$. The part involving $B$
+alone has maximum
+\begin{equation}\label{eq:inside}
+  \max_{B\subseteq D}\{\pair x{1_B}-d\rho B\}
+       =\pair{x^{\ge d}}{1_D}-d\rho D .
+\end{equation}
+Indeed on the restriction of $x$ to $D$ keep all
+positive contributions to height minus $d$, and
+all zero contributions for the largest maximizer.
+Explicitly the right side is
+$\int_d^\infty \rho(D\cap x_t^*)\dd t$. For $B$
+on the left the positive part is at most this
+integral, while the negative part vanishes precisely
+if $B\subseteq x_d^*$. The latter follows by
+integrating $\rho B-\rho(B\cap x_t^*)$ below $d$
+and using left continuity. Thus $D\cap x_d^*$
+attains the maximum and contains all maximizers.
+These integrals use only first moments even for
+$x$ outside the tight system. They follow by
+bounded grids and the uniform first-moment tail
+bound $\|x\|^2/R$ on heights of magnitude above $R$,
+applied before taking the ultralimit.
+
+The remaining expression is
+\[
+             \pair{x^{\ge d}}{j1_A}-s\phi_T(A)-a\rho A .
+\]
+Apply Theorem~\ref{th:prox}. Since $D\cap x_d^*$
+increases with $A$, both entries are largest.
+When $T=0$ and $a<d$, the gain in passing to $M$
+is at least $(d-a)(1-\rho A)$, using $\phi\ge0$
+and $\phi(M)=0$. This gives the first assertion.
+
+If $x$ is bounded below, the second assertion is
+immediate. In general replacing $x$ by $x^{\ge d}$
+changes its pairing with every $1_D$ by at most
+$\|x\|^2/|d|$ for $d<0$. More precisely
+$x^{\ge d}-x$ in the two-chain grid is the
+nonnegative lower-tail correction. To see the
+convergence in norm even for nontight $x$, take
+its tight part $\tl x$ with steps $x_t^*$.
+It has finite second moment by truncation, which
+gives norm at most $\|x\|$. One may form it
+inside the metric ultralimit by taking the limit
+of the doubly clamped flags as the window grows.
+It has exactly the same pairings with two-step
+flags by the first-moment estimate. The same
+holds after clamping below. Thus the maximizers
+for $x$ and for $\tl x$ agree, as do the respective
+clamped maximizers. Use convergence for the
+clamps of $\tl x$ and the contraction following
+Theorem~\ref{th:prox}. In \eqref{eq:proxheight}
+one retains the actual $\|x\|$, including any
+second moment lost from the steps.
+\end{proof}
+
+\paragraph{Reading the marks.}
+In particular the first evaluation with $x=X_P$
+of Theorem~\ref{th:action} supplies the underlying
+steps of each character indicator, in the same
+residue interval in which the horizontal terms are
+tested. For bounded input norms and the normalized
+Gaussian law these flags are tight. Indeed a
+centered value on the uniform tuple has a normal
+law of its own variance by
+\gsref{36}{the common variance theorem} and
+\gsref{15}{the joint law theorem} in the construction
+by means of slopes. Exchange preserves the
+clamped flags and their distances from the original
+flags by Lemma~\ref{lem:maps}. The uniform bounds
+on Gaussian second-moment tails therefore apply
+to the restrictions in the limit as well.
+
+Their pairings recover the submodule order,
+by \eqref{eq:coeff}, and the specified scalar
+graphs give the action. The term in
+\eqref{eq:inside} also keeps all the intersections
+with the actual $jA$. For horizontal readings
+in Theorem~\ref{th:integer} the second evaluation
+gives precisely the original height by
+Theorem~\ref{th:height}. This constructs the
+comparison from the determinant, the arithmetic
+equations and the labelled variables, including
+the noise. In particular it uses neither a choice
+of new variables according to the numerical
+outcome nor a declaration that all the residue
+marks have horizontal lifts.
+
+\Needspace{8\baselineskip}
+\ntitle{Separating distance from real cost}\label{sec:asymp}
+
+Let $\cD$ be the closure of the finite domain of
+$\Phi$ in $\cA$. We first identify this cone.
+Put $\cL^\circ$ equal to the rank closure of the
+subspaces of finite $\phi$.
+
+\begin{lemma}\label{lem:domain}
+A flag belongs to $\cD$ exactly when it is tight
+and all its steps belong to $\cL^\circ$. This is
+a closed convex cone, closed also under meets,
+joins and shifts. It contains all horizontal centered
+points. For any fixed list of marks in $\PP^1(K)$
+it is closed under the horizontal fibre off those
+marks.
+\end{lemma}
+
+\begin{proof}
+A finite-cost flag has finite-cost steps almost
+everywhere. Use left continuity and
+\eqref{eq:stepcont} for one implication. Conversely
+approximate a tight flag by finite grids with steps
+in $\cL^\circ$, approximating each step by a
+finite-cost subspace. Sort each finite list as
+in Theorem~\ref{th:relaxed}, using submodularity.
+The chains still converge at the given grid levels.
+This proves the characterization. Closure under
+the indicated operations follows on finite grids
+by the subspace operations and then by continuity.
+For convexity use the geodesic on the two-chain grid.
+
+Each horizontal profile has cost zero. Indeed
+its fixed steps have constant representatives
+of bounded cost before division by $h_m$.
+For the fibre, change the projective coordinate
+so that the evaluation point and marks are finite
+and clear their denominators by a common dilation.
+This preserves the fibre, since it is pullback of
+the polynomial section conditions on the projective
+line with the corresponding evaluation. Equivalently
+one homogenizes the sections of fixed degree and
+uses the invertible change of the two variables.
+The Taylor equations up to each order change by
+triangular invertible transformations, which
+preserve the nested conditions.
+
+The \swat{Lift/Height/Lipschitz}{386-L416}{round-disc
+bound} for these integral points bounds the height
+of the output by the sum of input heights plus a
+constant depending only on the list and the norms,
+uniformly in $\Lambda$. Take the supremum and
+use Theorem~\ref{th:relaxed}. This proves preservation
+of the finite domain, hence of its closure by
+continuity. It also proves the assertion for centered
+points by their definition.
+\end{proof}
+
+Define
+\[
+           jz_0=\pi_{j\cD}x,\qquad
+                   \delta(x)=d(x,jz_0).
+\]
+Thus $\delta(x)$ measures distance to approximation
+with arbitrarily large finite costs. To test
+membership in the larger horizontal space without
+a cost requirement one uses $j\cA$ instead.
+
+\begin{theorem}\label{th:asymp}
+In this notation
+\begin{align}
+  \lim_{\Lambda\to\infty}
+      \frac{\HT_\Lambda(x;T)}{\Lambda}&=\delta(x),\notag\\
+  \lim_{\Lambda\to\infty}
+       \big(\HT_\Lambda(x;T)-\Lambda\delta(x)\big)
+                                      &=\Phi(z_0)-T(z_0).
+                                                     \label{eq:asymp}
+\end{align}
+The second limit can be $+\infty$.
+The maximizing flags of Theorem~\ref{th:prox}
+converge to $z_0$ as $s\downarrow0$, and satisfy
+\begin{equation}\label{eq:differ}
+    \lim_{s\downarrow0}
+       \frac{\|z_0\|^2-\|z_s\|^2}{2s}
+                                      =\Phi(z_0)-T(z_0).
+\end{equation}
+In particular when $z$ has finite cost, taking
+$x=jz$ recovers $\Phi(z)$ by this variation with
+$T=0$. Repeating it with $T$ supported at one
+fixed prime gives that prime's actual term by
+subtraction.
+\end{theorem}
+
+\begin{proof}
+For either minimization use points $z$ of finite
+cost arbitrarily near $z_0$. The negative contribution
+$-T(z)$ is bounded below by
+$-G(\|x\|+d(x,jz))$. Thus in \eqref{eq:relax}
+a sequence of minimizers up to an error tending
+to zero has bounded distances, and those distances
+must tend to $\delta(x)$ by comparison with every
+fixed point of finite cost. This proves the first
+limit. By the projection inequality
+\[
+          d(x,jz)^2\ge\delta(x)^2+d(z,z_0)^2 .
+\]
+Hence the near minimizers converge to $z_0$.
+Lower semicontinuity gives the lower bound in
+the second limit. Testing $z_0$ itself gives the
+reverse bound whenever the right side is finite.
+
+The same argument for $J_s$ as $s\downarrow0$ gives
+convergence of $z_s$ and
+\[
+      \lim_{s\downarrow0}
+            \frac{J_s(z_s)-\delta(x)^2/2}{s}
+                                      =\Phi(z_0)-T(z_0).
+\]
+Use \eqref{eq:prox} and the projection on the
+ray of $jz_0$, which gives
+$\delta(x)^2=\|x\|^2-\|z_0\|^2$.
+\end{proof}
+
+\paragraph{The laws for the distance term.}
+Distance to $j\cD$ is homogeneous for positive
+multiples and subadditive under $\co$. For a
+fibre as in Lemma~\ref{lem:domain}, represented
+vertically at the scale \eqref{eq:jH}, its value
+on the output is at most the sum of its values on
+the inputs. In both cases use closest points and
+the Lipschitz bound. For two inputs $x,y$ put
+$P=\pi_{j\cD}$. Sorting and projection give
+\begin{align*}
+  &\delta(x\wedge y)^2+\delta(x\vee y)^2\\
+  &\quad +d(Px\wedge Py,P(x\wedge y))^2
+             +d(Px\vee Py,P(x\vee y))^2\\
+  &\hspace{25mm}\le\delta(x)^2+\delta(y)^2 .
+\end{align*}
+
+\Needspace{8\baselineskip}
+\ntitle{An obstruction for moving coefficients}\label{sec:obstr}
+
+A price on the marked pairs does not imply a
+horizontal solution for every vertical flag. We
+prove this on a single fixed pair of integer
+variables. In fact one can keep any prescribed
+number of initial digits of a rational slope.
+
+Take $K=\Q$ and fix a prime $q$, an integer $d\ge1$
+and $t>0$. Use the actual uniform pair of integers
+in $[0,q^d)$ and weight one on the first $d$ digits
+in the spectral window $(t,qt]$. Write
+$\sigma^2=\log q$ for the mass per digit.
+At each stage use the same pair of noise variables.
+Denote by $X,Y$ the resulting uniform residues,
+read modulo $P^d$ on the stages $m\ge d$.
+
+For $0\le i\le d$ let $u_i$ be the family reading
+the first $i$ digits with this weight, with $u_0=0$.
+For a stage-dependent residue $\alpha$ write
+$x_i(\alpha)$ for the flag in the middle entry
+of \textup{(*)} corresponding to
+$u_i(X+\alpha Y)$. More explicitly, on the joint
+uniform tuple this is the pullback of $u_i$ along
+the displayed row, and $x_i(\alpha)$ is the limit
+of its restrictions by \eqref{eq:R}. Write $y_i$
+for the corresponding flag of $u_i(Y)$.
+The window lies in the available interval on almost
+all stages, and its circle measure is
+$\log q/\log P$. All the indicated families are
+indicators supported on that part, under the
+common bound \eqref{eq:band} with $c=1$.
+For fixed $r\in\Q$ the $x_i(r)$ and $y_i$ are
+horizontal images by Theorem~\ref{th:integer}.
+One clears the denominator of $r$ at almost all
+stages and uses that a unit preserves the indicated
+digit family.
+
+Fix $0\le\ell<d$ and take
+\[
+  \alpha=r+P^\ell u\pmod{P^d},\qquad
+                   u\in\Z/P^{d-\ell}\Z .
+\]
+The parameter $u$ may depend on both indices.
+
+\begin{lemma}\label{lem:star}
+If two choices of $u$ are distinct modulo $P$
+on almost all stages, then their two flags
+$x=x_d(\alpha),x'=x_d(\alpha')$ satisfy
+\begin{equation}\label{eq:star}
+     x\co x'=C,\qquad
+     C=x_\ell(r)\co\big(x_d(r)\co y_{d-\ell}\big).
+\end{equation}
+In particular $C\in j\cD$, and
+\begin{equation}\label{eq:starmeasure}
+ \|x\|^2=d\sigma^2,\qquad
+ \|C/2\|^2=\tfrac12(d+\ell)\sigma^2,\qquad
+ d(x,C/2)^2=\tfrac12(d-\ell)\sigma^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First work on the uniform coordinates. The two
+character graphs intersect in the graph on the
+part killed by $P^\ell$. Their sum is the graph of
+$r$ plus the second-coordinate part killed by
+$P^{d-\ell}$. Indeed the difference of the two slopes
+is $P^\ell$ times a unit. Both the kernel and image
+statements are on the given modules by
+Theorem~\ref{th:wm}. The second-coordinate part
+and the graph of $r$ have zero intersection.
+
+For any two indicators $D,E$,
+\[
+                 D\co E=(D\cap E)\co(D+E).
+\]
+Their two squared norms coincide by modularity
+and \eqref{eq:ind}. The inner product of the
+two sides is at least this squared norm by
+\eqref{eq:super} applied twice. This proves
+equality. With zero intersection the join is
+therefore simply the cone sum. These facts give
+\eqref{eq:star} on the uniform side. Use
+Corollary~\ref{cor:anchor} and Lemma~\ref{lem:maps}.
+The membership follows from Lemma~\ref{lem:domain}.
+On the uniform side the pairing of the graphs is
+$\ell\sigma^2$, proving \eqref{eq:starmeasure} by
+the sector law and exchange.
+\end{proof}
+
+\begin{theorem}\label{th:many}
+For each $P$ one can exclude at most
+$\lfloor\sqrt P\rfloor$ of the $P$ possible
+values of $u\bmod P$, independently of $m$.
+For every choice avoiding these exclusions at
+almost all stages, with arbitrary higher digits,
+the nearest point to $x=x_d(\alpha)$ in the
+\emph{whole} horizontal image $j\cA$ is $C/2$.
+In particular
+\begin{equation}\label{eq:exactdelta}
+                 \delta(x)=\sqrt{(d-\ell)(\log q)/2}.
+\end{equation}
+For $u\bmod P$ depending only on $P$, at most
+countably many classes modulo the inner ultrafilter
+can give any other answer, even allowing higher
+digits depending on both indices.
+\end{theorem}
+
+\begin{proof}
+The space of flags on the original $M$ before
+taking any ultrapower is separable. There are
+finitely many sites in each defining expression.
+Profiles in a fixed frame are continuous in their
+coefficients in the flag metric by the profile
+law. Rational coefficients and rational heights
+therefore suffice for a countable dense system
+of cuts, by \eqref{eq:stepcont} and the normal law,
+with full and zero added. The field is countable
+and subspace operations are continuous in rank,
+so the subspace system is separable. Finite chains
+and rational grids then suffice for flags, using
+nested approximations as in
+Theorem~\ref{th:relaxed}.
+
+Choose a countable dense list $(z_i)$ of these
+flags and enumerate the pairs $(m,i)$. At $P$,
+for each of the first $\lfloor\sqrt P\rfloor$
+pairs, maximize
+\begin{equation}\label{eq:sample}
+       \pair{\red_\Pp z_i}
+                {x_{d,m,P}(r+P^\ell v)}
+                    \qquad(v\in\Z/P^{d-\ell}\Z),
+\end{equation}
+where the second argument is the actual
+restriction before taking limits. Here $\Pp=(P)$.
+Choose one maximizer and exclude its value modulo
+$P$. Use arbitrary choices when the window or
+depth is unavailable or the denominator of $r$
+is not a unit.
+
+Take $z=[z_m']\in\cA$. For each $m$ choose $i(m)$
+with $d(z_{i(m)},z_m')<1/m$. For that $m$ the
+pair $(m,i(m))$ occurs among those tested for
+all sufficiently large $P$. Let $x'$ be the flag
+from its maximizing choices. These choices differ
+modulo $P$ from the chosen $u$ at almost all stages.
+By \eqref{eq:sample}, contraction of reduction and
+the uniform norm bound for the restrictions,
+\[
+                 \pair{jz}x\le\pair{jz}{x'}.
+\]
+Use \eqref{eq:star} and \eqref{eq:super} to conclude
+\[
+                         \pair{jz}x\le\pair{jz}{C/2}.
+\]
+It follows from \eqref{eq:starmeasure} that
+\[
+       d(x,jz)^2\ge d(x,C/2)^2+d(C/2,jz)^2 .
+\]
+The point $C/2$ is itself in $j\cD$, which proves
+the first two assertions.
+
+For the last assertion take the countable list
+of classes of the maximizing residues, one for
+each fixed $(m,i)$ in \eqref{eq:sample} with
+$P$ varying. Outside that list, the maximizing
+residue for $(m,i(m))$ differs from the prescribed
+one on an inner large set for each fixed $m$.
+The same proof applies. This uses the order of
+the two limits.
+\end{proof}
+
+\paragraph{A height with no horizontal lift.}
+For $d=1$, $\ell=0$ and $r=0$, the center $C/2$
+is half the sum of the two information points.
+It is the image of a point of cost zero. For
+example the two variables are letters in one
+frame and this sum comes from the fixed profile
+there. For every choice in Theorem~\ref{th:many},
+\[
+            \HT_\Lambda(x;0)=\Lambda\sqrt{(\log q)/2}.
+\]
+Indeed the distance gives the lower bound and
+the center gives the matching upper bound by
+\eqref{eq:relax}. Thus full norm for the underlying
+integer tuple does not provide lifts for arbitrary
+moving rows on that tuple.
+
+\paragraph{The literal last coefficient.}
+For $d\ge2$ the particular choice $P^{d-1}$ cannot
+be the reduction of one fraction $a/c$ over $K$
+at almost all stages. Any fixed nonzero fraction
+is a unit there, and zero disagrees modulo $P^d$.
+This elementary obstruction is weaker than
+Theorem~\ref{th:many}. That theorem does not
+settle whether $u=1$ for $r=0$, $\ell=d-1$ gives
+a horizontal \emph{flag} by some other construction.
+The marked comparison of Theorem~\ref{th:whole}
+includes this coefficient either way.
+
+\Needspace{8\baselineskip}
+\ntitle{Two tests on the marked data}\label{sec:tests}
+
+We check how the real degree is used in the two
+residue comparisons motivating the construction.
+We distinguish the inputs taken from the source
+from the consequences of the comparison.
+
+\paragraph{The uniform tuple for Witt polynomials.}
+Take the actual joint integer tuple of
+\swat{WittVanishing/FiltrationLiouville/Points}{130-L165}{the
+construction of line points}. It has a pair of
+positions for each block $\beta$, with effective
+depth $d_\beta$ between one and $n$. Keep the whole
+pattern and uniform noise as in
+\swat{WittVanishing/FiltrationLiouville/ReductionWithNoise}{79-L113}{the
+marked reduction}. Denote the shifted residues by
+$X_\beta,Y_\beta$. Use on each indicated digit the
+weight
+\[
+   \gamma(\mu)=\mu\,1_{\{1/2<\mu\le3/2\}},\qquad
+                   \int\gamma^2\frac{\dd\mu}{\mu}=1 .
+\]
+The full norm hypothesis for the upper profile
+on the $n$ low digits is part of the uniform tuple
+theorem there. In particular the bounded readings
+on this window fit under a common multiple of the
+upper profile, and \eqref{eq:band} holds for a
+fixed positive multiple of its indicator. The
+formula for $cP$ in Theorem~\ref{th:action}
+and Corollary~\ref{cor:anchor} both apply.
+
+Write $x_\beta$ for the reading of $X_\beta$
+at depth $d_\beta$, $y_\beta$ for that of $Y_\beta$
+at depth $n$, $l_\beta$ for that of
+$X_\beta+P^{d_\beta-1}Y_\beta$ at depth $d_\beta$,
+and $T_\beta=x_\beta\co y_\beta$. A fixed change
+of origin can be made before these readings.
+In particular at the points in
+\swat{WittVanishing/FiltrationLiouville/ModPrimes}{177-L208}{the
+fraction comparison} the exact stage equation is
+$t_0^i z=M'$ in the indicated $P$-adic integers,
+with $t_0$ eventually a unit. The identity
+\[
+      t_0^i(X_\beta+zY_\beta)=t_0^i X_\beta+M'Y_\beta
+\]
+therefore gives the original horizontal row.
+Multiplication by that unit preserves the digit
+reading. The additional coefficient $P^{d_\beta-1}$
+is kept on the vertical side.
+
+Here is a strictly positive loss of degree at a prescribed
+pair of thresholds. Let $Q\ge2^{32}$ be an integer
+and set
+\begin{gather*}
+ \epsilon=2^{-30},\qquad \delta=\frac1{8Q},\qquad
+ g(i)=\frac{2i-Q^2}{2^{30}Q},\\
+ c=g(\lfloor Q^2/2\rfloor),\qquad c'=c-4\epsilon .
+\end{gather*}
+Use $R\ge1+\sqrt{\log(128Q)}$. In the middle
+entry of \textup{(*)}, on the original letters,
+take
+\begin{align*}
+ V&=\bigcap_\beta\big((x_\beta)^*_c
+                             \cap(y_\beta)^*_{c'}\big),\\
+ J&=\sum_\beta\big((y_\beta)^*_{c'+R-\delta}
+               +(l_\beta)^*_{c-2\epsilon}
+               +(T_\beta)^*_{c+c'+\delta}\big).
+\end{align*}
+Then
+\begin{equation}\label{eq:floor}
+ \boxed{\quad\Psi_{\theta,0}(M,V\cap J)-\Psi_{\theta,0}(M,V)
+      \ \ge\ \theta\prod_\beta
+             \frac1{2^{18}Q^2\sqrt{n d_\beta}}.\quad}
+\end{equation}
+Indeed this difference is $\theta(\rho V-\rho(V\cap J))$.
+The ranks equal those on the uniform residues by
+Theorem~\ref{th:ppx}. All the displayed marginal
+levels are continuity points by the normalized
+Gaussian laws. On those residues the result is
+\gsref{40}{the prescribed-corner bound} for the
+construction by means of slopes. Its proof uses
+separate compatible lists on the same pair of
+variables, first for $x_\beta,y_\beta$ and then
+for $l_\beta,y_\beta$. One localizes on two
+common sums, including $x_\beta\co l_\beta$,
+to estimate the intersection with the sum of the
+discarded subspaces. No independence of the three
+readings within a block is used.
+
+If the threshold parameter $R$ varies and stays
+above the displayed lower bound, increasing $R$
+only decreases $J$. Thus the lower bound is
+unchanged. For the use of this positive rank in
+the annihilator on actual polynomial distributions,
+see \gsref{42}{the application to Witt jets}.
+The annihilator uses additional algebra, including
+the order of the translated polynomial. The
+nonzero change of degree in \eqref{eq:floor}
+is the measured input to that argument.
+
+\paragraph{The comparison at a fixed prime.}
+At a fixed $v\mid p$ keep the same horizontal
+points and use their primitive reductions to
+$W_v$ along $m$. For a pair of the resulting
+flags $u,w$ define the real function of $l\ge0$
+\[
+   E_v(u,w;l)=\sup_z
+       \big(\pair uz+l\pair wz-\tfrac12\|z\|^2\big)
+           =\tfrac12\|u\co(lw)\|^2 .
+\]
+Here $z$ ranges over flags in the corresponding
+ultrapower. The upper bound follows from
+\eqref{eq:super}, with equality at the indicated
+cone sum by the sector law. For tight inputs
+this is the vertical calculation by maximal
+subspaces. Indeed at each level $a$ maximize
+\[
+     \pair u{1_D}+l\pair w{1_D}-a\rho D
+\]
+over residue subspaces $D$, using the rank
+ultraproduct. The proof of Theorem~\ref{th:prox}
+applies with the sum of the two pairing terms
+as $b$ and no cost. Both terms are supermodular
+and continuous in the square root of the rank
+distance. Its maximum integrated with the
+full-row correction is $E_v$. Tightness holds
+for reductions of the centered points here by
+Lemma~\ref{lem:domain} and preservation of the
+marginals. Thus $E_v$ can use just the gains
+\eqref{eq:income} in that fixed interval.
+
+To state the test, let $R$ be a commutative ring
+free of finite rank as an abelian group. Use a
+list of distinct ring maps $R\to\cO_K$ indexed
+by a basis of $R$, called the sheets. Write
+$\zeta_a(V)$ here for the point formed with the
+tuple of all sheet values of an $R$-valued
+variable $V$ and the list $a$ of digit profiles.
+Use two variables $V,U$, each uniform modulo
+$p^N R$ conditionally on the other. Let $\varphi$
+permute the sheets inducing the $p$-th power
+on the residues of their values. Require also
+the \swat{\swd/Frobenius}{39-L53}{separation condition}.
+For each sheet some element of $R$ singles it out
+by its value and has all distinct values still
+distinct on reduction.
+
+Take $N$ intervals of the form $(t_i,pt_i]$,
+$t_i>0$. At each $\mu$ allow as many initial
+digits as there are intervals containing $\mu$.
+Use profiles supported there and two sets of
+interlaced weights $a,c$ and $a',c'$. Interlaced
+means $a_i\ge c_i\ge a_{i+1}$ at every sheet
+and parameter, and similarly for the second
+list. For a gap, that is, a sheet $k$ and
+parameter $\mu$ where the two weights differ
+on some digit, apply
+\[
+                       (k,\mu)\longmapsto
+                            (\varphi k,\mu/p).
+\]
+Assume that after $e$ iterations for the first
+list and $e'$ for the second, all the gaps lie
+in one period $(t,pt]$ of the second coordinate.
+Here $e,e'$ are nonnegative integers. Assume
+the gaps of the second list then lie on one
+sheet above a real threshold and the first gaps
+avoid that part of that sheet.
+
+Set
+\[
+ \begin{split}
+ u&=\red_v(\zeta_a(V)\co\zeta_c(U)),\\
+ w&=\red_v(\zeta_{a'}(V)\co\zeta_{c'}(U)),\\
+ w'&=\red_v(\zeta_{a'}(U)\co\zeta_{c'}(V)).
+ \end{split}
+\]
+In each case \emph{first} form the sum over the
+number field, then reduce it. The
+\swat{Zeta/FixedPrime/Swap}{682-L756}{source swap theorem}
+gives
+\begin{equation}\label{eq:swap}
+        E_v(u,w;l)-E_v(u,w;0)-E_v(0,w;l)
+          \le E_v(u,w';l)-E_v(u,w';0)-E_v(0,w';l).
+\end{equation}
+Indeed after expanding, the assertion is
+$l\pair uw\le l\pair u{w'}$ precisely on the
+given pair of variables and the named sheets.
+In the source proof two parabolic bundles
+interpolate the two lists. A sheet-separating
+element gives the marked parameter. Pulling
+the two reduced bundles back by the powers
+$p^{e'}$ and $p^e$, respectively, places a
+single pairing between the two sides of the
+underlying inequality. This uses full contact
+at the marked fibres. The equality between
+scalar lengths in Theorem~\ref{th:wm} alone
+would not supply it.
+
+The left and right sides of \eqref{eq:swap}
+measure the reduced pairings. The fixed-place
+variation in \eqref{eq:differ} measures $\beta_v$
+with its own weight. The construction keeps
+them separate. In particular it never cancels
+a common summand in a comparison of marked
+fibres or replaces a primitive image by a
+solution at fixed depth.
+
+\paragraph{Scope.}
+The results use the simultaneous arithmetic
+determinant and the residue and full norm theorems
+identified above. They do not prove uniqueness
+of the determinant or give a new proof of the
+source swap theorem. The comparison supplies a
+real degree and all the displayed actions on
+pairs consisting of a horizontal space and a
+condition on its reduction. The example of
+Section~\ref{sec:obstr} explains why eliminating
+that condition in favor of a horizontal space
+alone would require a further hypothesis.
+
+\paragraph{Finite checks.}
+The accompanying program checks the ordered
+equation identity on systems with two unknowns.
+It computes the integral kernel before reduction
+and solves the same rows separately after reduction.
+It also tests the marked sums and intersections
+of scalar lines and the formula for the joint
+maximum on the subspaces of $\F_2^3$. In the last
+test one can restrict the first entry to coordinate
+subspaces while allowing all subspaces for the
+second. The calculation enumerates the original
+pairs, including ties. These examples check finite
+identities only.
+
+\end{document}
