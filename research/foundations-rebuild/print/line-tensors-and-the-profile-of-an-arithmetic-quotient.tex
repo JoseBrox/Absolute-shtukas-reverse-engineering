@@ -1,0 +1,1733 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.109}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Line tensors and arithmetic quotients}
+\hypersetup{pdftitle={Line tensors and the profile of an arithmetic quotient},pdfauthor={Absolute shtukas project}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\,d}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dista}{\operatorname{dist}}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\av}{\mathop{\mathrm{av}}\nolimits}
+\newcommand{\jrproof}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrat}[2]{\href{\pbase/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrpair}[2]{\href{\pbase/a999f57d4b2469257e9c5fe4f9d8860bacdc6d55/research/foundations-rebuild/print/the-height-of-an-added-coefficient-row.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrleft}[2]{\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrjet}[2]{\href{\pbase/36434a69f1930c5b2e005d67a38b46e6fcf4b2e4/research/foundations-rebuild/print/witt-translations-and-a-measured-quotient-on-the-original-rows.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrarch}[2]{\href{\pbase/69999bbaf882a0090f339d2169c37ca2bdc95f13/research/foundations-rebuild/print/marked-determinants-and-the-height-of-a-complete-fibre.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrfix}[2]{\href{\pbase/bedf21d4d1c06f48838e61f6418e48b0b51aa56e/research/foundations-rebuild/print/intersections-and-first-variation-in-the-lattice-tower.tex\#L#1}{\textup{#2}}}
+\newcommand{\mone}{\mathfrak m}
+\newcommand{\lmax}{\Lambda_*}
+\newcommand{\ranko}{\varrho}
+
+\begin{document}
+\firstpage{AP-007.34x8j29}{Line tensors and the profile\\of an arithmetic quotient}{
+On a filtered arithmetic object, impose a stronger
+integral condition above height zero. We show that
+tensoring by lines of varying degree recovers the
+whole profile of the extra quotient. The mean heights
+of just two optimizing filtrations, read after truncation
+at each level, suffice. We prove an integrated absolute
+error bound at a prescribed height penalty and an inversion from
+minimum values at that one penalty by varying the
+cutoff and the line. It applies
+to the ordered prime indices and to the translated
+Witt test on the same marked array. We also obtain
+a formula for optimization after tensoring by any
+fixed number of scalar coefficient positions, allowing
+competitors that mix all positions.}
+
+\paragraph{The observation.}
+Let $q(A)$ measure how much of a subspace $A$ survives
+in a specified quotient. Write $x_s$ for the part of
+a filtration $x$ at heights at least $s$. A single
+number such as $\int_{s>0}q(x_s)\dd s$ does not
+usually determine the function $s\mapsto q(x_s)$.
+We ask which change in a real arithmetic degree would
+detect this function, including which part of the change
+is carried by each of two different quotients.
+
+\paragraph{The answer.}
+Measure the same row with the weaker condition everywhere,
+then with the stronger one everywhere. At a quadratic
+distance penalty $\tau$ let $y_0,y_1$ be the two optimal
+filtrations. The profile read from these optima is
+\[
+  \tau\int_s^\infty
+        \big(\ranko((y_0)_t)-\ranko((y_1)_t)\big)\dd t ,
+\]
+where $\ranko$ denotes rank. This is also the response
+of the problem with the two conditions separated at
+zero to a line of height $\tau s$. A fixed positive
+line and its dual suffice at factorial scale. The
+quotient arrows and the underlying arithmetic degree
+are inputs. We will specify exactly where each enters.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The two integral conditions}
+\label{sec:setup}
+Take an arithmetic row $X$ with a specified metric
+at infinity and full lattices $M_1\subseteq M_0$
+at finite places. On a subspace $A$ take its negative
+arithmetic degree with the induced metric and the
+primitive lattice in $M_i$. Use the sign of log
+covolume. The change in this cost is the log index
+of the actual quotient
+\begin{equation}\label{eq:Q}
+    \frac{A\cap M_0}{A\cap M_1}\simeq
+              \im\big(A\cap M_0\longrightarrow M_0/M_1\big).
+\end{equation}
+Over a number field take the sum of lengths with
+weights $\log N v/[K:\Q]$, where $N v$ denotes the
+residue size. Use this same construction on each
+step of a decreasing filtration, selecting $M_1$
+above zero and $M_0$ at zero and below. Retain the
+arrows in \eqref{eq:Q}, including their domains.
+This definition uses no distinguished prime.
+
+We give the argument in a form that also applies to
+limits of these operations. The precise arithmetic
+hypotheses and the order of the limits will be given
+in Section~\ref{sec:arith}. In particular we allow a
+row with a continuous rank function. No realization
+by ordinary finite-dimensional vector spaces is needed
+for the first part of the argument.
+
+\paragraph{Subspaces and heights.}
+Write $0,X$ for the least and greatest subspaces and
+$\ranko$ for rank, with $\ranko(0)=0$,
+$\ranko(X)=r>0$. We work in a modular lattice with
+strictly increasing rank, satisfying
+\[
+  \ranko(A+B)+\ranko(A\cap B)=\ranko(A)+\ranko(B),
+\]
+complete for the distance $\ranko(A+B)-\ranko(A\cap B)$.
+Here $A+B$ means the least subspace containing both.
+Taking sum or intersection with a fixed subspace is
+nonexpanding by the rank formula. Monotone sequences
+converge to their suprema or infima by completeness
+and bounded rank.
+
+A flag $z$ is a decreasing family of subspaces $z_s$,
+$s\in\R$, continuous from the left in rank distance,
+with limits $X,0$ at $-\infty,+\infty$ respectively.
+Its distribution $\mu_z$ has mass $r$ and upper tails
+$\ranko(z_s)$, including the endpoint $s$. Require
+$\int s^2\dd\mu_z(s)<\infty$. Use the notation
+\[
+  \mone(z)=\int s\dd\mu_z(s),\qquad
+  \norm z^2=\int s^2\dd\mu_z(s),\qquad
+       (z+u)_s=z_{s-u}\quad (u\in\R).
+\]
+The zero flag has all heights zero. The flag $\one_A$
+has height one on $A$ and height zero on the remaining
+rank. For two flags use the joint measure whose upper
+tails at $(s,t)$ are $\ranko(z_s\cap x_t)$, and put
+\[
+   \pair z x=\int st\dd\mu_{z,x},\qquad
+   d(z,x)^2=\int(s-t)^2\dd\mu_{z,x}.
+\]
+Only a two-flag measure is being used. For the analytic
+statements we assume the resulting flag metric and
+its completeness, as in the flag spaces of
+\jrat{244-L294}{j27, lines 244--294}. The mean is
+$\sqrt r$-Lipschitz by Cauchy--Schwarz.
+
+\paragraph{The cost functions.}
+On subspaces write $\phi\ge0$ for an ordinary reference
+cost with $\phi(0)=\phi(X)=0$, permitting $+\infty$.
+Let $\phi_i=\phi+\psi_i$ with $\psi_i$ real valued,
+continuous in rank and zero at $0$. Assume $\phi$ is
+lower semicontinuous and each $\phi_i$ is submodular,
+meaning
+\[
+      \phi_i(A+B)+\phi_i(A\cap B)
+                   \le \phi_i(A)+\phi_i(B).
+\]
+We require that
+\begin{equation}\label{eq:q}
+       q=\psi_1-\psi_0\quad\text{is increasing},\qquad
+          q(X)=W,\qquad \phi_0(X)=g .
+\end{equation}
+Thus $0\le q\le W$. This holds in \eqref{eq:Q} by
+inclusion of the actual images. Define
+\begin{align}
+ \Phi(z)&=\int_\R\phi(z_s)\dd s,\notag\\
+ C_i(z)&=\Phi(z)+\int_\R
+        \big(\psi_i(z_s)-\one_{s\le0}\psi_i(X)\big)\dd s,
+                                                       \label{eq:C}\\
+ C(z)&=C_0(z)+\int_0^\infty q(z_s)\dd s.\notag
+\end{align}
+Assume the two integrals of the $\psi_i$ with the
+reference subtracted converge absolutely and give
+Lipschitz functions of $z$, with constants $K_i$.
+In particular $|\psi_i(A)|\le K_i\sqrt{\ranko A}$
+by testing on $\one_A$. Write
+\[
+  Q(z)=\int_\R(q(z_s)-W\one_{s\le0})\dd s,\qquad
+  L=\text{a Lipschitz bound for }Q .
+\]
+We may always use $K_0+K_1$ for $L$.
+Then $C_1=C_0+Q$ and
+$C_i(z+u)=C_i(z)+u\phi_i(X)$. The change
+$C-C_0$ in \eqref{eq:C} is $Q$ applied to the
+nonnegative part of $z$, formed by replacing negative
+heights by zero. The same operation on a pair of flags
+takes their joint measure to its truncated image and
+does not increase distance.
+
+\paragraph{A line and a target.}
+For a real parameter $b$, a penalty $\tau>0$ and target
+$x$ define
+\begin{equation}\label{eq:E}
+  E_b(x)=\inf_z\left(C(z)+b\mone(z)+\tfrac{\tau}{2}d(z,x)^2\right).
+\end{equation}
+Use $E^i_b(x)$ with $C_i$ in place of $C$. Keep $\tau$
+implicit except when it varies. The infima are finite,
+by the zero flag and the Lipschitz bounds on the changes
+from $\Phi$. Section~\ref{sec:tensor} gives $b\mone(z)$
+as the actual cost change under a line tensor.
+The ordinary linear distance penalty will be recovered
+exactly by taking one infimum over $\tau$.
+
+\begin{example}[One row of rank one]\label{ex:soft}
+When the only subspaces are $0,X$ with $r=1$, the
+mixed cost is $g z+W\max(z,0)$ for a scalar $z$.
+Write $v=x-(g+b)/\tau$. The optimizer is $v$ for
+$v<0$, zero for $0\le v\le W/\tau$, and $v-W/\tau$
+for $v>W/\tau$. The interval on which the optimizer
+stays at zero measures the width $W$. In more rows
+the extra information is how much of each subspace
+reaches the quotient.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Two minimizing flags determine all the line tests}
+\label{sec:two}
+Fix $x$ and $\tau$ and put $p_x(A)=\pair{\one_A}{x}$.
+For $i=0,1$ consider the functions of a single real variable
+\begin{equation}\label{eq:D}
+  D_i(u)=\inf_A D_i(u,A),\qquad
+  D_i(u,A)=\phi_i(A)-\tau p_x(A)+u\ranko(A).
+\end{equation}
+The infimum uses the same subspaces for both conditions.
+It is finite, concave and $r$-Lipschitz in $u$ since
+$|p_x(A)|\le\norm x\sqrt{\ranko A}$.
+
+\begin{lemma}\label{lem:min}
+For each $u$ there is a largest and a smallest minimizing
+subspace. Denote the largest by $A_i(u)$. It decreases
+with $u$ and is continuous from the left. One has
+$A_1(u)\subseteq A_0(u)$.
+The rank of $A_i(u)$ is $D_i'(u)$ wherever this derivative
+exists. At such a point the minimizer is unique.
+\end{lemma}
+
+\begin{proof}
+The term $p_x$ is continuous in rank. Indeed for bounded
+$x$ use
+\[
+  p_x(A)=\int_\R\big(\ranko(A\cap x_s)
+                    -\one_{s\le0}\ranko A\big)\dd s .
+\]
+Truncating $x$ to $[-N,N]$ changes $p_x$ uniformly by at
+most $\sqrt r$ times the norm of the discarded tails.
+The same representation shows supermodularity. For a
+fixed $U$ use
+$(A\cap U)+(B\cap U)\subseteq(A+B)\cap U$.
+Consequently $D_i(u,\cdot)$ is lower semicontinuous
+and submodular.
+
+For existence take a sequence of subspaces with errors
+$\le 2^{-j}$. By submodularity, any finite sum of
+these subspaces with indices at least $n$ has error
+at most $\sum_{j\ge n}2^{-j}$. Take the increasing
+limit of partial sums for each tail, then the decreasing
+limit as $n$ grows. Lower semicontinuity gives a minimizer.
+Minimizers are closed under sums and intersections.
+Taking a sequence of them of ranks tending to the
+supremum and using increasing sums gives a largest
+one, by strictness of rank. The proof for the smallest
+uses intersections.
+
+If $A$ minimizes at $u$ and $B$ at $v>u$, replacing
+them by $A+B,A\cap B$ saves at least
+$(v-u)(\ranko B-\ranko(A\cap B))$. Hence $B\subseteq A$.
+For the comparison from $i=0$ to $i=1$ the same
+exchange saves at least $q(B)-q(A\cap B)\ge0$.
+Taking the largest minimizer for $i=0$ gives the
+inclusion. Left continuity follows by taking
+a decreasing limit from parameters below $u$ and
+using lower semicontinuity. Finally every minimizing
+rank is a supergradient of $D_i$ at that parameter.
+At differentiability the two extremal ranks coincide.
+\end{proof}
+
+\begin{theorem}\label{th:glue}
+Define
+\[
+                    (y_i)_s=A_i(\tau s).
+\]
+These are flags of finite second moment. Each $y_i$
+is the unique optimizer for $E^i_0(x)$.
+For every $b$ the unique optimizer $z_b$ for $E_b(x)$
+has steps
+\begin{equation}\label{eq:glue}
+     (z_b)_s=
+        \begin{cases}
+           (y_1)_{s+b/\tau}&s>0,\\
+           (y_0)_{s+b/\tau}&s\le0 .
+        \end{cases}
+\end{equation}
+For $E_b^i$ use $y_i-b/\tau$ throughout.
+\end{theorem}
+
+\begin{proof}
+For a flag supported on $[-N,N]$ the expression minimized
+in \eqref{eq:E} is
+\begin{equation}\label{eq:steps}
+ \tfrac{\tau}{2}\norm x^2+
+ \int_{-N}^N\big(D_i(b+\tau s,z_s)
+      -\one_{s\le0}D_0(b+\tau s,X)\big)\dd s ,
+\end{equation}
+where $i=\one_{s>0}$. For a fixed condition use the
+same index in both places. The rank term multiplied
+by $\tau s$ integrates to $\tau\norm z^2/2$ with its
+reference subtraction. The term $p_x$ with its subtraction
+integrates to $\pair z x$ by the two-flag formula.
+These identities hold for unbounded $x$ by truncation.
+
+Lemma~\ref{lem:min} orders all the minimizing subspaces,
+including across the switch. They therefore solve the
+bounded problem simultaneously. The integrands are
+measurable by left continuity and lower semicontinuity,
+and the minimizing values are bounded on compact
+intervals. The resulting bounded flags, extended by
+the endpoints of the lattice, have uniformly bounded
+second moments by coercivity and comparison with zero.
+As $N$ increases their steps agree on the interior of
+each preceding interval. This also proves that the
+limiting steps tend to $0,X$ at the two ends, since
+positive limiting rank in a tail would violate the
+second moment bound. Monotone convergence of the
+truncated moments gives a flag of finite second moment.
+
+For any flag its truncations tend to it in distance,
+and their ordinary costs tend increasingly to $\Phi$
+by nonnegativity. The remaining terms are continuous.
+It follows that the displayed construction minimizes
+globally. More precisely the difference of any finite
+objective from the minimum is the increasing limit
+of the integrals of the nonnegative excess over
+the pointwise minima. Equality forces agreement of
+steps almost everywhere by Lemma~\ref{lem:min},
+hence everywhere by left continuity. This proves
+\eqref{eq:glue}, with the indicated choice at a jump.
+\end{proof}
+
+\paragraph{Several conditions.}
+The proof applies unchanged to any finite chain of
+conditions, with successive differences increasing on
+subspaces. At a fixed partition of the height axis
+use the corresponding minimizing flag on each interval
+in order of increasing restriction, translated by the
+common $-b/\tau$. The proof requires the order on the
+differences of the subspace costs. Merely ordering the
+values of the infima would not ensure nesting.
+
+\begin{lemma}[Quadratic lower bound]\label{lem:gap}
+The objective in \eqref{eq:E} at any $z$ is at least
+$E_b(x)+\tfrac{\tau}{2}d(z,z_b)^2$.
+The same holds for each fixed condition.
+\end{lemma}
+
+\begin{proof}
+We give a proof using only ranks. For a fixed condition
+abbreviate $D(u,A)=D_i(u,A)$, $D(u)=D_i(u)$ and
+$A(u)=A_i(u)$. For a given $B$ of finite cost minimize
+also on the intervals $[B,X]$ and $[0,B]$, with minimum
+values $D^\uparrow,D^\downarrow$. The proof of
+Lemma~\ref{lem:min} applies on both intervals. By
+submodularity with $A(u)$ the largest minimizing
+subspace in $[B,X]$ contains $A(u)+B$, and the largest
+one in $[0,B]$ is contained in $A(u)\cap B$.
+For the latter assertion the sum with $A(u)$ minimizes
+on the whole lattice. For the former the intersection
+minimizes there.
+
+Write $[U:V]=\ranko U-\ranko(U\cap V)$. The derivative
+of $D^\uparrow-D$ is at least $[B:A(u)]$ almost
+everywhere. That of $D^\downarrow-D$ is at most
+$-[A(u):B]$. Both differences are nonnegative.
+Compare $B$ and $A(u)$ by submodularity, then integrate
+the two derivative bounds from opposite ends to obtain
+\begin{align}
+ D(u,B)-D(u)&\ge
+      (D^\uparrow-D)(u)+(D^\downarrow-D)(u)\notag\\
+   &\ge\int_{-\infty}^u[B:A(v)]\dd v
+                       +\int_u^\infty[A(v):B]\dd v . \label{eq:excess}
+\end{align}
+Here the functions on bounded intervals are Lipschitz.
+No assumption on their limits at infinity is necessary.
+
+Use $B=z_s$, $u=b+\tau s$, $v=b+\tau t$.
+For $t<s$ the step of $z_b$ at $t$ contains the
+step from the condition active at $s$. For $t>s$
+the reverse inclusion holds. Thus integrating
+\eqref{eq:excess} over $s$ bounds the excess below by
+\[
+  \tau\int_{t<s}[z_s:(z_b)_t]\dd t\dd s+
+  \tau\int_{s<t}[(z_b)_t:z_s]\dd t\dd s .
+\]
+In the joint measure a pair of heights $(a,c)$
+contributes the area $(a-c)^2/2$ of the corresponding
+triangle. This proves the claim.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the quotient as a function of height}
+\label{sec:profile}
+Define a real function of the line price by
+\begin{equation}\label{eq:response}
+       w(b)=\tau\big(\mone(x)-\mone(z_b)\big)-g-rb .
+\end{equation}
+Only the signed first moment of the optimizing flag
+is needed for this definition.
+
+\begin{theorem}\label{th:rec}
+The response $w$ is nonincreasing, $r$-Lipschitz and
+takes values in $[0,W]$. It has the equivalent descriptions
+\begin{align}
+ w(b)&=D_1(b)-D_0(b),\label{eq:wd}\\
+ w(\tau s)&=\tau\int_s^\infty
+       \big(\ranko((y_0)_t)-\ranko((y_1)_t)\big)\dd t ,
+                                                         \label{eq:ad}\\
+ E_{\tau s}(x)-E^0_{\tau s}(x)
+       &=\int_s^\infty w(\tau t)\dd t .                   \label{eq:tail}
+\end{align}
+Moreover
+\begin{align}
+ q((y_1)_s)&\le w(\tau s)\le q((y_0)_s), \label{eq:squeeze}\\
+ \int_\R\big(w(\tau s)-W\one_{s\le0}\big)\dd s
+       &=E^1_0(x)-E^0_0(x),                              \label{eq:signed}\\
+ \int_\R |w(\tau s)-q(x_s)|\dd s
+       &\le L\,d(y_0,x)+\frac{L^2}{2\tau}.              \label{eq:error}
+\end{align}
+The last bound also holds with $y_1$ in place of $y_0$.
+Here $L$ bounds the Lipschitz constant of $Q$, the
+change between the two fixed conditions.
+\end{theorem}
+
+\begin{proof}
+Put $w_*=D_1-D_0$. Evaluating each minimum at the other
+minimizer gives the bounds \eqref{eq:squeeze} with $w_*$.
+By Lemma~\ref{lem:min} the derivative is the difference
+of the ranks, between $-r$ and zero almost everywhere.
+The right tail tends to zero since $A_0(u)$ tends to
+zero in rank and $q$ is continuous there. Integrating
+the derivative gives \eqref{eq:ad} for $w_*$. By
+\eqref{eq:glue} its right side at $s=b/\tau$ is exactly
+$\tau(\mone(y_0)-rb/\tau-\mone(z_b))$.
+Translating the optimizer $y_0$ by a scalar and
+differentiating at zero gives
+$\tau(\mone(x)-\mone(y_0))=g$.
+Thus $w_*=w$.
+
+Subtract the minimum step integrals \eqref{eq:steps}
+for the mixed and the first fixed condition. The
+references agree, and only the positive half contributes.
+This proves \eqref{eq:tail}. Comparing the two fixed
+conditions at $b=0$ gives \eqref{eq:signed}. Absolute
+convergence follows from \eqref{eq:squeeze} and
+\eqref{eq:C} on both tails.
+
+In particular the absolute difference from the profile
+of $y_0$ integrates to
+\[
+ Q(y_0)-(E^1_0(x)-E^0_0(x))
+      \le Q(y_0)-Q(y_1)-\tfrac{\tau}{2}d(y_0,y_1)^2
+      \le \frac{L^2}{2\tau}
+\]
+by Lemma~\ref{lem:gap} for condition zero. For $y_1$
+use condition one. For any two flags $u,v$ let $u\vee v$
+and $u\wedge v$ take the sum and intersection of their
+steps. Then
+\begin{equation}\label{eq:normprofile}
+ \int_\R |q(u_s)-q(v_s)|\dd s
+ \le Q(u\vee v)-Q(u\wedge v)\le Ld(u,v).
+\end{equation}
+Indeed monotonicity gives the first comparison, and
+$d(u\vee v,u\wedge v)=d(u,v)$. In the two-flag measure
+the new heights have the joint distribution of the
+maximum and minimum. For example, when $s>t$ use
+\[
+ (u_s+v_s)\cap(u_t\cap v_t)
+         =(u_s\cap v_t)+(v_s\cap u_t)
+\]
+by modularity and the inclusions at the two heights.
+For $s\le t$ the left side is $u_t\cap v_t$.
+This also gives the required finite second moments.
+Combining the comparisons proves \eqref{eq:error}.
+\end{proof}
+
+\paragraph{Reading discontinuities.}
+The profile $s\mapsto q(x_s)$ is nonincreasing and
+continuous from the left. If the bound in
+\eqref{eq:error} tends to zero, then $w(\tau s)$
+tends to $q(x_s)$ at every continuity point.
+Indeed the value is between the averages on the
+two adjacent intervals of any fixed positive length.
+First pass to the limit in the approximations, then
+shrink the intervals. At a jump this same procedure
+on each side recovers both values. The theorem does
+not require the response at the jump itself to converge
+to the left value.
+
+\paragraph{A uniform bound at a prescribed penalty.}
+For a constant $\Lambda>0$ put
+\[
+            H_\Lambda(x)=\inf_z\{\Phi(z)+\Lambda d(z,x)\}.
+\]
+Suppose $K_0\le\Lambda$, $H_\Lambda(x)\le B$ and $B>0$.
+With $\tau=\Lambda^2/B$ one has
+\begin{align}
+  d(y_0,x)&\le3B/\Lambda,\label{eq:conf}\\
+ \int_\R|w(\tau s)-q(x_s)|\dd s
+       &\le \frac{LB}{\Lambda}
+             \left(3+\frac{L}{2\Lambda}\right).
+                                                        \label{eq:lin}
+\end{align}
+To see this, compare with an ordinary witness of cost
+plus penalty at most $B+\varepsilon$. Its distance is
+at most $(B+\varepsilon)/\Lambda$. After subtracting
+the value of the Lipschitz part at $x$ and letting
+$\varepsilon$ tend to zero the upper bound is
+$3B/2$. The lower bound is
+$\tau d^2/2-K_0d$, $d=d(y_0,x)$, by nonnegativity
+of $\Phi$. Solving gives $d\le3B/\Lambda$. More generally for a chosen $\tau>0$ the
+same proof gives
+\[
+ \tfrac{\tau}2 d^2-K_0d\le
+          B\max(1,K_0/\Lambda)+\tfrac{\tau}2(B/\Lambda)^2.
+\]
+Only the value of $H$ at the indicated penalty is
+used. A bound for a smaller fixed penalty need not
+supply it.
+
+If $x$ is approximable by finite-cost flags, then
+$d(y_0,x)\to0$ as $\tau\to\infty$ without a prescribed
+rate. Compare to any one such flag, divide the
+comparison by $\tau$ and use the same quadratic lower
+bound. The limiting superior of the distance is at
+most the distance to that flag. In particular the
+construction recovers the ordered profile on the closure
+of the finite-cost domain.
+
+\paragraph{Sharpness of the regularization error.}
+In Example~\ref{ex:soft}, $w(\tau s)$ is the value of
+$\tau(x-s)-g$ clipped to $[0,W]$. Its discrepancy
+from $q((y_0)_s)$ is a triangle of area $W^2/(2\tau)$.
+Here $L=W$, so the second term of \eqref{eq:error}
+is exact even at rank one.
+
+\paragraph{Comparing two targets.}
+The same calculation permits a change in the target
+without losing the labelling of the quotient. For
+example a rank estimate for a perturbation of a small
+part of a row need not give a pointwise estimate at
+a height with positive mass. Equation~\eqref{eq:normprofile}
+charges at most $L$ times the flag distance for the
+integrated discrepancy across all heights. It is
+important that the condition and the metric used
+to define $q$ have remained fixed.
+
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic hypotheses}
+\label{sec:arith}
+We now specify the objects on which we use the preceding
+formulas. We keep the assumptions explicit because neither
+convexity of a height nor a formula for the volume of a
+single graph constructs the arithmetic row.
+
+\paragraph{The simultaneous model.}
+Use \jrproof{192-L369}{j21, lines 192--369} over a fixed
+number field $K$, with the chosen determinant function,
+horizontal subspaces, their primitive terms and the joint
+rank geometry. One row has rank one. Several positions
+are components of one system of equations on the same
+sample. A definable subspace at a finite stage uses cuts,
+scalar equations and projections on that sample. Put
+$h=m!$ at stage $m$ and take the rank and metric
+ultralimits of that model. Restrict to flags of finite
+second moment in the completed rank lattice. In particular
+the approximations by bounded heights converge in flag
+distance. The field acting on the positions in the limit
+is the field ultraproduct. Scalar matrices can depend on
+$m$. We use one field and joint model on all the
+comparisons to be made simultaneously.
+
+The ordinary cost of a limiting subspace is
+\[
+  \phi(A)=\inf_{[A_m]=A}\lim_m f_0(A_m)/h
+\]
+with definable representatives, as in
+\jrproof{2439-L2515}{j21, lines 2439--2515}.
+Here $f_0$ is the negative degree for unit covariances
+and primitive finite lattices. We use attainment, lower
+semicontinuity, nonnegativity, vanishing on whole rows
+and zero, and additivity on direct sums. A filtration
+of finite cost uses its integral $\Phi$ in \eqref{eq:C}.
+Submodularity after fixed lattice changes, now in
+several positions, uses
+\jrpair{318-L457}{j26a, lines 318--457}. This is
+where the scalar degree and the local primitive
+compatibility are required. Projections may have
+image of positive index. The index term in the
+arithmetic contraction inequality is essential in
+proving submodularity.
+
+\paragraph{Actual physical depth.}
+For a full modification $M$ of the reference lattice $H$
+at $v$, take $J$ with $\pi^J H\subseteq M\subseteq\pi^{-J}H$.
+Write $A[2J]$ for the primitive term in the cap
+$H/\pi^{2J}H$. Equivalently, writing both terms as
+subobjects of this cap, put
+\[
+ g_v(A,M)=\len_v\big(A[2J]\cap
+             (\pi^J M/\pi^{2J}H)\big)-J\ranko(A).
+\]
+Changing $M$ from $M_0$ to $M_1\subseteq M_0$ gives
+$q_v(A)=g_v(A,M_0)-g_v(A,M_1)$, the length of the
+actual image in \eqref{eq:Q}. We use the weighted
+limit of these differences, divided by $h$. The
+unit of length is fixed by $\ord_v(\pi)=1$.
+For general flags take finite grids first and the
+limits of the corresponding integrals, subtracting
+the value on the whole row on the nonpositive side.
+Call the resulting signed gain at $v$ for a single
+$M$ relative to $H$ by the notation $G_z(M)$.
+
+We use \jrfix{515-L598}{the index formula in j24b}
+and \jrleft{409-L535}{j26, lines 409--535}.
+The physical depth limit at each fixed stage precedes
+the factorial limit. In the fixed-place part
+$\psi_i$ has the negative sign of the gain. The sum
+of the changes in the flag cost is
+\[
+      -T_i(z)=-\sum_v \frac{\log N v}{[K:\Q]}G_z(M_{i,v}).
+\]
+This has Lipschitz bound the sum of the same weights
+times the limiting distances from the reference.
+The latter distances are the second moment norms of
+the relative elementary divisor exponents divided
+by $h$ before passing to the limit. The modifications
+are those for which these comparisons hold, with
+finite weighted bounds. These bounds applied to
+$\one_A,\one_B$ give rank continuity of $\psi_i$.
+The signed integral for the change is absolutely
+convergent. For a nested pair, $q(A)\ge0$ and
+$q(A)\le W$ imply this by truncation on each side
+of zero, since the nonnegative and nonpositive
+parts of the flag separately have finite norm.
+For an arbitrary pair one may use their sum as a
+common larger lattice and take the two differences.
+The two distances from the sum are bounded by the
+original distance, as is also seen from the positive
+and negative elementary divisor exponents.
+
+For instance the right Rees lattice of an increasing
+list of steps $U_j$ ending in the whole space, at
+decreasing heights $a_j$, is obtained from
+\[
+          M=\sum_j\pi^{-k_j} U_j[J+k_j],
+         \qquad k_j=\lfloor h a_j\rfloor,\quad
+                       J\ge\max_j |k_j|.
+\]
+This uses translated terms above the common floor.
+The length of $\im(D\bmod\pi^k)$ in an ambient
+cap is not the intrinsic length of the cap in
+$\im D$. For $D=\pi$ the first is $(k-1)_+$ on
+one free coordinate and the second is $k$.
+Each radical for a pairing is also computed anew as
+a kernel at its own cap. Neither of the limits above
+is the depth of a polynomial in the coefficient
+variables.
+
+\paragraph{Moving conditions.}
+Use the generic first primitive reduction $j$ at a
+moving degree-one place over $p$, with its chosen
+embedding, from
+\jrproof{2020-L2072}{j21, lines 2020--2072}.
+At fixed $m$ the moving limit in $p$ precedes the
+limit in $m$. The reduction is an isometry on horizontal
+flags and preserves the finite systems of subspaces,
+maps and projections used here. We do not apply this
+statement at a fixed bad prime.
+
+Take nonnegative residue flags $U^1\le U^0$, writing
+$U^1\le U^0$ for inclusion at every height. At a positive
+height $t$ expand the lattice by one layer along $U^i_t$.
+For a moving multiplier $\theta\ge0$ this gives
+\begin{align}
+  C_i(z)&=\Phi(z)-T(z)-\theta\pair{jz}{U^i},\label{eq:mov}\\
+  q(A)&=\theta\int_{t>0}
+           [jA\cap U^0_t:U^1_t]\dd t,\notag\\
+  Q(z)&=\theta\big(\pair{jz}{U^0}-\pair{jz}{U^1}\big).
+                                                        \label{eq:movq}
+\end{align}
+Here $T$ uses the common fixed modifications. These
+are prescribed inputs on the same row. For example
+the increase for positive steps in $C$ over $C_0$
+is $\int_{s>0}q(z_s)\dd s$. The rank is that of an
+image in the actual indicated quotient.
+
+The realization and the order of the limits are those
+of \jrat{352-L507}{j27, lines 352--507}. At fixed $m$
+and a finite height grid use disjoint fractions
+$\theta h\,\delta/w_{\mathfrak p}$ of branches for
+intervals of width $\delta$, where
+$w_{\mathfrak p}=\log N\mathfrak p/[K:\Q]$.
+Take the branching limit first. Only then take the
+moving and factorial limits and finally refine and
+truncate the grids as in that proof. Using every branch
+for a single nonzero layer can have infinite price.
+For each fixed condition the additional subspace term
+is minus a nonnegative integral of intersection ranks.
+It is submodular because $j$ preserves the operations
+and intersection rank with a given space is supermodular.
+For the two terms in \eqref{eq:movq} use the usual
+Lipschitz bound of the pairing with a fixed flag.
+Thus $L=2\theta\norm{U^0}$ always suffices.
+All the hypotheses of Sections~\ref{sec:setup}--\ref{sec:profile}
+hold. Nested changes at several places add, with the
+same branch choices in the comparisons.
+
+\Needspace{8\baselineskip}
+\ntitle{Metrics, primitive terms and projections}
+\label{sec:projection}
+We need the degree also when the metric on the coefficient
+positions depends on $m$. In this section $G$ is a
+family of conjugate positive definite Grams. Write
+$f_G(A)=f(A,G^{-1})$ in the covariance convention of
+\jrproof{290-L369}{j21}. Thus $f_I=f_0$ in the earlier
+notation. Assume $e^{-2ch}I\le G\le e^{2ch}I$ at every
+embedding, with $c$ fixed for the system under study.
+The dimensions of the scalar matrices are fixed.
+
+\paragraph{Finite-stage rules.}
+We recall the rules and justify the uses involving
+more than one position. The contraction inequality of
+\jrproof{359-L370}{j21, lines 359--370} for a matrix
+$D$ acting from Gram $G$ to Gram $J$ gives
+\[
+  f_G(A\cap\ker D)+f_J(DA)+I(D,A)
+       \le f_G(A)+\tfrac12\av_\sigma
+             \tr\log_+(D_\sigma D_\sigma^*),
+\]
+where $D_\sigma=J_\sigma^{1/2}\sigma(D)G_\sigma^{-1/2}$
+and $I(D,A)$ is the signed index of the actual
+primitive image in the primitive lattice of $DA$.
+The positive logarithm is applied to eigenvalues,
+with value zero for eigenvalues at most one.
+In particular $f_G$ is monotone in $G$ and continuous
+for the relative metric topology, by applying the
+identity in both directions. Multiplying the norms at
+the embeddings by scalars $a_\sigma>0$ adds
+$\ranko(A)\av_\sigma\log a_\sigma$ by the scalar
+one-position case of the
+\jrproof{330-L354}{degree product rule}, with no
+sites on the scalar side.
+
+For an invertible matrix the change carrying the
+Gram along is exactly minus the index. The index
+adds on direct sums and on compositions of invertible
+maps with the intermediate subspace transported.
+Additivity of $f$ for direct sums with unit metrics
+therefore gives additivity for arbitrary block
+metrics. Approximate a change to unit metrics at
+all embeddings by matrices over $K$, using weak
+approximation, and pass by continuity. There is no
+requirement that the subspaces in a direct sum use
+disjoint sites.
+
+Two useful consequences are as follows.
+On a subspace of a coordinate block use the restricted
+Gram. On a space containing an entire coordinate block
+use the sum of the costs on that block and on the
+image with the quotient Gram. For the second assertion
+the subspace is the direct sum of that block and
+the indicated image in the other coordinates. Remove
+the cross term of the Gram by a triangular shear into
+the whole block. Such a shear over $K$ preserves this
+subspace and has zero index on it. Indeed conjugation
+by a sign on one block takes the shear to its inverse
+and preserves the subspace and the finite lattices for
+the reference index. Composition gives twice the index
+equal to zero. Approximation at infinity as above gives
+the assertion, with the quotient Gram given by the
+Schur complement. For a space in just one coordinate
+block use a shear fixing it pointwise. This argument
+concerns $f_G$, before adding the separately specified
+finite modifications. In particular on the diagonal
+$\Delta A$ in two copies,
+\begin{equation}\label{eq:diag}
+           f_{G\oplus J}(\Delta A)=f_{G+J}(A).
+\end{equation}
+Use the integral shear carrying the first coordinate
+axis onto the diagonal, with its integral inverse.
+
+\begin{lemma}\label{lem:metric}
+For the stated family of Grams the change
+\[
+        \gamma_G(A)=\lim_m h^{-1}
+                  (f_{G_m}(A_m)-f_0(A_m))
+\]
+is independent of the defining representatives of $A$.
+It is $c$-Lipschitz in rank distance. In particular
+the cost at the new metric is $\phi+\gamma_G$, also
+when the infimum over representatives is taken anew.
+The projection inequality holds with arbitrary induced
+and quotient Grams satisfying the bounds.
+\end{lemma}
+
+\begin{proof}
+At fixed $m$, submodularity of $f_G$ holds with an
+additive error bounded in terms of the number of
+positions alone. Apply the contraction inequality to
+addition from the block sum with Gram $G\oplus G$.
+Its norm is $\sqrt2$, and the kernel on the given
+subspaces is a signed diagonal. Projection of the
+kernel to its first coordinate is a contraction
+with no index loss. The raw image index of addition
+is nonnegative. It may also be retained on the left
+of the contraction inequality.
+
+For $A\subseteq B$ and $J>0$ apply this approximate
+submodularity with Gram $G\oplus J$ to
+$\Delta B$ and $A\oplus X$. Their intersection and
+sum are $\Delta A$ and $B\oplus X$. By \eqref{eq:diag},
+\[
+  f_{G+J}(A)-f_G(A)
+       \le f_{G+J}(B)-f_G(B)+O_r(1).
+\]
+The same holds for $J\ge0$ by continuity. Comparing
+$G$ with $e^{\pm 2ch}I$ bounds the increment of
+$f_G-f_0$ from $A$ to $B$ between
+$\pm ch(\ranko B-\ranko A)$ up to $O_r(1)$.
+For two arbitrary subspaces use their intersection.
+This proves the assertion in the limit and also
+absolute convergence of the signed integral of the
+metric correction on flags of finite second moment.
+
+For submodularity with finite modifications, retain
+the index of addition as above. The proof of
+\jrpair{318-L359}{j26a, lines 318--359} uses
+precisely this term. At each cap the intersection
+of the two primitive terms can exceed the term
+of the intersection by at most the deficit of their
+sum, by rank-nullity. Meeting with the modification
+uses at most this excess. The estimate before
+division by $h$ thus has the same bounded error.
+Take the limit on minimizing representatives. Finite
+modifications enter through rank-continuous
+corrections, as does the moving reduction.
+The conclusion is submodularity for the modified cost.
+
+For the projection assertion write $Y$ for the
+whole kernel block and $\pi$ for the coordinate
+projection. The modified cost of $A+Y$ is the
+sum of the costs on $Y$ and on $\pi A$.
+For the real part this follows from the preceding
+Schur complement calculation and the direct sum rule
+for $\phi$. For the finite part take the actual
+intersection with $Y$ and projection to the quotient
+of the full lattice. Imposing membership of the
+first coordinate in the primitive term of $\pi A$
+leaves exactly this kernel and the intersection with
+the projected lattice. This calculation in translated
+intervals is \jrpair{391-L410}{j26a, lines 391--410}.
+The cost of $A\cap Y$ uses the restricted structure.
+Apply submodularity to $A,Y$ and cancel the whole
+kernel cost. This proves
+\begin{equation}\label{eq:project}
+    \phi_{\rm mod}(A)\ge
+       \phi_{\rm ker}(A\cap Y)+\phi_{\rm quot}(\pi A).
+\end{equation}
+Equality holds on the whole space, so the inequality
+integrates with the correct subtraction for negative
+heights. It can be applied on the two signs with
+different projections.
+\end{proof}
+
+\paragraph{The distance used with projection.}
+For two flags the sum of their joint upper ranks after
+intersection and projection is at least the original
+joint upper rank. Project their intersection first
+and use rank-nullity. The sums of marginal ranks
+are unchanged. Shifting bounded heights to be
+nonnegative, integrating and passing by truncation
+therefore gives
+\begin{equation}\label{eq:dproj}
+  d(z,x)^2\ge d(z\cap Y,x\cap Y)^2+d(\pi z,\pi x)^2 .
+\end{equation}
+On flags the notation denotes operations on upper
+steps. This proof includes noncoordinate flags and
+those meeting more than one of the marked positions.
+
+\Needspace{8\baselineskip}
+\ntitle{Scalar coefficients on the same arithmetic row}
+\label{sec:tensor}
+A scalar arithmetic bundle $B$ of rank $n$ consists
+of an $n$-dimensional $K$-space, full local lattices
+from an integral model away from finitely many places,
+and conjugate Euclidean or Hermitian metrics at infinity.
+It has no random variables. Its height $h(B)$ is its
+negative arithmetic degree. In a $K$-basis this is
+the average log volume of the basis at infinity plus
+the weighted signed colength of the lattice of the
+bundle relative to the coordinate lattice. For an
+integral basis of a sublattice of the bundle, this
+last summand is \emph{minus} its log index, divided
+by $[K:\Q]$. This convention agrees with
+\jrarch{192-L220}{j28, lines 192--220} on primitive
+subspaces.
+
+At stage $m$ let $B_m$ be such a bundle, with $K,n$
+fixed. Give $B_m\otimes X$ the product metric and
+finite lattices $B_{m,v}\otimes M_{i,v}$, where
+$B_{m,v}$ denotes the chosen lattice. Locally this
+means taking $n$ copies of the given lattice on $X$
+in a lattice basis of the coefficient space. Any
+unimodular change of the coefficient basis preserves
+this prescription. Keep the original data on $X$,
+including all shared sites, restrictions and maps.
+On a moving layer use the original condition in
+each coordinate of a lattice basis. Tensoring by
+a coefficient space is different from drawing
+new samples.
+
+\paragraph{Successive minima.}
+Call an element integral if it belongs to all the
+finite lattices. Its size is the maximum of its
+archimedean norms over the embeddings. Write $\lambda_i$
+for the smallest bound admitting $i$ independent
+integral vectors over $K$. Choose $e_i$ successively
+of sizes $\lambda_i$. These choices are made at each
+stage. Assume $|\log\lambda_i|=O(h)$, $h=m!$, and put
+\[
+             b_i=\lim_m h^{-1}\log\lambda_i .
+\]
+Use the same ultralimit throughout. These numbers
+are in the sign convention of height.
+
+\begin{lemma}\label{lem:minima}
+In the coordinates $e_i$, replacing $B_m$ by the
+direct sum of lines of norms $\lambda_i$ with unit
+finite lattices changes the unnormalized subspace
+costs on $B_m\otimes X$ by $O_{K,n,r}(1)$.
+This includes subspaces not split in the chosen
+coordinates and both choices of the old integral
+condition. In particular
+\[
+         \lim_m h(B_m)/h=\sum_i b_i .
+\]
+The bounded error concerns the arithmetic degree.
+It need not vanish in any particular finite cap.
+\end{lemma}
+
+\begin{proof}
+Put $d=[K:\Q]$. Minkowski's second theorem on the
+underlying integer lattice of rank $nd$, with the
+unit ball of the maximum of the embedding norms,
+gives
+\[
+                0\le \sum_i\log\lambda_i-h(B_m)
+                         \le C_{K,n}.
+\]
+Here is the normalization. With Lebesgue measure
+in orthonormal coordinates at the real and complex
+places, its covolume is
+$c_{K,n}\exp(d\,h(B_m))$. This follows first for
+the coordinate lattice by the field discriminant,
+then by change of metric and finite index. The
+unit ball volume in those coordinates depends only
+on the ranks and signature. If $\mu_j$ are the
+ordinary real successive minima, then
+$\lambda_i\le\mu_{d(i-1)+1}$. A $K$-space of
+dimension $i-1$ gives real dimension $d(i-1)$
+here. Multiply the inequalities for the respective
+blocks of $d$ real minima to obtain the asserted
+upper bound.
+
+For the lower bound and the uniformity let $L$ be
+the lattice generated by the $e_i$ and put $V_\sigma$
+equal to their volume at $\sigma$. The difference
+just bounded is
+\begin{equation}\label{eq:losses}
+   \frac{\log\#(B_{\rm int}/L)}d+
+       \av_\sigma \log\frac{\prod_i\lambda_i}{V_\sigma},
+\end{equation}
+where $B_{\rm int}$ is the lattice of integral elements.
+All terms are nonnegative by Hadamard's inequality.
+At each embedding the matrix with columns
+$e_i/\lambda_i$ has norm at most $\sqrt n$ and
+determinant bounded away from zero in modulus.
+Its inverse is uniformly bounded because $K,n$
+are fixed. The same holds after tensoring an identity
+on the original row. Both real comparisons of subspace
+costs follow from the contraction bound with the
+identity in these coordinates.
+
+At a finite place use the elementary divisors of
+$L_v\subseteq B_{m,v}$. The length lost by using
+the smaller lattice on the entire tensor product is
+$r$ times the scalar length. Indeed for any full
+modification $M$ of the original row its intrinsic
+interval $M/\pi^j M$ has length $jr$, by translation
+of the endpoints and additivity, also in the rank
+model. This argument uses that interval to bound
+the ambient change, without replacing the image
+of a map in an ambient cap by its intrinsic cap.
+Meeting with a subspace can lose no more than
+the whole length. Sum using \eqref{eq:losses}.
+At the moving places the scalar basis is unimodular
+eventually at each fixed $m$.
+
+These comparisons take place in the coordinates
+of the actual basis, transporting the finite
+structures and the metric together. They are
+uniform over the representatives of a subspace.
+After division by $h$, take the infimum over
+representatives and integrate the resulting equal
+subspace costs, first on bounded grids. This proves
+the lemma.
+\end{proof}
+
+\paragraph{Products of coefficient spaces.}
+If the corresponding numbers for another scalar bundle
+are $c_j$, the list for the tensor product consists
+of all the $b_i+c_j$, sorted with multiplicities.
+Indeed the product vectors are independent, integral
+and have sizes at most $\lambda_i\lambda'_j$.
+The sum of their normalized log upper bounds is the
+normalized height of the tensor product in the limit,
+by the determinant identity
+\[
+ h(B\otimes B')=\rank(B')h(B)+\rank(B)h(B').
+\]
+The identity follows in local bases by the determinant
+of a Kronecker product. The componentwise upper
+bounds after sorting and the equality for the sum
+give equality throughout. The minima of the tensor
+product also have logarithms $O(h)$ by these same
+upper bounds and \eqref{eq:losses}. Exterior powers
+give the sums on increasing subsets by the same
+argument, using the induced determinant norms.
+This proof is for fixed ranks and a fixed field.
+It does not require the scalar lattices themselves
+to split in a common integral basis.
+
+\paragraph{A line.}
+In rank one let $b=\lim_m h(B_m)/h$. Then the
+change on $A$ is $b\ranko A$ and on a flag it
+is $b\mone(z)$, on both conditions. This also follows
+directly by scaling the Gram and translating the
+local lattices. For a fixed measured line $W_*$ with
+height $P>0$ take
+\begin{equation}\label{eq:power}
+    B_m=W_*^{\otimes k_m},\qquad
+       k_m=\left\lfloor bh/P\right\rfloor ,
+\end{equation}
+using the metric dual for negative powers. This gives
+the stated parameter with normalized scalar error
+at most $P/h$. A fixed tensor power would contribute
+zero in the limit. Webs of named arrows must be
+transported too. For a named line in the public family
+of \jrarch{349-L449}{j28, Theorem 4}, positivity
+is proved in \jrarch{1029-L1049}{j28, lines 1029--1049}.
+The scalar price uses its given Gram and all its
+finite corrections, and the same basis on each
+occurrence of the line.
+
+\Needspace{8\baselineskip}
+\ntitle{The tensor product formula and its correction}
+\label{sec:price}
+Let $C_B$ be the cost on $B\otimes X$ with the two
+integral conditions prescribed in Section~\ref{sec:tensor}.
+For $\Lambda\ge0$ write
+\begin{align*}
+ J^B_\Lambda(\widehat x)&=\inf_Z
+                  \big(C_B(Z)+\Lambda d(Z,\widehat x)\big),\\
+ J_{\Lambda,b}(x)&=\inf_z
+           \big(C(z)+b\mone(z)+\Lambda d(z,x)\big).
+\end{align*}
+Allow the value $-\infty$ for an inadequate penalty.
+A repeated target $\widehat x=B\otimes x$ has steps
+$B\otimes x_s$ and is independent of basis choice.
+More generally take $\widehat x=\bigoplus_i e_i x_i$
+in the coordinates of Lemma~\ref{lem:minima}. There is
+no restriction of this kind on a competitor.
+
+\begin{theorem}\label{th:tensor}
+One has
+\begin{equation}\label{eq:tensor}
+   J^B_\Lambda(\widehat x)
+      =\inf_{\tau>0}\left\{\frac{\Lambda^2}{2\tau}
+                         +\sum_{i=1}^n E_{b_i}(x_i)\right\},
+\end{equation}
+where $E$ uses this same $\tau$ on every position.
+For a repeated target put
+\[
+ b=\frac1n\sum_i b_i,\qquad V=\sum_i(b_i-b)^2.
+\]
+Use the two optimizers at the original target $x$
+from Theorem~\ref{th:glue} and define a measure on
+the price variable by
+\begin{equation}\label{eq:measure}
+ \dd\nu_\tau(u)=
+  \left(\ranko((y_0)_{u/\tau})-\ranko((y_1)_{u/\tau})\right)\dd u .
+\end{equation}
+This measure has mass $W$, density between $0$ and $r$
+and finite first absolute moment. Write
+\[
+        K_{\mathbf b}(u)=\sum_i(u-b_i)_+-n(u-b)_+.
+\]
+Then the exact formula at the inner penalty is
+\begin{equation}\label{eq:correction}
+ \boxed{\quad
+   \sum_i E_{b_i}(x)=n E_b(x)-\frac{rV}{2\tau}
+        +\frac1\tau\int_\R K_{\mathbf b}(u)\dd\nu_\tau(u).
+        \quad}
+\end{equation}
+In particular when $M_0=M_1$ everywhere,
+\begin{equation}\label{eq:repeat}
+ J^B_\Lambda(B\otimes x)=
+       n J_{\sqrt{(\Lambda^2-rV)/n},b}(x)
+       \qquad(\Lambda^2\ge rV).
+\end{equation}
+For that case $\Lambda^2<rV$ gives $-\infty$.
+\end{theorem}
+
+\begin{proof}
+Replace the scalar coefficients by the sum of lines
+using Lemma~\ref{lem:minima}. Apply \eqref{eq:project}
+in succession along the coordinate flag. On both
+signs the projections and kernels use the same
+coordinate order, producing flags $z_i$ of the
+component subquotients. The lower bound for $C_B(Z)$
+is $\sum_i(C(z_i)+b_i\mone(z_i))$, and
+$d(Z,\widehat x)^2\ge\sum_i d(z_i,x_i)^2$ by
+\eqref{eq:dproj}. Conversely the direct sum of
+any such flags gives equality, because the finite
+structures split, the metric is a block sum in the
+replacement and the target splits. The rank distribution
+uses the actual common sample throughout. Now use
+\[
+        \Lambda D=\inf_{\tau>0}
+           \left(\frac{\Lambda^2}{2\tau}+\frac{\tau D^2}{2}\right)
+                          \quad(D\ge0).
+\]
+All infima may be taken in either order. This proves
+\eqref{eq:tensor}. In particular optimizing each
+position with its own linear penalty would generally
+be a different calculation.
+
+By \eqref{eq:ad} the tail of $\nu_\tau$ at $b$ is $w(b)$.
+Its limit at $-\infty$ is $W$ by \eqref{eq:squeeze}.
+Integrating the two tails about zero gives finite first
+absolute moment by \eqref{eq:signed} and its absolute
+convergence. Equation~\eqref{eq:tail} becomes
+\begin{equation}\label{eq:hinge}
+        E_b(x)-E^0_b(x)=
+                   \tau^{-1}\int_\R (u-b)_+\dd\nu_\tau(u).
+\end{equation}
+Completing the square for $C_0$ gives
+\[
+     E^0_b(x)=E^0_0(x)+b\big(\mone(x)-g/\tau\big)
+                                       -rb^2/(2\tau)
+\]
+by translation of $y_0$. Subtract $n$ copies at the
+mean from the sum at the indicated prices and use
+\eqref{eq:hinge}. This proves \eqref{eq:correction}.
+When $\nu_\tau=0$ the two terms in $1/\tau$ combine
+in \eqref{eq:tensor}, giving \eqref{eq:repeat}. If
+their sum has negative numerator, let $\tau$ decrease
+to zero, using the zero flag as an upper test for
+$E_b(x)$.
+\end{proof}
+
+\paragraph{Interpretation.}
+The term in $V$ is the exact effect of different
+scalar slopes for a single integral condition. The
+positive correction depends on the quotient and the
+target, and it can cancel that effect entirely.
+For instance if the support of $\nu_\tau$ misses the
+interval from the least to the greatest $b_i$, the
+correction is zero. At the other extreme the whole
+interval can lie in a region of density $r$.
+The kernel is nonnegative by convexity and supported
+in that interval. Neither the absolute line heights
+alone nor the unweighted dimensions of the quotients
+select the second term.
+
+\begin{corollary}[Sharp bounds at the inner penalty]\label{cor:bounds}
+Let
+\[
+ V_W=\min_{c\in\R}
+                 \sum_i\dista(b_i,[c-W/r,c])^2 .
+\]
+Then
+\begin{equation}\label{eq:clip}
+   n E_b(x)-\frac{rV}{2\tau}
+   \ \le\ \sum_i E_{b_i}(x)\
+   \le\ n E_b(x)-\frac{r V_W}{2\tau}.
+\end{equation}
+Both ends are attained already by constant heights with
+a scalar change at zero. For $\Lambda^2\ge rV$ this gives
+\[
+ nJ_{\sqrt{(\Lambda^2-rV)/n},b}(x)
+   \le J^B_\Lambda(B\otimes x)
+   \le nJ_{\sqrt{(\Lambda^2-rV_W)/n},b}(x).
+\]
+\end{corollary}
+
+\begin{proof}
+The lower bound follows from $K_{\mathbf b}\ge0$.
+The kernel increases weakly up to $b$ and decreases
+weakly afterwards, as seen by writing it as
+$\sum_i(b_i-u)_+$ on $u\ge b$. Its integral over
+$\R$ is $V/2$, by integrating the two halves.
+Among densities bounded by $r$ of mass $W$ an interval
+of length $W/r$ with density $r$ maximizes the integral.
+Indeed take an interval containing $b$ whose endpoint
+values are equal. Such an interval exists by continuity
+as it slides between the two intervals having $b$ as
+an endpoint. Subtract the common endpoint value and
+compare inside and outside separately. Outside any
+interval $[c-W/r,c]$ containing $b$ the kernel integrates
+to half the sum of squared distances to the interval.
+An optimal interval for the squared distances can be
+taken to contain $b$. For example at a minimum its
+nearest-point projections of the $b_i$ have mean $b$
+by differentiation in $c$. The maximum integral
+against the density is therefore $r(V-V_W)/2$.
+
+For a scalar cost $g z+W z_+$ on a block of mass $r$
+with squared distance $r(z-x)^2$, the density is $r$
+on an interval of length $W/r$ ending at
+$\tau x-g/r$ and zero elsewhere. One may realize
+the same example with $r$ scalar rows for integer
+$r$, by equal shifts of all row lattices. Varying
+$x$ puts the interval at either extremum. The bounds
+with a linear penalty follow by \eqref{eq:tensor}.
+\end{proof}
+
+\paragraph{Recovering the measure from minimum values alone.}
+It is not necessary to observe the optimizing flags.
+For every line price,
+\begin{equation}\label{eq:dual}
+       E_b(x)=\sup_{\lambda\ge0}
+                 \left(J_{\lambda,b}(x)-\frac{\lambda^2}{2\tau}\right).
+\end{equation}
+The inequality in one direction is the elementary
+quadratic bound for $\lambda d$. For equality take
+$\lambda=\tau d(z_b,x)$. By Lemma~\ref{lem:gap}
+and $d(z,z_b)\ge|d(z,x)-d(z_b,x)|$, the flag $z_b$
+also minimizes the linear-penalty objective at this
+$\lambda$. This proves \eqref{eq:dual} even if some
+smaller penalties give $-\infty$.
+
+Now use a pair of line prices $b-\epsilon,b+\epsilon$,
+with $\epsilon>0$. By \eqref{eq:correction},
+\begin{equation}\label{eq:triangle}
+ \tau\big(E_{b-\epsilon}+E_{b+\epsilon}-2E_b\big)+r\epsilon^2
+       =\int_\R(\epsilon-|u-b|)_+\dd\nu_\tau(u).
+\end{equation}
+Here all three arguments are the original $x$ and
+all three costs use the mixed condition. Dividing
+by $\epsilon^2$ and letting $\epsilon$ decrease to
+zero gives the density almost everywhere, since it
+is a difference of two monotone rank functions.
+The mass and \eqref{eq:ad} give the response at every
+price. This uses the family of linear penalties in
+\eqref{eq:dual}. In the next section we instead
+vary the cutoff.
+
+There is also a finite-mesh estimate. For $h'>0$
+write $D_j=(E_{(j+1)h'}-E_{jh'})/h'$.
+The identity \eqref{eq:hinge} gives
+\[
+ \tau\big(\mone(x)-g/\tau-r(j+1/2)h'/\tau-D_j\big)
+        =\frac1{h'}\int_{jh'}^{(j+1)h'} w(u)\dd u .
+\]
+Use these values as constants on their respective
+price intervals and read the result at $\tau s$
+as a function of $s$. Its integrated absolute
+error from $w(\tau s)$ is at most $Wh'/(2\tau)$.
+Indeed on an interval of length $h'$ the mean
+absolute deviation from the mean is at most half
+the oscillation, by the variance bound for a bounded
+variable. Sum the oscillations of this monotone
+function. Thus even a discrete family of tensor prices
+has an explicit resolution at all thresholds. The
+estimate uses all indicated price intervals. On a
+finite range use only the intervals in that range.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the profile at one fixed penalty}
+\label{sec:one}
+The preceding inversion varies the penalty. A common
+translation of the cutoff permits a different experiment
+in which the penalty and the marked target are both
+fixed. This is useful when the arithmetic height bound
+is known at a prescribed scale.
+
+For any $a\in\R$ put
+\[
+  C^{[a]}(z)=C_0(z)+\int_a^\infty q(z_t)\dd t=C(z-a)+ag .
+\]
+This imposes the stronger condition just above $a$.
+The integral is written without a reference subtraction
+for the extra term. In particular at the zero flag its
+value is $(-a)_+W$. If the whole-row reference is used
+for this term up to zero as well, add that constant
+back. Write $J^{[a]}_{\Lambda,b}$ and $E^{[a]}_b$ with
+$C^{[a]}$ in place of $C$. All other charges are held
+fixed. For every $s$ the difference
+\begin{equation}\label{eq:inverse}
+    E^{[s]}_0(x)-E^0_0(x)
+           =\int_s^\infty w(\tau t)\dd t
+\end{equation}
+follows from the step integrals \eqref{eq:steps}.
+The right side has derivative $-w(\tau s)$ everywhere.
+
+\begin{theorem}\label{th:fixed}
+Suppose $H_\Lambda(x)\le B$, $B>0$, and $C-\Phi$
+has Lipschitz bound $K<\Lambda$. If
+$0<\tau\le\Lambda(\Lambda-K)/B$, then
+\begin{equation}\label{eq:fixed}
+ E^{[s]}_0(x)=
+  \max_{|b|\le\Lambda/\sqrt r}
+     \left\{J^{[s-b/\tau]}_{\Lambda,b}(x)
+           -b\big(\mone(x)-g/\tau\big)
+           +\frac{rb^2-\Lambda^2}{2\tau}\right\}.
+\end{equation}
+Use the analogous formula for $C_0$ with its own
+Lipschitz bound. Thus the response is determined by
+minimum values for one linear distance penalty on
+the original target. Only a bounded range of line
+prices is needed, realized by \eqref{eq:power}.
+\end{theorem}
+
+\begin{proof}
+Put $X'=x-s$ and let $z_*$ minimize $E_0(X')$.
+We first show
+\begin{equation}\label{eq:small}
+              d=d(z_*,X')\le\Lambda/\tau .
+\end{equation}
+The ordinary cost is invariant under translation, so
+$H_\Lambda(X')\le B$ with the very same witnesses
+shifted by $-s$. Compare with such witnesses $z$
+to within an error tending to zero. Write $e=d(z,X')$,
+$u=d(z,z_*)$ and pass to a subsequence so that both
+distances converge, using the same letters for their
+limits. By Lemma~\ref{lem:gap} and nonnegativity of
+$\Phi$,
+\[
+   \Lambda e+\tfrac{\tau}2(d^2+u^2-e^2)-Ku\le B,
+   \qquad e\le B/\Lambda,\qquad u\ge d-e.
+\]
+If $d>\Lambda/\tau$, then $d-e>K/\tau$ by the choice
+of $\tau$. The left side is smallest in the permitted
+range of $u$ at $d-e$, where it equals
+\[
+ \Lambda e+(\tau d-K)(d-e)>
+           (\Lambda-K)\Lambda/\tau\ge B.
+\]
+This contradiction proves \eqref{eq:small}.
+
+Choose $b$ with
+$\tau d(z_*,X'+b/\tau)=\Lambda$. The squared left
+side is
+\[
+       \tau^2 d^2-2\tau b(\mone(z_*)-\mone(X'))+rb^2.
+\]
+It starts at most $\Lambda^2$ and reaches at least
+$\Lambda^2$ at one of $b=\pm\Lambda/\sqrt r$.
+For any $b$ the quadratic minimizer with price $b$
+and target $X'+b/\tau$ is exactly $z_*$. Completing
+the square adds only $b\mone(X')+rb^2/(2\tau)$
+to the whole objective. Consequently,
+\[
+  J_{\Lambda,b}(X'+b/\tau)
+      \le E_0(X')+b\mone(X')+\frac{rb^2+\Lambda^2}{2\tau}
+\]
+by the elementary quadratic bound. For the chosen
+$b$ there is equality by the linear optimality
+argument in \eqref{eq:dual}. For $a=s-b/\tau$ the
+left side equals $J^{[a]}_{\Lambda,b}(x)-a(g+rb)$.
+Also $E_0(X')=E^{[s]}_0(x)-sg$. Substitution proves
+\eqref{eq:fixed}.
+\end{proof}
+
+The maximization allows values $-\infty$ at prices
+where the linear problem is unbounded below. The
+witness to equality has finite value. The theorem
+does not identify linear and quadratic penalties.
+It uses a family of comparisons of one and the same
+linear penalty. The subspace marks, their primitive
+arrows and the metric of the original row are
+unchanged. The extra integral condition starts at
+a variable level and a specified scalar line is
+tensored on the entire row. Without the varying
+cutoff the argument would only give a bound.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the two ordered arithmetic calculations}
+\label{sec:application}
+We use the same operation on a fixed modification and on
+a moving quotient. Only the choice of lattices changes.
+It is useful that \eqref{eq:ad} involves the ranks of
+two optimized flags on the same target: it can be used
+even when the two original lattices are not nested.
+
+\paragraph{The fixed right operand.}
+Keep all other charges with a single condition on each
+sign for now. Include a reference lattice $H$ and a
+specified right modification $M$ at $v$ and consider
+the three uniform choices $H,M,D=H+M$.
+Use $d_v$ for the scaled distance between $H$ and $M$
+and $w_v=\log N v/[K:\Q]$. Define the signed profile
+\[
+  k_M(A)=\lim_m w_v g_v(A_m,M_m)/h,\qquad
+  w_v G_z(M)=\int_\R
+        \big(k_M(z_s)-\one_{s\le0}k_M(X)\big)\dd s .
+\]
+This notation includes the primitive intersection of
+Section~\ref{sec:arith}. Use $q_{D,H},q_{D,M}$ for the
+two ordered quotients out of $D$. Then
+\[
+                   k_M=q_{D,H}-q_{D,M}.
+\]
+For the full signed integral of the quotient for $D,H$
+use the Lipschitz bound $w_v d_v$ from the reference.
+For $D,M$ use the sum of the two bounds from the
+reference, at most $2w_v d_v$.
+
+For a fixed target $z$ let $y_H,y_M,y_D$ be its
+quadratic optimizers with the indicated choices and
+common $\tau$. The two applications of \eqref{eq:ad}
+cancel the term in $y_D$ exactly. Put
+\begin{equation}\label{eq:khat}
+   \widehat k_{M,z}(s)=\tau\int_s^\infty
+          \big(\ranko((y_M)_t)-\ranko((y_H)_t)\big)\dd t .
+\end{equation}
+By \eqref{eq:error} the integrated absolute error
+from $k_M(z_s)$ is at most
+\[
+          3w_vd_v\, d(y_D,z)+\frac{5(w_vd_v)^2}{2\tau}.
+\]
+This formula requires no pointwise ordering between
+$y_M$ and $y_H$. The signed integral of
+$\widehat k_{M,z}$ uses the same $k_M(X)$ as reference
+below zero. By \eqref{eq:signed} it equals the minimum
+for $H$ minus the minimum for $M$. Its sign comes
+from the right operand, not from an unmodified pairing
+of two generic flags.
+
+Similarly take all old places together by using their
+componentwise sum with the reference. Or change one
+at a time in a fixed order. The latter procedure gives
+the contribution of each place in the presence of the
+others, with telescoping at the level of optimized
+profiles. For a list of charged left operands perform
+the calculation on each, including the chosen opposite.
+A sum of mean heights of optimizers on separate targets
+has not been replaced by the mean at the sum of those
+targets.
+
+\paragraph{The moving quotient.}
+Retain all the old terms in the objective, now with
+the actual right modifications. Use \eqref{eq:mov}
+with three nested moving flags $U^0\ge U^1\ge U^2$.
+For any target $z$, denote the corresponding quadratic
+optimizers with uniform conditions by $y_i(z)$ and put
+\[
+   \widehat q_{i,z}(s)=\tau\int_s^\infty
+       \big(\ranko(y_0(z)_t)-\ranko(y_i(z)_t)\big)\dd t ,
+                       \qquad i=1,2 .
+\]
+Then $0\le \widehat q_{1,z}\le\widehat q_{2,z}$,
+and the difference is exactly the response for
+the ordered change from $1$ to $2$. Its measure in
+\eqref{eq:measure} is also the difference of the
+two measures. Hence the correction in
+\eqref{eq:correction} is additive for the two successive
+quotient arrows. This statement uses one $\tau$,
+target and scalar family throughout. The final infimum
+over $\tau$ in \eqref{eq:tensor} need not preserve
+additivity.
+
+\paragraph{The original example.}
+Take the simultaneous model, cut and parameters of
+\jrat{817-L932}{j27, lines 817--932}, including the
+conditions of \jrleft{137-L408}{j26, lines 137--408}.
+For each member of this family the arithmetic
+placements are taken before the large inert prime
+$S$ tends to infinity. In the example called CP397
+in those notes, let $\xi$ be the original Taylor cut
+on the identity sheet, $u$ the original upper polygon
+with suffix weights on the two named sheets and
+$o=o_\sigma^Z$ the free opposite retaining calibration
+from \jrleft{1247-L1374}{j26, lines 1247--1374}.
+The choice of this last operand is a change from the
+old unsuccessful opposite. No part of $\xi$ or $u$
+is changed. In particular use the original depth
+$18n_0$ law, the actual two lifts of each entry and
+the specified Gaussian integer action. For the inert
+modification $M=E_S$ its scaled distance is
+$d_u=\norm u$, its weight is $\log S$, and
+$\sigma_0=\norm\xi$. Although $\pair{\xi}u=0$,
+the signed integral in \eqref{eq:khat} approximates
+the nonzero ordered term. The strict loss after
+adding the calibrated opposite in
+\jrleft{1778-L2031}{j26, lines 1778--2031}
+is retained by this test.
+
+Use the actual two Taylor maps, the specified band
+and the polynomial functional of
+\jrjet{318-L1156}{j25, lines 318--1156}.
+There are two blocks, of depths $1$ and $2$.
+For the margin parameter $\rho\ge2^{115}$ take
+$h/\rho$ integral and at least $24$ and
+$p\ge\rho^{20}h$ at the moving stage.
+Use exactly the reversible noise of
+\jrjet{1338-L1683}{j25, lines 1338--1683} with
+the endpoint transfer of
+\jrat{1416-L1585}{j27, lines 1416--1585}.
+Neither an independent digit in place of a shared
+one nor a pointwise interpolation rule would suffice.
+
+For clarity denote the source at the stagewise centre
+$v=0,p$ by $S_v$, the zero step of $S_p$ by $A$,
+the prescribed high span by $H_*$ and the full cut
+by $D_*$. At the moving place use precisely
+\begin{align}
+  U_v^0(t)&=(S_v)_0\cap(j\xi)_0\cap(ju)_t,\qquad t>0,
+                                                       \notag\\
+  U_v^1(t)&=U_v^0(t)\cap\big(D_*+(A\cap H_*)\big),\notag\\
+  U_v^2(t)&=U_v^0(t)\cap D_* .                         \label{eq:marks}
+\end{align}
+The denominator marks in both experiments use the
+same $A,H_*,D_*$. At $v=0$ the three flags coincide.
+At $v=p$ one has $A\cap D_*\subseteq H_*$, so the
+first new profile is precisely the one measured in
+the high quotient, the second the one measured in
+the full quotient. These inclusions, and the zero
+change on the positive heights of any generic opposite,
+are proved in \jrat{1586-L1681}{j27, lines 1586--1681}.
+The directional estimate $1/(8\rho^{21})$ uses the
+original hypotheses of that proof. The inclusion
+alone would not imply it.
+
+\begin{theorem}\label{th:ap}
+Use the two charged operands $\xi,o$ separately, the
+common fixed terms including calibration and
+$\theta=\log S$. Use the actual penalty $\lmax$ of
+\jrleft{1651-L1736}{j26, Theorem 9}. There is one
+choice of $\tau$ for all the following comparisons,
+and all profiles can be read using only linear
+minimum values at $\lmax$ as in Theorem~\ref{th:fixed}.
+Use \eqref{eq:khat} at $S$ in the presence of the other
+charges, with the moving condition $U_v^0$ on both
+signs. For \eqref{eq:marks} keep the fixed terms,
+including $E_S$.
+
+For either $z=\xi$ or $z=o$, the integrals of the
+absolute errors in the recovered profiles
+$\widehat k_{E_S,z}$ and $\widehat q_{i,z}$, $i=1,2$,
+are each
+\begin{equation}\label{eq:aperr}
+         O\left(\frac{\theta \sigma_0d_u}
+                           {S^4\sqrt{\log S}}\right) .
+\end{equation}
+The estimate also holds for the profile of the kernel
+from condition one to condition two. All three moving
+changes vanish identically at the control centre zero.
+At the stagewise centre $p$, set
+\[
+ P_i=\frac1{\theta\sigma_0d_u}
+          \sum_{z=\xi,o}\int_{s>0}\widehat q_{i,z}(s)\dd s .
+\]
+Then, with $q_*=\min(\rho,2^{115}+1)$ and
+$\epsilon_S=1/(S^4\sqrt{\log S})$,
+\begin{align}
+ 2^{-100}\rho^{-4}-O(\epsilon_S)
+       &\le P_1\le 2^{60}\rho^{-4}+O(\epsilon_S),\notag\\
+ 2^{-102}q_*^{-4}-O(\epsilon_S)
+       &\le P_2\le 1+O(\epsilon_S).                     \label{eq:ranges}
+\end{align}
+Thus the first change is detected to its own order
+for $2^{115}\le\rho\le S$ as $S$ grows, and the full
+change is of leading order uniformly in all the allowed
+$\rho$.
+\end{theorem}
+
+\begin{proof}
+With $t_0=10S^2$, $d=16n_0$, the parameters
+$z_0,m_0,w,R=wd$ and auxiliary prime $Q_{\rm aux}$
+of \jrat{1820-L1924}{j27, lines 1820--1924}, take
+\begin{align*}
+ \lmax&=2t_0^3 z_0\sqrt{2m_0z_0},\\
+ D_\xi&=R\log Q_{\rm aux}
+           \sum_j\int(\sigma_{\rm cut})_j(\mu)\dd\mu
+            +C'(20 S^2)m_0d^2\log Q_{\rm aux},\\
+ \epsilon_\xi&=C'\sqrt{m_0d/Q_{\rm aux}^w},\qquad
+ B_*=D_\xi+\lmax\epsilon_\xi,\qquad
+ \tau=\lmax^2/(2B_*) .
+\end{align*}
+Here the sum includes the original slots, digits and
+sheets of the cut. In particular there is coefficient
+one on the main term. We import the same-witness
+estimate of j26, with its integer stacks, jets and
+house bound. It gives $\Phi(z')\le D_\xi$ and
+$d(z',\xi)\le\epsilon_\xi$ with arbitrarily small
+slack on both bounds for a single $z'$. The chosen
+opposite is free. Hence $H_{\lmax}(z)\le B_*$ on
+both targets and $B_*/(\lmax\sigma_0)=O(\epsilon_S)$.
+We do not infer an ordinary height bound on the exact
+limiting $\xi$ from this estimate.
+
+The total fixed Lipschitz bound is $o(\lmax)$
+by \jrpair{1624-L1640}{j26a, lines 1624--1640}.
+The same holds after replacing $E_S$ by its sum
+with the reference. Each moving flag has norm
+at most $d_u$ and $\theta d_u=o(\lmax)$.
+For \eqref{eq:khat} and each ordered moving
+difference the individual bounds on $L$ are at
+most $2\theta d_u$. Thus for all sufficiently large
+$S$ the fixed and mixed perturbations have Lipschitz
+bound at most $\lmax/2$. Apply \eqref{eq:fixed} and
+\eqref{eq:inverse} with $B=B_*$ on each target.
+By \eqref{eq:small} for the first fixed condition
+$d(y_0,z)\le2B_*/\lmax$.
+In particular by \eqref{eq:error} the
+error for either of the two measured moving
+profiles is bounded by
+\[
+          2\theta d_u\frac{B_*}{\lmax}
+                        \left(2+\frac{2\theta d_u}{\lmax}\right).
+\]
+The bound for the signed old term uses the same
+estimate on two ordered profiles. The true integrals
+in \eqref{eq:ranges} are those of
+\jrat{1056-L1415}{j27, lines 1056--1415} with
+the identifications \eqref{eq:marks}. We use these
+estimates here as previously proved inputs, including
+the second polynomial used there for the entire cut.
+The positive heights of the opposite give zero in the
+true moving differences. This proves \eqref{eq:ranges}.
+For the final relative assertion note that
+$\epsilon_S\rho^4\le1/\sqrt{\log S}$ in the indicated
+range.
+\end{proof}
+
+\paragraph{One comparison at the given linear penalty.}
+For completeness keep the mixed condition and use
+$J_{\lmax,0}(x)$ directly, with no quadratic
+reparametrization. The change to a fixed condition
+is handled by the same uniform bounds. In general
+let $C-\Phi$ and $C_0-\Phi$ have Lipschitz bound
+$c\Lambda$, $c<1$. In the two linear infima the
+distance of a candidate within $\delta$ of either
+infimum is at most
+\[
+          \frac{(1+c)H_\Lambda(x)+\delta}{(1-c)\Lambda}.
+\]
+Indeed use the nonnegative ordinary cost for the
+lower bound and test on ordinary near minimizers
+for the upper bound. Evaluating each near minimizer
+in the other objective gives
+\[
+ \left|J_{\Lambda,0}(x)-J^0_{\Lambda,0}(x)
+              -\int_{s>0}q(x_s)\dd s\right|
+       \le L\frac{1+c}{1-c}\frac{H_\Lambda(x)}{\Lambda}.
+\]
+This is the comparison of
+\jrat{1775-L1818}{j27, lines 1775--1818}. The new
+absolute estimate \eqref{eq:aperr} precedes integration
+and is at the same height scale. The quadratic response
+uses $\tau=\lmax^2/(2B_*)$ and does not identify a
+quadratic optimizer with a linear optimizer at a
+preassigned penalty.
+
+\paragraph{Limits of this conclusion.}
+The tensor construction supplies a common operation
+on the measured row. The original full norms, spectral
+laws, chosen places, actual Taylor actions and the
+coefficient-one arithmetic input have been retained.
+The marked real metric of a line is its own metric,
+and tensoring it changes the arithmetic object. No
+isometry between the inherited real form of CP397 and
+the tower metric has been assumed or proved. The
+centre $p$ varies at the stage. There is no assertion
+of a single fixed global numerator, a reconstruction
+of the initial arithmetic volume from the alphabet,
+or an auxiliary adelic inequality for the public lines.
+
+\paragraph{Checks.}
+The file
+{\small\texttt{line\_tensors\_and\_arithmetic\_quotients.py}}
+contains exact finite checks of the rank, optimization
+and tensor formulas. These test calculations concern
+ordinary finite examples. They do not realize the
+limiting arithmetic model or certify the argument
+in Lean.
+\end{document}
