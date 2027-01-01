@@ -1,0 +1,1371 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 1 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.118}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{The height of one integer interval}
+\hypersetup{pdftitle={One integer interval tests the height of the cut},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\io}{\mathcal I^{\mathrm{op}}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jrproof}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrleft}[2]{\href{\pbase/f23bf78f541988e626829422b50dca285b45b153/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrjet}[2]{\href{\pbase/36434a69f1930c5b2e005d67a38b46e6fcf4b2e4/research/foundations-rebuild/print/witt-translations-and-a-measured-quotient-on-the-original-rows.tex\#L#1}{\textup{#2}}}
+\newcommand{\He}{\mathcal H}
+\newcommand{\rcost}{\mathfrak p}
+\newcommand{\gcost}{\mathfrak g}
+\newcommand{\addr}{\operatorname{span}}
+\newcommand{\ceilg}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\lmax}{\Lambda_*}
+\newcommand{\islib}[2]{\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/CatZero/Associativity.lean\#L#1}{\textup{#2}}}
+
+\begin{document}
+\firstpage{AP-007.34x8j30}{One integer interval tests\\the height of the cut}{
+Consider the actual positive filtration after the Taylor cut
+in the growing CP397 example over $\Q(i)$. We prove that its
+integrated height is finite if and only if a single scalar
+filtration has finite height. The scalar uses the original
+weight at order zero on an ordinary uniform integer with
+$4n$ digits in base five. The proof also compares their
+regularized heights in both directions at the same penalty.
+The constants are explicit and depend on the input. We
+prove a more general statement for number fields, conditional
+on the arithmetic filtration model and the specified
+full-norm and parabolic bundle results.}
+
+\paragraph{The distinction.}
+A uniform integer on a finite interval has a free
+information filtration. The filtration we test uses
+selected digits of this same integer. It can already cost
+a positive amount on four values. Its integrated height
+is a supremum over all penalties. A bound for one large
+penalty leaves open whether that supremum is finite.
+
+\paragraph{An example of the method.}
+Let $X,Y$ be independent uniform variables on
+$\{0,1,2,3,4\}$. With a single period of ratio five,
+$X$ and $Y$ individually cost zero. Suppose we know the
+cost of $X+5Y$. It also bounds the cost of the direction
+of $X+Y/5$, by interchange. Introducing a third variable
+lets us multiply slopes by intersecting planes. This
+bounds the cost of $X+Y$. The proof uses an identity
+of entire filtrations. A single intersection of
+subspaces at one height would not give the estimate.
+
+\paragraph{What remains.}
+The criterion reduces the question of finiteness.
+It does not decide the remaining scalar case, assert
+attainment at a prescribed penalty, or improve the leading
+coefficient in the existing upper estimate. The original
+marked rows, including their physical metrics and
+opposites, are left unchanged.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The scalar test}
+\label{sec:main}
+Fix a number field $K$ of degree $d$. We work throughout
+in one arithmetic filtration cone over $K$. In particular,
+a rational integer used below is read in that same cone.
+No change of the underlying sequence of residue fields
+is implied.
+
+\paragraph{Weights and points.}
+A profile $c$ is a family of bounded nonnegative
+measurable functions $c_j(\mu)$ of $\mu>0$, decreasing
+in the weak sense with the integer $j\ge0$. Use common
+compact support in $\mu$ and only finitely many nonzero
+digits $j$. For a vector, assign a profile to each
+coordinate. Write
+\[
+  (c,c')=\sum_{i,j}\int_0^\infty
+                 c_{ij}(\mu)c'_{ij}(\mu)\frac{\dd\mu}{\mu},
+  \qquad |c|_2^2=(c,c).
+\]
+Here $i$ denotes the coordinate, suppressed for a scalar.
+For a random vector $V$ of algebraic integers, determined
+by finitely many sites of the sample space, $\zeta_c(V)$
+denotes the digit point of the arithmetic cone. This is
+the centered horizontal point whose reduction to the
+limit over large primes is nearest to the prescribed
+digit filtration there. We say $V$ has \emph{full norm}
+for $c$ if the digit filtration has norm $|c|_2$.
+We use its exact lift in this case. Section~\ref{sec:rules}
+specifies these inputs and the height $\Phi$.
+
+\paragraph{A nested family.}
+Fix an integer $b\ge2$ and $0<\alpha<\omega$.
+For $1\le h\le n$, $n\ge1$, let
+\[
+ w_{h,j}(\mu)=\one_{\{0\le j<f_h(\mu)\}},\qquad
+ f_0=0,\qquad f_h-f_{h-1}\in\{0,1\}.
+\]
+Assume the $f_h$ vanish outside $(\alpha,\omega]$.
+Put $w_l=0$ for $l\le0$. Use the following hypothesis
+on this family. Write $q_h=b^h$ and $\ell=\log b$.
+Each $w_h$ has squared norm $h\ell$. For any finite
+number of independent uniform integers in $[0,q_h)$,
+with $w_h$ on each, we require joint full norm and
+equality of their digit point to their joint information.
+Information is the filtration associated to the partition
+into fibers of a variable and has squared norm its
+entropy in nats. The hypothesis gives one way of using
+the principle without singling out a place. In
+Section~\ref{sec:rules} we verify it for sums of periods.
+
+Take $\delta_h>0$, an integer $N\ge\max(3n-1,4n-4)$,
+and $U_N$ uniform on the rational integers in $[0,b^N)$.
+The scalar test uses the point
+\begin{equation}\label{eq:test}
+   D_N=\zeta_a(U_N),\qquad a=\sum_{h=1}^n\delta_h w_h .
+\end{equation}
+One may center the interval instead. Also take independent
+uniform rational integers $X_{0,h},\ldots,X_{d-1,h},Y_h$
+in $[0,q_h)$ and an integral primitive element $\beta$
+of $K$ over $\Q$. Define
+\begin{equation}\label{eq:basic}
+ \begin{split}
+   P_h&=\zeta_{w_h}(X_{0,h}+q_hY_h),\\
+   G_h&=\zeta_{w_h}\left(\sum_{j=0}^{d-1}\beta^j X_{j,h}\right).
+ \end{split}
+\end{equation}
+Only independence within each displayed experiment
+is needed. The letter $P_h$ here denotes a filtration.
+
+\begin{theorem}\label{th:test}
+In the model of Section~\ref{sec:rules}, with the
+pencil hypotheses of Section~\ref{sec:pencil} for
+$d>1$, the following are equivalent.
+\begin{enumerate}
+\item $\Phi(D_N)<\infty$.
+\item $\Phi(P_h)<\infty$ for every $1\le h\le n$.
+\item For every such $h$ and every finitely determined
+$V$ in $\cO_K$ with full norm for $w_h$,
+$\Phi(\zeta_{w_h}(V))<\infty$.
+\item The assertion of part 3 holds for finite vectors,
+with nonnegative linear combinations of the $w_h$
+on the respective coordinates, whenever the indicated
+vector has joint full norm for the resulting profiles.
+\end{enumerate}
+If $d>1$, these are also equivalent to
+$\Phi(G_h)<\infty$ for every $h$.
+\end{theorem}
+
+For $d=1$ the $G_h$ are free and the other four tests
+still agree. The proof gives inequalities at each
+finite penalty. In the actual application we prove
+that there exist $0<c\le C<\infty$, independent of
+the penalty, such that
+\begin{equation}\label{eq:result}
+       c H_\Lambda(D_{4n})\le H_\Lambda(\xi)
+                         \le C H_\Lambda(D_{4n})
+                  \quad(0\le\Lambda<\infty).
+\end{equation}
+Here $\xi$ is the unchanged cut and $a$ its
+order-zero profile on a single entry. We give all
+constants for this case in Section~\ref{sec:cp}.
+
+\Needspace{8\baselineskip}
+\ntitle{Arithmetic hypotheses and two ways to cut}
+\label{sec:rules}
+
+All source links for the filtration cone refer to
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{\texttt{abc-lean} at \texttt{6b1a33c1}}.
+We state the inputs to allow the argument to be used in
+any realization with these properties. In particular we
+are not deducing the model from the choice of a number
+field alone.
+
+\paragraph{The cone and its cost.}
+A decreasing filtration is specified by its subspaces
+at all real heights. On two finite filtrations take a
+common adapted basis. The metric is the root mean square
+of the differences of heights, using normalized ranks.
+In a metric limit write $\norm{x}$ for distance to zero,
+$x\co y$ for twice the midpoint, and
+\[
+  \pair{x}{y}=\tfrac12\big(\norm{x}^2+\norm{y}^2
+                                    -d(x,y)^2\big).
+\]
+On a common adapted basis addition adds heights.
+For three general points it need not associate.
+The inner product with a fixed third point is
+superadditive under $\co$. If equality holds we say
+the pair \emph{splits} the third point. In that case
+one may reassociate their sum and those of their
+nonnegative multiples. See the cone identities in
+\islib{97-L161}{Associativity, lines 97--161}.
+
+Use arithmetic subspaces with the tower's prescribed
+metrics and its primitive lattices. Write $\phi(A)$
+for the relaxed cost of a subspace, the infimum of
+limiting normalized subspace heights among representatives
+of its rank class. In the limit a rank class identifies
+two sequences when the normalized rank of their sum
+minus that of their intersection tends to zero.
+Use the integrated cost and its metric regularization
+\begin{equation}\label{eq:cost}
+  \Phi(z)=\int_\R\phi(z_t)\dd t,\qquad
+  H_\Lambda(x)=\inf_z\{\Phi(z)+\Lambda d(z,x)\},
+  \qquad
+  \Phi(x)=\sup_{\Lambda\ge0}H_\Lambda(x).
+\end{equation}
+The integral uses flags on the arithmetic side with
+vanishing second moment tails under truncation.
+Assign infinite cost elsewhere. We suppress the
+isometric inclusion into the ambient cone in the distance.
+The last equality and the agreement with the witness
+definition of height are the
+\jrproof{2768-L2889}{integrated cost theorem, j21}.
+At finite $\Lambda$, $H_\Lambda$ is nondecreasing
+and concave in $\Lambda$, bounded above by
+$\Lambda\norm{x}$ by the zero competitor.
+
+Use $\He$ for either $H_\Lambda$ at one fixed penalty
+or $\Phi$. It takes nonnegative values, is positively
+homogeneous and subadditive for $\co$. We call a point
+\emph{free} for a specified cost if that cost is zero.
+In formulas with $\Phi$ omit terms with zero coefficient.
+The following rules at finite penalty also hold for
+$\Phi$ by taking suprema. The height rules come from
+\swat{Lift/Height/Lipschitz}{153-L158}{homogeneity},
+\swat{Lift/Height/Lipschitz}{442-L507}{subadditivity and projection}
+and \swat{Lift/Height/Lipschitz}{620-L639}{free information}.
+
+\paragraph{The finite sample.}
+A finite uniform set can be presented as a product of
+sites with prime numbers of symbols. We work in a sample
+with arbitrarily many independent copies. A local
+permutation permutes the outcomes on a finite set of
+sites. A point depends on a variable if it is fixed by
+all local permutations fixing the variable. Conditional
+projection means metric projection onto these fixed
+points. It cannot raise $\He$, and local permutations
+preserve $\He$.
+
+The model specifies a closed subcone of \emph{centered}
+points, invariant under these permutations. We use its
+axioms in
+\swat{ModP/Family/EntropyCone}{122-L172}{EntropyCone}.
+Centered points on independent variables are orthogonal,
+and in their sum projection to one variable returns its
+own point. For a finite variable $E$, its information
+point $\cI(E)$ is centered, depends on $E$, and has
+squared norm $-\sum_t\Pr(E=t)\log\Pr(E=t)$, summing over
+the support. Information adds on independent variables.
+
+For uniform $E$ choose a presentation by sites and
+a permutation. The negative of the block weight in
+this presentation gives the chosen opposite $\io(E)$.
+Both $\cI(E)$ and $\io(E)$ are free. The latter can
+depend on the presentation. Their sum is zero and
+they split every centered $x$ on $E$, so
+\begin{equation}\label{eq:cancel}
+   (x\co c\cI(E))\co c\io(E)=x
+   \quad(c\ge0).
+\end{equation}
+See \swat{ModP/Family/OppositeInfo}{98-L171}{opposite information}.
+We only cancel a summand when a splitting has been
+proved.
+
+All finite laws below have rational probabilities.
+If two realizations have the same joint law, take
+their product and match the fibers of each value by a
+bijection. This realizes a local permutation. In
+particular such a change of presentation preserves
+digit point costs. Equality of marginal laws will be
+used to price individual summands, never to change
+their joint incidence.
+
+\paragraph{Exact lifts and independent shifts.}
+We take the digit point and full-norm lift from
+\swat{Lift/DigitPoint/Basic}{6-L22}{DigitPoint, lines 6--22}
+and \swcite{Lift/FullNorm/Main}{FullNorm, Main}.
+A lift is centered and depends on its input.
+With joint full norm for an array of profiles $c$,
+one has full norm for any array below a constant
+multiple of $c$. On this range the map $a\mapsto
+\zeta_a(V)$ preserves nonnegative scalar multiplication,
+addition and the displayed profile products. We may
+delete zero coordinates. Here and below a zero
+coordinate in a profile means that every digit weight
+there is zero. See
+\swat{Lift/FullNorm/Rules}{69-L104}{the norm identities}
+and \swat{Lift/FullNorm/Rules}{199-L233}{the addition laws}.
+
+For equal profiles on a list of coordinates, every
+nonsingular linear change over $K$ preserves their
+joint point, clearing denominators. More generally
+one may form each output from inputs with at least
+its weight, provided the whole change is nonsingular.
+In particular a nonzero scalar factor does not change
+the horizontal point. See
+\swat{Lift/DigitPoint/Basic}{119-L148}{linear invariance}.
+We do not apply this rule to a prescribed residue
+unless the resulting congruence has been checked.
+
+If $V$ has full norm for $a$, $Z$ is independent of
+$V$ and $U=U(Z)$, then $V+U$ has full norm for $a$.
+For any centered $y$ depending on $Z$ and $c$ at least
+the largest weight, one has
+\begin{equation}\label{eq:absorb}
+  (\zeta_a(V+U)\co y)\co c\cI(Z)
+             =\zeta_a(V)\co(y\co c\cI(Z)).
+\end{equation}
+The case of a constant shift and $y=0$ gives translation
+invariance. Also, a full-norm digit point has nonnegative
+inner product with every centered point depending on
+finitely many sites. These are the
+\swat{Lift/FullNorm/Rules}{123-L173}{translation},
+\swat{Lift/FullNorm/Rules}{247-L282}{acuteness}
+and \swat{Lift/FullNorm/Rules}{284-L306}{absorption}
+rules. When $Z$ is uniform, append $c\cI(Z)$ for
+free and project to $V$. This gives
+\begin{equation}\label{eq:remove}
+  \He(\zeta_a(V))\le\He(\zeta_a(V+U)\co y).
+\end{equation}
+A finite uniform variable may present all the
+randomness of $U$. In particular no full norm of
+$U$ is required.
+
+\paragraph{Period sums.}
+Suppose $b$ is prime. At each $\mu$ count how many of
+$h$ intervals $(s_i,bs_i]$, $s_i>0$, contain $\mu$,
+with repetitions allowed. Use weight one on that
+many initial digits. Such a profile has squared norm
+$h\ell$ by integration. A vector of independent uniform
+rational integers modulo $b^h$ meets the hypothesis in
+Section~\ref{sec:main} for this profile. Use
+\swat{Lift/FullNorm/Rules}{388-L420}{integer coordinates}
+for full norm on the least representatives, then
+\swat{Lift/FullNorm/Rules}{93-L103}{the information identity}.
+Joint uniformity modulo $b^h$ suffices for full norm
+for general rational integer lifts. We will also use
+the one-sheet version at a degree-one unramified
+place, with uniformity modulo its $h$-th power,
+from \swat{Lift/FullNorm/Criterion}{97-L111}{the full-norm criterion}.
+
+\paragraph{Cutting all coordinates at one level.}
+Let $c=b'+a'$ with $b'=\min(c,\theta)$ and
+$a'=(c-\theta)_+$ entrywise, for one scalar
+$\theta\ge0$. If $V,W$ are independent and $V,W,V+W$
+have full norm respectively for $a',b',c$, then
+\begin{equation}\label{eq:cut}
+   \He(\zeta_{b'}(W)\co\zeta_{a'}(V))
+                         \le\He(\zeta_c(V+W)).
+\end{equation}
+Each of the two individual costs on the left also
+satisfies this bound, by conditional projection.
+For the proof in the model see
+\swat{Lift/Height/DigitPoints}{48-L120}{independence and cutting}.
+The mechanism is to adjoin information for separate
+uniform presentations of $V$ and $W$ at heights
+$\theta$ and $\theta+C$, where $C$ bounds $c$.
+On each digit this separates the two ranges of
+weights. Raise the first information to $\theta+C$
+as well, then cancel joint information by
+\eqref{eq:cancel}. The operation needs two legal
+profiles and the three full-norm hypotheses. Merely
+writing a profile as the sum of two nonnegative
+arrays would not justify extracting either cost.
+
+\Needspace{8\baselineskip}
+\ntitle{Intersections of coefficient spaces}
+\label{sec:incidence}
+
+Fix $h$ and abbreviate $q=q_h$, $w=w_h$.
+Take independent uniform rational integers
+$X_1,\ldots,X_e$ in $[0,q)$ and an independent uniform
+sample $Z$. Set
+\[
+  S_i=X_i+c_i(Z)
+       \quad(1\le i\le e),\qquad S=(S_i)_i
+\]
+with arbitrary functions $c_i$ into $\cO_K$.
+For a row space $L\subseteq K^e$ take a matrix $A$
+whose rows are a basis of $L$, and let $F_L$ be the
+digit point of $AS$ with mask $w$ on every row.
+Clear denominators and put $F_{\{0\}}=0$.
+
+\begin{lemma}\label{lem:inc}
+The point $F_L$ is well defined. For all $L,M$,
+\begin{equation}\label{eq:incidence}
+   F_L\co F_M=F_{L+M}\co F_{L\cap M}.
+\end{equation}
+If $L+M=K^e$ then
+\begin{equation}\label{eq:incost}
+     \He(F_{L\cap M})\le\He(F_L)+\He(F_M).
+\end{equation}
+Neither mutual independence nor a size bound on the
+shifts $c_i(Z)$ is needed.
+\end{lemma}
+
+\begin{proof}
+The column $S$ has full norm by the hypothesis on $w$
+and the independent shift rule. Complete any basis of
+rows to a square invertible matrix and use common
+profile invariance. This proves full norm on the
+selected rows and independence of their basis.
+For \eqref{eq:incidence} use a basis of $L\cap M$,
+extend it in $L$ and in $M$, then complete to a basis
+of $K^e$. On the rows of the intersection both sides
+give weight $2w$. The other rows of $L+M$ have
+weight $w$, and the rest weight zero. This uses full
+norm for multiples of the common support.
+
+Write $X=(X_i)_i$, $Q=F_{K^e}$, $R=F_{L\cap M}$
+and $J=\cI(Z)$. By \eqref{eq:absorb} and the hypothesis
+on $w$,
+\[
+   Q\co J=\cI(X)\co J=\cI(X,Z),\qquad
+   \pair{Q}{J}=0 .
+\]
+The inner product follows by comparing squared norms.
+Complete the intersection basis as before, giving
+$Q=R\co R'$ with $R'$ on the complementary rows.
+By acuteness and superadditivity,
+\[
+   0\le \pair{R}{J}+\pair{R'}{J}
+                   \le\pair{Q}{J}=0.
+\]
+Thus $R,R'$ split $J$. Their multiples do also. When
+$L+M=K^e$, this gives
+\[
+ (F_L\co F_M)\co J
+   = (Q\co R)\co J
+   = R\co (Q\co J)
+   = R\co\cI(X,Z).
+\]
+Indeed $Q\co R=2R\co R'$ in the adapted basis.
+Now $R$ depends on $(X,Z)$. Cancel the joint
+information by \eqref{eq:cancel} and apply
+subadditivity.
+\end{proof}
+
+The intersection in this proof is an intersection of
+coefficient spaces. We have used a relation on entire
+filtrations, with a proof of the required regrouping.
+The subspace height of a single intersection of steps
+would give a different estimate.
+
+\paragraph{Arithmetic of directions.}
+In the absence of shifts write $p(s)$ for the cost of
+the line $e_1+s e_2$ on two letters, with $s\in K$
+and $e_j$ the $j$-th coordinate row. Set
+\[
+       \rcost_h=\He(P_h)=p(q),\qquad
+       \gcost_h=\He(G_h).
+\]
+The cost of a line is unchanged by extra unused
+letters. We have $p(0)=0$, $p(-s)=p(s)$ by the
+symmetry $X_2\mapsto q-1-X_2$ and translation,
+and $p(1/s)=p(s)$ for $s\ne0$ by interchange.
+
+\begin{lemma}\label{lem:arith}
+For all $s,t\in K$,
+\[
+  p(st)\le p(s)+p(t),\qquad
+  p(s+t)\le p(s)+p(t)+p(1).
+\]
+In particular $p(1)\le 2p(s)$ if $s\ne0$, and
+\begin{equation}\label{eq:prices}
+   p(1)\le 2\rcost_h,\qquad
+   \rcost_h\le h(2b-1)p(1).
+\end{equation}
+For $d>1$ one has $p(1)\le 2\gcost_h$. For $b=5$
+one can use $\rcost_h\le8h\,p(1)$.
+\end{lemma}
+
+\begin{proof}
+For multiplication intersect
+\[
+  \addr(e_1+s e_2,e_2+t e_3)
+      \quad\text{and}\quad
+  \addr(e_1,e_3).
+\]
+They span $K^3$. Their intersection has direction
+$e_1-st e_3$. Use \eqref{eq:incost} and upper bound
+each plane cost by the sum of its two line costs.
+For addition intersect the planes
+\[
+    \addr(e_1+s e_2,e_3),\qquad
+    \addr(e_1+e_3,e_2)
+\]
+to obtain $D=e_1+s e_2+e_3$. Then intersect
+$\addr(D,e_3-t e_2)$ with $\addr(e_1,e_2)$.
+The result is the line $e_1+(s+t)e_2$. Again
+each pair spans the ambient space, even with zero
+coefficients.
+
+Apply multiplication to $s,1/s$, repeated addition
+to $1$, then multiplication to $b^h$. For five use
+$p(2)\le3p(1)$, $p(4)\le2p(2)$ and
+$p(5)\le p(4)+2p(1)$. When $d>1$, remove the
+terms with $j\ge2$ in $G_h$ by \eqref{eq:remove}.
+The first two form a full-norm row, so
+$p(\beta)\le\gcost_h$, and $\beta\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:join}
+On two disjoint sets of independent letters let
+$U,V$ be linear forms, each having coefficient one
+on a chosen letter. Denote by $c(U)$ the cost of
+its line for $w$. Then
+\[
+           c(U+sV)\le c(U)+c(V)+p(s).
+\]
+\end{lemma}
+
+\begin{proof}
+Intersect $\addr(U,V)$ with the hyperplane on which
+the chosen coefficient of $V$ is $s$ times that of
+$U$. Its basis comprises one row of slope $s$ and
+the unused coordinate rows, which are free. The first
+plane contains $V$ outside the hyperplane, so
+Lemma~\ref{lem:inc} applies.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering every level from the interval}
+\label{sec:interval}
+
+\begin{proposition}\label{prop:interval}
+For $N$ as in Section~\ref{sec:main},
+\begin{equation}\label{eq:interval}
+ \max_{1\le h\le n}\delta_h\rcost_h
+     \le\He(D_N)
+     \le \sum_{h=1}^n\delta_h
+                 \big(\ceilg{N/h}-1\big)\rcost_h .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+An integer uniform on an interval of length $b^l$,
+$l\ge h$, has full norm for $w_h$. It is a minimal
+letter plus an independent shift. Consequently $U_N$
+has full norm for the full profile $a$, since
+$a\le(\sum_j\delta_j)w_n$.
+
+For the upper bound, use the common-support sum
+on $U_N$ and fix a single mask $w_h$. Put
+$k=\ceilg{N/h}$. By adjoining independent high
+digits, \eqref{eq:remove} bounds its cost by that of
+a uniform integer on $[0,q_h^k)$. Starting with the
+most significant block, prepend each new block by
+the rule $U\mapsto X+q_h U$ on a fresh minimal
+letter $X$. The first block is free. Each further
+block costs at most $\rcost_h$ by
+Lemma~\ref{lem:join}, since the new leading
+coefficient is one.
+
+For the lower bound write
+\[
+  \theta_h=\sum_{j>h}\delta_j,\qquad
+  a'=(a-\theta_h)_+.
+\]
+Nesting implies
+\begin{equation}\label{eq:nested}
+    a'=\sum_{j\le h}\delta_j w_j,\qquad
+    \min(a',\delta_h)=\delta_h w_h,\qquad
+    (a'-\delta_h)_+\le
+              \Big(\sum_{j<h}\delta_j\Big)w_{h-1}.
+\end{equation}
+Indeed, at a particular digit and $\mu$ the nonzero
+masks form a terminal interval of indices.
+
+Use the following disjoint groups of ordinary base-$b$
+digits of $U_N$. Each group is contiguous, so its
+contribution has the law of a uniform interval
+multiplied by a nonzero scalar.
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Group & $h<n$ & $h=n$\\
+\hline
+Lower part at $\theta_h$ & $n$ & $0$\\
+Lower part at $\delta_h$ in $a'$ & $2h$ & $2h$\\
+Upper remainder of $a'$ & $h-1$ & $h-1$\\
+\hline
+Total & $n+3h-1$ & $3n-1$\\
+\hline
+\end{tabular}
+\end{center}
+Remove unused high digits by \eqref{eq:remove}.
+The total retained length is at least $n$, hence
+still gives full norm for $a$. Apply \eqref{eq:cut}
+at $\theta_h$ with the first group below and the last
+two groups together above. Project to the last two.
+The first group covers $w_n$ when it is needed, and
+the last two cover $w_h$. Cut again at $\delta_h$,
+giving the middle group the lower part in
+\eqref{eq:nested} and the last group the upper
+remainder. All three full-norm conditions follow
+from the table and \eqref{eq:nested}. Empty groups
+carry zero profiles. Projection to the middle
+group proves the lower bound. No claim that
+$\He$ is monotone in the weights has been used.
+\end{proof}
+
+For $n=1$ the minimum length in this argument is
+two digits. A single digit is insufficient even on
+a full period, where it gives free information.
+Section~\ref{sec:lower} will exhibit a strict cost
+for two digits.
+
+\Needspace{8\baselineskip}
+\ntitle{From two directions to arbitrary finite laws}
+\label{sec:coupling}
+
+The two directions cost $\rcost_h$ and $\gcost_h$.
+To apply them to nonuniform samples we first give a
+finite coupling. A \emph{coupling} of two laws is a
+joint law with those marginals.
+
+\begin{lemma}\label{lem:couple}
+Let $D$ be a symmetric random vector in $\Z^e$ with
+finite support and rational probabilities. Write
+$p_0=\Pr(D=0)>0$. If $L$ is a positive integer and
+$\norm{v}_1\le Lp_0$ for every $v$ in the support,
+then on a finite extension of the sample one can write
+\[
+  D=A-A',\qquad A,A'\text{ each uniform on }
+                           \{0,\ldots,L-1\}^e .
+\]
+\end{lemma}
+
+\begin{proof}
+The zero vector alone uses the identity coupling.
+Otherwise fix a pair $\{v,-v\}$ of nonzero values in
+the support. Partition the cube into maximal strings
+with step $v$. Each string starts at a point whose
+predecessor is outside the cube. Counting these points
+one coordinate at a time gives at most
+$L^{e-1}\norm{v}_1$ strings. Transpose successive
+pairs on each string and leave its last point fixed
+when its length is odd. The fraction $m_v$ of points
+moved is at least $1-p_0$. With a uniform starting
+point the difference with its image is $v$ or $-v$,
+each with probability $m_v/2$, and otherwise zero.
+
+Choose this permutation with probability
+$\Pr(D\in\{v,-v\})/m_v$ for each unordered pair.
+Their sum is at most one. Give the remaining probability
+to the identity. Both marginals are uniform and the
+difference has exactly the desired law. Finally sample
+the pair conditionally on the given $D$, using an
+independent uniform variable clearing the finitely
+many denominators. This preserves $D$ itself and its
+relations with all the old variables.
+\end{proof}
+
+Define, for $H\ge1$ and $e\ge1$,
+\begin{equation}\label{eq:blocks}
+  L_h(e,H)=\ceilg{
+     \frac{\log(2eH(2H+1)^e)}{h\ell}} .
+\end{equation}
+For an algebraic integer $V$ take $H$ to bound the
+absolute values of all of its coordinates in
+$1,\beta,\ldots,\beta^{d-1}$ after multiplication
+by a fixed positive integer clearing denominators.
+For example one may take this integer to be
+$[\cO_K:\Z[\beta]]$. This $H$ bounds ordinary
+coefficients. The house of an algebraic integer,
+the maximum modulus of its conjugates, can be a
+different number.
+
+\begin{proposition}\label{prop:univ}
+For every finitely determined $V$ with full norm
+for $w_h$,
+\begin{equation}\label{eq:univ}
+  \He(\zeta_{w_h}(V))
+   \le 4 L_h(d,H)(\rcost_h+\gcost_h)+4\rcost_h .
+\end{equation}
+For a rational integer $V$ with $|V|\le H$ in the
+same arithmetic cone we may instead use
+\begin{equation}\label{eq:rational}
+   \He(\zeta_{w_h}(V))
+              \le 4\big(L_h(1,H)+1\big)\rcost_h .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $q=q_h$, $w=w_h$, $L=L_h(d,H)$.
+By scalar invariance suppose the coordinates of $V$
+are integral. Let $V'$ be an independent copy.
+In the power basis $D=V-V'$ is symmetric,
+$\norm{D}_1\le2dH$, and
+\[
+   \Pr(D=0)=\sum_v\Pr(V=v)^2\ge(2H+1)^{-d}
+\]
+by Cauchy--Schwarz. Lemma~\ref{lem:couple} gives
+$A-A'=V-V'$ in this basis, with both marginals
+uniform on the cube of side $q^L$.
+
+Each of $A$ and $A'$ separately has the law of $L$
+independent blocks of $d$ letters in base $q$. By
+Lemma~\ref{lem:join}, for fresh independent minimal
+letters $X,T$,
+\begin{align}
+  \He(\zeta_w(X+q A))&\le L(\rcost_h+\gcost_h),
+       \label{eq:concat}\\
+  \He(\zeta_w(X+q A+T))&\le L(\rcost_h+\gcost_h)+p(1).
+       \nonumber
+\end{align}
+Indeed each block has a unit coefficient and costs
+$\gcost_h$. Starting with the last block and
+prepending blocks costs at most $\rcost_h$ per
+join, including the final join with $X$. The
+extra letter $T$ uses the slope one. The same
+bounds hold with $A'$.
+
+Now use a single presentation of the coupling and
+three independent fresh letters. Put
+\[
+   S_1=X_1+q A,\qquad S_2=X_2+q A',\qquad S_3=X_3 .
+\]
+The two planes
+$\addr(e_1+e_3,e_2+e_3)$ and $\addr(e_1,e_2)$
+span the whole space and meet on $e_1-e_2$.
+Lemma~\ref{lem:inc} allows the given dependence
+between $A$ and $A'$. Consequently
+\begin{align*}
+ \He(\zeta_w(S_1-S_2))
+  &\le\sum_{j=1}^2\big(
+       \He(\zeta_w(S_j+S_3))+\He(\zeta_w(S_j))\big)\\
+  &\le 4L(\rcost_h+\gcost_h)+2p(1).
+\end{align*}
+But $S_1-S_2=qV+(X_1-X_2-qV')$. The expression in
+parentheses is independent of $V$. Remove it by
+\eqref{eq:remove}, use scalar invariance and
+$p(1)\le2\rcost_h$. This proves \eqref{eq:univ}.
+Using a single rational coordinate throughout the
+proof gives \eqref{eq:rational}, because a single
+minimal letter is free.
+\end{proof}
+
+Thus one nonzero slope controls the ordinary integer
+part of the argument. To reach the whole field we still
+have to bound $\gcost_h$. The next construction does
+this with rational data at all the marked points of
+a projective line.
+
+\Needspace{8\baselineskip}
+\ntitle{Passing from rational coordinates to the field}
+\label{sec:pencil}
+
+Assume $d\ge2$ and let $g(T)\in\Z[T]$ be the monic
+minimal polynomial of $\beta$. We use an arithmetic
+pencil for this height comparison only. The polynomial
+which gives the first Taylor coefficient is kept
+independent of the variables used for the other
+coefficients. The construction of the
+\jrjet{1}{Witt detector in j25} does not use this
+interpolation argument.
+
+\paragraph{The two pencil inputs.}
+We specify the part of the parabolic bundle formalism
+that is required. Write $D_l W(s)=[U^l]W(s+U)$ for
+Taylor coefficients of a polynomial $W$ of degree
+at most $r$. Take profiles $a_l$ on orders $0\le l\le r$
+satisfying
+\[
+  a_{l,j+1}(\mu)\le a_{l+1,j}(\mu)\le a_{l,j}(\mu),
+ \qquad a_{l,j}(\mu)-a_{l+1,j}(\mu)\le\mu
+                  \quad (l<r).
+\]
+Use $C_l=l\Omega$ with $\Omega_j(\mu)\ge\mu$ wherever
+some $a_{l,j}(\mu)$ is nonzero. Assume full norm of
+the coefficient vector for a common profile dominating
+all $a_l,C_l$. Put
+\[
+       Z_s=\zeta_a((D_l W(s))_l),\qquad
+       J=\zeta_C(([T^l]W)_l).
+\]
+Mark $m$ distinct rational integers $t_i$ with $Z_{t_i}$
+and infinity with $J$ on the projective line.
+At another algebraic integer $s$ let $F_s$ be the
+fiber of the Harder--Narasimhan filtration, the
+filtration of the resulting parabolic bundle by
+decreasing slopes, evaluated at that unmarked point.
+
+First, the degree and distance bounds of
+\swat{Lift/FullNorm/Interpolation}{35-L66}{the interlacing criterion}
+and \swat{Lift/FullNorm/Interpolation}{110-L195}{the fiber calculation}
+give
+\begin{equation}\label{eq:pencil}
+  \pair{Z_s}{F_s}\ge (a,C)+m|a|_2^2,\qquad
+                  d(F_s,J)\le m |a|_2 .
+\end{equation}
+In the first inequality each finite condition
+contributes $|a|_2^2$ by the gap bound. At infinity
+the order is reversed. The condition $C_l=l\Omega$
+contributes the orbit degree bound plus $(a,C)$,
+canceling the degree subtraction in the parabolic
+test. These are the imported degree estimates.
+For clarity, $J$ can also be evaluated on the Taylor
+coefficients at $s$, since $C_l$ increases with $l$
+and the Taylor matrix uses only orders $\ge l$ in
+row $l$. Thus $\pair{Z_s}J=(a,C)$ and
+$\norm{Z_s}=|a|_2$. The increase in the product
+in \eqref{eq:pencil} attains the upper bound
+$\norm{Z_s}d(F_s,J)$. The equality rule for a cone
+gives
+\begin{equation}\label{eq:fib}
+    F_s=J\co m Z_s
+           =\zeta_{C+ma}((D_l W(s))_l).
+\end{equation}
+Indeed superadditivity bounds $d(F_s,J\co mZ_s)^2$ by
+\[
+  d(F_s,J)^2+m^2\norm{Z_s}^2
+       -2m\big(\pair{Z_s}{F_s}-\pair{Z_s}J\big)\le0 .
+\]
+
+Second, put $R\ge\norm{J}+\sum_i\norm{Z_{t_i}}$, and
+let $N_0\ge1$ bound all finite marked houses and the
+house of $s$. We use the
+\swat{Lift/Height/Lipschitz}{395-L437}{round disc estimate}
+\begin{equation}\label{eq:disc}
+    \He(F_s)\le \He(J)+\sum_i\He(Z_{t_i})
+                     +4(m+2)^2\log(2N_0)\,R^2.
+\end{equation}
+There are $m+1$ marked points including infinity.
+The same $\Lambda$ occurs on both sides, so this
+estimate passes to $\Phi$.
+
+\paragraph{A polynomial of degree $d+h-2$.}
+For a fixed $h$ choose
+\begin{equation}\label{eq:params}
+  r=d+h-2,\qquad m=\ceilg{2r\omega/\alpha},
+  \qquad \theta=r\omega,\qquad \lambda=m\alpha-\theta>0 .
+\end{equation}
+In particular $r\ge h$. Use the profiles
+\begin{equation}\label{eq:weights}
+       a_l=\alpha w_{h-l},\qquad C_l=l\omega w_h
+                               \quad(0\le l\le r).
+\end{equation}
+The decrease of the number of digits at consecutive
+orders is zero or one. The drop of a nonzero weight
+is at most $\alpha\le\mu$. Finally $\omega w_h$ bounds
+$\mu$ on the indicated support. This verifies the
+interlacing, gap and degree conditions.
+
+Take independent uniform rational integers
+$X_j$ for $0\le j<d$ and $Z_j$ for $0\le j<h-1$,
+all in $[0,q_h)$. For the rest of the proof the
+symbols $Z_j$ denote these letters. Put
+\begin{equation}\label{eq:poly}
+    W(T)=\sum_{j=0}^{d-1} X_jT^j
+           +g(T)\sum_{j=0}^{h-2} Z_jT^j,\qquad V=W+W'
+\end{equation}
+where $W'$ is an independent copy. Empty sums vanish.
+The coefficient matrix of $W$ with the $X$ letters
+first and the $Z$ letters next is upper triangular
+with diagonal one, since $g$ is monic. Thus both $W$
+and $V$ have full norm for any common multiple of
+$w_h$. So do all their Taylor vectors. Apply
+\eqref{eq:fib} to $V$, with nodes $1,\ldots,m$ and
+$s=\beta$. The point is unmarked since $d>1$.
+
+\begin{proposition}\label{prop:field}
+Let $\norm{g}_1$ be the sum of absolute values of the
+coefficients of $g$. With the choices
+\eqref{eq:params} set
+\begin{align*}
+ A_h&=2q_h\big(d+(h-1)\norm{g}_1\big)(1+m)^r,\\
+ R_h&=m\alpha\sqrt{\ell h(h+1)/2}
+       +\omega\sqrt{h\ell\, r(r+1)(2r+1)/6},\\
+ E_h&=4(m+2)^2\log(2\max(m,\operatorname{house}(\beta)))\,R_h^2 .
+\end{align*}
+Then
+\begin{equation}\label{eq:field}
+ \lambda\gcost_h
+ \le 4m\alpha \sum_{j=1}^h\big(L_j(1,A_h)+1\big)\rcost_j
+                     +\omega r(r+1)\rcost_h+E_h .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First bound the cost of the fiber. At each finite
+marked point the Taylor coefficients of $V$ are
+rational integers of absolute value at most $A_h$.
+Indeed the coefficient sum of $V$ is bounded in
+absolute norm by $2q_h(d+(h-1)\norm{g}_1)$ and
+translation of a monomial of degree at most $r$ costs
+at most $(1+m)^r$ in that norm. Use
+\eqref{eq:rational} at each of the $h$ active orders
+with its own $w_j$. At infinity, triangular invariance
+for $C$ removes the off-diagonal entries of the
+coefficient matrix in \eqref{eq:poly}. Each remaining
+entry is the sum of two independent minimal letters.
+Its cost with $w_h$ is $p(1)\le 2\rcost_h$. The sum
+weighted by $l\omega$ costs at most
+$\omega r(r+1)\rcost_h$. The norms of the finite
+profiles and the profile at infinity sum to exactly
+$R_h$. Thus \eqref{eq:disc} bounds $\He(F_\beta)$
+by the right side of \eqref{eq:field}.
+
+For the converse estimate on the fiber, apply
+\eqref{eq:cut} to \eqref{eq:fib} at level $\theta$.
+Use $W'$ below and $W$ above, both read at $\beta$,
+and project to $W$. Write $b_l=(C_l+ma_l-\theta)_+$.
+The resulting digit point has cost at most
+$\He(F_\beta)$. At order zero it has exactly the
+weight $\lambda w_h$ on
+\[
+             D_0W(\beta)=\sum_{j=0}^{d-1}\beta^j X_j.
+\]
+At orders $l\ge h$ the weight is zero. For
+$1\le l\le h-1$ the Taylor coefficients have the form
+\[
+        (D_l W(\beta))_{l=1}^{h-1}=DZ+U(X),
+\]
+where $D$ is nonsingular over $K$. In fact changing
+the $Z$ polynomial to Taylor coordinates at $\beta$
+is triangular with determinant one. Multiplying by
+$g(\beta+U)$ and taking coefficients of $U^1$ through
+$U^{h-1}$ gives a triangular matrix with diagonal
+$g'(\beta)\ne0$, by separability. This proves the
+claim also when some weights vanish within these
+orders.
+
+Write $x=\lambda G_h$ and $y=\zeta_{(b_l)_{l=1}^{h-1}}
+(DZ+U(X))$. By full norm the projected upper point is
+$x\co y$. We must justify removing $y$ because it
+shares the $X$ letters with $x$. Take $c$ bounding all
+$b_l$. Formula \eqref{eq:absorb} with the independent
+full vector $DZ$ gives
+\[
+  (x\co y)\co c\cI(X)
+   =\zeta_{(b_l)_{l=1}^{h-1}}(DZ)\co(x\co c\cI(X)).
+\]
+Project onto $X$, then cancel $c\cI(X)$ by
+\eqref{eq:cancel}. The result is $x$, of cost
+$\lambda\gcost_h$. For $h=1$ the middle orders
+are absent and $x$ is already the upper point.
+This proves \eqref{eq:field}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:test}]
+Proposition~\ref{prop:interval} gives $1\Leftrightarrow2$.
+For $d>1$, Proposition~\ref{prop:field} and
+Lemma~\ref{lem:arith} give the equivalence of part 2
+with finiteness of every $\Phi(G_h)$. For $d=1$
+the latter costs vanish. Thus part 2 implies part 3
+by Proposition~\ref{prop:univ}. Part 3 gives part 4
+by full norm on every summand of positive coefficient,
+the common-support addition law and subadditivity.
+Finally part 4 includes the points $P_h$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A positive cost at the same penalty}
+\label{sec:lower}
+
+The additive term $E_h$ need not be paid separately
+in a multiplicative comparison. To see this we
+need a quantitative lower bound for the scalar
+point. This is the only part of the general argument
+where we require a named local test.
+
+\paragraph{Additional hypotheses.}
+Assume that $b=p$ is a rational prime, that the
+$w_h$ are sums of $h$ periods of ratio $p$, and
+that we are given good places $v$ above $p$ with
+the following properties. Give them weights
+$\tau_v=\log N v/d$, where $N v$ is the residue
+cardinality, and put $W_p=\sum_v\tau_v>0$.
+Taking all places over an unramified $p$ gives
+$W_p=\ell$. Use the rational integer chart, with
+its single sheet and identity Frobenius. Write
+$\beta_v(x,u)$ for the ordered local pairing, with
+the Rees modification of $u$ on the right. We use
+three inputs.
+\begin{enumerate}
+\item $\beta_v(x,u)\ge\pair{x}{u}$, as in
+\jrleft{448-L537}{j26, the primitive lattice comparison}.
+The physical depth limit in this reading is taken
+before the factorial limit.
+\item On a uniform residue modulo $p^h$ and the
+interval $(s,ps]$, weights bounded above by
+$(h-j)\mu$ at digits $j<h$ and zero otherwise
+give the same \emph{right} pairings after adding
+$p^h$ times a finitely determined integer.
+See \swat{Zeta/FixedPrime/PairingPeriodic}{165-L230}{the right periodicity rule}.
+\item For $T(x)=\sum_v\tau_v\beta_v(x,u)$ and
+$D=W_p\norm{u}$ the
+\jrleft{1001-L1037}{product inequality of j26} reads
+\[
+   T(x)+T(o)
+     \le H_{2D}(x)+H_{2D}(o)+D\norm{x\co o}.
+\]
+It follows from submodularity with the same
+determinant modifications at all specified places
+and the $D$-Lipschitz bound. The two charges on
+the left are separate.
+\end{enumerate}
+
+\begin{proposition}\label{prop:lower}
+Put
+\[
+  k=\ceilg{\frac{\log(\omega/\alpha)}{\ell}},
+  \qquad A=\frac{h(h+1)}{2k},\qquad
+  B_h=\sum_{i=1}^h i^2.
+\]
+At every penalty $\Lambda\ge0$ one has
+\begin{equation}\label{eq:positive}
+  H_\Lambda(P_h)\ge
+        \min\left(W_p\alpha A\ell,\
+              \frac{\Lambda A\ell}{2\sqrt{\ell B_h}}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use $X=X_{0,h}$, $Y=Y_h$, $S'=X+p^h Y$ and
+$y=\zeta_{w_h}(S')=P_h$. The equality
+\[
+           y\co\cI(X)=\cI(X,Y)
+\]
+follows by absorbing the shift $X$ beside $\cI(X)$,
+starting with $p^hY$. Fix $J=\io(X,Y)$ and put
+$o=\cI(X)\co J$. This is a free opposite of $y$.
+Indeed $J$ has product with each of $y,\cI(X)$
+equal to minus the product with $\cI(X,Y)$ by
+splitting. Adding the two products gives
+$-\norm{\cI(X,Y)}^2$, so $y,\cI(X)$ split $J$.
+Reassociate to obtain $y\co o=0$.
+
+For $s>0$ use the right point $u=\zeta_c(X)$, where
+\[
+     c_j(\mu)=s(h-j)_+\,\one_{(s,ps]}(\mu).
+\]
+Its norm is $s\sqrt{\ell B_h}$ by the period
+criterion. Since $u$ depends on $X$,
+$\pair{o}{u}\ge0$ by
+\swat{ModP/Family/OppositeInfo}{128-L134}{the opposite information bound}.
+Consequently $\beta_v(o,u)\ge0$. Change only the
+right operand in $\beta_v(y,u)$ by periodicity,
+then take the generic lower bound. On $S'$ both
+profiles are dominated by a multiple of the
+indicator from the union of the two \emph{lists}
+of periods, counted with multiplicity. There are
+$2h$ periods and $S'$ is uniform modulo $p^{2h}$.
+Thus
+\begin{equation}\label{eq:band}
+  \beta_v(y,u)\ge
+       s\int_s^{ps}\sum_{0\le j<f_h(\mu)}
+                             (h-j)\frac{\dd\mu}{\mu}.
+\end{equation}
+The integrand before $\dd\mu/\mu$ is at least
+$f_h(\mu)(h+1)/2$. The $k$ intervals with
+$s=\alpha p^i$, $0\le i<k$, cover the support.
+On at least one of them the integral in
+\eqref{eq:band} is at least $A\ell$.
+For this $s$ the product inequality gives
+\[
+    H_{2W_p s\sqrt{\ell B_h}}(P_h)\ge W_p s A\ell.
+\]
+Use monotonicity above that penalty and concavity
+from zero below it. Since $s\ge\alpha$ this gives
+\eqref{eq:positive}.
+\end{proof}
+
+For $p=2$, $K=\Q$, $h=1$ and one period
+$(s,2s]$, use $\alpha=s$, $\omega=2s$. The test
+on the four values $0,1,2,3$ gives
+\[
+     H_\Lambda(P_1)\ge
+        \min\left(s(\log 2)^2,\tfrac12\Lambda\sqrt{\log 2}\right).
+\]
+Here the extra $\log 2$ in the first term is the
+place weight. A minimal two-value letter would
+have zero cost.
+
+\paragraph{Eliminating the additive error.}
+Assume the hypotheses of Proposition~\ref{prop:lower}.
+For $d>1$ define the following numbers, with
+$r,m,\lambda$ evaluated separately for each $h$,
+and $A,B_h$ as in Proposition~\ref{prop:lower}.
+\begin{align}
+  T_h&=\frac{4m\alpha}{\lambda}
+        \sum_{j=1}^h\frac{L_j(1,A_h)+1}{\delta_j}
+          +\frac{\omega r(r+1)}{\lambda\delta_h},
+                       \label{eq:T}\\
+  U_h&=\frac{1}{\delta_h}\max\left\{
+       \frac{E_h}{\lambda W_p\alpha A\ell},
+       \frac{2\sqrt{h\ell}\sqrt{\ell B_h}}{A\ell}\right\},
+       \qquad K_h=T_h+U_h .                 \label{eq:K}
+\end{align}
+For $d=1$ put $K_h=0$. Then
+\begin{equation}\label{eq:fieldhom}
+       \rcost_h\le \delta_h^{-1}\He(D_N),\qquad
+       \gcost_h\le K_h\He(D_N).
+\end{equation}
+Indeed, by \eqref{eq:interval} and \eqref{eq:field},
+the first term of the upper bound for
+$H_\Lambda(G_h)$ is $T_h H_\Lambda(D_N)$ and
+the additive error is $E_h/\lambda$. The zero
+competitor bounds the entire cost by
+$\Lambda\sqrt{h\ell}$. We may therefore replace
+the error by
+$\min(E_h/\lambda,\Lambda\sqrt{h\ell})$.
+By \eqref{eq:positive} and \eqref{eq:interval}
+this minimum is at most $U_h H_\Lambda(D_N)$.
+The argument includes $\Lambda=0$. Take the
+supremum for $\Phi$.
+
+\Needspace{8\baselineskip}
+\ntitle{The unchanged cut over the Gaussian integers}
+\label{sec:cp}
+
+We specialize to the original growing CP397 example
+of \jrleft{137-L250}{j26, Section 1}. We recall
+the relevant data to specify fully which point and
+which penalty are being compared. Write $K=\Q(i)$,
+$\beta=i$, $\pi=2+i$ and $b=5$. Take an inert prime
+$S$, a constant $\kappa_0>384$, a positive fixed cap
+$B_0$ prime to five and a sufficiently large eligible
+prime $Q_0\nmid 5B_0$ as there. Put
+\[
+\begin{gathered}
+ n\ge S^{2\kappa_0},\quad
+ \alpha=S^2,\quad \omega=10S^2,\quad
+ r_0=\ceilg{\kappa_0 n\log S/\log Q_0},\quad M=Q_0^{r_0},\\
+ z=(r_0+1)\log Q_0+\tfrac32 n\log5,\quad
+ B=2^{16n},\quad m_0=(128n+1)B,\\
+             \lmax=2\omega^3 z\sqrt{2m_0z}.
+\end{gathered}
+\]
+Here $B$ counts blocks, $m_0$ counts Gaussian entries,
+and $\lmax$ is the actual comparison penalty in
+\jrleft{1105-L1124}{j26}. The $r,m$ in the auxiliary
+pencil are separate parameters.
+
+The vector has the form
+\[
+  V=U+MB_0 W,\qquad U=c+B_0D ,
+\]
+where $c$ is the original cap and $D$ the original
+integral preparation. The sample of $U$ is independent
+of $W$. Every entry of $V$ has house at most $e^z$,
+and $U$ is jointly uniform modulo $M$ in the two
+rational coordinates. The entries of $W$ are
+independent shortest representatives of uniform
+classes modulo $\pi^{2n}\bar\pi^n=\pi^n5^n$.
+At the chosen place the identity sheet has depth
+$2n$. We retain this place and this sheet.
+The inherent real lengths of the two CP397 charts
+are as in \jrleft{175-L194}{j26, lines 175--194}.
+Their conversion to a coefficient house does not
+identify either metric with the tower metric defining
+\eqref{eq:cost}.
+
+\paragraph{The masks on the given vector.}
+In $w_h$ take
+\begin{equation}\label{eq:fh}
+ f_h(\mu)=\#\{k\in\Z:h<k\le2h,\quad
+                  2h/k<x\le10h/k\},\qquad x=\mu/S^2 .
+\end{equation}
+These are $h$ periods. To check nesting, the count is
+\[
+  \begin{cases}
+     2h-\floor{2h/x},&1<x\le2,\\
+     h,&2<x\le5,\\
+     \floor{10h/x}-h,&5<x\le10,\\
+     0,&\text{otherwise}.
+  \end{cases}
+\]
+The two floor functions in their respective ranges
+increment by one or two when $h$ increases by one.
+This proves the required difference condition at
+every endpoint as well.
+
+For $0\le l<34n$ set
+\begin{equation}\label{eq:sh}
+  P_{l,h}=\frac{(34n-l-2h)_+}{16n}
+                \quad (1\le h\le n),\qquad
+  P_{l,n+1}=0,\qquad d_{l,h}=P_{l,h}-P_{l,h+1}.
+\end{equation}
+On the identity sheet of the entry of order $l$ in
+each block the post-cut profile is
+\[
+   \sigma_l=\sum_{h=1}^n d_{l,h}w_h .
+\]
+All other profiles vanish. Indeed at a digit first
+present at level $j$ this sum is $P_{l,j}$, as in
+\jrleft{329-L365}{the original prefix formula}.
+In this identification the Taylor multiplication
+is triangular, with each output using only entries
+of at least its weight. The point being compared is
+precisely $\xi=\zeta_\sigma(V)$.
+Take $\delta_h=d_{0,h}$, so $\delta_n=2$ and
+$\delta_h=1/(8n)$ for $h<n$. In particular
+$a=\sigma_0$ in \eqref{eq:test}.
+
+\begin{theorem}\label{th:cp}
+In this arithmetic model, put $H=e^z$ and $N=4n$.
+One has
+\begin{align}
+  \max_{h\le n}\delta_h\gcost_h
+      &\le \He(\xi)
+       \le B\sum_{l=0}^{34n-1}\sum_{h=1}^n d_{l,h}
+               \big(4L_h(2,H)(16h+1)+4\big)\gcost_h ,
+                         \label{eq:gauss}\\
+  \frac{\He(D_N)}{16nN}
+      &\le \He(\xi)\le C\He(D_N),             \label{eq:cp}
+\end{align}
+where a choice of $C$ is
+\begin{equation}\label{eq:cpC}
+   C=4B\sum_{l=0}^{34n-1}\sum_{h=1}^n d_{l,h}
+        \left(L_h(2,H)(\delta_h^{-1}+K_h)
+                                 +\delta_h^{-1}\right).
+\end{equation}
+Use both places over five in \eqref{eq:K}. The
+statements hold for every $H_\Lambda$ with the
+\emph{same} $\Lambda$ on both sides, in particular
+$\lmax$, and for $\Phi$.
+\end{theorem}
+
+\begin{proof}
+Both $U$ and $V$ are jointly uniform modulo $M$,
+since the preparation is uniform there and
+$V\equiv U\bmod M$. At the calibration place
+$Q_0>40$, the band of the support lies within a
+single period and there are at most $n\le r_0$
+digits. Thus one has joint full norm for the
+required masks on $U$ and $V$ by the
+\jrleft{293-L327}{calibration calculation}.
+For $W$ the place of $\pi$ gives joint uniformity
+modulo $\pi^n$ on the identity sheet, hence full
+norm for $w_n$ on each entry simultaneously. The
+scalar factor $MB_0$ preserves the horizontal point.
+
+Fix $h$. Apply the first cut at $\theta=P_{0,h+1}$
+to the whole vector $\xi$. Assign the lower range
+to $U$ and the upper range to $MB_0W$. Project to
+the variables of $W$, then to one of its order-zero
+entries. The second projection uses independence
+of the carrier entries and the common-support sum.
+We obtain the profile $(\sigma_0-\theta)_+$ on
+one original representative $W_0$ with cost at most
+$\He(\xi)$.
+
+There is an exact decomposition on this representative,
+\[
+      W_0=A+\pi^n D',
+\]
+with $A$ the shortest representative modulo $\pi^n$
+and $D'$ uniform in the ordinary centered Gaussian
+square of side $5^n$, independently of $A$.
+Indeed $W_0/\pi^n$ is in the centered square of
+side $5^n$. The real and imaginary parts of
+$A/\pi^n$ have absolute values strictly less than
+$1/2$, since their denominators divide the odd
+integer $5^n$. Translating the square by
+$-A/\pi^n$ selects the same Gaussian integers
+for each $A$. All combinations occur exactly once.
+
+Now $A$ and $D'$ both have full norm for $w_n$
+by uniformity at $\pi$. So does $\pi^n D'$ by
+scalar invariance, without any assertion of
+uniformity for its literal low residue. Apply
+\eqref{eq:cut} to $W_0$ at $\delta_h$,
+giving the lower range to $\pi^n D'$.
+By \eqref{eq:nested} its profile is $\delta_h w_h$.
+Project to $D'$ and remove the independent high
+base-five blocks of its two coordinates by
+\eqref{eq:remove}. The centered low square translates
+to the one defining $G_h$. This proves
+$\delta_h\gcost_h\le\He(\xi)$.
+
+For the other direction sum \eqref{eq:univ} over
+the entries and their positive profile coefficients.
+By Lemma~\ref{lem:arith}, $\rcost_h\le16h\gcost_h$.
+In the last term of \eqref{eq:univ} the proof
+actually gives $2p(1)\le4\gcost_h$. This proves the
+upper bound without assuming
+independence of the original entries.
+
+Apply \eqref{eq:interval} and
+$\delta_h\rcost_h\le16h\He(\xi)$. As
+$h(\ceilg{N/h}-1)\le N$, summing gives the lower
+bound in \eqref{eq:cp}. For the upper bound use
+\eqref{eq:fieldhom} in \eqref{eq:univ}, then sum as
+above. Here the local test in the rational chart
+has one sheet at each of the two places over five.
+It does not identify the two sheets on the
+given Gaussian sample.
+\end{proof}
+
+\paragraph{Scope.}
+The numerical factors are deliberately explicit.
+They are not uniform as the number of blocks
+grows. In particular these comparisons do not
+replace the coefficient-one height bound at
+$\lmax$. The equivalent finiteness problem
+\[
+             \sup_{\Lambda\ge0}H_\Lambda(D_{4n})<\infty
+\]
+still asks for a bound independent of the penalty
+at fixed data. The local lower bound and the free
+case of a minimal letter show where the first
+nontrivial example lies. No new proof in Lean is
+claimed here.
+
+\paragraph{Verification.}
+The accompanying program
+{\small\path{one_interval_for_the_height_of_the_cut.py}}
+checks finite instances of the coefficient identities,
+couplings, Taylor determinants, threshold cuts and
+Gaussian representatives. These checks do not certify
+the analytic inputs about arithmetic filtrations.
+
+\end{document}
