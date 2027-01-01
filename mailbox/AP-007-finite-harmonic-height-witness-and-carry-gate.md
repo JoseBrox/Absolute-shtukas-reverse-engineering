@@ -4,7 +4,7 @@ This is a finite test for the imported upper-height side of [the common-tuple pr
 
 ## Actual four-mark fibres
 
-Work in the stated source filtration cone over a coefficient field with the required integral $i$, $i^2=-1$. On one specified original finite pattern $E$, take four actual deterministic integer-valued readings $Z_v$ at $0,\infty,1,-1$. Their information points are $I(Z_v)$. Choose one of the source’s height-zero opposites $O$ of $I(E)$ that splits the $E$-families as in [the source centering argument](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightUpperBound/Tree/StepHeight.lean#L84-L119). It need not be a function of $E$. Retain that same opposite rather than choosing an independent one at each evaluation. For $r\ge0$, use the actual centered data $rI(Z_v)\dotplus(r/2)O$. Since $\langle I(Z_v),I(E)\rangle=\|I(Z_v)\|^2=H(Z_v)$, and $O$ has the negative of that pairing, the squared norm of **each** centered datum is exactly $r^2H(E)/4$. The readings need not be uniform. The original points and opposite have height at most zero, and height subadditivity gives a zero upper bound on the four data.
+Work in the stated source filtration cone over a number field with the required integral $i$, $i^2=-1$. On one specified original **uniform** finite pattern $E$, take four actual deterministic integer-valued readings $Z_v$ at $0,\infty,1,-1$. Their information points are $I(Z_v)$. Choose one of the source’s height-zero opposites $O$ of $I(E)$ that splits the $E$-families as in [the source centering argument](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightUpperBound/Tree/StepHeight.lean#L84-L119). It need not be a function of $E$. Retain that same opposite rather than choosing an independent one at each evaluation. For $r\ge0$, use the actual centered data $rI(Z_v)\dotplus(r/2)O$. Since $\langle I(Z_v),I(E)\rangle=\|I(Z_v)\|^2=H(Z_v)$, and $O$ has the negative of that pairing, the squared norm of **each** centered datum is exactly $r^2H(E)/4$. The readings need not be uniform. The original points and opposite have height at most zero, and height subadditivity gives a zero upper bound on the four data.
 
 Let $h$ be the actual saturated fibre at $i$ of these data in arithmetic unit $\omega>0$: scale the four input points by $\omega$ and divide the fibre by $\omega$. With $z_E=H(E)/2$, the sharper radius bound in the [four-point disc proof](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightUpperBound/QuadrantDiscs.lean#L245-L256) gives, for $N\ge2$,
 \[
@@ -13,7 +13,7 @@ Let $h$ be the actual saturated fibre at $i$ of these data in arithmetic unit $\
  +\omega r^2z_E\log(1+2/N)
  +\tfrac{\omega}{2}\log(1+N)\|h\|^2 .
 \]
-This is a statement about all Lipschitz heights of the actual fibre. Its real metric and its normalized variance are not fitted to the desired stack. The first coefficient is exactly the harmonic area $\omega r^2\log 2$ of the source tent model. If the original ordered marks have nonharmonic cross-ratio (as in the CP109-G3 example), this particular four-mark estimate does not identify their fibre; passing to a compositum preserves the cross-ratio.
+This is a statement about all Lipschitz heights of the actual fibre. Its real metric and its normalized variance are not fitted to the desired stack. The first coefficient is the full-support harmonic tent area $\omega r^2\log 2$. For the source tent truncated to $\mu\le1$, the support is complete when $r\le1/2$; the disc inequality itself does not need this restriction. If the original ordered marks have nonharmonic cross-ratio (as in the CP109-G3 example), this particular four-mark estimate does not identify their fibre; passing to a compositum preserves the cross-ratio.
 
 ## A checkable finite stack certificate
 
@@ -29,7 +29,7 @@ Also certify its distance to the actual target stack $\tau$ in the same anchored
  d\big(\mathop{\dotplus}\nolimits_j h_j,\tau\big)
        \le \sqrt{mz}\,y^{-2}\exp(-c\, y^\theta).
 \]
-No means or local optima are substituted for $\tau$. If its actual right-place moves remain the prescribed ones, their contact error is at most the sum of their norms times this distance by left Lipschitz continuity of the pairing.
+No means or local optima are substituted for $\tau$. If its actual right-place moves remain the prescribed ones, their contact error is at most the sum of their norms times this distance (use the corresponding place weights when the charges are weighted) by left Lipschitz continuity of the pairing.
 
 Set $N=y$. Subadditivity of the height for the stated bracketing and the finite disc inequality give cost at most $mz\ell$ plus
 \[
@@ -40,7 +40,7 @@ It is at most $mz\ell+C_{\rm err}mSn^2\log y$, where
 \[
  C_{\rm err}=2(q-1)\!\left[B(1+1/\log2)+2/(\log2)^2\right]+A_0 .
 \]
-Here we used $2/y\le1$, $\log y\ge\log2$, and $\log(1+y)\le2\log y$. Adding the height Lipschitz parameter times the certified distance gives the corresponding coefficient-one near-height inequality. This is a finite sufficient witness test, not an assertion that the source’s full stack admits such witnesses on a different carrier. A fixed multiplicative loss on $mz\ell$ is not part of this error at the growing source scales.
+Here we used $2/y\le1$, $\log y\ge\log2$, and $\log(1+y)\le2\log y$. Adding the height Lipschitz parameter times the certified distance gives the corresponding coefficient-one near-height inequality. This is a finite sufficient witness test for the Lipschitz heights of the actual fibre; it does not exhibit a finite-stage determinant representative or assert that the source’s full stack admits such witnesses on a different carrier. A fixed multiplicative loss on $mz\ell$ is not part of this error at the growing source scales.
 
 ## The carry test rules out an attractive shortcut
 
