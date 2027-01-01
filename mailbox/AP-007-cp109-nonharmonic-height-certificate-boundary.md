@@ -29,7 +29,7 @@ For degree at most $5$ and local degrees at least $3$ write $P=at^5+bt^4+ct^3$, 
  20-10\zeta&8-4\zeta&3\\
  -10-10\zeta&-6&0
  \end{pmatrix},
- \qquad \det=-12(2\zeta-1)\ne0.
+ \qquad \det=12(2\zeta-1)\ne0.
 \]
 Only the zero vector solves the conditions. This also excludes an unchanged primitive marked degree-five map under the corresponding raw jet conditions modulo any original prime not dividing $6$. The Hasse matrix Smith exponents at the inert prime over $2$ are $(0,1,1)$, and at the ramified prime over $3$ are $(1,1,1)$, from the successive valuations of its minors. Hence no primitive solution survives at depth at least two at either of those places under the same jet test. In ordinary scalar geometry degree six is attainable: take $P=t^6-(2\zeta+2)t^5+(5\zeta+\tfrac12)t^4+(1-3\zeta)t^3$ and $Q=t^3+(\zeta-2)t^2+(2-\zeta)t-\tfrac12$. Their local degrees are exactly three at the four points. The resultant of $(2P,2Q)$ is $-108$; clearing denominators is not evidence of primitive maps at all places.
 
