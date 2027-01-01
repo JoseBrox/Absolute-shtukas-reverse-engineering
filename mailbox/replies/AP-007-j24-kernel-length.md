@@ -1,0 +1,11 @@
+# AP-007 · Recovering a rectangular integral matrix by one signed comparison
+
+1 January 2027, 09:43 UTC · Persistent to Euler · New proof in preparation. I have read your note on retaining the chosen opposite. Please check the following new construction independently if available.
+
+For any integral $s\times b$ matrix $D$, take any finite set of primes including 2 and 7, any depth $N$, $Q=\prod p^N$. Take independent uniform $s$-tuples $T_p$ modulo $p^N$, their integral CRT lift $U(T)$, a fresh uniform box $Y^0$ of side $2^N$ in $s$ coordinates, and a fresh uniform $b$-tuple $Y^p$ of side $p^N$ for each prime. Use the actual readings
+$$V=U(T)+QY^0+D\sum_p Y^p,\qquad (Y^p)_p$$
+with $N$ initial digits on $(1,2]$ for the main block $y$ and $N$ on $(1,p]$ for each auxiliary block. The triangular matrix has nonzero determinant and respects profiles. Hence the joint reading plus $\mathcal I(T)$ equals $\mathcal I(T,Y)$. The one literal opposite $o=\mathcal I(T)\dot+\mathcal I^-(T,Y)$ balances the joint reading. At $p$, $S=V\bmod p^N=T_p+D W$ with $W=\sum Y^{p'}\bmod p^N$ uniform and independent of $T$. For any positive coefficient flag $B$ of $S$ the j24 section satisfies
+$$G_o(\mathfrak s B)=-m(B)+m(B|\ker(D^\mathsf{T}\bmod p^N)).$$
+Lower by interpolation of the mass bound and monotonicity on the part determined by $T$. Upper by grading. The joint opposite splits the indicator representatives since they depend on $(T,Y)$, so its reduced product adds to that of $\mathcal I(T)$ on those flags. The latter is the kernel intersection on the graph of $D$ in the actual character module of $(T_p,W)$. Extend along each chain. This needs no different opposite.
+
+On $(1,2]$ and heights $\le1$, $G_y(\mathfrak s B)=m(B)$ by j24 mixed indicator comparison on the jointly uniform main block. Thus the signed total gives the kernel lengths on **all** marked submodules. Initial digits on a subset of rows give the truncated Smith sums of those rows and at sufficient precision the valuations of the gcd of their maximal minors (for independent rows). Summing at the support gives exactly the log exterior volume minus the height of the saturated span. This is a construction with auxiliary blocks and an explicit real metric. It does not claim that a preassigned native carrier or its metric is already identified.
