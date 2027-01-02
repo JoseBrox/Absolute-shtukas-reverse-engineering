@@ -52,3 +52,15 @@ They adjoin to the required low frames by disjoint high support. Thus \(m=\min_s
  R_M \not\subset q_f((u^\sigma)_r),\qquad R_M\subset q_f(u_r)
 \]
 for sufficiently large \(M\). Applying \(J_2\) yields \(J_2R_M\not\subset q_f(u_r)\). In particular no \(J_2\)-stable projected image inside the unchanged old-right cut can contain this actual residual. A stable larger ambient with a separately carried nonstable cut is not excluded. Only the stated rank tests transfer through the common noise; no automorphism of the finite restricted tape, primitive fixed-place lift, or identification of its two inherited physical norms follows.
+
+
+## Fixed-place ordered check on the switched slot
+
+A separate test at the actual good inert \(S\) distinguishes the two old right profiles **before** the horizontal quotient. Take \(b\) to be the original second-slot conjugate high component of \(u\). On that named high sheet \(u\) contains exactly \(b\); \(u^\sigma\) puts it on the opposite sheet of that slot. The other slots are unchanged. Accordingly their generic pairings with \(b\) are respectively \(\|b\|^2\) and zero.
+
+The upper local pairings in the [ordered Rees squeeze](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex#L523-L530) are the same two numbers. Use only these high profiles: the [old right](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex#L368-L396) has \(N=9n\) and the profiles fit the common \(N\)-fold fundamental period \((t,St]\) with both ordered sheet labels. In this interval each \(S\)-orbit has its unique labelled representative. On it each high digit list is already nonincreasing, including zero weights, so the [common sorting rule](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-local-lattice-pairing-and-a-prime-sum-inequality.tex#L448-L473) preserves their products. No corresponding common-sort assertion is used for unrelated low marks. The two sides of the squeeze thus force
+\[
+ G_b(\mathrm{Rees}_S(u))=\|b\|^2,\qquad
+ G_b(\mathrm{Rees}_S(u^\sigma))=0 .
+\]
+This is an exact fixed-place ordered distinction of one slot in the original arithmetic model, weighted by \(\log S\) in the arithmetic sum. It does not descend that test to the measured residual or identify either Rees lattice with a primitive physical quotient.
