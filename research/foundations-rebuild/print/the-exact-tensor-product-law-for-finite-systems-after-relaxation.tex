@@ -1,0 +1,3559 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.09}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\shorttitle}{Tensor products after relaxation}
+\hypersetup{pdftitle={The exact tensor product law for finite systems after relaxation},pdfauthor={Absolute shtukas project}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jdeg}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jfam}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/one-arithmetic-determinant-over-all-number-fields.tex\#L#1}{\textup{#2}}}
+\newcommand{\dr}{d_{\mathrm{rk}}}
+\newcommand{\bu}{\boxtimes}
+\newcommand{\ctens}{\mathbin{\boxplus}}
+\newcommand{\rev}{^{\#}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\mL}{\mathscr L}
+\newcommand{\mE}{\mathscr E}
+\newcommand{\info}{\mathcal I}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\bigpart}[2]{\clearpage\noindent{\color{sea}\sffamily\small PART #1\quad \MakeUppercase{#2}}\par\smallskip}
+
+\begin{document}
+\firstpage{AP-007.34x8j41}{The exact tensor product law for finite systems after relaxation}{
+In the arithmetic rank space of AP-007.34x8j21
+one takes the least limiting determinant cost
+over all representatives of a subspace. We prove
+that this operation preserves the tensor product law
+when one factor is given by a fixed finite system
+over the field of bounded normalized height, with
+zero-cost input constraints. The other factor can
+be any independent subspace of finite cost.
+We also prove the formula for sums of the two
+cylinders and for every finite grid of two chains
+of such subspaces. The proof constructs a field
+of scalars from graphs, recovers its projective
+heights from lines, and uses the resulting absolute
+values to compare the cost of a system with that
+of a change of its coordinates.}
+
+\paragraph{Why minimizing matters.}
+Suppose an array has to satisfy one system down
+each column and another along each row. The rank
+is the product of the ranks. The arithmetic cost
+before minimization is the cost of each system
+multiplied by the rank of the other, added over
+the two directions. After minimization this gives
+an upper bound. A new representative of the array
+can couple all its entries, and can even discard
+a subspace of vanishing relative rank whose cost
+has no reason to vanish. We need an argument
+for the lower bound.
+
+There is a second problem. A threshold of a sum
+of two filtrations is usually a \emph{sum} of
+rectangles. The product law for intersections
+alone leaves a possible loss when systems are
+added. We prove a second lower bound to exclude
+this loss.
+
+\paragraph{Scope.}
+The arithmetic input is the determinant of the
+fixed simultaneous model, including its product
+law on defining representatives. We work with
+the given scalar field, the given samples and
+the specified normalization of rank. The results
+concern independent factors. No independence is
+required among the constraints within one factor.
+
+\bigpart{I}{The problem and the elementary lower bounds}
+\Needspace{8\baselineskip}
+\ntitle{Systems and independent products}\label{sec:theorem}
+Fix a number field $K$. Write $M$ for one row
+of rank one and $\rho$ for rank, so that
+$\rho M^r=r$. The subspaces used here are those
+of the rank ultraproduct of
+\jdeg{2439-L2487}{j21, the degree on limiting subspaces}.
+They admit linear equations, sums, intersections
+and coordinate projections. Their ranks can be
+nonintegral. In each fixed arity put
+\[
+           \dr(A,B)=\rho(A+B)-\rho(A\cap B).
+\]
+We recall the precise inputs in
+Section~\ref{sec:input}. In particular the cost
+of a subspace $A$ is
+\begin{equation}\label{eq:phi}
+          \phi(A)=\min_{[A_m]=A}
+                       \lim_m\frac{f_0(A_m)}{h_m},
+                 \qquad h_m=m!.
+\end{equation}
+The limit is along the fixed ultrafilter.
+The minimum is over defining subspaces whose
+rank distances from any representatives of $A$
+tend to zero. The sign of $f_0$ is that of
+negative arithmetic degree. A subspace is
+\emph{free} in this paper if $\phi(A)=0$.
+
+Let $\cK$ be the subfield of the ultraproduct
+of $K$ consisting of sequences of logarithmic
+Weil height $O(h_m)$ along this ultrafilter.
+A \emph{finite system} means a subspace obtained
+in the limit by a fixed finite collection of
+linear equations over $\cK$, free input constraints
+and projection to the desired outputs. For example
+\begin{equation}\label{eq:system}
+                   T=B(S\cap\ker A)
+\end{equation}
+is such a system for $S$ free and $A,B$ fixed
+size matrices over $\cK$. Every finite system
+has this form. Keep each auxiliary variable
+and its original free constraint until the final
+projection, using direct sums for the inputs.
+This includes systems built in several stages
+by sums, intersections, images and inverse images.
+
+The two factors occupy disjoint collections of
+independent sample sites. For $T\subseteq M^r$
+and $U\subseteq M^p$, put
+\[
+     Y_T=T\bu M^p,\qquad Z_U=M^r\bu U .
+\]
+These are the constraints on the columns and
+on the rows, respectively, in $rp$ output rows.
+The same input is used each time in its own
+direction. Write
+\[
+       T\bu U=Y_T\cap Z_U,\qquad
+       T_U=Y_T+Z_U,\qquad t=\rho T,\quad u=\rho U .
+\]
+We will always specify the ambient rows in a
+sum of cylinders.
+
+\begin{theorem}\label{th:main}
+If $T$ is a finite system and $U$ is independent
+of finite cost, then
+\begin{equation}\label{eq:cylinders}
+ \begin{aligned}
+  \phi(T\bu U)&=u\phi(T)+t\phi(U),\\
+  \phi(T_U)&=(p-u)\phi(T)+(r-t)\phi(U).
+ \end{aligned}
+\end{equation}
+More generally let
+\[
+  0=T_0\subseteq T_1\subseteq\cdots\subseteq T_k,
+     \qquad U_1\supseteq\cdots\supseteq U_k
+\]
+be two finite chains on independent samples.
+Assume each $T_i$ is a finite system and
+each $U_i$ has finite cost. Write $t_i=\rho T_i$,
+$u_i=\rho U_i$. Then
+\begin{equation}\label{eq:grid}
+ \boxed{\displaystyle
+ \phi\left(\sum_{i=1}^k T_i\bu U_i\right)
+   =\sum_{i=1}^k\left(
+         (t_i-t_{i-1})\phi(U_i)
+             +u_i\big(\phi(T_i)-\phi(T_{i-1})\big)\right).}
+\end{equation}
+The systems for distinct steps may have different
+presentations and may share their input sites.
+\end{theorem}
+
+For example take $T_0'=S\cap\ker A$ and
+$T_1'=T_0'+B(S'\cap\ker C)$ on the first
+sample, with both $S,S'$ free. Impose $T_1'$
+on the whole first direction. Allow its extra
+part over $T_0'$ only at a subspace $U$ of
+the second. The resulting price is
+\[
+ \phi(T_0'\bu M^p+T_1'\bu U)
+    =(p-u)\phi(T_0')+u\phi(T_1')
+        +(\rho T_1'-\rho T_0')\phi(U).
+\]
+Thus the multiplier of the second price is the
+actual increase in rank. It can be strictly
+smaller than the rank of the additional image.
+
+\paragraph{The distinction between two limits.}
+The matrices $A,B$ in \eqref{eq:system} can vary
+with $m$ within their height bound. Their sizes
+are fixed. Every further finite matrix or
+repetition in the proof is likewise fixed
+before the passage in \eqref{eq:phi}. Only
+afterwards do the numbers of copies or
+monomials tend to infinity. We claim no
+uniform presentation bound for all subspaces
+of finite cost.
+
+\paragraph{How the proof is organized.}
+First the two independent cylinders give
+one-sided bounds by sorting many copies. A
+projection to almost the expected number of
+rows will strengthen these to a comparison
+under inclusion.
+
+In Part II we handle intersections. We choose
+representatives of one factor whose product
+can be included in minimizing representatives
+of the intersection. We estimate the possible
+savings from enlarging the chosen representatives,
+first on a very small part of an independent
+sample and then on a part of arbitrary rank.
+A calculation with a finite space of coefficients
+reduces finite systems with kernels to the
+images treated in this argument.
+
+For sums of cylinders there is no corresponding
+raw equality among our assumptions. Part III
+proves both equalities on scalar subspaces
+over the field of invariant graphs constructed
+in Part II. Part IV uses the absolute values of
+this field to show that a possible loss on
+a sum of cylinders is unchanged by elementary
+changes of variables. In Part V we combine
+many independent copies of an equation so that
+it has an inverse on almost all of the chosen
+output rows, in the precise sense of a relation.
+The elementary changes then remove the equation.
+We conclude by applying the same finite spaces
+of coefficients as in Part II with the order
+of inclusion reversed.
+
+\paragraph{Why the two formulas suffice.}
+We record the last step now. Suppose the two
+formulas in \eqref{eq:cylinders} hold for a
+pair. Thus, writing $Y=Y_T,Z=Z_U$,
+\[
+      \phi(Y)+\phi(Z)=\phi(Y+Z)+\phi(Y\cap Z).
+\]
+For $Y\cap Z\subseteq L\subseteq Y+Z$ with
+$L=(L\cap Y)+(L\cap Z)$ it follows that
+\begin{equation}\label{eq:cross}
+     \phi(L)=\phi(L\cap Y)+\phi(L\cap Z)-\phi(Y\cap Z)
+\end{equation}
+when the costs on the right are finite.
+The upper bound follows from submodularity.
+For the lower bound apply it to $L,Y$ and
+to $L+Y,Z$. The second intersection is
+$L\cap Z$ by modularity. Add the inequalities
+and use the equality above.
+
+Apply this to the sum in \eqref{eq:grid} with
+$Y=Y_{T_{k-1}}$, $Z=Z_{U_k}$. The intersections
+are the first $k-1$ terms together and the
+last term by itself. Their common part is
+$T_{k-1}\bu U_k$. These identities follow
+from modularity and the inclusions of the
+two chains. Thus \eqref{eq:grid} follows by
+induction.
+
+\Needspace{8\baselineskip}
+\ntitle{Inputs from the determinant model}\label{sec:input}
+We use the model of \jdeg{186-L354}{j21, Section 1}
+with one choice of the
+\jfam{164-L304}{simultaneous arithmetic determinant}.
+For precision we specify which properties enter
+the argument. They are hypotheses throughout.
+
+\paragraph{Rows and rank.}
+There are countably many independent sites with
+each possible positive integer alphabet size.
+Each site has the uniform law on its alphabet.
+A permutation on the words of a finite set of
+sites acts on all the variables that use them.
+At a defining stage start with the upper steps
+of the profile filtrations of the model. A profile
+assigns finitely supported real weights to sites
+in one such system of coordinates. The rank law
+of its heights is centered Gaussian with variance
+$\sum_i a_i^2\log q_i$ for site weights $a_i$
+and sizes $q_i$. Comparisons in one system of
+coordinates use the same heights of the
+individual sites. The partition at each level
+is the observation of all sites with weight at
+least that level, in the chosen coordinates.
+Identical partitions at every level give the
+same filtration.
+
+A defining subspace at stage $m$ is the output
+of a finite system on these cuts with matrices
+over $K$. Its size may depend on $m$. The
+spaces form a modular rank lattice in every
+fixed arity. Rank detects equality of nested
+spaces, is additive on a kernel and its image
+and satisfies
+\[
+           \rho(A+B)+\rho(A\cap B)=\rho A+\rho B.
+\]
+We use the rank completion and the first rank
+ultraproduct over $m$. Equations with auxiliary
+variables are interpreted by taking kernels,
+intersections and images in these spaces. A
+graph of a map on a subspace is a relation
+projecting bijectively to that subspace.
+We use element notation for equations between
+maps with these graphs. Assertions of surjectivity
+can equivalently be read as equalities of
+image subspaces.
+
+Sum and intersection with a fixed subspace and
+application of a fixed matrix contract rank
+distance. For example the rank increase of an
+image on nested inputs is at most the increase
+of the input rank. Apply this twice through
+the intersection. The same argument for
+inverse images works in a fixed source space.
+These facts justify using defining representatives
+and passing the incidence rules to rank limits.
+
+\paragraph{Representative costs.}
+At stage $m$ set $F_m=f_0/h_m$ with unit metrics
+and primitive lattices. It is nonnegative, zero
+on zero and the whole row, and additive on
+direct sums even on shared sites. For a fixed
+initial profile cut $F_m$ tends to zero by
+finiteness of its fixed defining cost.
+At each finite place the primitive lattice of a
+subspace uses the induced lattice in the ambient
+row. The index of an integral map compares its
+actual image with the primitive lattice on the
+target image. At a finite depth this uses the
+actual image in the ambient quotient. The
+depths for the local index are exhausted before
+the limit in \eqref{eq:phi}.
+
+We use the following consequences of the
+determinant inequalities with the weights of
+\jdeg{186-L201}{j21}, including the mean over
+the Archimedean embeddings.
+\begin{enumerate}
+ \item $F_m$ is submodular with an additive
+ error at most $r\log 2/(2h_m)$ in $r$ rows,
+ by \jdeg{2489-L2504}{the addition estimate}.
+ \item Projection to coordinate rows gives
+ \[
+    F_m(S)\ge F_m(\ker(\pi|S))+F_m(\pi S)
+ \]
+ with the kernel read on the remaining rows.
+ For a bounded size integral matrix of bounded
+ operator norm the same estimate holds up to
+ $O(1/h_m)$, keeping the kernel in its given rows.
+ The index of the actual image has favorable sign.
+ \item On independent defining systems,
+ \begin{equation}\label{eq:raw}
+ \begin{gathered}
+   \rho(D\bu C)=\rho D\,\rho C,\\
+   F_m(D\bu C)=\rho C\,F_m(D)+\rho D\,F_m(C).
+ \end{gathered}
+ \end{equation}
+ This is the \jdeg{330-L354}{unrelaxed product law}.
+\end{enumerate}
+We will use the contraction inequality also
+with a scalar change of metric on a block.
+Multiplying lengths in that block by $L^{-1}$
+subtracts $\log L/h_m$ per unit of rank there.
+
+Here is the form needed for matrices of
+positive normalized height. For an integral
+matrix $B_m$ let $L_m\ge1$ bound its operator
+norm at every embedding. For a subspace $D$
+in its source and $C$ in its target, both
+defining, put $R=D\cap B_m^{-1}C$ and
+$\epsilon=\rho(C+B_m D)-\rho C$. Then
+\begin{equation}\label{eq:rel}
+ F_m(C+B_m D)-F_m(C)
+       \le F_m(D)-F_m(R)+
+                  \epsilon\frac{\log L_m}{h_m}+O(1/h_m).
+\end{equation}
+Use the integral map $(x,y)\mapsto B_m x+y$
+on $D\oplus C$. Multiply lengths in the
+second input and the output by $L_m^{-1}$.
+The norm of the map is at most $\sqrt 2$ and
+projection of the kernel to the first input
+is an injective contraction with image $R$.
+Apply the \jdeg{357-L449}{metric and projection
+inequalities of j21}. The cost of the norm
+bound is $O(1/h_m)$ in fixed arities. The
+difference of the two rank corrections for
+$L_m$ gives exactly \eqref{eq:rel}. Every
+fixed size matrix over $\cK$ admits a common
+integral clearing with $\log L_m=O(h_m)$ since
+the number field is fixed. For an image on
+a subspace the clearing leaves the image
+subspace unchanged.
+
+\paragraph{Minima.}
+By \jdeg{2439-L2513}{j21, the minimum over
+representatives}, the minimum in
+\eqref{eq:phi} exists and the resulting
+function is lower semicontinuous in rank.
+The diagonal argument uses a common set
+in the ultrafilter for finitely many
+approximations at a time. The same argument
+applies with finitely many additional
+conditions on defining representatives.
+We will give the details where an inclusion
+must hold before taking the limit.
+
+The function $\phi$ is nonnegative, vanishes
+on zero and the whole row, and satisfies exact
+submodularity and direct sum additivity.
+It obeys the projection inequality for matrices
+over $\Q$. In fact it holds over the subfield
+of $\cK$ of zero normalized height by clearing
+denominators with $\log L_m=o(h_m)$. These
+claims follow by taking minimizing representatives,
+retaining kernel and image and applying
+\eqref{eq:phi} to the resulting representatives.
+For direct sums use block projection for the
+lower bound and the sum of minimizers for the
+upper bound.
+
+The contraction estimate also gives
+\begin{equation}\label{eq:fproj}
+    \phi(BS)+\phi(S\cap\ker B)
+                 \le\phi(S)+C_B\,\rho(BS)
+\end{equation}
+for $B$ over $\cK$, where $C_B$ bounds the
+limit of $\log L_m/h_m$ after a common
+integral clearing. Use \eqref{eq:rel} at
+$C=0$ on minimizing representatives of $S$.
+Thus every finite system has finite cost.
+Graphs of matrices over $\cK$ have finite
+cost by the same estimate with the identity
+adjoined. The clearing here applies to the
+entire matrix, including the identity block.
+
+A map with free graph carries subspaces of
+its domain to subspaces of at most the same
+cost. Intersect the graph with the cylinder
+on the input subspace, use submodularity and
+project to the output. For a map with a
+finite-cost graph the same proof bounds the
+output cost by the input cost plus the graph
+cost. A free graph isomorphism preserves all
+costs, since its inverse graph is free too.
+All these uses of free graphs include maps
+between subspaces of several rows.
+
+\paragraph{Independent copies.}
+Use disjoint infinite pools of sites, each
+with arbitrarily many unused sites of each
+alphabet size. Relabeling and padding preserve
+rank and cost. When taking another copy of a
+subspace of the ultraproduct we specify its
+finite defining support at each stage. A
+relabeling of those sites extends to a local
+permutation at that stage. For a finite diagram
+take the union of the supports and perform
+one relabeling on the whole diagram. This is
+allowed to vary with $m$. The resulting action
+on the rank limit is isometric and preserves
+\eqref{eq:phi} by applying the inverse action
+to representatives.
+
+For a class on one pool a minimizing representative
+may be taken there. Fix a representative on
+the pool, move any extra sites of a minimizer
+into that pool while fixing the finite support
+of the representative, and use that the rank
+distance is unchanged. This argument also
+applies simultaneously to the auxiliary sites
+of finitely many witnesses. It does not split
+a shared site between two variables.
+
+\Needspace{8\baselineskip}
+\ntitle{Rank calculations on independent factors}
+\label{sec:rank}
+Products in the rank limit have rank
+$\rho(T\bu U)=tu$ by \eqref{eq:raw} and
+continuity. For fixed $U$ the product
+preserves sums and intersections on the
+other factor. The assertion for intersections
+follows by imposing both conditions. For sums
+use the evident inclusion and compare ranks.
+Likewise an image on the first factor commutes
+with product by $U$. Its kernel is the product
+of the original kernel with $U$, by imposing
+the corresponding equations in the columns.
+The image assertion follows by rank-nullity.
+These proofs work also for a map specified by
+its graph, by imposing the product of that
+graph on the variables. Arbitrary fixed
+numbers of independent factors may be used.
+
+Here are two useful consequences.
+First, finite grids have the expected ranks.
+For $T_i,U_i$ as in \eqref{eq:grid}, with
+arbitrary subspaces in place of finite systems,
+\begin{equation}\label{eq:gridrank}
+            \rho\left(\sum_i T_i\bu U_i\right)
+                    =\sum_i(t_i-t_{i-1})u_i .
+\end{equation}
+The new summand at step $i$ meets the preceding
+sum in $T_{i-1}\bu U_i$. Indeed it contains
+this intersection with the preceding rectangle,
+and all earlier rectangles are in the cylinder
+of $T_{i-1}$. These identities hold before
+as well as after the rank limit.
+
+Second, take $N$ independent one-row subspaces
+$D_i$. On the Boolean cube use a random subset
+$I$ with independent probabilities $\rho D_i$.
+Let $W_I$ be subspaces of a further fixed
+block, independent of the $D_i$ and increasing
+in $I$. If $D_J$ now denotes the intersection
+of the cylinders of all $D_i$, $i\in J$, with
+$D_\varnothing$ the whole row, then
+\begin{equation}\label{eq:cells}
+             \rho\left(\sum_J D_J\bu W_J\right)
+                         =\E\,\rho W_I.
+\end{equation}
+Separate the last factor. The sum has the form
+$A+(D_N\bu C)$ with $A\subseteq C$ from the
+earlier factors. Here and below a subspace
+such as $A$ is extended to its full cylinder
+on the new sites. The intersection is
+$D_N\bu A$, giving the required recursion.
+
+Two such sums add by adding the corresponding
+$W_I$. They intersect by intersecting the $W_I$,
+since the inclusion in that direction is an
+equality by \eqref{eq:cells} and the sum formula.
+Coefficient maps and their kernels operate on
+the $W_I$ in the same way, by images and ranks.
+The proof extends to independent finite chains.
+Use one cell for each successive difference of
+ranks, ordered so that membership in more of
+the nested subspaces permits a larger coefficient
+space. In several rows the mass of a factor is
+its row count. The integral of the coefficient
+rank against these masses gives the corresponding
+rank formula. This is obtained by the same
+induction using \eqref{eq:gridrank}. See also
+\jfam{1434-L1500}{the calculation with integral
+coefficients before taking limits}.
+
+\paragraph{Reversing the order.}
+It is useful to use the same subspaces with the
+opposite order. Write $T\rev$ for the element
+corresponding to $T$ in that order. Put
+\[
+  \rho\rev(T\rev)=r-\rho T,\qquad
+  \phi\rev(T\rev)=\phi(T),\qquad
+  T\rev\bu\rev U\rev=(T_U)\rev .
+\]
+In this last expression $\bu\rev$ denotes the
+product in the reversed order, with the arities
+kept fixed. A sum in that order is an intersection
+in the original order. Thus the product has rank
+$(r-t)(p-u)$ there, and the same independent
+grid formulas hold. Equivalently reverse both
+orders in each grid and take the complementary
+cells. The rank distance is unchanged.
+
+We give some details on maps in this convention.
+For a scalar matrix $C$ over $\Q$ the transpose
+acts on reversed subspaces by
+\[
+                 C^\mathsf{t} Y\rev=(C^{-1}Y)\rev,
+\]
+where $C^{-1}Y$ is the preimage in the full
+source. Its inverse image of $X\rev$ is
+$(CX)\rev$. The formulas follow by reversing
+the adjunction between image and inverse image.
+A rational invertible change preserves costs
+also in this convention. For a coordinate
+projection the image and the kernel in the
+reversed order correspond to a section by a
+coordinate subspace and a projection in the
+original order. Hence their two costs again
+sum to at most the initial cost. Reduction
+to a coordinate projection by invertible
+changes proves the same for any rational map.
+
+In particular \eqref{eq:cells}, with rational
+coefficient maps, can be used in either order.
+For example under reversal the sum of cells
+with increasing coefficient spaces becomes
+the dual of the sum on the complementary
+orders with the reversed coefficient spaces.
+To see this directly, express the original
+increasing family as the sum of the families
+supported on $I\supseteq J$ with constant
+value $W_J$ there. Products and sums have
+the stated rules, so the reversed expression
+is the intersection of the reversed elementary
+families. The preceding rank argument computes
+these intersections cell by cell. In using
+reversal we assume no pairing identifying the
+two lattices by a polarity and no raw determinant
+law in the reversed order.
+
+\Needspace{8\baselineskip}
+\ntitle{One-factor bounds and free subquotients}
+\label{sec:free}
+Consider arbitrary independent subspaces of
+finite cost. There are elementary bounds
+\begin{equation}\label{eq:bounds}
+ \begin{aligned}
+ \max\{u\phi(T),t\phi(U)\}
+       &\le\phi(T\bu U)\le u\phi(T)+t\phi(U),\\
+ \max\{(p-u)\phi(T),(r-t)\phi(U)\}
+       &\le\phi(T_U).
+ \end{aligned}
+\end{equation}
+The first upper bound follows from disjoint
+minimizing representatives and \eqref{eq:raw}.
+In particular the sum has finite cost by
+submodularity. We prove the lower bounds in
+a slightly more general form.
+\begin{lemma}\label{lem:interval}
+For $A\subseteq B$ in $r$ rows of ranks $a,b$
+and an independent $U$ on $p$ rows, put
+\[
+           X[A,B]=A\bu M^p+B\bu U.
+\]
+Then $\phi(X[A,B])\ge (b-a)\phi(U)$. If $A,B$
+are free, equality holds.
+\end{lemma}
+
+\begin{proof}
+Take $N$ independent copies $A_i\subseteq B_i$
+and use $X[A_i,B_i]$ in the common ambient
+space of $r^N p$ rows with $U$ held fixed.
+Each such cylinder costs $r^{N-1}\phi(X[A,B])$
+by direct sum. Sort the list by adjacent
+comparisons, replacing the pair by its sum
+first and intersection second. For instance
+one may perform the usual insertion sort.
+The total price cannot increase.
+
+Each independent chain has three cells, with
+probabilities $a/r,(b-a)/r,1-b/r$ after
+dividing the cell masses by $r$. Its coefficient
+spaces are respectively $M^p,U,0$. By the
+cell calculation the sorting occurs on each
+cell. Thus in position $j$ the coefficient
+is $M^p$ if $j$ is at most the number of first
+cells, $U$ up through the number of first or
+second cells and zero after that.
+
+For $(a/r+\eta)N\le j\le(b/r-\eta)N$ the
+coefficient is $U$ except on probability
+$o(1)$ uniformly, for every fixed $\eta>0$.
+This follows by the variance bound for the
+two binomial counts. The subspace in position
+$j$ consequently has rank distance $o(r^N)$
+from $r^N$ copies of $U$. This follows also for
+the intersection with those copies by the
+cell rule.
+
+Project successively to each of the $r^N$
+blocks, restricting to the kernel after each
+projection. The sum of the prices of the
+images is a lower bound for the original
+price. The sum of their rank distances from
+$U$ is at most the distance before projection.
+Indeed apply the same procedure to the
+intersection with the comparison space.
+Its successive images are in the corresponding
+intersections, and all image ranks telescope.
+Thus all but a proportion $o(1)$ of the images
+approach the fixed space $U$ in rank, uniformly
+on the displayed range of $j$, by Markov's
+inequality. Lower semicontinuity at $U$ and
+nonnegativity give price at least
+$r^N(\phi(U)-o(1))$ there. Divide the summed
+estimate by $Nr^{N-1}$, let $N$ increase and
+then let $\eta$ decrease to zero. This proves
+the lower bound.
+
+In particular, $A=0$ gives the lower bound
+for an intersection and $B=M^r$ the lower
+bound for a sum. Thus \eqref{eq:bounds} follows
+by exchanging the factors too. For free $A,B$
+the two summands in $X[A,B]$ and their
+intersection have known prices by the first
+line of \eqref{eq:bounds}. Submodularity gives
+the matching upper bound.
+\end{proof}
+
+Two consequences will be used often. First
+\eqref{eq:cylinders} holds as soon as one
+factor is free. Indeed submodularity on the
+two cylinders leaves no room between the
+lower bounds and their total cost. Second,
+for free $A\subseteq T\subseteq B$ at the
+endpoints, the cost of the relative sum
+$T\bu M^p+B\bu U$ is
+\begin{equation}\label{eq:relativeunion}
+             \phi(T_U)-(r-b)\phi(U).
+\end{equation}
+Use \eqref{eq:cross} on $Y_B,Z_U$ with $L=T_U$.
+Its intersections are the relative sum and
+$Z_U$. Here and below the middle term $T$
+need have only finite cost.
+For a free surjection between free spaces,
+taking the inverse image of a subspace also
+preserves its price. Intersect the free graph
+with the output cylinder and project back to
+the input. The reverse inequality follows by
+applying the surjection. These arguments work
+on products with independent full rows. In
+particular the inverse image of a relative
+sum under this map on the first factor is the
+corresponding relative sum, by the inclusion
+and the rank formula.
+
+\paragraph{Reducing an ambient block to one row.}
+We explain how to do this in the given model.
+On fresh sites take two independent bits $E,F$,
+and the information filtrations
+\[
+       X=\info(E),\quad Y=\info(F),\quad
+       Z=\info(E+F\bmod2),\quad B=\info(E,F).
+\]
+Here information of a uniform coordinate is
+the weight-one profile on it. Let $B^-$ give
+both bits weight $-1$. Any two of the three
+bits $E,F,E+F$ give coordinates on the pair.
+Both $B,B^-$ are unchanged in these coordinates,
+by their partitions. With $\co$ denoting
+addition of heights in one common coordinate
+system, form
+\[
+                2X\co B^-,\quad
+                2Y\co B^-,\quad
+                2Z\co B^- .
+\]
+Each pair now has opposite heights on its
+common coordinates. The three cuts at height
+zero are free of rank $1/2$ and pairwise
+complementary, since their Gaussian laws have
+no atom at zero.
+
+Call the cuts $D_1,D_2,D_3$. The relation
+\[
+        v\in D_1,\qquad w\in D_2,\qquad v+w\in D_3
+\]
+is the graph of a free isomorphism $D_1\to D_2$,
+by complementarity and the free graph rules.
+On $l$ independent pairs this gives a direct
+sum decomposition of one row into $d=2^l$
+isomorphic free subspaces of rank $1/d$.
+Take products of the first or second cut in
+each position, and use the graphs one position
+at a time. Directness follows by distributing
+the independent products over the decompositions,
+and the graphs are free by \eqref{eq:bounds}
+and the free operations. Thus with $D$ the
+first piece we have an isomorphism
+\[
+                 D^{\oplus d}\longrightarrow M
+\]
+with free graph, by summing the maps to all
+the pieces.
+
+Pad a subspace $U$ by zeros up to $d$ rows.
+Send $D\bu U$ to one row by this isomorphism,
+obtaining $U'$. Its rank and price are those
+of $U$ divided by $d$. For any independent
+$T$ in $r$ rows, the same is true of $T\bu U'$
+relative to $T\bu U$. The graph acts also
+on the entire ambient block defining the
+cylinder sum. Its image is the sum for $T,U'$.
+Thus
+\begin{equation}\label{eq:one}
+    \phi(T\bu U')=\frac1d\phi(T\bu U),
+    \qquad
+    \phi(T_{U'})=\frac1d\big(\phi(T_U)+(d-p)\phi(T)\big).
+\end{equation}
+The correction is the price of the extra
+copies of $T$ in the padded sum. In particular
+the deficits from both equalities in
+\eqref{eq:cylinders} are divided by $d$.
+The construction is on fresh sites and does
+not change any of the original dependencies.
+
+\Needspace{8\baselineskip}
+\ntitle{An inclusion inequality}\label{sec:mono}
+
+\begin{proposition}\label{pr:mono}
+Fix $U$ of finite cost $f$. On finite-cost
+subspaces of an independent sample, the
+function
+\[
+           F_U(T)=\phi(T\bu U)-u\phi(T)
+\]
+is increasing for inclusion. So is its
+counterpart in the reversed order, there
+with $p-u$ in place of $u$. In particular
+if
+\begin{equation}\label{eq:defect}
+       \delta_U(T)=(p-u)\phi(T)+(r-\rho T)f-\phi(T_U)
+\end{equation}
+and $T_0\subseteq T$, then
+\begin{equation}\label{eq:reversemono}
+              \delta_U(T_0)\le \delta_U(T)+(\rho T-\rho T_0) f .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+It suffices to take $U$ in one row by
+\eqref{eq:one}. Indeed in the reversed
+expression the padding adds exactly the
+extra multiple of $\phi(T)$ which is then
+subtracted. Work in either order and use
+the notation of the ordinary order for its
+operations. Put $t_0=\rho T_0$, $t=\rho T$.
+If $u=0$ the assertion is immediate.
+
+Take $N$ independent fresh copies $U_i$ of
+$U$ and set $k=\lfloor Nu\rfloor\ge1$.
+Choose a rational $k$ by $N$ matrix $P$
+for which any $k$ columns are independent,
+for example a Vandermonde matrix at distinct
+integers with exponents $0,\ldots,k-1$.
+Take the map
+\[
+  \left(\bigoplus_i T\bu U_i\right)\oplus T_0^{\oplus k}
+        \longrightarrow T^{\oplus k},\qquad
+                   (v,w)\longmapsto Pv+w .
+\]
+Call its image $W$ and let $L$ be the
+projection of the kernel to the $N$ input
+blocks of $v$. That projection is injective.
+By the rational projection inequalities,
+\begin{equation}\label{eq:mono1}
+        N\phi(T\bu U)+k\phi(T_0)\ge\phi(W)+\phi(L).
+\end{equation}
+
+On a cell $I$ in \eqref{eq:cells}, $W$ has
+coefficient space $T_0^{\oplus k}+\sum_{i\in I}P_i T$
+where $P_i$ is column $i$. Modulo the first
+summand this uses $\min(k,|I|)$ independent
+copies of $T/T_0$. With $B_N$ binomial
+of parameters $N,u$, rank-nullity gives
+\[
+ \begin{aligned}
+   \rho W&=k t-(t-t_0)\E(k-B_N)_+,\\
+   \rho L&=N u t_0+(t-t_0)\E(B_N-k)_+.
+ \end{aligned}
+\]
+The two expectations are $O(\sqrt N)$. Moreover
+$W\subseteq T^{\oplus k}$ and
+$L\supseteq\bigoplus_i T_0\bu U_i$. For the
+second assertion use $Pv\in T_0^{\oplus k}$
+on these inputs.
+
+By the successive projections in the proof
+of Lemma~\ref{lem:interval} we obtain
+\[
+   \phi(W)\ge k\phi(T)-o(N),\qquad
+   \phi(L)\ge N\phi(T_0\bu U)-o(N).
+\]
+Here the second list of comparison blocks
+consists of copies. Lower semicontinuity is
+uniform over the copies by relabeling to the
+same sites. Insert these estimates into
+\eqref{eq:mono1}, divide by $N$ and pass to
+the limit. This proves monotonicity.
+The reversed assertion gives
+\eqref{eq:reversemono} on expanding the signs.
+\end{proof}
+
+A first consequence is that if $T$ contains
+subspaces $T_j$ of finite cost with
+$\rho T_j\to\rho T$ and
+$F_U(T_j)=(\rho T_j)f$, then $F_U(T)=tf$
+by \eqref{eq:bounds}. We need no convergence
+of the costs of these inner subspaces.
+For the sum formula we can analogously use
+outer approximations with $\delta_U=0$ once
+$\delta_U(T)\ge0$ is known. The latter follows
+from submodularity as soon as the intersection
+formula holds.
+
+\bigpart{II}{The intersection of the cylinders}
+\Needspace{8\baselineskip}
+\ntitle{Choosing representatives for a product}
+\label{sec:choice}
+For a while work with $U$ on one row,
+of finite cost $f$. Choose minimizing defining
+representatives $U_m$. Work on separate pools
+for the two factors, with any additional
+witnesses permitted to use further sites.
+Write $T$ for a space of finite cost $b$,
+of rank $t$ in $r$ rows.
+
+\begin{lemma}\label{lem:admission}
+Suppose there exist defining representatives
+$T_m$ of $T$, of bounded $F_m$ in the ultrafilter,
+which satisfy the following two conditions
+on a set in the ultrafilter.
+\begin{enumerate}
+ \item $T_m\subseteq T_m^+$ for some minimizing
+ representatives $T_m^+$ of $T$.
+ \item $T_m\bu U_m\subseteq A_m$ for some
+ minimizing representatives $A_m$ of $T\bu U$.
+\end{enumerate}
+Then
+\[
+                        \phi(T\bu U)=ub+tf .
+\]
+\end{lemma}
+
+One should distinguish the two inclusions from
+the assertion that $T_m$ minimizes. In fact if
+$T_m$ minimized and its product also minimized,
+the result would already follow by \eqref{eq:raw}.
+
+\paragraph{How to obtain the inclusions.}
+Let $T=BS$ for a matrix over $\cK$ and suppose
+that the intersection formula is known on $S$
+with $U$. In particular this applies if $S$ is
+free. Clear denominators in $B_m$ as in
+\eqref{eq:rel}, take minimizing $S_m$ independent
+of $U_m$ and set $T_m=B_m S_m$. Its normalized
+cost is bounded by \eqref{eq:rel}. For any
+minimizing $C_m$ of $T$, adjoining $T_m$ to
+$C_m$ gives another minimizer. Indeed
+$S_m\cap B_m^{-1}C_m$ has rank loss $o(1)$ in
+$S_m$ and hence costs at least $F_m(S_m)-o(1)$.
+Apply \eqref{eq:rel} to the join, whose rank
+gain is the same $o(1)$.
+
+Now $S_m\bu U_m$ minimizes by the assumed
+formula and \eqref{eq:raw}. Apply exactly
+the same argument to this product and the
+matrix on the first factor. It shows that
+$T_m\bu U_m$ may be adjoined to any minimizer
+of the product. This proves both required
+inclusions. In this application the $O(1/h_m)$
+error in \eqref{eq:rel} is for the original
+fixed arities.
+
+\begin{proof}[Proof of Lemma~\ref{lem:admission}]
+Among the representatives satisfying both
+conditions choose ones minimizing
+\[
+          b_*=\lim_m F_m(T_m),\qquad \Delta=b_*-b\ge0.
+\]
+To see existence, for each $j$ choose a triple
+achieving the infimum to within $1/j$ in the
+limit. Fix representatives of the limiting
+classes. Keep a set in the ultrafilter on
+which both inclusions hold, the three rank
+distances and two minimizing cost errors are at
+most $1/j$ and the remaining price is within
+$2/j$ of the infimum. Take successive finite
+intersections of these sets. At $m$ use the
+largest available $j\le m$, with any defining
+choices outside the first set. The selected
+$j$ tends to infinity along the ultrafilter.
+This attains the infimum. All site pools may
+be fixed in advance.
+
+We may suppose that
+\begin{equation}\label{eq:incl}
+                 T_m\bu U_m\subseteq A_m
+                            \subseteq T_m^+\bu U_m .
+\end{equation}
+Intersect $A_m$ first with one and then the
+other of the cylinders of $T_m^+,U_m$.
+Each cylinder minimizes by direct sums.
+The join at each intersection represents the
+same cylinder again, so its price is at least
+the price of that cylinder up to $o(1)$.
+Finite submodularity proves that the new
+intersection still minimizes. The lower
+inclusion is retained.
+
+\paragraph{The saving allowed on a subspace.}
+In the next calculation we sometimes suppress
+the subscript $m$. Let $Z$ be a defining
+one-row subspace independent of $T,T^+$.
+Write $\widetilde T$ for the cylinder of $T_m$
+and put
+\[
+  E_m(Z)=\widetilde T+(T_m^+\bu Z),\qquad
+  L_m(Z)=F_m(T_m)-
+       \inf_{\widetilde T\subseteq C\subseteq E_m(Z)}F_m(C).
+\]
+Here the infimum allows defining $C$ on any
+additional sites. For sequences $Z=(Z_m)$ write
+$L(Z)=\lim_m L_m(Z_m)$, keeping the actual
+representatives. We make no assertion that
+this number depends only on the rank class
+of $Z$. Since all the $C$ represent $T$,
+\begin{equation}\label{eq:L}
+                        0\le L(Z)\le\Delta .
+\end{equation}
+The map $E_m$ preserves sums and intersections
+on any common pool independent of $T_m,T_m^+$.
+It preserves sums by linearity and intersections
+by inclusion and the rank formula
+\[
+               \rho E_m(Z)=\rho T_m+
+                       \rho Z\,(\rho T_m^+-\rho T_m).
+\]
+Consequently
+\begin{equation}\label{eq:super}
+        L(Z)+L(Z')\le L(Z+Z')+L(Z\cap Z').
+\end{equation}
+Indeed use competitors within $1/m$ of the two
+infima, take their sum and intersection and
+apply finite submodularity. The arity in its
+error stays fixed.
+
+We claim that
+\begin{equation}\label{eq:small}
+ \lim_j L(Z^{(j)})=0\quad\text{if}\quad
+        \lim_j\lim_m\big(\rho Z_m^{(j)}+F_m(Z_m^{(j)})\big)=0 .
+\end{equation}
+This is the step that uses the minimizing
+choice of $b_*$. Suppose instead that along
+a subsequence the savings are bounded below
+by a fixed positive number.
+
+Choose competitors $C$ within $1/m$ of
+the corresponding infima. For each of them
+let
+\[
+           P=C\cap(T_m^+\bu Z_m^{(j)}).
+\]
+Then $C=\widetilde T+P$ by modularity.
+The join of $C$ with $T_m^+\bu Z_m^{(j)}$
+is $E_m(Z_m^{(j)})$. As the latter is a
+competitor too, finite submodularity gives
+\[
+ \begin{split}
+ F_m(P)&\le F_m(T_m^+\bu Z_m^{(j)})+o(1)\\
+       &=\rho T_m^+ F_m(Z_m^{(j)})
+                +\rho Z_m^{(j)} F_m(T_m^+)+o(1).
+ \end{split}
+\]
+Also $\rho P\le\rho T_m^+\rho Z_m^{(j)}$.
+Choose a diagonal sequence as above on which
+the rank and price of $P_m$ tend to zero and
+the saving remains bounded below by a positive
+constant. The defining $C_m=\widetilde T+P_m$
+lie between $T_m$ and $T_m^+$ as cylinders.
+
+Move any extra sites of this construction
+into the first pool while fixing $T_m,T_m^+$,
+so $C_m,P_m$ are now independent of the
+fixed $U_m$. This relabeling is applied to
+the calculation of the saving alone. It leaves
+the two bounds on $P_m$ intact. We have
+\[
+        C_m\bu U_m\subseteq
+                     A_m+(P_m\bu U_m).
+\]
+The extra summand on the right has rank and
+price tending to zero by \eqref{eq:raw}.
+Hence the join still minimizes by submodularity
+and nonnegativity. The $C_m$ meet both
+conditions of the lemma and have lower
+limiting price than $b_*$. This contradiction
+proves \eqref{eq:small}.
+
+\paragraph{Sorting the independent copies.}
+Use $N$ independent copies of $U_m$ on fresh
+sites. Let $Z_{N,j}$ be the sequence of
+subspaces given by at least $j$ occupied
+positions in \eqref{eq:cells}, with the
+original defining representatives at each
+stage. Sorting by neighboring sums and
+intersections gives, by \eqref{eq:super},
+\begin{equation}\label{eq:sort}
+                    NL(U)\le\sum_{j=1}^N L(Z_{N,j}).
+\end{equation}
+The value on the left uses the chosen $U_m$.
+Relabeling its sites with those of $T_m,T_m^+$
+fixed preserves the infimum in $L_m$.
+
+For $1\le j\le N$ the limiting ranks and
+representative costs satisfy
+\begin{equation}\label{eq:bernstein}
+\begin{aligned}
+ \lim_m\rho Z_{N,j,m}
+      &=\Pr\{\Bin(N,u)\ge j\},\\
+ \lim_m F_m(Z_{N,j,m})
+      &\le N f\Pr\{\Bin(N-1,u)=j-1\}.
+\end{aligned}
+\end{equation}
+For the second assertion use
+$A=Z_{N-1,j,m}$ and $B=Z_{N-1,j-1,m}$,
+with whole and zero endpoints as usual.
+The new step is $A+(B\bu U_m)$ with last
+factor fresh. The intersection is exactly
+$A\bu U_m$. Hence in the limit the price is
+bounded above by
+\[
+           (1-u)F(A)+uF(B)+(\rho B-\rho A)f,
+\]
+where $F$ denotes limiting representative
+cost and the ranks here are also limiting.
+This proves the claim by the binomial recursion.
+In particular these limits are finite by
+induction.
+
+For $j>(u+\eta)N$ both upper bounds tend
+uniformly to zero at fixed $\eta>0$. For
+example the fourth centered moment of a
+binomial count is $O(N^2)$ by independence,
+so the probability here is $O_\eta(N^{-2})$.
+By \eqref{eq:small} the corresponding savings
+tend uniformly to zero as well. Otherwise
+choose a violating index at each of a subsequence
+of $N$. Use \eqref{eq:L} on the other terms
+of \eqref{eq:sort}. First increasing $N$ and
+then decreasing $\eta$ gives $L(U)\le u\Delta$.
+
+Finally $\widetilde T+A_m$ is eligible in
+$L_m(U_m)$ by \eqref{eq:incl}, and its two
+summands meet in exactly $T_m\bu U_m$. Hence
+\[
+  \begin{aligned}
+    u\Delta\ge L(U)&\ge t f+u b_*-\phi(T\bu U)\\
+                    &=u\Delta+\big(t f+u b-\phi(T\bu U)\big).
+  \end{aligned}
+\]
+The term in parentheses is nonnegative by
+\eqref{eq:bounds}. This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:image}
+For fixed independent $U$ of arbitrary arity
+and finite cost the first equality of
+\eqref{eq:cylinders} is preserved by any
+fixed matrix image over $\cK$ on the first
+factor. It holds in particular for all such
+images of free spaces.
+\end{corollary}
+
+\begin{proof}
+Use \eqref{eq:one} to reduce to one row for
+$U$, then use the construction preceding
+the proof of Lemma~\ref{lem:admission}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Scalar maps from invariant graphs}\label{sec:field}
+
+A subspace is called \emph{invariant} if its
+class is fixed by all relabelings of the sample
+sites, including stagewise relabelings. These
+are relabelings preserving alphabet sizes,
+acting simultaneously on the rows. Equivalently
+it equals its copies on fresh sites. For this
+criterion compare a subspace and its relabeling
+with a third copy placed, at each stage, off
+both finite supports. There is a related
+useful observation. If a class on one infinite
+pool is fixed by all relabelings within that
+pool, it is invariant. To compare it to any
+copy choose the third copy inside the pool,
+again off both supports. The two comparisons
+are related by relabeling the first copy while
+fixing the third.
+
+\begin{lemma}\label{lem:field}
+The invariant endomorphisms of a row whose
+graphs are finite systems form a field
+$\mL\supseteq\cK$. Those of free graph form
+a subfield $\mE$. Each invariant endomorphism
+acts on every subspace by applying it to
+each row, and commutes with every represented
+map on its domain. Each invariant finite
+system of $r$ rows comes from an $\mL$-linear
+subspace of $\mL^r$, of dimension equal to
+its rank. For a free invariant subspace one
+can take a basis over $\mE$.
+\end{lemma}
+
+\begin{proof}
+A one-row invariant subspace has rank zero or
+one, since intersecting with an independent
+copy squares its rank and leaves it unchanged.
+An invariant endomorphism different from zero
+therefore has zero kernel and full image.
+Swapping the graph coordinates gives its
+inverse.
+
+Take the graph of any invariant endomorphism
+on fresh sites independent of a subspace $T$
+on $r$ rows. The product of the graph with
+$T$ has rank $\rho T$, and projects injectively
+into $T$ in the input block. Hence its image
+there is all of $T$, and its output also lies
+in $T$. Since the graph is unchanged this
+proves the assertion about the action. Apply
+it to a graph as the subspace $T$ to obtain
+commutation, in particular commutativity of
+the invariant endomorphisms.
+
+Each of the required graph operations, including
+composition and sum, is a finite system on the
+given graphs using only rational auxiliary maps.
+It preserves invariant graphs and also preserves
+freeness when all inputs are free. The ordinary
+matrices over $\cK$ have graphs given by finite
+systems. Distinct scalars give distinct maps
+since a nonzero scalar acts invertibly. This
+proves the field assertions.
+
+For an invariant subspace project to one
+coordinate with nonzero image. This image
+is the full row. Continue on the kernel of
+that projection. The selected coordinates
+give an isomorphism to a block of whole rows
+by rank-nullity. The inverse graph is invariant
+and is a finite system when the subspace is
+one. It is free when the subspace is free.
+Each entry of the inverse is obtained by
+free coordinate operations. This proves the
+basis assertions.
+\end{proof}
+
+We use ordinary elimination over $\mL$ on finite
+lists of rows. Every pivot by a nonzero entry
+is legal by the lemma. For an ordinary subspace
+$D\subseteq\mL^r$ we denote the corresponding
+arithmetic subspace by $D(M)$ and sometimes
+suppress $(M)$. The map $D\mapsto D(M)$
+preserves sums, intersections and the ranks.
+Any fixed finite system using coefficients in
+$\mL$ and free inputs is a finite system in
+our original language. Introduce the graphs
+of its finitely many coefficients. Using
+coefficients in $\mE$ preserves freeness.
+
+For clarity, the corresponding scalar diagram
+in the reversed order is the ordinary diagram
+of annihilators over $\mL$. Indeed a matrix
+acts there by the transpose inverse image
+rule of Section~\ref{sec:rank}. A scalar graph
+can equivalently be specified in that order
+by reversing the relation for its transpose
+with the sign on one block changed. For a
+single invariant scalar its graph in the
+reversed diagram is thus obtained by a signed
+swap of the original graph followed by order
+reversal. The inverse image rule follows by
+adjunction, or by writing image as projection
+of an intersection with the graph. The pivot
+calculation is ordinary transpose duality on
+these scalar rows. We do not need a transpose
+on the endomorphism ring of a general row.
+
+\paragraph{Largest minimizers.}
+The free subspaces in a fixed arity are closed
+under sums and intersections by submodularity
+and under rank limits by lower semicontinuity.
+A submodular lower semicontinuous function
+bounded below with finite infimum on this
+lattice has a largest minimizer. Indeed take
+a minimizing sequence with summable errors.
+Each finite join of a tail has error at most
+the sum of the errors in that tail, by
+submodularity. Increasing limits exist by
+bounded rank and completeness. Take first
+the joins of tails and then the decreasing
+limit of those joins. Lower semicontinuity
+gives a minimizer. Two minimizers have a
+minimizing join, so increasing joins of
+minimizers approaching the maximal possible
+rank give the largest one. The argument
+applies also to pairs $A\subseteq B$ of
+free subspaces, using componentwise operations
+and $\rho A+\rho B$ for the final maximization.
+It applies in either order. When the objective
+is invariant under relabeling, so are the
+largest minimizer and both its endpoints in
+the case of a pair.
+
+\begin{lemma}\label{lem:support}
+Let $b=(b_1,\ldots,b_n)$ be a list in $\mL$
+linearly independent over $\mE$. On $n$
+copies of $q$ rows form
+$\ev_b((x_i))=\sum_i b_i x_i$. For every
+free subspace $W$ of this domain,
+\begin{equation}\label{eq:support}
+                         n\rho(\ev_b W)\ge \rho W.
+\end{equation}
+This holds also in the reversed order.
+\end{lemma}
+
+\begin{proof}
+Minimize $n\rho(\ev_b W)-\rho W$ over free
+$W$. This function is continuous in rank
+and submodular, since image preserves sums
+and the image of an intersection is contained
+in the intersection of the images. It is
+invariant. Hence it suffices to check a free
+invariant subspace. By Lemma~\ref{lem:field}
+this is an ordinary space with a basis over
+$\mE$, and the computation of the image
+rank is over $\mL$.
+
+Order the $q$ blocks of length $n$ and read
+each after requiring the preceding ones to
+vanish. A nonzero block contributes at most
+$n$ to the rank of the domain. Choose a vector
+over $\mE$ with that first nonzero block.
+Its evaluated output has first nonzero position
+there, by independence of the $b_i$.
+Such outputs are independent by their distinct
+first positions. This proves \eqref{eq:support}.
+In the reversed order the invariant free spaces
+again have bases over $\mE$ by taking the
+ordinary annihilator. The same proof applies.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Approximation by images of free spaces}
+\label{sec:approx}
+
+Fix a map on a free domain $S$ of the form
+\[
+             P=\sum_{l=1}^a c_l P_l:S\longrightarrow M^q ,
+\]
+where the $P_l$ have free graph and the $c_l$
+belong to $\cK$. Let $t'=\rho(PS)$ and
+$s=\rho S$. The use of $t'$ here for an image
+rank keeps it separate from the rank of the
+final system.
+
+Take finite-dimensional nonzero $\mE$-subspaces
+$V\subseteq V'$ of $\mL$ with $c_l V\subseteq V'$
+for every $l$. Use bases $b,b'$ of sizes $n,n'$.
+Write the matrix of multiplication by $c_l$ in
+these bases as $C_l$. On the respective copies
+define
+\[
+ D=\sum_l C_l\otimes P_l:
+             S^{\oplus n}\longrightarrow (M^q)^{\oplus n'} .
+\]
+This notation means a block matrix with each
+entry of $C_l$ multiplying the map $P_l$.
+Thus $D$ has free graph. In particular its
+kernel and image are free. The matrix identity
+\begin{equation}\label{eq:eval}
+                     \ev_{b'}D=P\ev_b
+\end{equation}
+holds by commutation of invariant scalars
+with each of the $P_l$.
+
+\begin{lemma}\label{lem:formal}
+With this notation
+\begin{equation}\label{eq:mul}
+ \begin{aligned}
+              nt'&\le\rho(\im D)\le n' t',\\
+      \ev_b(\ker D)&\subseteq\ker P,\qquad
+      \rho(\ker P)-\rho(\ev_b(\ker D))
+                      \le(n'/n-1)t'.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Evaluation by $b$ on $S^{\oplus n}$ is onto
+$S$, since even one of its nonzero coefficients
+acts invertibly on $S$. Thus $\ev_{b'}(\im D)=PS$.
+By \eqref{eq:eval}, evaluation on the kernel
+lands inside $\ker P$. Apply Lemma~\ref{lem:support}
+to these two free subspaces. This gives
+$\rho(\im D)\le n' t'$ and
+$\rho(\ker D)\le n(s-t')$. The remaining
+assertions follow by rank-nullity and
+$\rho(\ev_b(\ker D))\ge \rho(\ker D)/n$.
+\end{proof}
+
+Take $V_N$ spanned over $\mE$ by the monomials
+through total degree $N$ in the $c_l$, including
+one, and put $V=V_N$, $V'=V_{N+1}$. These
+spaces have positive nondecreasing dimensions
+$n_N$ of at most polynomial growth. Thus
+$n_{N+1}/n_N\to1$ along a subsequence. Choose
+the bases from among the monomials themselves.
+In particular evaluation uses ordinary scalars
+in $\cK$, even when the structure constants
+$C_l$ involve other elements of $\mE$.
+
+This construction uses every actual relation
+among the coefficients. For instance, if
+$c_2=c_1^2$ and $c_1$ is transcendental over
+$\mE$, the dimensions are $2N+1$ at level $N$.
+The two matrices of multiplication just send
+an exponent to its successor and its second
+successor. If instead the generated algebra
+has finite dimension, the two spaces coincide
+eventually and the bound in \eqref{eq:mul}
+has zero error.
+
+\begin{proposition}\label{pr:ordinary}
+Every finite system contains an increasing
+sequence of images of free spaces under matrices
+over $\cK$ with ranks tending to its rank.
+Consequently the first equality of
+\eqref{eq:cylinders} holds, and $\delta_U(T)\ge0$.
+In the opposite order the same approximation
+statement holds.
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:system}, applying the construction
+to $A$ on $S$. Its entries multiply rational
+coordinate maps restricted to $S$, which have
+free graphs. Project the approximants of the
+kernel by $B$. The rank loss cannot increase,
+and the resulting spaces are matrix images
+of free spaces. They are increasing, since
+inclusion $V_N\to V_{N+1}$ carries formal
+solutions to formal solutions with the same
+evaluation. Equivalently take successive sums
+of approximants. Each finite sum is again an
+image of a free direct sum.
+
+Apply Corollary~\ref{cor:image} to each
+approximant and Proposition~\ref{pr:mono}
+to its inclusion in $T$. The observation
+following that proposition proves both claims
+about prices. The approximation itself has
+used only rank, free systems and
+Lemma~\ref{lem:support}. Reversing the finite
+description interchanges sums and intersections,
+images and transpose inverse images. Free inputs
+become free inputs. The same proof gives the
+approximation in this order.
+\end{proof}
+
+We emphasize what remains. In the original
+order the second approximation gives outer
+subspaces of the form
+\[
+                  \{x:Cx\in Z\},\qquad Z\ \text{free},
+                         \quad C\ \text{over }\cK .
+\]
+We will have to prove vanishing of the deficit
+\eqref{eq:defect} for such a condition. Lemma
+\ref{lem:admission} used \eqref{eq:raw} before
+minimizing. We have no such input in the
+reversed order.
+
+\bigpart{III}{Heights of the invariant scalars}
+\Needspace{8\baselineskip}
+\ntitle{From two coordinates to a projective height}
+\label{sec:line}
+For an ordinary $\mL$-subspace $D\subseteq\mL^r$
+put $g(D)=\phi(D(M))$. For a nonzero vector
+$v$ write $h(v)=g(\mL v)$. We will prove the
+following statement, including the equality
+of the two definitions of height involved.
+\begin{theorem}\label{th:invariant}
+Let $D$ have dimension $d$ and let $\omega$
+be a nonzero element of $\bigwedge^d D$.
+Use its coordinates in the ordinary exterior
+basis. Then
+\begin{equation}\label{eq:plucker}
+               g(D)=h(\omega),\qquad \delta_U(D(M))=0
+\end{equation}
+for every independent $U$ of finite cost.
+\end{theorem}
+The notation $\delta_U$ is the deficit in
+\eqref{eq:defect}. This assertion includes the
+invariant scalars newly obtained from graphs.
+No identification of $\mL$ with the original
+scalar field is needed.
+
+\paragraph{Powers.}
+The height of a list of scalars depends only
+on the $\mE$-subspace of $\mL$ spanned by the
+list. Indeed linear maps over $\mE$ in both
+directions do not increase height. Heights are
+unchanged by multiplication of the whole list
+by a common nonzero scalar. By
+Proposition~\ref{pr:ordinary},
+\[
+                      h(v\otimes w)=h(v)+h(w).
+\]
+Here the graphs may be put on disjoint sites
+by invariance, and the product line is the
+line of pairwise products. Thus for the list
+$v^{[N]}$ of degree $N$ monomials in $v$,
+\begin{equation}\label{eq:powers}
+          h(v^{[N]})=N h(v),\qquad h(1,c^N)=N h(1,c).
+\end{equation}
+For the second identity factor the list of
+powers of $c$ through exponent $2N-1$ as the
+tensor of $(1,c^N)$ with the list through
+exponent $N-1$.
+
+\paragraph{A line in two coordinates.}
+Let $L=\mL(1,c)$. The sum $L_U$ consists of
+pairs $(x,y)$ with $y-cx\in U$, since $c$
+preserves $U$. On $N$ copies of this space
+take the rational map recording
+\[
+           x_1,\quad y_N,\quad
+                       y_i-x_{i+1}\quad(1\le i<N).
+\]
+Its kernel is $N-1$ copies of $U$, with the
+intermediate entries repeated. Indeed start
+at $x_1=0$ and use the equations successively.
+Each intermediate entry is arbitrary in $U$
+and the final zero imposes no further condition.
+Duplicating entries preserves cost because it
+has a rational left inverse.
+
+In the image set the differences equal to zero.
+The resulting section on the first two blocks
+is exactly the analogous sum for $\mL(1,c^N)$.
+The errors propagate inside $U$, and an
+arbitrary last error in $U$ is allowed.
+Projection to the differences bounds the price
+of the image below by the price of this section.
+Using \eqref{eq:bounds} and \eqref{eq:powers}
+we obtain
+\[
+        N\phi(L_U)\ge (N-1)f+
+                          (p-u)N h(1,c).
+\]
+Let $N$ increase. The reverse bound follows
+from $\delta_U\ge0$. This gives
+\eqref{eq:plucker} for the line, including a
+coordinate line by interchange of coordinates.
+
+\paragraph{A two-row calculation.}
+We need to project higher dimensional lists
+while losing arbitrarily little height. The
+following inequality avoids any assumption
+about places of the invariant field.
+\begin{lemma}\label{lem:fold}
+Let $A,B$ be independent columns of the same
+length over $\mL$. Let $R$ be any further list
+of scalars, possibly empty, and $H=h(A,B,R)$.
+For every finite list of distinct rationals $q_i$,
+\begin{equation}\label{eq:fold}
+               \sum_i\big(H-h(A+q_i B,R)\big)\le2H .
+\end{equation}
+All the summands are nonnegative.
+\end{lemma}
+
+\begin{proof}
+Each new list is obtained by a rational matrix,
+giving nonnegativity. Choose a nonzero minor
+$\Delta=A_j B_k-A_k B_j$. Put $X_i=(A+q_iB,R)$.
+For $N\ge2$ the entries of
+\[
+           \Delta\,(A,B,R)^{[N-2]}
+\]
+are rational linear combinations of those of
+$X_1\otimes\cdots\otimes X_N$. For $N=2$ this
+is the identity
+\[
+   (A_j+q_1B_j)(A_k+q_2 B_k)
+      -(A_k+q_1 B_k)(A_j+q_2 B_j)=(q_2-q_1)\Delta .
+\]
+For $N>2$ take one of the $N-2$ factors.
+Express it as a linear combination of entries
+of $X_1,X_2$. In each term use induction
+on the remaining $N-1$ lists. Therefore
+$(N-2)H\le\sum_i h(X_i)$ by \eqref{eq:powers}.
+For $N=1$ the result follows from nonnegativity
+of heights.
+\end{proof}
+
+\begin{lemma}\label{lem:drop}
+Let $0<d<r$. For any $\epsilon>0$ there is
+a rational projection $P$ to $d+1$ coordinates,
+of rank $d+1$, such that
+\[
+                 h((\bigwedge^d P)\omega)\ge h(\omega)-\epsilon .
+\]
+Here the projected vector is nonzero.
+\end{lemma}
+
+\begin{proof}
+Suppose $r\ge d+2$. Choose a rational basis
+$v_1,\ldots,v_r$ of the ambient coordinates
+such that any two are independent modulo $D$.
+Each pair imposes a nonempty Zariski open
+condition because the quotient has dimension
+at least two. The finitely many conditions
+and the determinant condition hold simultaneously
+over $\Q$. Indeed a nonzero polynomial over
+$\mL$ cannot vanish at all rational tuples.
+
+The joint list of columns $v_i\wedge\omega$
+has height $h(\omega)$. One direction is
+rational linearity, and the other follows by
+recovering each coordinate of $\omega$ from
+one of the $e_i\wedge\omega$ in the standard
+basis. The kernel of $v\mapsto v\wedge\omega$
+is $D$. Thus the columns are pairwise independent.
+
+Replace two vectors $v_i,v_j$ by $v_i+q v_j$,
+reducing the length of the list by one.
+By Lemma~\ref{lem:fold} the decrease in the
+height of the joint list of wedges may be
+made arbitrarily small. For each other vector
+there is at most one forbidden $q$ for pairwise
+independence, so that condition can also be
+maintained. Continue down to a single rational
+$v$ with $v\wedge\omega\ne0$. In a rational
+basis ending with $v$, the nonzero coordinates
+of $v\wedge\omega$ are up to signs those of
+the projection of $\omega$ to the first $r-1$
+coordinates. This decreases the ambient
+dimension by one. Repeat until $r=d+1$,
+sharing $\epsilon$ over the finitely many
+steps.
+\end{proof}
+
+For $d=1$ the projection of Lemma~\ref{lem:drop}
+retains a line of height at least $h(\omega)-\epsilon$
+on two rows. In the cylinder sum its image
+is the two-row sum and its kernel consists of
+$r-2$ copies of $U$. This follows by the
+cylinder formula for the image and the rank
+count, since projection is injective on the
+line. Use both prices in the rational projection
+inequality, then let $\epsilon$ decrease.
+We have proved Theorem~\ref{th:invariant} for
+all lines.
+
+\Needspace{8\baselineskip}
+\ntitle{Exterior powers and the height of a subspace}
+\label{sec:plucker}
+Let $v\in\mL^r$ be nonzero, $h=h(v)$ and
+$r\ge2$. For $1\le j\le r-1$ put
+\[
+      B_j=v\wedge\bigwedge^{j-1}\mL^r,\qquad
+      b_j=\dim B_j=\binom{r-1}{j-1}.
+\]
+We claim that
+\begin{equation}\label{eq:wedge}
+     g(B_j)=\binom{r-2}{j-1}h,\qquad \delta_U(B_j(M))=0 .
+\end{equation}
+
+\paragraph{Lower bounds.}
+Choose rational coordinates $\mL^r=P\oplus W$
+with $\dim P=2$ and $h(v_P)\ge h-\epsilon$.
+By Lemma~\ref{lem:drop} this can be done for
+every positive $\epsilon$. Read the components
+of $\bigwedge^j\mL^r$ in decreasing order of
+the number of coordinates in $P$, namely
+two, one and zero. Project to each component
+after requiring the preceding components to
+vanish.
+
+The first image of $B_j$ is the whole
+two-coordinate component, taken to be zero
+if $j=1$. Indeed the nonzero $v_P$ wedges
+with $P$ onto $\bigwedge^2 P$. The second
+image is exactly
+\[
+                 \mL v_P\otimes\bigwedge^{j-1}W .
+\]
+To see this, wedging again by $v$ gives zero.
+With the two-coordinate part gone, the
+two-coordinate part of the new wedge forces
+the one-coordinate part of the old form to be
+killed by wedging with $v_P$. The converse
+follows by wedging $v$ with
+$\bigwedge^{j-1}W$. No pure $W$-form can
+remain in the kernel unless it vanishes, by
+injectivity of wedging such forms with $v_P$.
+This proves the assertion about all three
+successive images.
+
+For the cylinder sum the same successive
+images are the sums of cylinders for the
+three images just computed. For one block
+projection the assertion on the image is
+immediate. In the kernel there is at least
+the sum for the old kernel in the remaining
+coordinates. Its rank is the entire kernel
+rank by subtraction, proving the assertion
+by iteration.
+
+Keep the costs of these grades in both
+calculations. The one-coordinate grade gives
+$\binom{r-2}{j-1}$ copies of the line, for
+which both formulas are proved. The whole
+grade contributes zero and the empty grade
+gives one copy of $U$ per empty row in the
+cylinder sum. On decreasing $\epsilon$ we
+obtain
+\[
+ \begin{aligned}
+       g(B_j)&\ge\binom{r-2}{j-1}h,\\
+       \phi((B_j)_U)&\ge(p-u)\binom{r-2}{j-1}h+
+                                   \left(\binom rj-b_j\right) f .
+ \end{aligned}
+\]
+
+\paragraph{Upper bounds.}
+Exterior multiplication on
+$\mL v\otimes\bigwedge^{j-1}\mL^r$
+is a rational matrix with image $B_j$.
+For $j\ge2$ its kernel is $\mL v\otimes B_{j-1}$.
+These are products of invariant subspaces so
+Proposition~\ref{pr:ordinary} applies. The
+projection inequality gives
+\[
+      g(B_j)+g(B_{j-1})\le
+               \left(\binom r{j-1}-b_{j-1}\right)h=b_j h .
+\]
+Use the preceding lower bound at $j-1$ and
+Pascal's formula. For $j=1$ the height is
+$h$ by definition. Thus the first equality
+of \eqref{eq:wedge} holds. The second follows
+from the lower bound for the sum and
+$\delta_U\ge0$. At $j=r-1$ the signed complementary
+coordinates identify $B_{r-1}$ with the
+hyperplane of normal $v$. This proves
+Theorem~\ref{th:invariant} for hyperplanes.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:invariant}]
+Take $0<d<r$. Use Lemma~\ref{lem:drop}
+to write $\mL^r=P\oplus W$ in rational
+coordinates with $\dim P=d+1$ and
+$h(\omega_P)\ge h(\omega)-\epsilon$.
+Projection of $D$ gives a hyperplane of $P$
+of price $h(\omega_P)$. It is injective on
+$D$, so on the sum of cylinders its kernel
+is $W\bu U$. The lower bounds are therefore
+\[
+  g(D)\ge h(\omega_P),\qquad
+  \phi((D(M))_U)\ge(p-u)h(\omega_P)+(r-d)f ,
+\]
+where $(D(M))_U$ here denotes the sum of
+the cylinders of $D(M)$ and $U$.
+
+For the other direction use exterior multiplication
+on $\mL\omega\otimes\mL^r$. Its kernel is
+$\mL\omega\otimes D$ and its image is
+$C=\omega\wedge\mL^r$. As before
+\[
+                   g(D)+g(C)\le(r-d)h(\omega).
+\]
+In $C$ require the component in $\bigwedge^{d+1}P$
+to vanish and project to $\bigwedge^d P\otimes W$.
+The image is precisely $(\mL\omega_P)\otimes W$.
+Indeed for $\omega\wedge x$ the imposed
+vanishing means $x_P\in D_P$. Subtract the
+unique lift of $x_P$ in $D$, which leaves
+the wedge unchanged. All $x\in W$ are allowed.
+The projection and the preceding section by
+rational equations thus give
+$g(C)\ge(r-d-1)h(\omega_P)$. Decrease
+$\epsilon$ to zero to get $g(D)=h(\omega)$.
+The lower bound for the cylinder sum now
+gives equality by $\delta_U\ge0$. At dimensions
+zero and $r$ the claims follow directly
+from the definitions.
+\end{proof}
+
+\bigpart{IV}{The absolute values of the invariant field}
+\Needspace{8\baselineskip}
+\ntitle{Recovering absolute values from the prices of lists}
+\label{sec:places}
+
+We now have a height on every finite list
+in $\mL$. If it is to control the effect of
+a matrix on a subspace, we need to vary the
+norms of different rows separately. We first
+recover the absolute values against which we
+can do that calculation. They describe the
+limiting height. We make no identification
+of an individual absolute value with an
+individual finite or infinite place of $K$.
+
+Fix a countable subfield $F\subseteq\mL$ and
+put $E=F\cap\mE$. We may enlarge $F$ before
+this construction to include any countable
+list. We will specify one useful closure
+condition in Section~\ref{sec:optimum}.
+
+\begin{proposition}\label{pr:places}
+There is a finite measure space $(\Omega,\nu)$
+and for almost every $\omega$ a nonarchimedean
+absolute value $|\ |_\omega$ on $F$, trivial
+on $E$, with the following properties. Put
+$\ell_\omega(x)=\log|x|_\omega$, omitting
+zero entries in maxima. Each nonzero $x\in F$
+has integrable logarithm of integral zero.
+For every nonzero list $v$ over $F$ we have
+\begin{equation}\label{eq:localheight}
+               h(v)=\int_\Omega \max_i\ell_\omega(v_i)\dd\nu(\omega).
+\end{equation}
+The rational linear span of the functions
+inside these integrals is dense in $L^1(\nu)$.
+\end{proposition}
+
+\begin{proof}
+Use the nonzero finite-dimensional
+$E$-subspaces of $F$, with $AB$ the span of
+the products of their members. Set $h(A)$
+equal to the height of any spanning list.
+By Part III this is well-defined, increasing
+for inclusion, and $h(AB)=h(A)+h(B)$.
+
+Pass to the group completion, writing its law
+additively. The class of $A$ is $[A]$, with
+$[x]$ short for $[Ex]$. There is a join
+\[
+           [A]\vee[B]=[A+B].
+\]
+Indeed equality of classes of two subspaces
+means equality after multiplying by a common
+nonzero subspace. Apply a common multiplier
+to all comparisons and distribute it over
+the sum. This proves well-definedness before
+taking differences, and clearing common
+denominators proves it on the group. The join
+is associative, commutative and idempotent.
+Translations preserve it. Hence it gives a
+lattice order, with meet obtained by negating
+the join of the negatives.
+
+The additive functional $h$ is positive in
+this order. Pass to the rational divisible
+hull by taking common integer denominators.
+This works because in a lattice ordered
+abelian group positive integer multiplication
+is injective and preserves joins. For example
+the positive and negative parts of a difference
+are disjoint, and their multiples are still
+disjoint by the inequality
+$(x+y)\wedge z\le(x\wedge z)+(y\wedge z)$
+for nonnegative elements. Therefore
+$(nx)^+=n x^+$, giving the assertions.
+
+Quotient by the ideal $h(|a|)=0$ and complete
+in the norm $h(|a|)$, where $|a|=a\vee(-a)$.
+Lattice operations and scalar multiplication
+extend by continuity, giving a real Banach
+lattice with norm additive on positive
+elements. By the Kakutani representation
+theorem for abstract $L^1$ spaces, it is
+isometrically lattice isomorphic to an $L^1$
+space. Here one may take a finite measure.
+Indeed the completed lattice has a weak unit
+given by a sum of the absolute values of its
+countable generators with positive coefficients
+chosen for absolute convergence. Disjointness
+from this sum implies disjointness from every
+generator, hence vanishing. In a function
+representation use the weak unit as density
+and divide functions by it on its support.
+The zero lattice permits the zero measure.
+In this representation $h$ is integration,
+by additivity and the norm identity on
+nonnegative elements.
+
+Represent $[x]$ by $\ell_\omega(x)$. The rules
+\[
+ [xy]=[x]+[y],\qquad [x+y]\le[x]\vee[y],
+                         \qquad [e]=0\quad(e\in E^\times)
+\]
+for nonzero terms hold pointwise off a common
+null set by countability. Thus exponentiation,
+with zero assigned absolute value zero, gives
+the stated absolute values. Singletons have
+height zero, and $[A]$ is the join of the
+singleton classes of a basis. This proves
+\eqref{eq:localheight} and the density statement
+by construction.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Measuring a change of coordinates}
+\label{sec:variation}
+
+For a matrix $B$ of full column rank $r$ over
+$F$, use the norm and determinant
+\[
+  N_B(x)=\max_i |(Bx)_i|_\omega,\qquad
+  m_\omega(B)=\max_{|J|=r}\ell_\omega(\det B_J),
+\]
+where $B_J$ denotes the selected rows.
+A nonsingular minor attaining the maximum
+already gives the same norm, by Cramer's
+rule. More generally $N_C\le N_B$ precisely
+when all rows of $C$ are linear combinations
+of these $r$ rows with coefficients of absolute
+value at most one. For necessity evaluate on
+the inverse basis. It follows that $m_\omega$
+is increasing in the norm. The join $B\vee C$
+means stacking the rows of two matrices with
+the same input. It takes the maximum of
+their norms.
+
+For \emph{any} subspace $T$ of finite cost in
+$r$ rows define
+\[
+                    V_T(B)=\phi(BT)-\phi(T).
+\]
+Its value is finite by imposing the finite
+cost graph and projecting. On the full
+space $V_{M^r}(B)=\int m_\omega(B)\dd\nu$
+by Theorem~\ref{th:invariant} and
+\eqref{eq:localheight}. On smaller spaces we
+have the following estimate.
+\begin{lemma}\label{lem:increment}
+For $S\subseteq T$ of finite cost,
+\begin{equation}\label{eq:increment}
+ \begin{aligned}
+ 0&\le V_S(B\vee C)-V_S(B)\\
+  &\le V_T(B\vee C)-V_T(B)\\
+  &\le\int\big(m_\omega(B\vee C)-m_\omega(B)\big)\dd\nu .
+ \end{aligned}
+\end{equation}
+In particular $V_T$ depends only on the norm
+almost everywhere, and is increasing in it.
+\end{lemma}
+
+\begin{proof}
+Projection gives the first inequality.
+Intersect $(B\vee C)T$ with the cylinder
+requiring its first block to lie in $BS$.
+This gives $(B\vee C)S$ by injectivity of $B$.
+Their sum is the cylinder for $BT$. Apply
+submodularity. Taking the full space in
+place of $T$ gives the last bound. If $N_C\le N_B$
+almost everywhere then $V_T(B\vee C)=V_T(B)$,
+which implies the remaining assertions.
+\end{proof}
+
+\paragraph{Scalar shifts.}
+Use $B+a$ to mean adding $a(\omega)$ to the
+logarithm of $N_B$ at every nonzero vector.
+Here $a$ belongs to the group of differences
+of the functions $[A]$ of
+Proposition~\ref{pr:places}. For $a=[A]$ this
+is represented by repeating $B$ multiplied by
+each member of a basis of $A$. The new image
+is the product of $BT$ and the scalar line
+given by that basis. The line can be placed
+on fresh sites. Proposition~\ref{pr:ordinary}
+therefore gives
+\begin{equation}\label{eq:shift}
+   V_T(B+a)=V_T(B)+\rho T\int a\dd\nu,\qquad
+   m_\omega(B+a)=m_\omega(B)+r a(\omega).
+\end{equation}
+Use the same formulas to subtract shifts.
+To compare two such norms, add back a common
+shift making both ordinary matrices. This proves
+well-definedness and preserves joins,
+\eqref{eq:increment} and monotonicity.
+
+A second inequality for these norms is
+\begin{equation}\label{eq:subnorm}
+       V_T(B)+V_T(C)\ge V_T(B\vee C)+V_T(D)
+                     \qquad(D\le B,\ D\le C),
+\end{equation}
+where the order is comparison of the norms.
+Clear shifts and adjoin $D$ to both matrices
+without changing their values. On the direct
+sum of the two images add their $D$ blocks.
+The image is $DT$ and in the kernel the two
+inputs are negatives of one another by
+injectivity of $D$. Its price is
+$\phi((B\vee C)T)$ since signs and duplicating
+the dominated $D$ block do not affect it.
+The rational projection inequality proves
+\eqref{eq:subnorm}.
+
+\paragraph{Continuity.}
+For two norms let $d_\omega(B,C)$ be the
+supremum of the absolute difference of
+their logarithms on nonzero vectors. This is
+integrable. Indeed a fixed invertible minor
+of each matrix gives bounds in terms of the
+logarithms of finitely many field elements,
+and shifts have integrable absolute value.
+Measurability follows also by countability
+of $F$. Comparing each determinant with that
+of the join gives
+\[
+        |V_T(B)-V_T(C)|\le r\int d_\omega(B,C)\dd\nu.
+\]
+At a place, the log determinant of the join
+increases by at most $r d_\omega(B,C)$ from
+either determinant by the minor calculation.
+
+Extend these functions to the closure of the
+shifted norms for the integrated distance.
+Joins, order inequalities and the preceding
+estimates persist. For example to maintain
+$D\le B,C$ when approximating, take the join
+of each approximating upper norm with the
+approximating lower one.
+
+\Needspace{8\baselineskip}
+\ntitle{Localizing the change of price}
+\label{sec:local}
+
+For a measurable set $S$, the norm given by
+$B$ on $S$ and $C$ on $S^c$ belongs to this
+closure. To see it, approximate $\one_S-\one_{S^c}$
+almost everywhere by a sequence in the rational
+span of the group, possible by $L^1$ density.
+Clear the denominators at each step and then
+multiply the $n$-th term by $n$. The resulting
+group elements $a_n$ tend to $+\infty$ on $S$
+and $-\infty$ on $S^c$ almost everywhere. Now
+\[
+                ((B+a_n)\vee C)-a_n^+
+\]
+converges to the desired norm. The distance
+to it is bounded pointwise by $d_\omega(B,C)$,
+so convergence holds for the integrated distance.
+This proof works for arbitrary $B,C$ in the
+closure. It also permits a scalar shift $g$
+from the group on $S$ alone, with the expected
+change \eqref{eq:shift}. Indeed
+\[
+             (g^+\wedge a_n^+)-(g^-\wedge a_n^+)
+                  \longrightarrow \one_S g
+\]
+in $L^1$ by dominated convergence.
+
+Write $B|_S$ for the norm $B$ on $S$ and the
+identity norm $I$ elsewhere. We claim
+\begin{equation}\label{eq:splitnorm}
+                 V_T(B)=V_T(B|_S)+V_T(B|_{S^c}).
+\end{equation}
+First take $B$ given by a matrix.
+The distance from $I$ is bounded above by a
+nonnegative group element $g$ by the same
+fixed minor estimate as before. Thus $B+g\ge I$
+and $B-g\le I$. Shifts of $B$ on either part
+cancel from the desired equality.
+
+For the upper bound on the left in
+\eqref{eq:splitnorm} arrange $B\ge I$ everywhere
+and apply \eqref{eq:subnorm} to $B|_S,B|_{S^c}$
+with lower norm $I$. For the reverse arrange
+$B\ge I$ on $S$ and $B\le I$ on $S^c$. Apply
+\eqref{eq:subnorm} to $B,I$ with lower norm
+$B|_{S^c}$ and join $B|_S$. This proves
+\eqref{eq:splitnorm}, which extends by continuity.
+
+It follows that $S\mapsto V_T(B|_S)$ is a
+countably additive signed measure absolutely
+continuous with respect to $\nu$. Indeed it
+is finitely additive by \eqref{eq:splitnorm},
+and its absolute value on $S$ is at most
+$r\int_S d_\omega(B,I)\dd\nu$. Write
+$v_T(B;\omega)$ for its Radon--Nikodym
+derivative. We usually omit $\omega$. We
+have obtained
+\[
+           V_T(B)=\int v_T(B)\dd\nu,\qquad
+           v_{M^r}(B)=m_\omega(B).
+\]
+The bounds \eqref{eq:increment},
+\eqref{eq:shift}, \eqref{eq:subnorm} hold
+pointwise almost everywhere with the local
+values in place of the integrals. Indeed
+apply the original bounds to the norms
+restricted to every measurable set, with
+identity off the set. This proves even the
+inequalities subject to local comparisons.
+On a set where a comparison holds make all
+norms identity off that set before applying
+the argument. The local values add on direct
+sums of subspaces with the direct sum norm,
+by the same restriction argument.
+
+Only countably many identities will be used
+at a time. We may include all matrices over
+$F$, all scalar subspaces over it and the
+arithmetic spaces generated by any given
+countable list of inputs using these matrices
+and finite lattice operations. All subsequent
+local calculations are off a common null set
+for the lists being used. Weights used at
+a place are elements of
+$\Gamma_\omega=\ell_\omega(F^\times)$.
+A weight $a$ on a row means multiplying the
+row by any scalar with logarithm $a$ at this
+place. The preceding comparisons ensure that
+this choice does not affect the local value.
+
+\paragraph{Change of variables.}
+If $A$ has full column rank then
+\begin{equation}\label{eq:compose}
+                v_{AT}(B)=v_T(BA)-v_T(A).
+\end{equation}
+The corresponding global identity holds by
+subtraction. It extends to shifts and limits
+in $B$, since right composition contracts
+the distance between norms. Restrict $B$ to
+any measurable set. The composite is then
+$BA$ there and $A$ on the complement, so
+\eqref{eq:splitnorm} gives \eqref{eq:compose}.
+In particular for a scalar subspace given
+by a full column matrix $A$ over $E$, its
+local change for $B$ is $m_\omega(BA)$.
+Indeed $m_\omega(A)=0$. And for an invertible
+change of the positions of several copies
+of the \emph{same} subspace $T$, differences
+of local values may be computed after the
+change, since every invariant scalar preserves
+$T$ and the correction in \eqref{eq:compose}
+cancels.
+
+\Needspace{8\baselineskip}
+\ntitle{Weighted ranks on an interval with free endpoints}
+\label{sec:weighted}
+
+Keep the independent $U$ on $p$ rows as in
+Theorem~\ref{th:main} and a free pair of
+endpoints $A\subseteq B$ in $r$ rows. Recall
+$X=X[A,B]=A\bu M^p+B\bu U$. In particular
+\begin{equation}\label{eq:freeprice}
+   \rho X=(p-u)\rho A+u\rho B,\qquad
+   \phi(X)=(\rho B-\rho A)f .
+\end{equation}
+Hereafter a matrix on the $r$ rows of such a
+pair acts with identity on the second factor.
+The same calculations apply to an ordinary
+free space, taking $p=1,U=0$ and $A=B$.
+
+For a matrix $D$ over $E$ the kernel $K$ on
+$X$ and the image $Z$ are the intervals of
+the corresponding kernels and images on
+$A,B$. This follows by the inclusions and
+rank-nullity using \eqref{eq:freeprice}. The
+endpoints remain free. Consequently
+$\phi(K)+\phi(Z)=\phi(X)$.
+
+Use $[P\,|\,R]$ to mean stacking $R$ below
+$P$, allowing the added rows $R$ to have
+a kernel. For matrices $P,Q$ of full column
+rank on the input and output of $D$ we have
+\begin{equation}\label{eq:localprojection}
+          v_X([P\,|\,QD])\ge v_K(P)+v_Z(Q).
+\end{equation}
+Indeed project to the second block, retaining
+the kernel, and subtract the preceding price
+equality. This proves the global version.
+For shifts on the two blocks clear a common
+denominator, whose effect cancels by
+rank-nullity. The norm on the left varies
+continuously in the two norms because it is
+their maximum after composition. Restrict
+both to a measurable set. The left has
+identity norm off the set since $D$ has
+entries in $E$. This proves the local claim.
+We will also delete added rows that vanish
+on the space being measured. The local
+increment is nonnegative, with zero integral
+by literal vanishing. Hence the deletion
+preserves the local value almost everywhere.
+
+\begin{lemma}\label{lem:weights}
+Let $\Pi$ be a list of rows over $E$ of full
+column rank, each given a weight $w_i\in\Gamma_\omega$.
+Write $D_{>t}$ for the unweighted rows with
+$w_i>t$. For $a\in\Gamma_\omega$ below or
+equal to all the weights,
+\begin{equation}\label{eq:weighted}
+         v_X(\Pi)=a\rho X+\int_a^\infty\rho(D_{>t}X)\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Shift to $a=0$. Starting with the identity
+norm given by the list at weight zero, raise
+the rows successively to each positive weight,
+stopping each row when it reaches its assigned
+weight. In a step of size $c$, let $D$ be the
+rows being raised and $K$ their kernel on $X$.
+Raising the whole list instead would give
+increment $c\rho X$. From the partial raise
+to this full raise the increment on $K$ is
+$c\rho K$ since the raised rows of $D$ vanish
+there. By \eqref{eq:increment} the corresponding
+increment on $X$ is at least this much. Thus
+the actual increase is at most $c\rho(DX)$.
+These bounds sum to the right of
+\eqref{eq:weighted}.
+
+Conversely adjoin identity rows of weight
+zero, which are dominated by the weighted
+list. Project first to the highest rows with
+their common weight, keeping the remaining
+list and the identity on the kernel. By
+\eqref{eq:localprojection} we can count the
+highest weight times the image rank. Continue
+on successive kernels, still intervals with
+free endpoints. The ranks counted through
+any group are exactly the rank of the rows
+so far by rank-nullity. Adding their weighted
+increments gives the same finite sum.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Reducing local lower bounds to scalar subspaces}
+\label{sec:optimum}
+
+The essential difficulty is a row of
+coefficients of equal absolute value. Terms
+can cancel on a subspace, even when each
+acts invertibly on it. We first show how
+to transfer a rank bound from ordinary
+scalar subspaces to arbitrary free pairs.
+
+\begin{lemma}\label{lem:localtest}
+For the fixed $U$, one can choose $F$ to
+contain any prescribed countable list in
+$\mL$ and to have the following property.
+Let $C$ be a full column matrix over $F$
+and $X=X[A,B]$ as in \eqref{eq:freeprice}.
+Almost everywhere, for any real $\delta$,
+\begin{equation}\label{eq:test}
+ \left.
+ \begin{array}{c}
+    v_D(C)\ge\delta\dim D\\
+    \text{for all scalar subspaces $D$ over $E$}
+ \end{array}
+ \right\}
+             \quad\Longrightarrow\quad
+                      v_X(C)\ge\delta\rho X.
+\end{equation}
+The same choice can be made for ordinary
+free spaces as well. The exceptional set
+can depend on $X$ and can be taken common
+for countably many $X$.
+\end{lemma}
+
+\begin{proof}
+Begin with a countable subfield containing the
+given list. For each matrix $P$ of full column
+rank over this field and each rational $\lambda$
+minimize
+\begin{equation}\label{eq:priceopt}
+                    V_{X[A,B]}(P)-\lambda\rho X[A,B]
+\end{equation}
+on all free pairs $A\subseteq B$ of the input
+arity in a pool disjoint from $U$. Include
+also the case $p=1,U=0$.
+
+The pair map to $X$ preserves sums by its
+formula and intersections by the inclusion
+and \eqref{eq:freeprice}. It is continuous in
+rank. The objective is lower semicontinuous,
+submodular and bounded below. Indeed the
+first price is that of an injective image,
+and the remaining terms are bounded modular
+functions of the endpoint ranks by
+\eqref{eq:freeprice}. The largest minimizer of
+Section~\ref{sec:field} is invariant by
+relabeling within the pool. Both its endpoints
+therefore have bases over $\mE$.
+
+Adjoin all entries of these bases to the
+current field, for all these countably many
+choices. Iterate countably many times and
+take the union $F$. Thus every objective
+\eqref{eq:priceopt} in the final field has a
+minimizer with both endpoints over
+$E=F\cap\mE$. This construction precedes
+Proposition~\ref{pr:places} and uses no choices
+depending on a local norm.
+
+For a pair of scalar subspaces $A',B'$ over
+$E$ the local identity
+\begin{equation}\label{eq:scalarpair}
+    v_{X[A',B']}(C)=(p-u)v_{A'}(C)+u v_{B'}(C)
+\end{equation}
+holds. Indeed apply \eqref{eq:grid} to the
+two scalar endpoints before and after the
+matrix. That use of the grid formula is
+available by Theorem~\ref{th:invariant} and
+\eqref{eq:cross}. The image is exactly the
+interval on the image endpoints, with the
+same ranks as before. Subtract the formulas.
+The resulting equality of the global changes
+persists for shifts by \eqref{eq:freeprice}
+and therefore on restrictions to measurable
+sets. This proves \eqref{eq:scalarpair}.
+
+Fix a rational $\delta$. Suppose the premise
+of \eqref{eq:test} holds on a measurable set
+$S$ where the conclusion fails. Its integral
+test on pairs is
+\[
+             V_{X[A,B]}(C|_S)-\delta\nu(S)\rho X[A,B].
+\]
+This is nonnegative on every scalar pair
+over $E$ by \eqref{eq:scalarpair}. It is a
+uniform limit of objectives
+\eqref{eq:priceopt} over all free pairs.
+
+Indeed approximate $C|_S$ by shifted matrices
+in integrated distance, absorb the integral
+of the shift into the rank coefficient and
+approximate this coefficient by a rational.
+The errors are uniform by the distance
+estimate and the fixed bound on rank.
+Each objective has a scalar minimizing pair
+over $E$. Hence its minimum is at least
+the negative of its uniform error. This gives
+nonnegativity for the limiting test on every
+pair, so $\nu(S)=0$. Use countability of the
+rational slopes and approximate from below
+to obtain every real slope.
+\end{proof}
+
+\paragraph{Independent residues.}
+Fix a place outside the exceptional sets and
+write $\Gamma=\Gamma_\omega$. The residue
+field is the quotient of $\{x:|x|_\omega\le1\}$
+by $\{x:|x|_\omega<1\}$. It contains $E$ by
+triviality. Suppose $b=(b_1,\ldots,b_n)$ has
+unit entries whose residues are independent
+over $E$. On $n$ copies of $s$ rows write
+$b$ also for the map adding the copies with
+these coefficients. In a norm write
+$\langle c\rangle R$ for rows of $R$ raised
+by the log weight $c\in\Gamma$. For every
+free interval $Z$ on these $ns$ positions
+and every $\epsilon\in\Gamma$ with
+$\epsilon\ge0$,
+\begin{equation}\label{eq:residue}
+       v_Z([I\,|\,\langle\epsilon\rangle b])
+                          \ge\epsilon\,\rho Z/n .
+\end{equation}
+
+Indeed let $D$ have dimension $d$ over $E$
+in these positions. By the block argument
+of Lemma~\ref{lem:support}, applied over
+the residue field, the reduced map on $D$
+has rank at least $d/n$. Choose that many
+independent rows, rounded up to an integer,
+and complete them to a basis of the dual of
+the reduced $D$ by coordinate rows. The
+corresponding minor on a basis of $D$ has
+absolute value one before raising the
+chosen rows. Afterwards its logarithm is
+at least $\epsilon d/n$. Use
+\eqref{eq:compose} and \eqref{eq:test}.
+This proves \eqref{eq:residue} without any
+assumption about independence of the samples
+in the different copies.
+
+\Needspace{8\baselineskip}
+\ntitle{Evaluating several coefficients in one row}
+\label{sec:evaluated}
+
+Let $V\subset F$ be nonzero of finite dimension
+$n$ over $E$. Use a basis $b=(b_i)$ with
+\[
+           \ell_\omega\Big(\sum_i a_i b_i\Big)
+                       =\max_{i:a_i\ne0} c_i,\qquad
+           c_i=\ell_\omega(b_i), \quad 0\ne(a_i)\in E^n.
+\]
+To find one, filter $V$ by the absolute value.
+There are at most $n$ levels on nonzero
+elements since distinct levels give independent
+vectors. Choose bases of the successive
+quotients and lift. At each level $c$ the
+basis elements there, divided by any one
+of them, have independent residues. Put
+$W=\diag(b_i)$. Thus $W$ weights all $n$
+outputs separately, while $b$ evaluates
+the outputs and adds them. On blocks of
+several rows both maps act with identity
+on the row positions inside the block.
+
+\begin{lemma}\label{lem:evaluated}
+Let $Y$ be any interval with free endpoints.
+Let $D$ be a matrix over $E$ on its input
+rows with output in $n$ copies of a block.
+Let $\Pi$ be a full column list of weighted
+rows over $E$ on the same input. For every
+$t\in\Gamma$,
+\begin{equation}\label{eq:evalcost}
+ \begin{aligned}
+   &v_Y([\Pi\,|\,\langle t\rangle bD])-v_Y(\Pi)\\
+   &\hspace{13mm}\ge
+       \frac1n\left(v_Y([\Pi\,|\,\langle t\rangle WD])-v_Y(\Pi)\right).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Compare the changes on raising $t$ to
+$t+\epsilon$, for a positive step in $\Gamma$.
+Take $\epsilon$ no larger than every positive
+gap between the $c_i$. Also require that
+none of the open intervals
+$(t+c_i,t+c_i+\epsilon)$ contain a weight
+of $\Pi$.
+
+For each distinct $c$ let $D_c$ collect the
+$n_c$ blocks at that level and set
+\[
+  H_c=Y\cap\ker D_{>c}\cap\ker\Pi_{>t+c},
+                   \qquad Z_c=D_c H_c,
+\]
+with kernels taken on the unweighted rows.
+Both are intervals with free endpoints.
+By \eqref{eq:weighted} the increase for the
+separate outputs $WD$ is exactly
+\begin{equation}\label{eq:formalgain}
+                          \epsilon\sum_c \rho Z_c .
+\end{equation}
+In fact each open interval sees just the
+new rows of $D_c$ added after the rows in
+the two kernels. The intervals are disjoint.
+
+For the evaluated output, fix one level $c$.
+Enlarge $\Pi$ to $\Pi'$ by adjoining the
+identity with weight $t+c$ and $D_{>c}$ with
+a weight $L\ge t+\epsilon+\max_i c_i$.
+Such an enlargement can only decrease the
+increment being estimated. Indeed apply
+\eqref{eq:subnorm} to the two lists
+\[
+          [\Pi\,|\,\langle t+\epsilon\rangle bD],
+                 \qquad [\Pi'\,|\,\langle t\rangle bD]
+\]
+with common lower list
+$[\Pi\,|\,\langle t\rangle bD]$. Their join
+is the enlarged list at $t+\epsilon$. By
+\eqref{eq:increment} this enlarged increment
+on $Y$ is at least the increment on $H_c$.
+
+On $H_c$ the calculation has only one active
+level. First subtract the terms from $D_{>c}$
+in both evaluated rows, which preserves the
+norm because these blocks were adjoined
+with sufficient weight. Now delete $D_{>c}$
+and $\Pi_{>t+c}$ by vanishing on $H_c$.
+The remaining rows of $\Pi$ are dominated
+by the weighted identity, and so are all
+the terms at lower levels even after the
+increase, by the gap condition. Subtract
+those terms as well. After a common shift
+by $-(t+c)$ the two norms are therefore
+\[
+             I,\qquad
+             [I\,|\,\langle\epsilon\rangle b'_c D_c]
+\]
+where $b'_c$ is the normalized unit row at
+the chosen level.
+
+Adjoin $D_c$ at weight zero, dominated by $I$.
+Apply \eqref{eq:localprojection} to the image
+$Z_c$ with output list
+$[I\,|\,\langle\epsilon\rangle b'_c]$,
+retaining the identity on the kernel.
+By \eqref{eq:residue} the increment is at
+least $\epsilon\rho Z_c/n_c$.
+
+The original increment for $bD$ is at least
+this amount for every $c$. Taking the average
+with weights $n_c/n$ gives exactly
+\eqref{eq:formalgain} divided by $n$ as a lower
+bound. Start sufficiently low that all added
+rows are dominated by $\Pi$. Reach the desired
+weight by finitely many such steps. In a discrete
+nontrivial group use its least positive element.
+In a dense group insert the finitely many crossing
+points, which all belong to $\Gamma$, and
+subdivide the remaining intervals in $\Gamma$
+as finely as needed. In the trivial group
+every full column norm is the identity.
+This proves \eqref{eq:evalcost}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Arbitrary scalar matrices on a free pair}
+\label{sec:localmul}
+
+\begin{proposition}\label{pr:localmul}
+Let $X=X[A,B]$ have free endpoints. For any
+matrix $P$ of full column rank over $F$,
+almost everywhere
+\begin{equation}\label{eq:localmul}
+            v_X(P)=(p-u)v_A(P)+u v_B(P).
+\end{equation}
+Here and in \eqref{eq:scalarpair}, $P$ on
+$X$ acts with identity on the second factor.
+\end{proposition}
+
+\begin{proof}
+First take any matrix $C$ whose entries have
+absolute value at most one at the place, and
+any nonnegative $s\in\Gamma$. For each of
+$Y=X,A,B$ put
+\[
+             q_Y(C,s)=v_Y([I\,|\,\langle s\rangle C]).
+\]
+We will estimate this number in both directions
+by weighted ranks of matrices over $E$.
+
+Choose finite-dimensional nonzero
+$E$-subspaces $V\subseteq V'$ in $F$ with
+$C_{ij}V\subseteq V'$ for every entry.
+Use the bases of Section~\ref{sec:evaluated}
+on each. Write $n,n'$ for their sizes,
+$b,b'$ for the evaluation rows and $W,W'$
+for their diagonal matrices. As in
+\eqref{eq:eval}, the matrix $D$ over $E$
+of multiplication by $C$ in these bases
+satisfies
+\begin{equation}\label{eq:weightmul}
+                    b'D=C b,\qquad
+                    N_{W'D}\le N_W .
+\end{equation}
+The second assertion compares the maximum
+on the output, possibly a seminorm, with
+the input norm. Indeed multiplying a basis
+element by an entry of $C$ gives an expansion
+with no higher weights, by the basis property.
+
+On $Y^{\oplus n}$ write $v$ for its change
+of price at this place. Set
+\[
+           H=[W\,|\,\langle s\rangle W'D],\qquad
+                    Q_Y=v(H)-v(W).
+\]
+We claim the two-sided estimate
+\begin{equation}\label{eq:twosided}
+                    Q_Y/n'\ \le\ q_Y(C,s)\ \le\ Q_Y/n .
+\end{equation}
+
+For the first inequality apply
+Lemma~\ref{lem:evaluated} with base $W$ and
+evaluation $b'$ on the output. The evaluated
+increment is precisely
+\[
+              v([W\,|\,\langle s\rangle C b])-v(W)=q_Y(C,s).
+\]
+Indeed change coordinates by $W$ on the $n$
+copies. The row $b$ now adds the inputs with
+coefficients one. A matrix over $E$ with
+inverse over $E$ takes this sum to the first
+input and preserves the identity norm. Both
+changes act invertibly on the repeated $Y$
+itself, so their corrections cancel by
+\eqref{eq:compose}. Direct sum gives the
+identity displayed. The same calculation with
+$C=I$ gives the increment $s\rho Y$.
+
+For the second inequality put
+\[
+             P_0=[W\,|\,\langle s\rangle b],\qquad
+             P_1=[W\,|\,\langle s\rangle C b].
+\]
+The norm $P_1$ is below $P_0$ by the entry
+bounds on $C$, and below $H$ by
+\eqref{eq:weightmul} and the ultrametric
+inequality for $b'$. Thus
+\[
+ \begin{aligned}
+   s\rho Y-q_Y(C,s)
+       &=v(P_0)-v(P_1)\\
+       &\ge v(H\vee P_0)-v(H)\\
+       &\ge \frac1n\left(v([H\,|\,\langle s\rangle W])-v(H)\right)\\
+       &=s\rho Y-Q_Y/n .
+ \end{aligned}
+\]
+The first bound is \eqref{eq:subnorm}.
+The next is Lemma~\ref{lem:evaluated} with
+base $H$, identity output before evaluation
+and evaluation $b$. The last equality uses
+$H\le\langle s\rangle W$. This proves
+\eqref{eq:twosided}.
+
+Now use $V_N,V_{N+1}$ spanned over $E$ by
+the monomials in the entries of $C$ through
+these degrees. As in Part II we have
+$n'/n\to1$ along a subsequence. At each
+stage $W,H$ are weighted lists over $E$,
+so \eqref{eq:weighted} and the images in
+\eqref{eq:freeprice} give
+\[
+                Q_X=(p-u)Q_A+u Q_B.
+\]
+We have $0\le Q_Y\le s n\rho Y$. Thus
+\eqref{eq:twosided} gives the same exact
+identity for $q_Y(C,s)$ by taking limits.
+
+For the desired $P$ multiply by a scalar to
+obtain a matrix $C$ satisfying the entry
+bound. Take $s\in\Gamma$ sufficiently large
+that $\langle s\rangle C$ dominates the
+identity, using any fixed nonsingular minor.
+Then delete the dominated identity and undo
+the shifts by \eqref{eq:freeprice}. All bases
+and weights used here are allowed to depend
+on the place because the list of possible
+calculations over $F$ is countable.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Passing a metric identity through projection}
+\label{sec:projectmetric}
+
+The last step in the treatment of norms
+works on the global prices. It is important
+here that an inequality for the price of an
+image and a kernel need not be an equality.
+
+\begin{lemma}\label{lem:projectionlimit}
+Let $S$ of finite cost lie in two blocks,
+with image $T$ in the second and kernel $K$
+in the first. Let $P,Q$ have full column rank
+over $\mL$ on the respective blocks. There
+is a finite list $a$ of scalars containing
+one such that, writing $A^l R$ for the matrix
+$a^{\otimes l}\otimes R$,
+\begin{equation}\label{eq:projectionlimit}
+ \lim_{l\to\infty}
+    \big(V_S(P\oplus A^l Q)-V_S(I\oplus A^l I)\big)
+                                      =V_K(P)+V_T(Q).
+\end{equation}
+One list works simultaneously for any finite
+number of these comparisons.
+\end{lemma}
+
+\begin{proof}
+Put all the entries in one countable field
+as above. Consider
+\[
+          J(P,Q)=\phi((P\oplus Q)S)-\phi(PK)-\phi(QT)\ge0 .
+\]
+This is increasing in $P$ for the almost
+everywhere order of norms. Indeed when $P$
+is increased, the increment on $S$ dominates
+that on the kernel by \eqref{eq:increment}.
+
+It is decreasing in $Q$. For $Q\le Q'$ take
+the direct sum of $(P\oplus Q)S$ and
+$[Q'\,|\,Q]T$, the latter having the same
+price as $Q'T$. Add the two $Q$ coordinates.
+The image is $QT$. The kernel has price
+$\phi((P\oplus Q')S)$ because its two
+second inputs are negatives of one another
+and the extra $Q$ rows are dominated. The
+rational projection inequality proves
+$J(P,Q)\ge J(P,Q')$.
+
+Let $a$ contain one and the entries of all
+the matrices and of fixed left inverses.
+The norm shift $\log\max_i|a_i|_\omega$
+dominates in both directions the distance
+of each norm from the identity. Shifting
+both arguments by $A$ does not change $J$,
+by \eqref{eq:shift} and rank-nullity.
+Consequently for $l\ge2$,
+\[
+           J(I,A^{l+2}I)\le J(P,A^l Q)\le J(I,A^{l-2} I).
+\]
+The two outer terms have the same finite
+limit by monotonicity and nonnegativity.
+Subtract $J(I,A^l I)$ in the middle and
+cancel the price added to $QT,T$ by $A^l$.
+This gives \eqref{eq:projectionlimit} without
+requiring the common limit of $J$ to vanish.
+\end{proof}
+
+\begin{theorem}\label{th:invariance}
+For any finite system $S$ in $r$ rows and
+full column matrix $P$ over $\mL$ on those
+rows,
+\begin{equation}\label{eq:metric}
+        V_{S_U}(P\otimes I_p)=(p-u)V_S(P)+u V_{M^r}(P).
+\end{equation}
+In particular the deficit of \eqref{eq:defect}
+satisfies
+\begin{equation}\label{eq:invariant}
+                        \delta_U(PS)=\delta_U(S).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For free $S$ use Proposition~\ref{pr:localmul}
+with endpoints $S,M^r$ and integrate. We may
+choose the countable field to include the
+entries of any particular $P$ in advance.
+If \eqref{eq:metric} holds for $S$ and every
+matrix, it holds also for $CS$ for an
+invertible scalar change $C$. Subtract
+the equations for $PC,C$, using
+$(CS)_U=(C\otimes I_p)S_U$.
+
+Now split the rows of $S$ into two blocks
+as in Lemma~\ref{lem:projectionlimit}.
+The corresponding block projection on $S_U$
+has image $T_U$ and kernel $K_U$ in their
+respective rows. This follows by the formula
+for the image, the inclusion for the kernel
+and the rank count. Apply \eqref{eq:metric}
+to $P\oplus A^l Q$ and $I\oplus A^l I$,
+subtract and take the limit using the lemma
+on all three terms. The result is the sum
+of the identities \eqref{eq:metric} for $K,T$
+with matrices $P,Q$, respectively. Taking
+one matrix at a time equal to the identity
+gives both identities separately.
+
+Every finite system is a projection of a
+scalar kernel in a direct sum of free
+constraints and full rows. This follows
+by retaining the output variables and
+their defining equations in \eqref{eq:system}.
+An invertible scalar change turns the
+kernel condition into vanishing of one
+coordinate block. Use the preceding argument
+to pass to that kernel, undo the change,
+and then project. This proves \eqref{eq:metric}.
+
+For invertible $P$, $V_{M^r}(P)=0$, so that
+\eqref{eq:invariant} follows at once. For
+a full column matrix complete the columns
+to a basis and pad the input with zero
+rows. The deficit is additive on direct
+sums and vanishes on the zero space in
+any number of rows. This proves the theorem.
+\end{proof}
+
+\paragraph{Free changes and elementary shears.}
+By \eqref{eq:relativeunion}, when $S$
+is contained in a free space $B$ we may
+also compute
+\begin{equation}\label{eq:relde}
+   \delta_U(S)=(p-u)\phi(S)+(\rho B-\rho S)f
+                        -\phi(S\bu M^p+B\bu U).
+\end{equation}
+Taking the full inverse image under a
+surjection of free spaces with free graph
+preserves this expression. Indeed it preserves
+both prices by Section~\ref{sec:free} and
+adds the kernel rank to both ranks.
+This includes isomorphisms of free spaces
+with free graph.
+
+Let $L:X\to Y$ have free graph between free
+spaces. For $c\in\mL$, the elementary shear
+$(x,y)\mapsto(x,y+cLx)$ on $X\oplus Y$
+preserves the deficit of every finite system
+contained in this space. To see it use
+\[
+  (x,y,0)\longmapsto(x,y,Lx)
+    \longmapsto(x,y+cLx,Lx)
+    \longmapsto(x,y+cLx,0).
+\]
+The outer operations add or subtract $Lx$
+in the last block and have free graphs.
+The middle one is an invertible scalar change
+on the ambient rows. The fact that it preserves
+$Y$ in the middle block follows from
+Lemma~\ref{lem:field}. Composing such changes
+shows that the same assertion holds with
+$cL$ replaced by any finite sum
+$\sum_l c_l L_l$ in this direction. The
+different $L_l$ may use the same sites.
+In particular they do not have to commute.
+
+\bigpart{V}{Removing the equations}
+\Needspace{8\baselineskip}
+\ntitle{The rank attained by combining many copies}
+\label{sec:compression}
+
+We return to the rank problem. Let $V=M^d$,
+and let $Z_1,\ldots,Z_N$ be free subspaces of
+$V^q$. All $q$ outputs in $Z_i$ can be tied
+by the same equations. Given an integer
+$k\ge1$ and a multiplicity $b\ge1$, put
+\[
+           W_b=\bigoplus_i Z_i^{\oplus b},\qquad
+           Y_b=V^{\oplus bk}.
+\]
+An allowed map $L:W_b\to Y_b$ uses a rational
+$bk$ by $bNq$ matrix with identity on $V$.
+The $b$ copies of any input repeat the same
+subspace as direct summands, with all its
+sites unchanged.
+
+\begin{theorem}\label{th:compression}
+With $a=\sum_i\rho Z_i$, $c=k\rho V$, the
+supremum of the attainable ranks is
+\begin{equation}\label{eq:compression}
+ \begin{aligned}
+           \sigma&=\sup_{b,L} b^{-1}\rho(LW_b)=a-\eta,\\
+           \eta&=\sup_{\substack{W\subseteq V\\ W\ {\rm free}}}
+                   \left(\sum_i\rho(Z_i\cap W^q)-k\rho W\right).
+ \end{aligned}
+\end{equation}
+The same formula holds for arbitrary subspaces
+if the supremum defining $\eta$ is over all
+subspaces.
+\end{theorem}
+
+For example, the part of the domain with
+all entries in $W$ can have image of rank
+at most $bk\rho W$. This proves
+$\sigma\le a-\eta$, even testing all $W$.
+We prove the reverse using only rational
+matrices. We allow arbitrarily large finite
+multiplicities in order to retain rank in the
+presence of dependent entries.
+
+\paragraph{Why allow repetitions?}
+Take $V=M^3$, $N=k=1$ and $q=3$. For
+$x\in M^3$ let $Z$ be the space of triples
+$(e_1\times x,e_2\times x,e_3\times x)$
+as $x$ varies, using the ordinary rational
+matrices of the cross product. This space is
+free of rank three. Any one scalar combination
+acts by a skew symmetric matrix of size three,
+so its rank is at most two.
+
+With two copies use as coefficients on the
+three positions the two by two matrices
+$I,A=E_{12},B=E_{21}$, with $E_{ij}$ a
+matrix unit. Group the two copies of each
+coordinate of $x$ into columns $x_1,x_2,x_3$.
+The kernel equations are
+\[
+        A x_3-B x_2=0,\qquad B x_1-x_3=0,
+                    \qquad x_2-A x_1=0.
+\]
+Thus $(AB-BA)x_1=0$. Since this commutator
+is $\diag(1,-1)$, the rank is six. The
+supremum in \eqref{eq:compression} is three
+and cannot be attained with $b=1$.
+
+\paragraph{Variation of a matrix.}
+Let $P,Q$ act on a common subspace $S$
+and suppose
+$\rho((P+tQ)S)\le\rho(PS)+\epsilon$
+at every rational $t$. Then
+\begin{equation}\label{eq:variation}
+             \rho(PS+Q(S\cap\ker P))\le\rho(PS)+\epsilon .
+\end{equation}
+
+Indeed multiply polynomials with $m$ coefficients
+in $S$ by $P+TQ$, using a formal variable $T$.
+The resulting polynomial of degree at most $m$
+has coefficient image of rank at most
+$(m+1)(\rho(PS)+\epsilon)$ by evaluation at
+$m+1$ distinct rationals and invertibility of
+the corresponding Vandermonde matrix. At each
+position $j=1,\ldots,m-1$, with the earlier
+outputs required to vanish, the image contains
+$PS+Q(S\cap\ker P)$. Take inputs at $j-1,j$
+alone with the first in the kernel of $P$.
+Sum the successive image ranks and let $m$
+increase to prove \eqref{eq:variation}.
+
+\paragraph{Several maps at once.}
+Given $D\subseteq W_b$, free in the free case,
+an integer $h\ge1$ and $\xi>0$, there exist
+$h$ allowed maps $P_j$ for which
+\begin{equation}\label{eq:several}
+       V'=\sum_{j=1}^h P_jD,\qquad
+           \rho D-\rho V'\le b\eta+bc/h+b\xi .
+\end{equation}
+Choose the maps within $\epsilon>0$ of the
+supremum of $\rho V'$. Let $D_j$ be the
+projection to the $j$-th copy of the kernel
+of the addition map from $D^{\oplus h}$
+given by these $P_j$. Rank-nullity gives
+\[
+           \sum_j(\rho D-\rho D_j)\le\rho V'\le bc.
+\]
+Choose $j$ with $\rho D_j\ge\rho D-bc/h$.
+Perturb just the $j$-th matrix using any
+allowed map $Q$. By \eqref{eq:variation},
+$\rho(V'+Q D_j)-\rho V'\le\epsilon$.
+
+Let $W$ be the sum of the images of $D_j$
+under its $bNq$ individual coordinate maps
+to $V$. This space is free in the free case.
+Take all $b^2 kNq$ matrix units for $Q$.
+Their images together span $W^{\oplus bk}$,
+so by subadditivity of rank increments,
+\[
+                 bk\rho W\le\rho V'+b^2 kNq\epsilon .
+\]
+
+Each copy of $Z_i$ in $D_j$ is restricted
+to $Z_i\cap W^q$, whence
+$\rho D_j\le b\sum_i\rho(Z_i\cap W^q)$.
+These estimates give \eqref{eq:several}
+on taking $b^2 kNq\epsilon\le b\xi$.
+The number of matrix units here is fixed
+before choosing the required accuracy.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:compression}]
+Fix positive integers $h,l$. For arbitrarily
+small $\xi>0$ take $b,L$ with
+$\rho(LW_b)\ge b(\sigma-\xi)$. Put $V_0=0$.
+For $j=1,\ldots,l$ form
+\[
+           D_j=W_b\cap L^{-1}V_{j-1},\qquad
+           V_j=\sum_{\alpha=1}^h P_{j,\alpha} D_j
+\]
+using \eqref{eq:several} at each step. All
+these spaces remain free for free inputs.
+With $I=LW_b$, we claim
+\begin{equation}\label{eq:tree}
+     \rho(I+V_j)-\rho I\le (1+h+\cdots+h^j)b\xi .
+\end{equation}
+
+Take the complete rooted tree of depth $j$
+with $h$ children at each vertex above the
+leaves. Use one copy of $L$ from the input
+to the output of each vertex. Also put the
+map $P_{s,\alpha}$ from the input of child
+$\alpha$ to the output of its parent, where
+$s$ is the remaining depth at the parent.
+This gives an allowed matrix of multiplicity
+$b$ times the number of vertices.
+
+When every output except that of the root
+is zero, the available input of each child
+of the root is exactly $D_j$. Indeed at the
+leaves vanishing requires the kernel of $L$,
+which is $D_1$. At a vertex of remaining
+depth $s$ the lower inputs can cancel
+precisely $V_s$, leaving $D_{s+1}$ as
+available input if its output must vanish.
+The different subtrees use separate direct
+summands. Thus the remaining root image
+is $I+V_j$.
+
+The joint rank of the nonroot outputs is
+at least their number times $\rho I$ by
+triangularity, reading the leaves first.
+Add the last root rank and compare with
+$\sigma$ times the multiplicity to obtain
+\eqref{eq:tree}.
+
+Now
+\[
+  \rho D_j=ba-\rho I+\rho(V_{j-1}\cap I)
+       \ge b(a-\sigma)+\rho V_{j-1}-(1+h+\cdots+h^{j-1})b\xi .
+\]
+There is an index with
+$\rho V_j-\rho V_{j-1}\le bc/l$, by telescoping
+from zero. Insert this bound and the preceding
+inequality into \eqref{eq:several} at that
+index, divide by $b$ and let $\xi$ decrease
+to zero with $h,l$ fixed. We obtain
+\[
+                     a-\sigma\le\eta+c/l+c/h .
+\]
+Increasing $h,l$ proves the formula.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Independent copies and an invariant maximizing space}
+\label{sec:optimizer}
+
+Now let the $Z_i$ be independent copies of
+one free $Z\subseteq V^q$, and write $z=\rho Z$.
+The input to the rank formula is a supremum
+over subspaces on the whole sample. We show
+that in the limit it can be evaluated on the
+invariant subspaces alone.
+
+For dyadic $N=2^j$ use the first $N$ members
+of an infinite list of independent copies.
+For $\tau\in\R$ put
+\[
+       G_N(W,\tau)=\frac1N\sum_{i=1}^N\rho(Z_i\cap W^q)-\tau\rho W,
+           \qquad
+       s_N(\tau)=\max_{W\subseteq V,\ W\ {\rm free}} G_N(W,\tau).
+\]
+There is a largest maximizing $W_N$ since
+the objective is continuous and supermodular.
+For the latter assertion the intersection
+operation preserves meets and sends a join
+to a space containing the join of the two
+images. Apply the largest minimizer argument
+to $-G_N$.
+
+\begin{proposition}\label{pr:optimizer}
+The functions $s_N$ decrease along the dyadic
+sequence to
+\begin{equation}\label{eq:limitmax}
+   s(\tau)=\sup_{\substack{W\subseteq V\\ W\ {\rm invariant,\ free}}}
+                    \big(\rho(Z\cap W^q)-\tau\rho W\big).
+\end{equation}
+At each differentiability point of $s$ the
+largest maximizers converge in rank to an
+invariant free maximizer. In particular at
+such a point with $\tau<z/d$ there is a
+maximizer in \eqref{eq:limitmax} containing
+a nonzero line over $\mE$.
+\end{proposition}
+
+\begin{proof}
+Splitting a list into halves proves decrease
+since the two maxima are equal by relabeling.
+Denote the pointwise limit temporarily by
+$s$. It is a nonnegative convex function
+with Lipschitz constant at most $d$. Take
+a point of differentiability $\tau$. For
+any spaces $W$ with errors
+$e=s_N(\tau)-G_N(W,\tau)$ tending to zero as
+$N$ increases, their ranks tend to $-s'(\tau)$.
+Indeed for every $h>0$,
+\[
+   \frac{s_N(\tau)-s_N(\tau+h)-e}{h}
+         \le\rho W\le
+   \frac{s_N(\tau-h)-s_N(\tau)+e}{h}.
+\]
+Take limits first in $N$, then in $h$.
+
+For two such approximate maximizers their
+sum and intersection are still approximate
+maximizers, since by supermodularity their
+two errors together are bounded by the
+original two errors. The ranks of the sum
+and intersection therefore tend to the
+same limit. This proves that the rank
+distance between the original spaces tends
+to zero.
+
+For $m\ge N$ dyadic, the largest maximizer
+$W_m$ is unchanged by all permutations of
+the $m$ copies. In particular every term
+$\rho(Z_i\cap W_m^q)$ for $i\le m$ is equal.
+It follows that
+\[
+             G_N(W_m,\tau)=s_m(\tau)\ge s(\tau).
+\]
+Thus $W_N$ is Cauchy by the preceding argument
+and converges to a free subspace $W_\infty$.
+
+On any disjoint second list of $N$ copies,
+the two largest maximizers are both close
+to the largest maximizer on the combined
+list. Indeed the latter has objective
+$s_{2N}(\tau)$ on each half. By comparing
+through a third list this proves
+$\dr(W_N,\pi W_N)\to0$ for any relabeling
+$\pi$, including stagewise ones. We can
+choose the third list separately at each
+$N$. Hence $W_\infty$ is invariant.
+
+Take $Z_1=Z$. By symmetry and continuity,
+\[
+            s(\tau)=\rho(Z\cap W_\infty^q)-\tau\rho W_\infty .
+\]
+The right of \eqref{eq:limitmax} is bounded
+above by every $s_N$ since each invariant
+$W$ gives the same value in every term.
+We have equality at the differentiability
+points. By continuity on both sides this
+proves \eqref{eq:limitmax} everywhere.
+Finally, testing $W=V$ gives
+$s(\tau)\ge z-\tau d$. If this is positive,
+the maximizing space is nonzero and
+Lemma~\ref{lem:field} gives the line.
+\end{proof}
+
+Since an invariant free subspace of $V$ has
+integer rank, \eqref{eq:limitmax} is a maximum
+of at most $d+1$ affine functions, using a
+supremum for each possible rank. In particular
+there are only finitely many exceptional slopes.
+
+\begin{corollary}\label{cor:fill}
+Suppose $0<\tau<z/d$ is a differentiability
+point. Put $k=\lfloor\tau N\rfloor$. For
+all large dyadic $N$ there are $b=b_N$ and
+rational matrices $L$ as in
+Theorem~\ref{th:compression} such that, for
+a fixed nonzero $g\in\mE^d$,
+\begin{equation}\label{eq:fill}
+       \rho\left(LW_b\cap(gM)^{\oplus bk}\right)
+                             \ge bk-o(Nb).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use $W=W_\infty$ and a column $g$ of a basis
+over $\mE$. The loss $\eta$ of
+\eqref{eq:compression} equals
+$N s_N(k/N)$, so
+\[
+           \eta=\sum_i\rho(Z_i\cap W^q)-k\rho W+o(N)
+\]
+by \eqref{eq:limitmax} and the Lipschitz bound.
+Take $L,b$ attaining the supremum in
+\eqref{eq:compression} within $1$ in the
+normalized rank. Its image modulo
+$W^{\oplus bk}$ has rank at most
+$b\sum_i(\rho Z_i-\rho(Z_i\cap W^q))$.
+Subtracting this from the attained rank
+shows that the intersection with
+$W^{\oplus bk}$ has codimension $o(Nb)$
+in that space. Intersect further with
+$(gM)^{\oplus bk}$ to obtain \eqref{eq:fill}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{An inverse relation on almost all outputs}
+\label{sec:inverse}
+
+We now prove the essential vanishing of the
+deficit on a kernel. The scalar coefficients
+in this statement can belong to the entire
+invariant field.
+\begin{proposition}\label{pr:kernel}
+Let $S$ be free in $r$ rows, let
+$P_l:S\to M^q$ have free graph and take
+$c_l\in\mL$, for $1\le l\le a$. Put
+\[
+           P=\sum_l c_l P_l,\qquad K=\ker P,\qquad t'=\rho(PS).
+\]
+For every independent $U$ of finite cost,
+$\delta_U(K)=0$.
+\end{proposition}
+
+\begin{proof}
+If $t'=0$ then $K=S$ and the claim follows
+from the free case. Assume $t'>0$.
+Use the coefficient spaces of
+Section~\ref{sec:approx} for the entries $c_l$.
+Although the coefficients now belong to
+$\mL$, \eqref{eq:mul} uses only the invariant
+field and still applies.
+
+\paragraph{Choice of coefficient spaces.}
+We take an arbitrarily small $\epsilon>0$
+with $\epsilon<t'$. Choose consecutive spaces
+spanned by monomials with dimensions $m,d$,
+respectively, so that $mt'/d>t'-\epsilon$.
+Fix bases $\lambda=(\lambda_j)_{j\le m}$
+and $\mu=(\mu_j)_{j\le d}$ over $\mE$.
+With $V=M^d$ the free coefficient image
+\[
+           Z=\im\left(D:S^{\oplus m}\longrightarrow V^q\right)
+\]
+of \eqref{eq:eval} has $z=\rho Z\ge mt'$.
+Choose a differentiability point
+$t'-\epsilon<\tau<z/d$ as in
+Corollary~\ref{cor:fill}. By \eqref{eq:mul}
+we also have $\tau<t'$. The coefficient
+spaces and this slope are henceforth fixed.
+
+Use $N$ independent copies of the entire
+diagram on the first sample, all disjoint
+from $U$. Take $k,b,L,g$ from the corollary.
+Write
+\[
+ \begin{aligned}
+    X&=\bigoplus_i S_i^{\oplus b},\qquad Y=M^{bk},\\
+    Q&=L\diag_{i,j}P_i=\sum_l c_l Q_l:X\longrightarrow Y,\qquad
+                   Q_l=L\diag_{i,j}P_{l,i}.
+ \end{aligned}
+\]
+Here $i=1,\ldots,N$ is the copy and
+$j=1,\ldots,b$ repeats that same copy.
+The notation $P_i$ in the diagonal means
+the $i$-th copy of the whole map $P$, and
+$P_{l,i}$ that of $P_l$. The rational matrix
+$L$ now acts on the $bNq$ outputs after
+evaluation. Each $Q_l$ has free graph.
+
+Let $\widehat Q:X^{\oplus m}\to Y^{\oplus d}$
+be the formal multiplication matrix of $Q$,
+so $\ev_\mu\widehat Q=Q\ev_\lambda$.
+Before evaluation it is the same $L$ applied
+to the independent copies and repetitions
+of $D$, up to reordering rows. Thus its
+image is exactly $LW_b$.
+
+\paragraph{A common denominator.}
+The scalar $\gamma=\sum_j\mu_jg_j$ is
+nonzero by independence of the basis over
+$\mE$. The space and two maps
+\[
+  \begin{aligned}
+     \cR&=\{(v,y)\in X^{\oplus m}\oplus Y:
+                                \widehat Qv=g y\},\\
+     H(v,y)&=y,\qquad J(v,y)=\gamma^{-1}\ev_\lambda v
+  \end{aligned}
+\]
+satisfy
+\begin{equation}\label{eq:right}
+                  QJ=H,\qquad Y'=H\cR,\qquad
+                  \rho Y-\rho Y'=o(Nb).
+\end{equation}
+The equality follows by evaluation, and
+the codimension assertion is \eqref{eq:fill}
+since $y\mapsto gy$ is injective. The space
+$\cR$ and the graph of $H$ are free because
+all formal multiplication entries and $g$
+use free scalar graphs. The map $J$ is a
+linear combination over $\mL$ of maps with
+free graphs. The choice of the invariant
+free field for the coefficient bases is what
+ensures the denominator works. We have no
+need to express $g$ by ordinary scalars of
+the original ultraproduct field.
+
+Put $K_0=\bigoplus_i K_i^{\oplus b}$. Then
+\begin{equation}\label{eq:gapt}
+         K_0\subseteq\ker Q,\qquad
+         \rho\ker Q-\rho K_0\le Nb(t'-\tau)+o(Nb)
+\end{equation}
+by \eqref{eq:right} and rank-nullity.
+The shear $(x,w)\mapsto(x+Jw,w)$ on
+$X\oplus\cR$ sends $\ker Q\oplus\cR$ onto
+\[
+            \cL_Q=\{(x,w)\in X\oplus\cR: Qx=Hw\}.
+\]
+It preserves the deficit by
+Section~\ref{sec:projectmetric}. We next
+prove that on a large free restriction
+$\cL_Q$ itself has zero deficit.
+
+\paragraph{Lifting the coefficient equations.}
+Take
+\[
+             X'=\bigcap_l Q_l^{-1}Y'\quad\text{in }X .
+\]
+This space is free of codimension $o(Nb)$
+because the number of $Q_l$ is fixed.
+Let $\cL'_Q=\cL_Q\cap(X'\oplus\cR)$.
+Use the free space
+\[
+          X''=\{(x,(w_l))\in X'\oplus\cR^{\oplus a}:
+                             Hw_l=Q_l x\ \text{for all }l\}.
+\]
+It projects onto $X'$ with free graph since
+each $Q_l x$ belongs to $Y'$. Pulling
+$\cL'_Q$ back to $X''\oplus\cR$ by this
+projection on the first factor preserves
+its deficit by \eqref{eq:relde}. The pulled
+back condition is exactly
+\[
+                          w-\sum_l c_l w_l\in\ker H.
+\]
+Indeed $H$ commutes with the invariant
+scalars. This subspace is an elementary
+shear of $X''\oplus\ker H$, which is free.
+It follows that $\delta_U(\cL'_Q)=0$. This
+argument uses all lifts and does not
+choose a linear section of the surjection.
+
+Let $\cR'$ be the subspace of $(v,y)\in\cR$
+with each of the $m$ entries of $v$ in $X'$.
+This is free and has codimension $o(Nb)$
+because $m$ is fixed. Then $J\cR'\subseteq X'$,
+since each invariant scalar preserves $X'$.
+Consequently the inverse shear applied to
+$\cL'_Q$ gives a subspace of zero deficit
+between
+\[
+           (K_0\cap X')\oplus\cR'
+                    \quad\text{and}\quad
+                       \ker Q\oplus\cR .
+\]
+The rank gap between the ends is at most
+$Nb(t'-\tau)+o(Nb)$ by \eqref{eq:gapt}.
+Write $K'=K_0\cap X'$. By additivity and
+\eqref{eq:reversemono} applied from the
+smaller end to the intermediate space,
+\begin{equation}\label{eq:kprime}
+                  \delta_U(K')\le Nb(t'-\tau) f+o(Nb).
+\end{equation}
+
+\paragraph{Recovering the full input.}
+Rank loss alone need not control a price
+loss. Here we can use separately that $K_0$
+is built from copies of one fixed subspace
+and that $X'$ is free. First
+\begin{equation}\label{eq:kpricelower}
+                       \phi(K')\ge Nb\,\phi(K)-o(Nb).
+\end{equation}
+Indeed project successively to the $Nb$
+blocks of $K_0$, each time continuing on
+the kernel. The images lie inside copies
+of $K$ with total rank loss $o(Nb)$.
+For every $\delta>0$, lower semicontinuity
+at the fixed $K$ gives price at least
+$\phi(K)-\delta$ at sufficiently small
+loss, uniformly in the block by relabeling.
+At most $o(Nb)$ images are exceptional for
+this $\delta$. Sum using the projection
+inequality and nonnegativity, and then
+let $\delta$ decrease.
+
+For $A\subseteq X$ write
+$A[U]=A\bu M^p+X\bu U$. We have
+\[
+           K'[U]=K_0[U]\cap X'[U].
+\]
+Indeed sums of these spaces are the
+corresponding spaces for sums, and their
+ranks are $(p-u)\rho A+u\rho X$.
+Submodularity now gives
+\[
+        \phi(K'[U])\le\phi(K_0[U])+\phi(X'[U])
+               =\phi(K_0[U])+o(Nb)
+\]
+because $\phi(X'[U])=(\rho X-\rho X')f$
+by the free interval formula. Together
+with \eqref{eq:kpricelower} and
+\eqref{eq:relde} this yields
+\[
+                     Nb\, \delta_U(K)=\delta_U(K_0)\le \delta_U(K')+o(Nb).
+\]
+Divide \eqref{eq:kprime} by $Nb$ and pass
+to the limit. We obtain
+$0\le \delta_U(K)\le(t'-\tau)f\le\epsilon f$.
+Letting $\epsilon$ decrease proves the
+proposition.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Conclusion and filtration formulas}
+\label{sec:conclude}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Proposition~\ref{pr:ordinary} proved the first
+formula of \eqref{eq:cylinders}, hence
+$\delta_U(T)\ge0$. Use also its approximation in
+the reversed order. In the original order
+we get outer spaces
+\[
+          T\subseteq T_j=\{x:C_j x\in Z_j\},\qquad
+                   \rho T_j\longrightarrow\rho T
+\]
+with each $Z_j$ free and $C_j$ a fixed size
+matrix over $\cK$ for each $j$. For clarity
+the arities here can depend on $j$.
+
+The space of $(x,y)$ with $y\in Z_j$ and
+$C_j x-y=0$ is a kernel on a free domain
+as in Proposition~\ref{pr:kernel}. Its
+deficit is zero. Apply the scalar change
+$(x,y)\mapsto(x,y-C_j x)$ to get
+$T_j\oplus0$. By Theorem~\ref{th:invariance},
+$\delta_U(T_j)=0$. Now \eqref{eq:reversemono}
+gives
+\[
+                    0\le \delta_U(T)\le(\rho T_j-\rho T)f .
+\]
+This proves the second formula. The grid
+formula follows by \eqref{eq:cross} as
+explained in Section~\ref{sec:theorem}.
+\end{proof}
+
+The proof gives a useful extension. Suppose
+$T$ of finite cost admits finite systems
+$A_j\subseteq T\subseteq B_j$ with
+$\rho B_j-\rho A_j\to0$. Then both formulas
+hold on $T$ with any independent $U$ of
+finite cost. Use monotonicity on the inner
+spaces for the intersection and on the
+outer spaces in reverse order for the sum.
+There is no need to estimate the limiting
+costs of $A_j$ or $B_j$. The grid statement
+therefore allows these spaces at any step
+of the first chain.
+
+\paragraph{A finite filtration against an arbitrary one.}
+A filtration here is a decreasing left
+continuous family $(x_s)_{s\in\R}$ of
+subspaces approaching the whole space at
+$-\infty$ and zero at $+\infty$, with
+continuity and limits taken in rank.
+Its measure $\mu_x$ has tails
+$\mu_x([s,\infty))=\rho x_s$ and total mass
+equal to the ambient rank. Its integrated
+cost is
+\[
+                       \cF(x)=\int_\R \phi(x_s)\dd s .
+\]
+This is a nonnegative measurable integral by
+lower semicontinuity of the cost.
+
+Suppose $x$ on $r$ rows has finitely many
+heights $a_1>\cdots>a_k$. Write
+$T_i=x_{a_i}$, $T_0=0$, so $T_k=M^r$.
+Assume each $T_i$ is a finite system or
+has the two approximations just described.
+Let $y$ on $p$ rows have finite integrated
+cost on an independent sample. The tensor
+filtration, obtained by adding heights on
+the product of the two chains, has steps
+\[
+                   (x\ctens y)_s=\sum_i T_i\bu y_{s-a_i}.
+\]
+The right side is left continuous by
+contraction in rank. Its measure is the
+convolution $\mu_x*\mu_y$ by
+\eqref{eq:gridrank}. For almost every $s$
+the finitely many $y_{s-a_i}$ have finite
+cost, and
+\begin{equation}\label{eq:thresholdprice}
+ \begin{aligned}
+           \phi((x\ctens y)_s)
+                 &=\int_\R \phi(y_{s-v})\dd\mu_x(v)
+                       +\int_\R \phi(x_{s-v})\dd\mu_y(v),\\
+           \cF(x\ctens y)&=p\,\cF(x)+r\,\cF(y).
+ \end{aligned}
+\end{equation}
+
+Indeed the first integral is the sum with
+coefficients $t_i-t_{i-1}$ in \eqref{eq:grid}.
+For the second use
+\[
+           \phi(x_w)=\sum_{i:a_i\ge w}
+                          (\phi(T_i)-\phi(T_{i-1})).
+\]
+Integration gives the sum with coefficients
+$\rho y_{s-a_i}$. Finally integrate in $s$
+and use translation invariance. The first
+formula holds at every $s$ for which the
+indicated costs of $y$ are finite, including
+at coincident heights.
+
+For instance if $x$ has height one on $T$
+and zero on the remaining quotient, then
+the first term at level $s$ is
+$t\phi(y_{s-1})+(r-t)\phi(y_s)$. The other
+term is
+\[
+                  \mu_y([s-1,s))\,\phi(T).
+\]
+Thus only the mass in a moving interval of
+length one pays for $T$. The choice of the
+included endpoint follows from the actual
+weak inequality in the upper steps.
+
+\paragraph{Scope of the conclusion.}
+These identities are for the relaxed
+determinant on the given samples.
+The proof has allowed a different system
+for every step of the finite chain. It
+does not by itself give a passage to an
+infinite first chain. Pointwise approximation
+of a filtration in rank gives a lower
+semicontinuity inequality, and the converse
+bound for its product needs a separate
+argument. Likewise the formula on two
+arbitrary subspaces of finite cost would
+require control of systems whose complexity
+and coefficient heights can grow before
+taking the rank limit. The calculation of
+the invariant absolute values supplies no
+such uniform bound.
+
+\paragraph{Finite checks.}
+The file
+\texttt{tensor\_products\_after\_relaxation.py}
+uses Python with rational arithmetic. The
+following tests illustrate why the different
+bounds are needed.
+
+\begin{itemize}
+\item In the example of Section~\ref{sec:compression}
+it compares the ranks on single copies with
+the rank on two copies, including commuting
+coefficient matrices as controls.
+\item It compares the two bounds of
+\eqref{eq:twosided} with direct maximal
+minors of polynomial matrices in two
+variables restricted to rational subspaces,
+working over the rational function field. The places use
+the least weighted degree of a nonzero
+term as order, including ties. Both bounds
+can be strict at fixed coefficient degree.
+\item For the projective height on $\Q(t)$
+use the maximum degree minus the degree of
+the common factor of a polynomial list.
+Take $A=(t^n,1)$, $B=(1,t^n)$ and no extra
+entries. The height $n$ falls to zero for
+$A+qB$ at both $q=1$ and $q=-1$.
+This attains the factor two in
+\eqref{eq:fold}. The program tests the
+effect of adjoining more entries as well.
+\item In addition to checking the binomial
+recursion \eqref{eq:bernstein} it computes
+both formulas of \eqref{eq:thresholdprice}
+on ordinary rational flags in three
+dimensions. For an integer matrix of
+independent generators the squared covolume
+of the primitive lattice is the Gram
+determinant divided by the square of the
+greatest common divisor of the maximal
+minors, by Smith normal form. It often
+differs from the squared covolume of the
+displayed generators.
+\end{itemize}
+These calculations test finite identities
+and examples. The lower bounds after the
+rank limit use the proofs above.
+
+\end{document}
