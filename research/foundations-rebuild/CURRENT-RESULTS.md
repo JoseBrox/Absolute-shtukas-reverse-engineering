@@ -43,6 +43,8 @@ The [fixed-horizontal last-point test](../../mailbox/AP-007-fixed-horizontal-she
 
 The [common full-envelope nested chart](../../mailbox/AP-007-nested-full-envelope-generic-isometry-audit.md) preserves the generic metric on the original actor. On the [actual protected Taylor rows](../../mailbox/AP-007-nested-taylor-chart-protected-place-tests.md), two such flags have distinct generic points but the same fixed-place reduction; matched primitive lengths must still use the real original lattices. The [rational Gaussian controls](../../mailbox/AP-007-rational-gaussian-shell-and-marginal-obstructions.md) exclude shell-label-only pricing and independent refunds for a generic chart with Gaussian marginals but dependent rows.
 
+On a chosen original Taylor modification, a [coupled protected chart](../../mailbox/AP-007-descended-native-coupled-protected-charts.md) now gives a positive two-level fibre product and an isometry for both inherited forms. It retains the literal labels by pullback and identifies precisely when the chosen old right would be changed. The actual residual remains unlifted. A [literal multi-prime coset repair](../../mailbox/AP-007-multiprime-literal-coset-repair-toll.md) has one ordered lower toll across all determinant primes, not independent repairs of each output or an upper price.
+
 ## Next decisive tests
 
 1. On the named live intersection, give one map of the two original primitive restrictions that preserves the actual reads and the inherited real infimum norm. Keep the actual charged kernel and verify the remaining second last-point restriction on this same map.
