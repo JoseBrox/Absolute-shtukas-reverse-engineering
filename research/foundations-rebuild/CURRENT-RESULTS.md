@@ -4,7 +4,7 @@
 
 The two routes still have different starting objects. The comparisons below are on the stated original tests or in an explicitly supplied arithmetic model. We do not yet have a general comparison identifying the named prime-power operations with the inherited real degree, or a single foundation that rederives both the prime-sum and Witt arguments.
 
-**Unequal four-mark angular subtraction.** [The arbitrary odd-wall theorem](../../mailbox/AP-007-odd-wall-full-unequal-information-subtraction.md) closes the full information coefficient \(a+b\) on the literal old measured observer, retaining both signs and the old centered additions. Joint finite-cell assembly and a vanishing dyadic carry give an exact same-observer remainder. This removes the angular-absorption premise for this cut, not the uniform arithmetic height requirement or the literal physical-lattice bridge.
+**Unequal four-mark angular subtraction.** [The arbitrary odd-wall theorem](../../mailbox/AP-007-odd-wall-full-unequal-information-subtraction.md) closes the full information coefficient \(a+b\) on the literal old measured observer, retaining both signs and the old centered additions. Joint finite-cell assembly and a vanishing dyadic carry give an exact same-observer remainder. This removes the angular-absorption premise for this cut, not the uniform arithmetic height requirement or the literal physical-lattice bridge. The [ordinary price audit](../../mailbox/AP-007-odd-wall-evaluated-price-and-original-remainder-bound.md) prices the shrinking evaluated witnesses separately from their growing rational maps, and gives a same-field ordinary bound for the original remainder in terms of the actual unchanged weights and additions.
 
 ## Equation-first releases
 
