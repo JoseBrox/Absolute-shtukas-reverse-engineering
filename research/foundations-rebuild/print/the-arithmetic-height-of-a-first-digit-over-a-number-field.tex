@@ -1,0 +1,2890 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\shorttitle}{Height of a first digit}
+\hypersetup{pdftitle={The arithmetic height of a first digit over a number field},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swpar}{ModP/ParabolicBundle}
+\newcommand{\swspec}{ModP/SpectralMeasure}
+\newcommand{\sworb}{ModP/SpectralMeasure/Orbit}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jrleft}[2]{\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jlaw}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jdeg}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\rk}{\varrho}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\info}{\mathcal I}
+\newcommand{\jvar}[2]{\href{\pbase/e39ecff55e652fe29cd9bdee96aba1bda30f2c0c/research/foundations-rebuild/print/the-arithmetic-height-of-first-variation-at-a-marked-point.tex\#L#1}{\textup{#2}}}
+\newcommand{\jcontact}[2]{\swat{\swpar/LocalParabolicDegree}{#1}{#2}}
+\newcommand{\jbasic}[2]{\swat{\swpar/HNFiltration/Basic}{#1}{#2}}
+\newcommand{\jfull}[2]{\swat{Lift/FullNorm/Rules}{#1}{#2}}
+\newcommand{\jcurve}[2]{\swat{Lift/FullNorm/Curve}{#1}{#2}}
+\newcommand{\jorbit}[2]{\swat{\sworb/Splitting}{#1}{#2}}
+\newcommand{\jred}[2]{\swat{Lift/FiltrationCone/LocalPairing}{#1}{#2}}
+\newcommand{\jcut}[2]{\swat{Lift/Height/DigitPoints}{#1}{#2}}
+\newcommand{\mass}{\operatorname{m}}
+\newcommand{\Full}{\operatorname{Full}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\gx}{\widetilde g}
+\newcommand{\HS}{\mathscr H}
+\newcommand{\loc}{\mathfrak l}
+\newcommand{\dnu}{\,d\nu}
+\newcommand{\e}{\mathbf e}
+\newcommand{\ct}{\operatorname{ct}}
+
+\begin{document}
+\firstpage{AP-007.34x8j34}{The arithmetic height of a first digit\\ over a number field}{
+A finite random algebraic integer of house at most $M$
+gives a filtration by its first digit on a logarithmic
+interval $(a,b]$. In the simultaneous arithmetic model,
+assuming full norm there, we bound its integrated height
+by $C_K b\log(2M)$, with $M\ge1$. We also show that
+full norm and the resulting horizontal filtration on
+digit zero are independent of the auxiliary generic
+choices and compatible with extension of the number field
+at a fixed factorial limit. Our construction uses a
+pencil on two fair bits. Two conjugate evaluations
+relate consecutive angular intervals. First variation
+at two of the original marks then produces a sharp
+interval indicator.}
+
+\paragraph{One example.}
+Take independent fair bits $E,F$ with values zero
+and one. All the information of $E$ has height zero.
+That gives no estimate for the cost of retaining
+just the part of its first digit on $(5/4,7/4]$.
+Even less evident is the price for $E+2F$ on
+$(1,2]$. This integer determines both bits, yet
+the squared norm of the requested filtration is
+$\log 2$, half the entropy of the integer.
+
+We construct both flags using the four observations
+\[
+           E,\quad F,\quad E+F,\quad E-F
+\]
+at $0,\infty,1,-1$ on a projective line. At a place
+above two the last two marks merge. The two
+observations still have distinct flags. Keeping
+their joint flag makes the collision useful. It
+forces the first variation at zero to see one side
+of a breakpoint and the variation at infinity to
+see the other side of a different breakpoint.
+Their overlap is exactly the desired interval.
+
+\paragraph{Scope.}
+We construct the horizontal lift using the
+uniform box criterion, generic absorption and
+the parabolic inequality before lifting. The
+price additionally uses the arithmetic determinant
+and the spectral geometry in characteristic two.
+We give a second construction by a strict metric
+contraction. Repeated weights on higher digits
+pose a separate problem.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The statement and its two inputs}\label{sec:aim}
+
+Fix a number field $K$ with ring of integers
+$\cO_K$. Work in the simultaneous Gaussian model of
+\jdeg{251-L371}{\emph{Arithmetic degree and the Witt action
+on marked filtrations} (j21)}. A \emph{letter}
+is a function of finitely many independent uniform
+finite symbols, called sites. We use any finite
+number of fresh sites, of any prescribed cardinalities.
+All couplings used below are finite and rational.
+A letter with values in $\cO_K$ has house
+\[
+           M_V=\max\{2,\ |\sigma(V(o))|:
+                  \sigma:K\hookrightarrow\C,\ o\text{ a sample}\}.
+\]
+Thus all embeddings and all sample values count.
+
+\paragraph{The arithmetic height.}
+Our row has rank one. On an ordinary $d$-dimensional
+model the corresponding rank is dimension divided
+by $d$. A filtration, also called a flag, has
+decreasing steps $x_t$ at real heights $t$, retaining
+heights at least $t$. Write $\rk$ for rank. The
+law of its heights has upper tail $\rk x_t$. The
+joint law of two flags has upper quadrant masses
+$\rk(x_s\cap y_t)$. Define
+\[
+  \pair{x}{y}=\E[xy],\qquad \|x\|^2=\E[x^2],\qquad
+                   d(x,y)^2=\E[(x-y)^2].
+\]
+The two random heights in the expectation have
+this joint law. A flag $x\co y$ adds their heights
+on the grid of the two chains. These conventions
+extend by completion. The operation $\co$ gives
+twice the metric midpoint and need not be
+associative.
+
+Use the fixed factorial ultralimit with scale
+$h=m!$. For a definable subspace $A_m$ write
+$f_0(A_m)$ for minus its degree with the primitive
+lattices and the original unit metric. For a limiting
+subspace $A$ and a tight flag $x$ put
+\begin{align}
+  \phi(A)&=\inf_{[A_m]=A}\lim_m f_0(A_m)/h,\qquad
+  \Phi(x)=\int_{\R}\phi(x_t)\dd t, \label{eq:phi}\\
+  H_\Lambda(x)&=\inf_y\{\Phi(y)+\Lambda d(x,y)\}
+                 \qquad(0\le\Lambda<\infty).\label{eq:h}
+\end{align}
+The brackets use rank distance
+$\rk(A+B)-\rk(A\cap B)$. In the integral take
+intrinsic limiting steps, equivalently steps of
+representatives at continuity levels. Tight means
+approximable in $d$ by clamping the heights to
+bounded intervals. Give other flags infinite
+$\Phi$. We use
+$\Phi=\sup_{\Lambda<\infty}H_\Lambda$ and lower
+semicontinuity, from
+\jdeg{2439-L2488}{j21, definition of $\phi$} and
+\jdeg{2768-L2889}{the integrated height theorem}.
+These are the ordinary heights, with no modification
+of any finite lattice.
+
+\paragraph{The horizontal digit.}
+Write $\nu$ for the measure $\dd\mu/\mu$ on
+$(0,\infty)$. A first-digit profile on $d$ letters
+is a list $a=(a_i)_{1\le i\le d}$ of bounded
+nonnegative measurable functions, supported in a
+compact subinterval of $(0,\infty)$. We identify
+functions equal almost everywhere. In the full
+digit notation the entries on digits $j\ge1$
+are zero. The variable $\mu$ records the position
+in a logarithmic interval, also called the angular
+coordinate. Write
+\[
+          \|a\|_2^2=\sum_i\int a_i^2\dnu,\qquad
+          \mass(f)=\int f\dnu
+\]
+for a list $a$ and a scalar function $f$.
+
+We recall the input defining the digit on the
+arithmetic row. At each factorial stage reduce first at
+generic primes tending to infinity. In the residue
+model use the spectral family of the units digit,
+of weight $a_i(\mu)$ on coordinate $i$ in the unit
+$h$. Restrict the family to the reduced letter $V$.
+Restriction here measures the translation of a
+uniform independent auxiliary argument $D$ by $V$.
+Add the two flags on $D$ and $D+V$ and project
+onto the flags depending on the original sample. Pass
+first to the generic limit at the stage and then
+to the fixed factorial limit. Denote the result by
+$\tau_a(V)$. The precise restriction and comparison
+are those of \jdeg{2150-L2196}{j21} and the
+\swat{Lift/DigitPoint/DigitFiltration}{177-L251}{limit digit
+construction}. We write
+\[
+       \Full_K(a,V)\quad\Longleftrightarrow\quad
+                      \|\tau_a(V)\|=\|a\|_2 .
+\]
+This test does not require the letter itself to be
+uniform modulo the generic primes.
+
+Let $\iota$ be the isometric generic reduction
+of the horizontal cone. Write $\zeta^K_a(V)$
+for the centered flag whose image is nearest
+to $\tau_a(V)$ among the images of centered
+flags. Centered flags are generated from the
+Gaussian coefficient flags by nonnegative dilations,
+Harder--Narasimhan fibres off the marks and
+metric closure. We call $\zeta$ an \emph{exact
+lift} when $\iota\zeta=\tau$. On digit zero
+we give a construction of this lift before
+using any of the height estimates. We do not
+assume the general
+\swat{Lift/FullNorm/Main}{470-L479}{full norm lifting theorem}.
+The choice of superscript includes
+all admissible generic and spectral choices.
+We omit it within one model.
+
+\begin{theorem}\label{th:main}
+Let $V$ be a scalar letter in $\cO_K$ and
+$J=(a,b]$ with $0<a<b$. If $\Full_K(\one_J,V)$,
+then
+\begin{equation}\label{eq:main}
+              \boxed{\quad \Phi(\zeta_{\one_J}(V))
+                          \le C_K b\log M_V .\quad}
+\end{equation}
+The constant is uniform in the law, the endpoints
+and the penalty in \eqref{eq:h}. More generally,
+if $f\ge0$ has bounded variation and compact
+support in $(0,\infty)$, and $\Full_K(f,V)$, then
+\begin{equation}\label{eq:bv}
+              \Phi(\zeta_f(V))\le C_K\log M_V
+                      \int_0^\infty t\, (Df)^-(\dd t).
+\end{equation}
+Here $(Df)^-$ is the negative part of the
+distributional derivative, including the last
+drop to zero.
+\end{theorem}
+
+\begin{theorem}\label{th:field}
+Let $K\subset K'$ be number fields with the
+simultaneous scalar extension $j$ on horizontal flags.
+Fix the factorial filter, allowing separate admissible
+generic choices in the two models. For a vector
+of letters $V$ over $\cO_K$ and any first-digit
+profile $a$ one has
+\[
+       \Full_K(a,V)\ \Longleftrightarrow\ \Full_{K'}(a,V).
+\]
+Under full norm the points are exact lifts and
+can be constructed by operations on the horizontal
+row without choosing a generic prime. They satisfy
+\begin{equation}\label{eq:field}
+                     j\zeta^K_a(V)=\zeta^{K'}_a(V).
+\end{equation}
+This includes a change of choices for $K'=K$.
+\end{theorem}
+
+Equation \eqref{eq:field} identifies points. Extension
+of approximants gives the upper comparison of
+heights. Descent of arbitrary height minimizers is
+a different assertion.
+
+\paragraph{Plan.}
+A collision above two bounds the slope law for
+four observations on two bits. A variation there
+produces a convergent sequence of horizontal
+flags for the entire first-digit period. Incidences
+and a finite coupling extend the construction
+to all letters. For the price we calculate the
+residue filtration at two more points, the
+nontrivial cube roots of unity. Large weights
+at these points force a specific
+reduction of the horizontal digit. Small weights
+on the preceding period then reproduce a desired
+filtration on the current period. The cost of this
+operation forms a convergent series once the
+terminal cost is controlled at every finite
+penalty. We use the arithmetic first variation
+theorem at the old marks to pass from continuous
+weights to indicators.
+
+\Needspace{8\baselineskip}
+\ntitle{Operations on the original flags}\label{sec:rules}
+
+We record the rules used in the proof. Reference
+numbers in links to the source refer throughout to
+the edition \texttt{6b1a33c1a329}.
+
+\paragraph{Flats and translations.}
+The metric cone is CAT(0). For all $x,y,z$,
+\begin{equation}\label{eq:super}
+ \pair z{x\co y}\ge\pair zx+\pair zy,\qquad
+       |\pair zx-\pair zy|\le\|z\|d(x,y).
+\end{equation}
+The first inequality follows from the midpoint
+inequality, the second from the cone metric. On a
+\emph{flat}, a subcone where the products are
+additive, the rules are Euclidean. In particular
+one can regroup sums there. For a single triple
+the equality $\pair z{x\co y}=\pair zx+\pair zy$
+is the splitting test for regrouping. Indeed $x\co(y\co z)$ is within
+$\|z\|$ of $x\co y$ and its product with $z$
+increases by at least $\|z\|^2$. This forces it
+to equal $(x\co y)\co z$. To see the last step
+in general, if $d(w,x)\le\|y\|$ and
+$\pair wy\ge\pair xy+\|y\|^2$, expand
+$d(w,x\co y)^2$ using \eqref{eq:super}.
+The result is at most zero. We use the
+\jlaw{245-L270}{splitting and flatness rules of j20}.
+
+We call $X^-$ a chosen opposite of $X$ if
+$X\co X^-=0$. A point $z$ is split by this pair
+if $\pair zX+\pair z{X^-}=0$. On the split set
+adding multiples of $X$ is a translation, with
+inverse given by the same multiples of $X^-$.
+In products against another split point, this
+translation acts by ordinary addition. These
+uses of subtraction require the specified pair.
+
+\paragraph{Information.}
+For a uniform sample $U$ its information flag
+$\info(U)$ has Gaussian coefficient one on
+the sample. For an observation $Z$ of $U$, take
+the nearest point to $\info(U)$ fixed by local
+permutations preserving $Z$. This defines
+$\info(Z)$. A point \emph{depends on} $Z$ if it
+is fixed by those permutations. We use
+\[
+  \|\info(Z)\|^2=\ent(Z)
+                 =-\sum_{\Pr(Z=z)>0}\Pr(Z=z)\log\Pr(Z=z).
+\]
+Information adds under $\co$ for independent
+observations. Its product on two observations
+conditionally independent given a common
+deterministic function is the entropy of that
+function. This includes nested observations.
+See \jlaw{430-L455}{j20, information} and
+\jlaw{1814-L1829}{its common function theorem}.
+For a uniform sample the negative coefficient
+in its frame gives an opposite splitting every
+centered flag depending on the sample.
+
+At each $\Lambda$, $H_\Lambda$ is nonnegative,
+positively homogeneous, subadditive under $\co$
+and invariant under local permutations. Conditional
+projection, meaning nearest point on the fixed set,
+does not raise it. Information flags and the chosen
+coefficient opposites of uniform samples have zero
+height. These facts follow from
+\swat{Lift/Height/Lipschitz}{442-L501}{the height
+and projection rules} and
+\swat{Lift/Height/Lipschitz}{587-L635}{the zero
+height calculations}. They pass to $\Phi$ by
+taking the supremum. In particular shifts by
+information on its split set can be removed at
+no cost.
+
+\paragraph{Vertical rules before lifting.}
+Use $\iota$ only for reduction at the generic
+primes. Later a bar will denote reduction at
+one fixed place. We separate the following
+inputs because none requires a general lifting
+theorem. Write $\mass(a)=\sum_i\mass(a_i)$
+for lists of profiles.
+\begin{enumerate}
+\item Under a common full profile the smaller
+profiles, and profiles bounded by fixed multiples
+of it, have full norm. Their $\tau$'s add by
+$\co$ and have the ordinary $L^2(\nu)$ products
+summed over coordinates. This includes selecting
+some coordinates and putting zero weights on
+the others. On a vector with the same full
+profile on each coordinate one can use any
+basis of linear forms over $K$, clearing
+denominators. The point for the whole vector
+with equal weights is unchanged. The point
+for a single form is unchanged by nonzero scalar
+multiplication. Indeed the change of basis is
+invertible at the generic primes. See
+\swat{Lift/DigitPoint/DigitFiltration}{294-L326}{linear
+maps} and
+\swat{Lift/DigitPoint/DigitFiltration}{769-L825}{full
+norm on the generic image}.
+\item For a uniform integer box modulo $2^d$
+on the standard representatives, the union
+of $d$ consecutive intervals $(v,2v]$ on digit
+zero is full. The point for the indicator is
+the information of the box and lifts exactly.
+This holds jointly on independent coordinates.
+Here we use the
+\swat{Lift/FullNorm/Criterion}{52-L94}{fixed
+residue criterion} on rational integers. It
+identifies the fixed-place reduction of the
+nearest flag with the residue information.
+Thus its norm already equals the profile norm.
+The nearest point inequality then forces an
+exact lift. Its product with the information of
+the box is the full mass by the next rule, so
+the two points agree. This is the only uniform
+box input needed below.
+\item A flag in the generic cone \emph{absorbs}
+a translation by $V$ for $a$ if beside that flag
+the reading with weights $a$ on a fresh uniform
+argument plus $V$ agrees with the reading on
+the argument alone. We use this condition on
+the representing families, in the sense of
+\swat{Lift/DigitPoint/Basic}{257-L289}{the absorption
+bound}. The restriction $\tau_a(V)$ absorbs $V$
+for $a$, and $\iota(C\info(U))$ absorbs every
+function of $U$ for weights at most $C$.
+The sum of two absorbers for the same weights
+absorbs the sum of their translations. If $V$
+is full for $a$ and $Z$ absorbs $V$ for $b$,
+then $\pair{\tau_a(V)}Z\ge\int a b\dnu$, summed
+over coordinates. Projection onto the image
+of the centered cone only increases this product
+when $Z$ belongs to that image. For $U$ uniform
+determining $V$, we have
+\begin{equation}\label{eq:mass}
+ \pair{\tau_a(V)}{\iota\info(U)}=\mass(a),\qquad
+ \pair{\tau_a(V)}{\iota\info(U)^-}=-\mass(a).
+\end{equation}
+The first lower bound is absorption with
+$b=1$. The second is the
+\swat{Lift/DigitPoint/Basic}{194-L223}{opposite
+bound}. They sum to zero, so both are sharp
+by \eqref{eq:super}. The same equalities hold
+for the nearest horizontal flag.
+\item If $a$ is full on $V$ and $Z$ is independent
+of $V$, the profile is full on $V+W$ for every
+function $W$ of $Z$. With $a\le C$ and
+$D=C\info(Z)$,
+\begin{equation}\label{eq:absorb}
+   \tau_a(V+W)\co\iota D=\tau_a(V)\co\iota D .
+\end{equation}
+Use \swat{Lift/DigitPoint/DigitFiltration}{372-L386}{independent
+orthogonality} and the
+\swat{Lift/FullNorm/Main}{159-L178}{translation
+lemma at nonpositive product}. Taking norms
+shows $\pair{\tau_a(V+W)}{\iota D}=0$ as well.
+A deterministic translation costs no information.
+\end{enumerate}
+After exact lifting all the corresponding
+equalities hold on the horizontal row, by
+isometry.
+
+\begin{lemma}[One-sided cut]\label{lem:cut}
+Let independent uniform samples $U,Z$ determine
+$V,W$ respectively. For a profile $f$ and $c\ge0$
+put $a=(f-c)_+$ and $b=\min(f,c)$ coordinatewise.
+Suppose $a,b,f$ are full on $V,W,V+W$ respectively.
+Put $x=\zeta_a(V)$, $y=\zeta_b(W)$,
+$z=\zeta_f(V+W)$. If $z$ is an exact lift,
+so is $x$. For $C\ge\|f\|_\infty$ we have
+\begin{equation}\label{eq:cut}
+ \big((z\co c\info(U))\co(c+C)\info(Z)\big)\co C\info(U)
+             =(x\co y)\co(c+C)\info(U,Z).
+\end{equation}
+Thus $x$ is recovered by free additions and
+conditional projection. Neither component
+has height greater than that of $z$.
+\end{lemma}
+
+\begin{proof}
+This is the
+\swat{Lift/FullNorm/Main}{199-L274}{cut lemma
+before the lifting theorem} with the
+\jcut{87-L120}{final padding}. We recall why only
+the upper piece needs to be recovered.
+Set $F_0=c\info(U)$, $G_0=(c+C)\info(Z)$,
+\[
+   L_0=(z\co F_0)\co G_0,\qquad
+   R_0=(y\co F_0)\co G_0 .
+\]
+Then $d(L_0,R_0)\le\|a\|_2$. Indeed before
+adding $G_0$, the second flag is the nearest
+lift of $\tau_b(W)\co\iota F_0$ by the
+\swat{Lift/DigitPoint/Basic}{227-L239}{independent
+information rule}. This vertical sum equals
+$\tau_b(V+W)\co\iota F_0$ by \eqref{eq:absorb}.
+The distance bound follows by contraction
+and the full profile metric on $V+W$.
+
+Now $\iota L_0$ absorbs $V$ for $f$ by adding
+the translations $V+W,0,-W$. Hence
+$\pair x{L_0}\ge\int af\dnu$, with the sum
+over coordinates understood. By independence
+$R_0=(y\co G_0)\co F_0$ and
+$\pair x{R_0}=\pair x{F_0}=c\mass(a)$.
+The gain is at least $\|a\|_2^2$. Since
+$\|x\|\le\|a\|_2$, equality forces
+$\|x\|=\|a\|_2$ and $L_0=R_0\co x$. Equality
+of norms in the nearest point projection gives
+the lift. Independent terms regroup. Adjoin
+$C\info(U)$ to make both information coefficients
+equal, giving \eqref{eq:cut}. Remove the last
+term on the right by the chosen opposite of
+the whole sample and project to the separate
+samples. The order of the three additions on
+the left matters.
+\end{proof}
+
+In particular the case $c=0$ recovers any
+full independent summand of a letter whose
+flag lifts. Once exactness is known for both
+flags, \eqref{eq:absorb} itself gives this
+recovery.
+
+\paragraph{Scalar extension.}
+The simultaneous extension $j$ preserves rank
+and finite systems of linear equations. It
+preserves the Gaussian input flags, the local
+permutation actions and the information flags.
+For the last assertion one can approximate the
+projection by convex combinations along geodesics
+of the orbit. Indeed the projection onto the closed
+convex hull of that orbit of any fixed point is
+again fixed, so the closest fixed point lies in
+the hull. This proves the assertion even for a
+nonuniform observation.
+
+Extension respects the finite section and Taylor
+equations defining Harder--Narasimhan fibres at
+base points. By continuity it preserves the
+limiting fibres and hence centered flags. If two
+independent summands are known to sum to a given
+point after extension, the upstairs projections
+recover those extended summands. We will not
+need a commutation theorem for arbitrary
+projections and scalar extension.
+
+\Needspace{8\baselineskip}
+\ntitle{Section spaces and a linear pencil}\label{sec:pencil}
+
+Let $z=(z_i)$ be flags at distinct points $s_i$
+of the projective line. Write $\HS(z)$ for the
+Harder--Narasimhan filtration of this system,
+$H_t(z)$ for its fibre at $t$, and $\ct(A)$ for
+the constant bundle filtration with value $A$.
+The subscript on $H_t(z)$ is a point of the line
+when $z$ is a list of marks. For a single flag
+$H_\Lambda(x)$ always denotes the height
+\eqref{eq:h}. Write $\Vs(z)=\|\HS(z)\|^2/2$.
+
+\paragraph{Finite sections.}
+Here is the integral version of the construction.
+For integral jumps bounded by $R_i$ in absolute
+value and $R=\sum R_i$, take degree $d$ homogeneous
+polynomials on the line with coefficients in the
+row. At $s_i$ the Taylor coefficient of order $k$
+must belong to the step $(z_i)_{R_i-k}$. Use
+the reciprocal chart at infinity. Denote the
+resulting space by $S_d$. At an unmarked point
+$t$ its image by evaluation is the step of
+$H_t(z)$ at $R-d$. Its kernel is $S_{d-1}$
+times a linear form vanishing at $t$, since
+that form is a unit at every mark. Thus, for
+the random slope $D$ of the fibre,
+\begin{equation}\label{eq:series}
+               \rk S_d=\E[(D-R+d+1)_+].
+\end{equation}
+This law is independent of $t$. We use the
+\jvar{305-L368}{section formula} and
+\jbasic{74-L84}{integral approximation}.
+On the full limiting cone we compute at scale
+$h$, then divide the jumps by $h$. In the
+fixed positive characteristic model the ordinary
+real-weight operation also agrees with the
+integral calculation for integral jumps, by
+\swat{\swpar/HNFiltration/Frobenius}{153-L217}{Frobenius
+compatibility}. These conventions will matter
+when one period is folded at different scales.
+
+\paragraph{Comparison by a bundle filtration.}
+A test $\Omega$ assigns a filtration on the
+generic row of the line with its bundle data.
+Its expense $\deg\Omega$ enters with a minus
+sign. Write $\loc_s(w,\Omega)$ for its local
+parabolic degree, also called contact, with
+weight $w$ at $s$. This is the ordered pairing
+from the local Taylor lattices on the line.
+It uses the order of vanishing at $s$. It is
+distinct from a finite-place pairing of arithmetic
+lattices. We list the exact source estimates used
+below, for tests of finite expense.
+\begin{align}
+  \sum_i\loc_{s_i}(z_i,\Omega)-\deg\Omega
+     &\le\pair{\HS(z)}{\Omega}
+       \le\pair{H_t(z)}{\Omega(t)},\label{eq:test}\\
+  \loc_s(w,\Omega)&\le\pair{\Omega(s)}w,\notag\\
+  \loc_s(w\co y,\Omega)&\ge
+             \loc_s(w,\Omega)+\pair{\Omega}{\ct(y)}.\label{eq:contact}
+\end{align}
+For the fibre inequality use the whole limit
+cone or a fibre known to have its full norm,
+as in our uses below. For a constant test the
+expense vanishes and contact is ordinary product.
+Changing a weight by distance $b$ changes contact
+by at most $b\|\Omega\|$, and moves $\HS$ and
+each fibre by distance at most $b$. Pullback
+under a rational map multiplies expense by its
+degree. At a point of multiplicity $e$ over
+$s$ it gives contact against $ew$ at least
+$e\loc_s(w,\Omega)$, for integral $e$ up to
+that multiplicity.
+
+Adding new marks of weights $y_j$ at $t_j$ gives
+\begin{equation}\label{eq:second}
+  \|\HS(z,y)\|^2\le\|\HS(z)\|^2+
+       2\sum_j\pair{H_{t_j}(z)}{y_j}
+                         +\Big(\sum_j\|y_j\|\Big)^2 .
+\end{equation}
+Indeed use the second-order bound by the old
+contacts and then the fibre inequality. See the
+\jcontact{77-L162}{local degree rules},
+\jbasic{187-L231}{variational principle} and
+\jbasic{259-L283}{second-order inequality}.
+The squared norm of the filtration equals the
+second moment in \eqref{eq:series}, also after
+integral approximation.
+
+\paragraph{Two height estimates.}
+For $n$ fixed marks and an evaluation point in
+$\cO_K\cup\{\infty\}$, all finite coordinates of
+house at most $M\ge2$, we use
+\begin{equation}\label{eq:eval}
+ H_\Lambda(H_t(z))\le\sum_i H_\Lambda(z_i)
+             +C_n\log M\Big(\sum_i\|z_i\|\Big)^2
+                  \qquad(t\text{ unmarked}).
+\end{equation}
+This includes a pair of conjugate roots of a
+monic quadratic over the base with the same
+base flag at both roots and base evaluation.
+The two inputs then use the same approximant.
+See \jvar{1032-L1167}{j33, evaluation and descent}.
+Finite-place losses retained there may be dropped
+for this upper bound.
+
+In fact the constants here can be taken independent
+of the field. For $N$ nodes including evaluation,
+take the integral factor $\gamma_i$ of
+\jvar{486-L517}{j33} to be the product of all
+finite differences at that finite node, and
+$\gamma_\infty=1$. At every embedding take the
+same normalized radius $[4(2M)^{N-1}]^{-1}$.
+The physical radius $|\sigma\gamma_i|$ times this
+radius is at most $1/4$ and at most one quarter
+of the distance to each other finite node, by
+retaining that particular factor in the product.
+The reciprocal disc at infinity is disjoint as
+well. Thus the logarithmic cost per node is at
+most $\log 4+(N-1)\log(2M)$ in any degree.
+
+For variation at an existing mark $v$ we use
+\jvar{239-L303}{j33, Theorem 1 and Corollary 2}
+and \jvar{947-L1031}{the coefficient splitting
+lemma}. Suppose $z_v$ is a nonnegative multiple
+of a uniform site information flag, $D$ is tight
+and split by that flag and its coefficient opposite,
+and the other heights $\Phi(z_i)$ are finite.
+Let $z[\epsilon D]$ change just $z_v$ to
+$z_v\co\epsilon D$. Then
+\begin{equation}\label{eq:variation}
+\begin{gathered}
+   \|D\|^2=2\Vs(z),\qquad
+   \limsup_{\epsilon\downarrow0}
+   \frac{\Vs(z[\epsilon D])-\Vs(z)}{\epsilon}
+                    \ge 2\Vs(z)\\[-2pt]
+ \Longrightarrow\quad
+  \Phi(D)\le \sum_{i\ne v}\Phi(z_i)
+          + C_n\log M\Big(\sum_i\|z_i\|\Big)^2 .
+\end{gathered}
+\end{equation}
+The arithmetic flag giving the derivative is the
+successive image of the first permitted Taylor
+coefficients at $v$. Equality in the derivative
+bound identifies $D$ with that very flag.
+
+\paragraph{The binary plane.}
+Let $E,F$ be independent uniform bits on separate
+sites with the ordinary representatives zero and
+one. Put $L=\log 2$ and set
+\[
+ \begin{array}{lll}
+  X=\info(E), & Y=\info(F), & B=\info(E,F)=X\co Y,\\
+  Q_\pm=\info(E\pm F),&
+  R=\info(E+F\bmod2).&
+ \end{array}
+\]
+For $u>0$ put $I=I_u=(u,2u]$. Write
+\[
+   P_t(f)=\zeta_f(E+tF),\quad X_f=P_0(f),\quad
+   Y_f=P_\infty(f)=\zeta_f(F),\qquad B_f=X_f\co Y_f
+\]
+for a first-digit function supported in $I$.
+Before lifting, an unmarked $t\in\cO_K$ at
+which the full pair is defined gives the vertical
+test
+\begin{equation}\label{eq:raw}
+ \pair{\iota H_t(z)}{\tau_g(E+tF)}
+    \ge\int_I g(\mu)
+           \left(\sum_i\min(f_i(\mu),\mu)-\mu\right)\dnu ,
+\end{equation}
+provided $\iota z_i$ absorbs the letter $E+s_iF$
+(or $F$ at infinity) with weight $f_i$ on $I$.
+This is the
+\swat{Lift/DigitPoint/ParabolicDegree}{213-L244}{generic
+parabolic inequality} with the
+\swat{Lift/Pencil/Pairs}{39-L79}{absorption
+test}. The two bits jointly have full norm for
+$\one_I$. Their Taylor coordinates at $t$
+therefore have full norm for $(g,0)$ by
+change of basis, and these weights interlace
+because $g$ uses only digit zero. The expense
+bound for this test is $\int g\,\dd\mu$.
+In particular $z_i$ equal to $a$ times
+information determining the letter works with
+$f_i=a\one_I$. Equation \eqref{eq:raw} pairs
+the actual generic restriction with the generic
+image of an ordinary HN output.
+
+\Needspace{8\baselineskip}
+\ntitle{Two marks that meet above two}\label{sec:collision}
+
+Fix a place above two. A bar denotes reduction
+of the primitive steps in the residue layer,
+followed by the factorial limit. This map to
+the full residue ultrapower preserves norms,
+contracts distances and respects local permutations.
+Consequently products can increase. It preserves
+a sum if the corresponding product is unchanged.
+The information of a uniform sample and its
+chosen coefficient opposite reduce to the same
+two constant flags in the residue model.
+Products with this pair on its split set are
+preserved, by \eqref{eq:super} applied to the
+opposite sum. See \jred{40-L121}{fixed-place
+reduction} and \jred{131-L184}{preserved pairs}.
+
+\begin{lemma}\label{lem:info}
+For every observation $Z$ of a finite uniform
+sample $U$, $\overline{\info(Z)}$ is the constant
+image of the residue information of $Z$. In both
+models
+\begin{equation}\label{eq:qr}
+  X\co R=Y\co R=X\co Y=B,\qquad
+                   Q_+\co Q_-=B\co R .
+\end{equation}
+The joint ranks of steps of $Q_+,Q_-$ at continuity
+levels are preserved by reduction in the limit.
+\end{lemma}
+
+\begin{proof}
+Put $A=\overline{\info(U)}$.
+Its projection $P$ to the fixed set for $Z$
+lies in the closed convex hull of its orbit as
+in Section~\ref{sec:rules}. Thus $P$ is constant
+and equals the residue information of $Z$.
+For any fixed $T$, $\pair AT\le\pair PT$. Indeed
+$\pair AP=\|P\|^2$ by varying the scale in the
+projection problem. Compare $P$ to $P\co tT$
+there and use \eqref{eq:super}, then let
+$t\downarrow0$. Now take $T=\overline{\info(Z)}$.
+By contraction $\pair AT\ge\ent(Z)$. Since
+$\|P\|^2=\|T\|^2=\ent(Z)$, equality forces $P=T$.
+
+Each of the three pairs of bits in the first
+formula is independent and determines both bits.
+For the second, condition on parity. On the even
+class $E-F$ is constant and on the odd class
+$E+F$ is constant. Thus the product of $Q_+$
+and $Q_-$ is $L$. Both sides of the second
+formula have squared norm $5L$ and their mutual
+product is at least $5L$ by nesting and
+\eqref{eq:super}. This proves the identities
+without assuming that $X$ and $Q_+$ have product
+equal to their mutual information.
+
+For the last assertion, at a finite stage the
+primitive reduction of an intersection is
+contained in the intersection of the reductions.
+The quadrant ranks therefore can only increase.
+The integral of the differences is the gain of
+product, zero here by the first assertion. One
+can first use clamped heights, then enlarge the
+clamps and use convergence of the two second
+moments. The quadrant inequalities pass to the
+limit at continuity levels by rank convergence
+of steps. As the limiting marginal laws agree,
+zero integral gives equality at all such pairs
+of levels, by the marginal bounds.
+\end{proof}
+
+\begin{proposition}\label{prop:collision}
+Take the marks $0,\infty,1,-1$ with weights
+$A_0,A_\infty,uQ_+,uQ_-$, where $u>0$.
+Allow further integral marks distinct after
+reduction from one another and from $0,1,\infty$.
+Take tight weights at these marks and at the
+axes. In the residue problem replace $1,-1$ by
+one mark at $1$ with weight $u(\bar B\co\bar R)$,
+reducing the other weights individually. Then
+\begin{equation}\label{eq:major}
+       \E[(D-t)_+]\le\E[(D'-t)_+] \qquad(t\in\R)
+\end{equation}
+for the horizontal and residue slopes $D,D'$
+respectively. Their means agree. In particular
+the residue squared norm bounds the horizontal
+one from above.
+\end{proposition}
+
+\begin{proof}
+First clamp and round each weight on a fixed
+finite grid with rational new heights and with
+the old thresholds at continuity points. At scale
+$h=m!$ multiply the new heights by $h$, so they
+are integral for large $m$. Use representatives
+of the steps on these grids, with inclusions
+retained. Write $A_i,C_j$ for the allowed Taylor
+steps at $1,-1$ in orders $i,j$, respectively.
+They start at $A_{-1}=C_{-1}=0$ and eventually
+equal the whole row. Denote the two bounds on
+the absolute jumps by $R_+,R_-$.
+
+For a section $f(T)$ of degree at most $d$ the
+remainder on division by
+\[
+                       (T-1)^{i+1}(T+1)^{j+1}
+\]
+has every coefficient in $A_i+C_j$. Indeed
+modulo that sum the two vanishing conditions
+hold at distinct points. This remainder operator
+is integral since the divisor is monic. Applying
+it to the primitive section lattice and reducing
+therefore puts the coefficients of the remainder
+in $\overline{A_i+C_j}$. No division by the
+distance of the points is involved. In the
+residue field the order $k$ coefficient at $1$
+must then lie in
+\[
+                      \bigcap_{i+j+2>k}\overline{A_i+C_j}.
+\]
+Replacing each term by the possibly smaller
+$\bar A_i+\bar C_j$ gives exactly
+\begin{equation}\label{eq:grid}
+    \bigcap_{i+j+2>k}(\bar A_i+\bar C_j)
+                  =\sum_{b+c\le k}(\bar A_b\cap\bar C_c).
+\end{equation}
+On the two-chain grid a cell first present at
+$(b,c)$ belongs on the left precisely if
+$b+c\le k$. Otherwise use $i=b-1$, $j=c-1$.
+This is the step of the sum of the two flags
+at $R_++R_--k$.
+
+For each pair the rank difference between the
+large and small sums tends to zero by
+Lemma~\ref{lem:info} and modularity. The sum of
+these differences over the \emph{distinct pairs
+of steps} is $e_m=o(1)$ for the fixed grid.
+It bounds the discrepancy in every order $k$.
+Counting the repeated integral heights instead
+would lose this estimate. The remaining Taylor
+conditions reduce directly, using the reciprocal
+chart for infinity. The primitive reduction of
+the entire space $S_d$ has unchanged rank.
+Strengthening its conditions to \eqref{eq:grid}
+loses at most $(d+1)e_m$ in rank, so
+\[
+                   \rk S_d\le\rk S'_d+(d+1)e_m .
+\]
+Here $S'_d$ is the section space of the merged
+data. This estimate uses inclusion of the actual
+reduced images throughout.
+
+Use \eqref{eq:series} for $0\le d\le 2R$ with
+the same $R=O(h)$ before and after the merger.
+Divide by $h$ and pass to the factorial limit.
+The thresholds have mesh $1/h$ and the
+positive-part integrals are $1$-Lipschitz in
+the threshold. The means agree by the section
+formula at $2R$, or by the degree formula.
+On a common bounded range $[-C,C]$ integrate
+\eqref{eq:major} twice in the sense of the
+identity
+\[
+                    2\int_{-C}^{C}(x-t)_+\,\dd t=(x+C)^2 .
+\]
+This gives the second moment comparison on
+the grid. Remove the grid approximation by
+continuity of the HN operation, of reduction
+and of cone addition. Lemma~\ref{lem:info}
+identifies the limiting merged weight.
+\end{proof}
+
+\begin{example}[A merger that fails]
+Consider homogeneous degree one with two
+components $x,y$, written in the finite chart.
+Use the four conditions
+\[
+  x(1)=0,\quad (x+2y)(-1)=0,\quad
+          (x+y)(0)=0,\quad [T]y=0 .
+\]
+Over $\Q$ the sections form the line spanned
+by $(T-1,1)$. The first two constraints have
+different kernels, but those kernels coincide
+after reduction modulo two. Adding their reduced
+weights at the common mark would require a double
+zero of $x$ at $1$. Hence $x=0$, and the last
+two conditions give $y=0$. The section inequality
+would read $1\le0$. In particular the preservation
+of the joint ranks in Lemma~\ref{lem:info} is
+doing work even in small degree.
+\end{example}
+
+The comparison uses just one residue layer for
+the rank argument. It does not evaluate an
+ordered arithmetic index by a product of residue
+flags. The parameter $m$ in $h=m!$ is neither
+the physical depth of an index calculation nor
+the number of times a Frobenius will be applied.
+
+\Needspace{8\baselineskip}
+\ntitle{A first digit from four observations}\label{sec:free}
+
+\begin{lemma}\label{lem:free}
+With data
+\[
+  \begin{array}{c|cccc}
+      s &0&\infty&1&-1\\ \hline
+      z_s &2uX&uY&uQ_+&uQ_-
+  \end{array}
+\]
+the HN filtration is the constant $3uB$.
+\end{lemma}
+
+\begin{proof}
+In the residue problem of
+Proposition~\ref{prop:collision}, suppress bars.
+Add $uX$ at infinity. The three data become
+\[
+       2uX,\quad uB,\quad u(B\co R).
+\]
+Since $B=X\co R$, these lie in one two-flag
+flat. Their HN filtration is constant with value
+$3uB\co uX$. Before the addition the sum of
+products with $B$ was $6uL$. The
+\jbasic{444-L460}{shift removal lemma} gives
+the constant $3uB$ before the addition. This
+uses the product condition
+$3u(6uL)=\|3uB\|^2$ to remove the shift. A
+general cancellation rule would be false.
+For the horizontal problem the product sum
+with $B$ is again $6uL$. Now use the upper
+norm from the collision and the
+\jbasic{369-L401}{constant test}.
+
+\end{proof}
+
+\begin{proposition}\label{prop:raw}
+Let $t\in\cO_K\setminus\{0,1,-1\}$. In
+Lemma~\ref{lem:free} decrease $2u$ to
+$(2-\epsilon)u$, where $0<\epsilon\le1$.
+Write $H_\epsilon$ for the resulting fibre at
+$t$ and form the horizontal point
+\[
+             T_\epsilon=\frac{H_\epsilon\co(3-\epsilon)uB^-}
+                                   {\epsilon u}.
+\]
+It satisfies
+\begin{equation}\label{eq:approx}
+ \|T_\epsilon\|^2\le L,\qquad
+ d\big(\iota T_\epsilon,\tau_{\one_I}(E+tF)\big)^2
+                              \le\frac{\epsilon}{2-\epsilon}.
+\end{equation}
+In particular the mixed flag on a whole period
+lifts exactly, and is the limit of $T_\epsilon$
+in the horizontal cone.
+\end{proposition}
+
+\begin{proof}
+The fibre has distance at most $\epsilon u\sqrt L$
+from $3uB$. By the two constant tests with $B,B^-$
+the product with $B$ is $(6-\epsilon)uL$
+and the fibre is split by this opposite pair.
+Thus
+\begin{align*}
+  (\epsilon u)^2\|T_\epsilon\|^2
+   &=d(H_\epsilon,(3-\epsilon)uB)^2\\
+   &=d(H_\epsilon,3uB)^2+
+     2\epsilon u\big(\pair{H_\epsilon}B-3u\|B\|^2\big)
+        +\epsilon^2u^2\|B\|^2\\
+   &\le\epsilon^2u^2 L .
+\end{align*}
+The generic point $P=\tau_{\one_I}(E+tF)$
+has norm $\sqrt L$ by the full pair and the
+linear rule. Equation \eqref{eq:raw} yields
+\[
+  \pair P{\iota H_\epsilon}\ge
+                  3uL-u\int_{2-\epsilon}^2\frac{x-2+\epsilon}{x}\,\dd x .
+\]
+Use \eqref{eq:mass} with the whole sample and
+\eqref{eq:super} to get
+\[
+    \pair P{\iota T_\epsilon}\ge
+      L-\frac1\epsilon\int_{2-\epsilon}^2
+                                    \frac{x-2+\epsilon}{x}\,\dd x .
+\]
+The integral is at most
+$\epsilon^2/(2(2-\epsilon))$. This proves
+\eqref{eq:approx}. The $T_\epsilon$ are centered
+horizontal flags, so their images lie in a
+closed isometric copy of the centered cone.
+Taking the limit proves the lift.
+\end{proof}
+
+For the entire construction of $T_\epsilon$
+we used only coefficient flags, information
+projections, sections, fixed additions and
+scaling. The formula is independent of every
+choice at generic primes. Scalar extension
+preserves the finite equations in it. The price
+one gets by dividing the evaluation estimate
+by $\epsilon u$ can grow like $1/\epsilon$.
+We next separate the reconstruction from its
+price.
+
+\Needspace{8\baselineskip}
+\ntitle{Incidence of coefficient spaces}\label{sec:incidence}
+
+We carry along the comparison over fields while
+proving the height estimate. Say that a specified
+flag is \emph{compatible with extension} if the
+extension of its base construction equals its
+construction over the larger field. We allow
+independent auxiliary choices. Cone sums, multiples,
+limits, and HN fibres at the same nodes preserve
+this property. We can recover independent components
+after extension as in Section~\ref{sec:rules}.
+
+\paragraph{Separating two issues.}
+For every $\lambda\in\cO_K\setminus\{0,1,-1\}$
+the flag $P_\lambda(\one_I)$ lifts and is
+compatible with extension by Proposition~\ref{prop:raw}.
+The axes lift for free by the box input.
+For the price calculation only, keep track of
+the following estimate, which we prove in
+Section~\ref{sec:jump}.
+\begin{equation}\label{eq:slope}
+       \Phi(P_\lambda(\one_I))\le C u\log M_\lambda ,
+\end{equation}
+where $M_\lambda$ denotes the house with lower
+cutoff two. The construction and the comparison
+over fields in Sections~\ref{sec:incidence}--\ref{sec:field}
+are independent of this bound. The prices in
+these sections are implications of it.
+
+\begin{lemma}\label{lem:incidence}
+Let $E_1,\ldots,E_N$ be independent fair bits,
+independent of a finite uniform sample $Z$. Put
+$S_j=E_j+c_j(Z)$ for arbitrary $\cO_K$-valued
+functions $c_j$. For $U\subset K^N$ a linear
+subspace of row vectors write $T_U$ for the
+flag of a basis of forms in $U$ applied to
+$S=(S_1,\ldots,S_N)$, giving each the profile
+$\one_I$. Clear scalar denominators in each
+form and put $T_0=0$.
+
+If $U+U'=K^N$ and the two input flags lift
+exactly, then $T_{U\cap U'}$ lifts and is obtained
+from $T_U,T_{U'}$ by sums with free information
+and an opposite. In particular
+\begin{equation}\label{eq:incidence}
+           \Phi(T_{U\cap U'})\le \Phi(T_U)+\Phi(T_{U'}).
+\end{equation}
+Compatibility of the two flags implies compatibility
+of the intersection, extending row spaces by
+scalars.
+\end{lemma}
+
+\begin{proof}
+The whole shifted vector has full norm by
+independence and \eqref{eq:absorb}. Work first
+in the generic cone. Denote the actual generic
+restriction for a space $J$ by $p_J$. By the
+equal-coordinate rule, basis and denominator
+choices give the same point. Use a basis adapted
+to the two spaces. Put $P=p_{U\cap U'}$,
+$A=p_{K^N}$, $Z_0=\iota\info(Z)$ and
+$D=\info(E_1,\ldots,E_N,Z)$. The coordinate
+and absorption identities give
+\[
+           p_U\co p_{U'}=P\co A,\qquad A\co Z_0=\iota D .
+\]
+Indeed before shifting, the full bit vector
+gives its information. The intersection forms
+before shifting have full norm by the same
+basis rule and are independent of $Z$. Thus
+$\pair{P}{Z_0}=0$ by \eqref{eq:absorb} and
+equality of norms before and after the shift.
+Also $\pair PA=\|P\|^2=\pair P{\iota D}$ by
+the coordinate rule and \eqref{eq:mass}.
+Consequently $P$ splits across $A\co Z_0$ and
+\[
+                 (p_U\co p_{U'})\co Z_0=P\co\iota D .
+\]
+By \eqref{eq:mass} the opposite $\iota D^-$
+removes this last summand even before we know
+that $P$ lifts. Therefore
+\[
+       P=\iota\left(\big((T_U\co T_{U'})\co\info(Z)\big)\co D^-\right).
+\]
+The right side comes from the centered cone.
+This proves the assertion and \eqref{eq:incidence}.
+The operations use the same uniform sample in
+both fields.
+\end{proof}
+
+\paragraph{Multiplication and reciprocal slopes.}
+Use three unshifted bits. With $\e_j$ the
+coordinate forms, the spaces
+\[
+    \langle\e_1+\alpha\e_2,\ \e_2+\beta\e_3\rangle,
+    \qquad \langle\e_1,\e_3\rangle
+\]
+sum to $K^3$. Their intersection is the line
+$\langle\e_1-\alpha\beta\e_3\rangle$.
+Each plane lifts by adding the lifted flags
+of its displayed basis, by the vertical sum rule. Swapping the two bits gives
+a reciprocal slope and replacing a bit by its
+complement gives a sign up to a deterministic
+translation. Use $2$ and $1/2$ to obtain $-1$
+and then $1$. This proves exact lifting at the two remaining
+slopes. The bound \eqref{eq:slope} then holds also
+for these two old labels on the mixed digit
+flags, even though the old data were information
+flags. Every fixed ratio of nonzero algebraic
+integers now has a compatible flag of height
+$O_{K,\lambda}(u)$, by the same construction
+with the numerator and reciprocal denominator.
+
+\paragraph{Building integral boxes.}
+A further application of Lemma~\ref{lem:incidence}
+implements one step of Horner's rule.
+Given $\ell=\e_1+\sum_{j=2}^N a_j\e_j$
+on independent bits, append a fresh bit and
+intersect
+\[
+     \langle\e_0,\ell\rangle,\qquad
+     \langle\e_0+\lambda\e_1,\e_2,\ldots,\e_N\rangle .
+\]
+Their sum is the whole space and their intersection
+is $\langle\e_0+\lambda\ell\rangle$. This adds
+at most the cost of the binary slope $\lambda$
+to that of $\ell$. All single-bit flags used
+here are free.
+
+Fix an integral basis $\beta_1,\ldots,\beta_d$
+of $\cO_K$. On independent bits form the uniform
+box
+\begin{equation}\label{eq:cube}
+            A=\sum_{j=0}^{k-1}2^j\sum_{r=1}^d\beta_r E_{jr}.
+\end{equation}
+Read this list in increasing order of $j$, then
+of $r$. Consecutive coefficient ratios belong
+to the fixed finite list
+\[
+     \beta_{r+1}/\beta_r\quad(1\le r<d),\qquad
+                         2\beta_1/\beta_d .
+\]
+Normalize the first coefficient of each suffix
+to one and work backwards. Horner's rule
+constructs the flag of the sum in $dk-1$ steps.
+Prepending one or two new independent bits
+adds at most two steps, with ratios $1,\beta_1$.
+For any of $A$, $A+E$, $A+E+F$ with these
+extra bits independent, the whole-period flag
+is therefore compatible with extension and
+lifts exactly. Under \eqref{eq:slope} it has
+integrated height at most
+\begin{equation}\label{eq:cubeprice}
+                         C_K(k+1)u .
+\end{equation}
+No independence between two different boxes
+will be needed.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering an arbitrary letter}\label{sec:letters}
+
+We next remove the box without approximating
+the given probability law.
+
+\begin{lemma}\label{lem:coupling}
+Let $V$ take values in $\Z^d\cap[-H,H]^d$
+where $H\ge1$ is integral, and $V'$ be an
+independent copy. For any integer
+\[
+                        N\ge2dH(2H+1)^d
+\]
+there are two random boxes $A,A'$, each uniform
+on $\{0,\ldots,N-1\}^d$, with $A-A'=V-V'$
+on a finite extension of the sample.
+\end{lemma}
+
+\begin{proof}
+Write $\pi$ for the symmetric law of $V-V'$.
+By Cauchy--Schwarz, $\pi(0)\ge(2H+1)^{-d}$.
+For each nonzero pair $\{a,-a\}$ in the support,
+partition the box into maximal strings with
+successive difference $a$. Transpose successive
+pairs in each string, leaving at most one fixed
+point per string. A starting point $b$ has
+$b-a$ outside the box. The union of the boundary
+strips for these points has relative size at
+most $\sum_i|a_i|/N\le2dH/N$. Thus the moved
+fraction $m_a$ is at least $1-\pi(0)$.
+If the input is uniform, its difference from its
+image has probability $m_a/2$ at each of $a,-a$.
+
+Mix these permutations with weights
+$\pi(\{a,-a\})/m_a$, taking each pair once.
+Their sum is at most one. Give the rest to the
+identity. This gives both uniform marginals and
+difference law $\pi$, including the trivial case
+of a constant letter. Now condition this coupling
+on the \emph{actual} value $V-V'$. The conditional
+probabilities are rational and can be realized
+by a fresh finite uniform sample. This gives
+the stated equality on the original letters.
+\end{proof}
+
+\paragraph{A whole period.}
+Return to $V$ in $\cO_K$. Its coordinates in
+the fixed integral basis are bounded by some
+integer $2\le H\le C_K M_V$ since the inverse
+of the embedding matrix is fixed. Take $N=2^k$
+minimal in Lemma~\ref{lem:coupling}, so
+$k\ll_K\log M_V$. Interpret $A,A'$ as algebraic
+integers using the same basis. Take one uniform
+sample $Z$ determining $V,V',A,A'$ and three
+independent fresh bits. Put
+\[
+             S_1=E_1+A,\qquad
+             S_2=E_2+A',\qquad S_3=E_3 .
+\]
+Consider two subspaces summing to $K^3$ given by
+\[
+   \langle\e_1+\e_3,\e_2+\e_3\rangle,\qquad
+   \langle\e_1,\e_2\rangle .
+\]
+Their intersection gives $S_1-S_2$. The four
+forms displayed have the lifts, extension identities
+and conditional costs of \eqref{eq:cubeprice}. Indeed the
+bits representing each marginal box by its
+coordinates are jointly uniform on that marginal
+and independent of the three fresh bits. A
+uniform finite pattern can be put in a coordinate
+frame by a local permutation after padding,
+by matching the equal fibres. No independence
+of the two marginals has been introduced.
+Lemma~\ref{lem:incidence} gives
+\[
+         \Phi(\zeta_{\one_I}(S_1-S_2))
+                                  \le C_K u\log M_V .
+\]
+The flag on the left lifts exactly and is
+compatible with extension regardless of the
+price estimate.
+But
+\begin{equation}\label{eq:unchanged}
+                S_1-S_2=V+(E_1-E_2-V').
+\end{equation}
+The second summand is independent of $V$.
+If $V$ is full on $I$, Lemma~\ref{lem:cut} at
+$c=0$ gives an exact lift for $\zeta_{\one_I}(V)$
+and the same upper bound. When $V$ is known full over
+both fields, add the same information on the
+other independent sample in both models and
+recover $\zeta_{\one_I}(V)$ after extension.
+This proves compatibility in that case. The
+extension of the original sample in the coupling
+merely pads the original letter by unused sites.
+It does not change its flag.
+
+\paragraph{Arbitrary subintervals.}
+Take $J=(a,b]$ with $b/a\le2$ and let
+\[
+          I_1=(a,2a],\quad I_2=(b/2,b],\quad
+                   f=\one_{I_1}+\one_{I_2}.
+\]
+Thus $(f-1)_+=\one_J$ and $\min(f,1)$ is
+the indicator of the union. Let $U$ be an
+independent uniform integer in $\{0,1,2,3\}$.
+The union fits in $(b/2,2b]$, two consecutive
+binary periods. Hence $U$ is full on it, and
+$V+U$ is full there as well. On $V+U$ add the
+two whole-period flags, a legitimate sum on
+that full profile. Their sum lifts exactly. Under \eqref{eq:slope}
+their total height is at most
+$C_K b\log M_V$ by the preceding argument.
+If $V$ is full on $J$, apply \eqref{eq:cut}
+at one with the two letters $V,U$. This lifts
+$\zeta_{\one_J}(V)$ exactly. It proves the
+implication for \eqref{eq:main} at ratio at
+most two and gives
+compatibility when $V$ is full on $J$ over
+both fields. In particular we did not need
+$V$ itself to be full on the union of the
+two periods.
+
+For a general ratio split $J$ downwards starting
+at $b$, halving the right endpoint each time
+until the remaining ratio is at most two.
+The right endpoints sum to less than $2b$.
+The pieces add on the given full profile.
+This proves \eqref{eq:main} from \eqref{eq:slope}.
+It also gives exact lifting and compatibility
+for every bounded
+nonnegative first-digit function on a single
+interval known full over both fields, by step
+approximation and the metric isometry there.
+
+\paragraph{Bounded variation.}
+Suppose first $f$ is a nonnegative step function
+of compact support, full on $V$. At an upward
+jump start an interval with that amplitude. At
+a downward jump end the required total amplitude
+of existing intervals, dividing an amplitude
+when necessary. This gives a finite decomposition
+$f=\sum_j c_j\one_{(a_j,b_j]}$, $c_j>0$, with
+\[
+                  \sum_j c_j b_j=\int t\,(Df)^-(\dd t).
+\]
+Each summand is under the common full profile.
+Apply \eqref{eq:main}, homogeneity and subadditivity
+to obtain \eqref{eq:bv}.
+
+For general $f$ as in Theorem~\ref{th:main}
+use partitions of mesh $\eta$ on a compact
+interval containing the support in its interior.
+Take the essential infimum on each cell and zero
+outside. The resulting $f_\eta$ converge to $f$
+in $L^2(\nu)$ since a function of bounded variation
+has a representative continuous off a countable
+set. They are below $f$ almost everywhere. Moreover
+\[
+    \int t\,(Df_\eta)^-(\dd t)\le
+                      \int (t+\eta)\,(Df)^-(\dd t).
+\]
+Indeed approximate the cell infima by values
+at continuity points inside the successive cells.
+A drop between such values is bounded by the
+negative variation between the sample points.
+The common endpoint differs from every point of
+this interval by at most $\eta$. Sum over the
+consecutive intervals and let the sampling
+errors go to zero at fixed partition. The
+claimed bound follows. Lower semicontinuity of
+$\Phi$ now proves the same implication for
+\eqref{eq:bv}.
+
+\Needspace{8\baselineskip}
+\ntitle{One test for full norm over both fields}\label{sec:field}
+
+We now prove Theorem~\ref{th:field}, including
+the comparison of full norm itself. In particular
+the support may have holes, and one need not
+know the original letter full on an interval
+enclosing those holes.
+
+Choose a common compact interval for the
+first-digit profiles $a_i$, and a number $C>0$
+bounding them. On fresh sites take a vector
+$U$ of independent uniform integers in
+$[0,2^k)$, one per coordinate, with $k$ so
+large that $k$ consecutive binary periods cover
+that interval. Put $W=V+U$ and $Z=C\info(U)$.
+The vector $W$ has joint full norm on the
+enclosing interval by the box theorem and
+independence. By Section~\ref{sec:letters} the
+individual first-digit points $\zeta_{a_i}(W_i)$
+lift exactly and are compatible with extension. They add to
+$\zeta_a(W)$ by the joint full norm. Thus this
+point is known compatible before testing $V$.
+
+The required test is
+\begin{equation}\label{eq:testfull}
+        \boxed{\quad\Full_K(a,V)\quad\Longleftrightarrow\quad
+                          \pair{Z}{\zeta_a(W)}=0.\quad}
+\end{equation}
+In the forward direction
+$\tau_a(W)\co\iota Z=\tau_a(V)\co\iota Z$
+by \eqref{eq:absorb}. Both vertical points
+have norm $\|a\|_2$ and $\tau_a(V)$ is orthogonal
+to the independent information. Since $W$ has
+already been lifted this gives the asserted
+equality without presupposing a lift of $V$.
+Conversely start with the full $W$ and translate
+by $-U$ in the generic image. The generic
+image of $Z$ absorbs this translation. Its
+product with $\tau_a(W)$ is zero by isometry,
+the lift of $W$, and the right side of
+\eqref{eq:testfull}. The
+\swat{Lift/FullNorm/Main}{159-L178}{absorption
+theorem with nonpositive product} now gives full
+norm of $W-U=V$.
+
+The scalar on the right in \eqref{eq:testfull}
+is identical over both fields. This proves the
+equivalence of the full-norm conditions. In
+the full case Lemma~\ref{lem:cut} at zero gives
+the exact lift of $\zeta_a(V)$. Adjoin $Z$ to
+$\zeta_a(W)$ and project onto the original independent sample.
+This recovers $\zeta_a(V)$ after extension
+and completes the proof.
+
+\begin{corollary}\label{cor:vector}
+Assuming \eqref{eq:slope}, for a full vector
+of first-digit functions $a_i$ of bounded variation,
+\[
+       \Phi(\zeta_a(V))
+        \le C_K\sum_i \log M_{V_i}\int t\,(Da_i)^-(\dd t).
+\]
+No independence among the original coordinates
+is required.
+\end{corollary}
+\begin{proof}
+Use the full joint sum rule and the implications
+of Section~\ref{sec:letters} on each coordinate.
+\end{proof}
+
+\paragraph{Logical order.}
+Starting with the four observations in
+Lemma~\ref{lem:free}, we have constructed the
+point over $K$ using the actual finite sample,
+sections on the projective line, addition,
+opposites, independent projections and limits.
+The test for full norm can itself be evaluated
+by these operations, since the shifted point
+in \eqref{eq:testfull} was constructed without
+knowing the answer. The proof of agreement with
+the digit restriction uses the generic comparison
+and uniform box input, but no choice of prime
+occurs in this horizontal procedure. This proves
+Theorem~\ref{th:field}. It remains to establish
+\eqref{eq:slope}.
+
+\Needspace{8\baselineskip}
+\ntitle{Transferring a first-digit function between lines}\label{sec:four}
+
+\paragraph{The horizontal pencil.}
+We may now use all first-digit formulas on
+the horizontal row. In particular
+$X_{\one_I}=X$ and $Y_{\one_I}=Y$.
+In contrast $P_{\pm1}(\one_I)$ have squared norm
+$L$, whereas $Q_\pm$ have squared norm $3L/2$.
+
+Here for slopes in $K$ we clear denominators
+in the linear forms. For any distinct $t,t'$
+the two corresponding
+forms are a basis. For all $a,b\ge0$ on $I$,
+\begin{align}
+ \pair{P_t(a)}{P_{t'}(b)}&=0,\qquad
+ P_t(b)\co P_{t'}(b)=B_b,\label{eq:lines}\\
+ P_t(a)\co P_{t'}(b)&=P_t(a-b)\co B_b
+                                      \qquad(a\ge b).\notag
+\end{align}
+Indeed use this basis for the common profile and
+add in that flat. The smaller coefficient therefore
+allows a change of complementary line, with the
+larger line held fixed. This rule retains the line
+when its coefficient is strictly larger.
+
+\paragraph{The pencil test.}
+For any nonnegative $g$ on $I$, take the linear
+jet curve $\Omega_g$ of $E+TF$ with profiles
+$(g,0)$. These interlace because only digit zero
+is used. The required full norm of the two Taylor
+coordinates follows by change of basis. The
+\jcurve{62-L119}{jet curve construction} and
+\swat{Lift/Pencil/Pairs}{39-L79}{absorption
+test} give the following concrete lower bound.
+If each mark $z_i$ absorbs the corresponding
+letter $E+s_iF$ (or $F$ at infinity) with weight
+$f_i$ on $I$, then
+\begin{equation}\label{eq:pencil}
+ \pair{H_t(z)}{P_t(g)}
+  \ \ge\int_I g(\mu)
+           \left(\sum_i\min(f_i(\mu),\mu)-\mu\right)\dnu
+\end{equation}
+at unmarked algebraic integers $t$. Absorption
+means that beside the reduced mark, translating
+a uniform auxiliary argument by the letter leaves
+its filtration sum unchanged. Two cases suffice.
+A multiple $a$ of information determining the
+letter works with $f_i=a\one_I$. Its full digit
+flag $P_{s_i}(f_i)$ works with weight $f_i$.
+The expense allowed in the pencil test is
+$\int g\,\dd\mu$. The construction uses means of
+the integer fibres. The full-norm lifts needed
+in that argument for the small conditions and
+the evaluation tests are exactly for $(g,0)$
+on this pair. They are available by
+Theorem~\ref{th:field}. The
+\jfull{247-L283}{acuteness inequality} used
+below for the same profiles likewise uses
+independent shifts and full lifts only on
+digit zero.
+
+At any mark we may instead use the bound for a
+part of its weight and add the generic product
+of $\Omega_g$ with the remaining constant by
+\eqref{eq:contact}. In particular
+\begin{equation}\label{eq:plane}
+            \pair{\Omega_g}{\ct(B_f)}=\int gf\dnu .
+\end{equation}
+All integer fibres have this product by
+\eqref{eq:lines}. Their common lower bound holds
+generically by the
+\jcurve{154-L190}{convergence of means of the
+integer fibres}. Any one fibre gives the upper
+bound. In particular this term can be accounted
+for without clipping a second time at the same
+point.
+
+\begin{proposition}\label{prop:four}
+Use the four data of Lemma~\ref{lem:free}.
+For a first-digit function $f\ge0$ on $I$ perform
+one of the following changes.
+\begin{enumerate}
+\item Add a fifth mark at $s\in\cO_K$ outside
+the four with weight $P_s(f)$, where $f\le u$.
+\item Change the weight at infinity to $uY\co Y_f$,
+where $f(\mu)\le\mu-u$ on $I$.
+\end{enumerate}
+At every remaining unmarked $t\in\cO_K$ the new
+fibre is
+\begin{equation}\label{eq:transfer}
+                         3uB\co P_t(f).
+\end{equation}
+For $M\ge2$ bounding the houses of $s,t$ as
+applicable, and $\cH=H_\Lambda$ or $\Phi$,
+\begin{equation}\label{eq:cost}
+ \cH(P_t(f))\le C u^2\log M+
+         \begin{cases}
+           \cH(P_s(f)) &\text{in case 1},\\
+           \cH(Y_f) &\text{in case 2}.
+         \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $H$ for the changed fibre. In either
+case $d(H,3uB)\le\|f\|_2$. In the second case
+the profile at infinity becomes $u+f$ on $I$,
+at most $\mu$. Thus in either case the pencil
+test with $g=f$ gives
+\[
+     \pair{H}{P_t(f)}
+       \ge\int_I f(\mu)(\mu+3u+f(\mu)-\mu)\dnu
+       = 3u\mass(f)+\|f\|_2^2.
+\]
+This is the largest possible change of product
+at that distance and gives \eqref{eq:transfer}.
+Equation \eqref{eq:eval} applies with sum of
+norms at most $7u\sqrt L$. Remove $3uB$ by its
+chosen opposite to obtain \eqref{eq:cost}.
+\end{proof}
+
+For the entire period, the mixed-line transfer
+in case 1 gives a difference of costs at most
+$Cu\log M$ after scaling by $u$. This still
+requires one mixed line to start with. Case 2
+cannot give the full period at any constant
+positive amplitude because $\mu-u$ approaches
+zero. We next obtain a starting line using two
+additional points whose reductions distinguish
+successive periods.
+
+\Needspace{8\baselineskip}
+\ntitle{One arc in the residue plane}\label{sec:arc}
+
+This section works in the ordinary Gaussian
+model over $\overline{\F}_2$. We denote the
+residue information again by $X,Y,R,B$. Use
+the \swat{\swspec/Main}{91-L139}{spectral measure}
+with unit one on $1<x\le2$. Thus a spectral part
+$J$ of the first character group has dimension
+$\int_J\dd x/x$. On the two bits use the
+profile
+\[
+           b(x)=x\one_J(x),\qquad \ell=\int b(x)^2\,\dd x/x .
+\]
+Write $D_0,D_\infty,D_1$ for its value on
+$E,F,E+F\bmod2$, respectively, and put
+$M=D_0\co D_\infty$. Each has squared norm
+$\ell$, and any two sum to $M$. The notation
+$M$ in this section denotes a plane filtration.
+
+\paragraph{Graph notation.}
+The character submodule of the first digit
+on $J$ is the part of the measured character
+system selected by this arc. A graph of slope
+$v$ records the pairs $(a,va)$ in two copies
+of this submodule, with $\infty$ denoting
+$(0,a)$. Use the compatible scalar convention of
+\jlaw{2460-L2495}{j20} and the
+\jdeg{919-L972}{graph construction of j21}.
+A real height on a graph weights its spectral
+parts by that height. In this language $D_1$
+is the diagonal with height $b$.
+
+We recall two useful details concerning these
+families of flags. A family on a finite group
+specifies the flag on a uniform argument, compatibly
+with changing its presentation. The order $A\le C$
+used here says that beside $C$ on a uniform
+argument the reading by $A$ of the sum with an
+independent uniform argument can be replaced by
+its reading on that independent argument. A
+bounded family with $A\le A$ is called
+self-absorbing. On these families the order
+respects products against a third such family.
+The mass is the product with the whole information
+and is additive on sums. The sum dominates the
+join, and equality of masses for comparable
+families forces equality. See
+\swat{\swfam/Lattice}{56-L88}{sums},
+\swat{\swfam/Lattice}{447-L475}{order and mass}
+and the \jdeg{895-L917}{submodule interpretation}.
+This distinguishes the lattice join from the
+cone sum. For two distinct scalar graphs of
+the same height $b$, their join is the plane
+of that height since the difference of the
+scalars is a unit. The masses of the graphs
+add to that of the plane, so the cone sum also
+equals the plane. The same holds with an axis.
+On disjoint arcs all products between the
+graphs vanish by the order bounds by the two
+disjoint planes. The height rules follow first
+for simple heights by refining the arcs and
+then for bounded heights by metric approximation.
+
+\begin{lemma}\label{lem:orbit}
+There is a bundle filtration $\eta$ of squared
+norm $\ell$ and expense at most $\ell$ with
+contacts $\ell$ at $0,\infty,1$ against
+$D_0,D_\infty,D_1$, respectively. Its fibres
+there equal these flags. At a unit $v$ its fibre
+is the graph of $v$ of height $b$.
+\end{lemma}
+
+\begin{proof}
+Use up grading $N^+=D_\infty$. For down grading
+$N^-$ give the axes the weights $C,C-b$ on the
+full period and add $CB^-$, where $C\ge2$ and
+$B^-$ is the coefficient opposite in the chosen
+frame. These are opposite by the
+\swat{\sworb/Subspaces}{130-L209}{splitting rule}.
+Take
+\[
+            \eta=\HS_{0,1,\infty}(N^-,D_1,N^+).
+\]
+Since $b$ is zero or $x$, the
+\swat{\sworb/Lines}{220-L245}{line orbit theorem}
+applies at depth one, with scalar one. It gives
+$\eta(1)=D_1$ by
+\swat{\sworb/Subspaces}{427-L436}{evaluation on
+the uniform pair}. Thus $\|\eta\|^2=\ell$.
+
+Here is the scalar in the graph assertion.
+The orbit for degrees $(0,1)$ at $v$ equals
+the orbit for $(0,2)$ at $v^{1/2}$ on the
+diagonal. This follows from
+\swat{\sworb/Subspaces}{443-L454}{the orbit law}
+and \swat{\sworb/Subspaces}{302-L316}{the equality
+with the filtration orbit}. The
+\swat{\sworb/Scalars}{156-L185}{Teichm\"uller
+action} at depth one, with bound $b$ and no
+division by two, takes the second coordinate
+to its multiple by the Frobenius of $[v^{1/2}]$
+in the compatible convention. At this level
+the scalar is $v$. This calculation also fixes
+the labels for inseparable pullbacks below.
+
+The middle contact is $\ell$ by
+\jorbit{104-L124}{the three-point bound} and
+\eqref{eq:contact}. At zero the
+\jorbit{126-L152}{orbit contact inequality} gives
+\[
+  \loc_0(D_0,\eta)\ge
+          \pair{D_0\co N^+}{D_1}-\pair{N^+}{D_1}=\ell .
+\]
+Exchange the ends for the calculation at infinity.
+Here $\pair{N^-}{D_1}=-\ell$. In fact on the
+positive part of $N^-$ the larger coordinate
+is the first. Replace its complement by the
+diagonal, giving product $\int(C-b)b\,\dd x/x$
+before subtracting $C\int b\,\dd x/x$.
+Consequently
+\[
+  \loc_\infty(D_\infty,\eta)\ge
+        \pair{D_\infty\co N^-}{D_1}-\pair{N^-}{D_1}=\ell.
+\]
+Both upper bounds and the fibres follow by
+Cauchy--Schwarz. Finally the expense is at most
+the sum of contacts against $N^-,N^+$ at the
+ends by the three-point bound. Their fibre
+upper bounds are $0,\ell$, as required.
+\end{proof}
+
+All these formulas are compatible with refinement
+of $J$. One can also verify the refinement for
+a unit different from one directly on the three
+HN weights. The up gradings on disjoint arcs
+add and so do the down gradings in the signed
+axis flat. All cross products vanish. For a down
+grading against a disjoint diagonal this follows
+by the preceding calculation with the two
+different profiles, giving minus their product
+integral. The unit fibres on disjoint arcs
+are orthogonal by the plane bound. The
+\swat{ModP/Plane/Superadditivity}{252-L261}{addition
+criterion off the marks} therefore adds their
+fibres. This supplies an independent check on
+passing from one arc to several.
+
+\paragraph{Two transverse pullbacks.}
+Write $P,Q$ for pullbacks of $\eta$ by two
+nonconstant rational maps, also permitting
+$\ct(D_\infty)$ as a test instead of the second
+pullback. Suppose the two parameters at a common
+point are distinct. Then
+\begin{equation}\label{eq:pq}
+          P\co Q=\ct(M),\qquad \pair P Q=0,\qquad
+       \pair P{\ct(M)}=\pair Q{\ct(M)}=\ell .
+\end{equation}
+Indeed, for $\eta$ the constant test $M$ gives
+a lower bound $\ell$ since the two end products
+cancel, and the fibre at one gives the same
+upper bound. Pullback preserves generic products
+with constants and norms. The product of the
+two tests is at most their transverse fibre
+product, zero. Their sum has product at least
+$2\ell$ with the plane and squared norm at most
+$2\ell$, giving \eqref{eq:pq}. Each test has
+nonnegative generic products with the three
+constant directions. For example $P$ and
+$\ct(D_1)$ are both at distance $\sqrt{\ell/2}$
+from $\ct(M)/2$. Their distance is at most
+$\sqrt{2\ell}$.
+
+For $w=(w_0,w_\infty,w_1)\ge0$ let $\HS(w)$
+here mean the HN filtration for the data $w_i D_i$.
+Then
+\begin{equation}\label{eq:trace}
+                \pair{\HS(w)}{\ct(M)}=\ell\sum_i w_i.
+\end{equation}
+For the upper bound use also $M'$, the plane
+of height $C-b$, and $CB^-$. Their sum with
+$M$ is zero in the specified flat. The lower
+bounds from the three constant tests sum to
+zero, since every $D_i$ sees the uniform
+plane and its opposite with cancelling
+products. Thus each is an equality.
+
+\Needspace{8\baselineskip}
+\ntitle{Computing the two residue fibres}\label{sec:table}
+
+Fix a dyadic number $\delta=2^{-n}$, $n\ge1$.
+Set
+\[
+  r=1+\delta,\quad s=2-\delta,\qquad
+  g=g_u,\qquad g_u(\mu)=\min(\mu-u,\delta u,2u-\mu)_+.
+\]
+Use $G^2=\int g^2\dnu$ and $m_g=\mass(g)$. We
+want the residue answer for the merger of the
+following four weights:
+\begin{equation}\label{eq:base}
+ \begin{array}{c|cccc}
+       &0&\infty&1&-1\\ \hline
+       &ruX&suY&uQ_+&uQ_- .
+ \end{array}
+\end{equation}
+The new marks in the next section will be the
+two primitive cube roots. Their reductions
+$\alpha,\beta$ are distinct, with
+$\alpha^2=\beta$ and $\beta^2=\alpha$.
+
+\paragraph{The angular coordinate at fixed scale.}
+Put $h=m!$. Pull the three data of the merged
+problem back to integral scale by multiplying
+their heights by $h$. In the third datum the
+term $huB$ can be put back at the end. Indeed
+the tests by $B,B^-$ show that the product
+with $B$ of the answer before adding this term
+is the sum of the input products. Apply
+\jbasic{344-L362}{the shift rule}. The remaining
+three data, in order $0,\infty,1$, are
+\[
+                         hruX,\qquad hsuY,\qquad huR .
+\]
+Identify $I_u$ with $(1,2]$ modulo endpoints by
+\begin{equation}\label{eq:fold}
+               h\mu=q x,\qquad q=2^k,\qquad 1<x\le2 .
+\end{equation}
+This map is a measure-preserving bijection for
+logarithmic measure. As $m\to\infty$, the smallest
+$k$ tends to infinity. In particular $q$ is a
+multiple of $2^n$ for large $m$ at fixed $n$.
+
+On a block where $q$ is fixed choose a representative
+$\mu_0$ and let $x_0=h\mu_0/q$. Use the three
+filtrations $D_i$ on its image arc. The block
+weights are $w_i D_i$ with
+\[
+      z=\mu_0/u,\qquad
+      w=(hru,hsu,hu)/x_0=q(r,s,1)/z .
+\]
+They differ from the desired weights by the
+factor $x/x_0$.
+
+\begin{lemma}\label{lem:box}
+On this block use $P$ given by $T^q$ and
+choose $Q$ by the table below. The constant
+entry means the constant test $\ct(D_\infty)$.
+Then
+\begin{equation}\label{eq:box}
+  \HS(w)=p(w)P\co b(w)Q,\qquad
+  \begin{pmatrix}p(w)\\ b(w)\end{pmatrix}
+       =\frac{h}{x_0}\begin{pmatrix}2u+g(\mu_0)\\ 2u-g(\mu_0)\end{pmatrix}.
+\end{equation}
+The last two columns give a comparison weight
+$v'$ and a lower bound $Aq\ell$ for the
+parabolic degree of $Q$ at $v'$.
+\[
+ \renewcommand{\arraystretch}{1.35}
+ \begin{array}{c|c|c|c}
+ z&\text{map for }Q&v'/q&A\\ \hline
+ (1,r]&T^q(1+(T+1)^{(1-\delta)q})&(r,s,1-\delta)&2\\
+ (r,s]&\infty&(0,s,0)&s\\
+ (s,2]&T^{q/2}&(1/2,1/2,1/2)&1
+ \end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+At $v=(q,q,q)$ the parabolic degree of $P$
+is at least $2q\ell$, by three contacts $q\ell$
+and expense at most $q\ell$. For the first
+row of the table set $d=(1-\delta)q$. In
+characteristic two, $1+(T+1)^d$ vanishes at
+zero to order $\delta q$ since $d=(2^n-1)\delta q$.
+The polynomial displayed has degree $sq$ and
+order $rq$ at zero. At one put $T=1+w'$.
+Subtracting the value one leaves
+$(w')^q+(w')^d+(w')^{q+d}$, of order $d$.
+Thus the three contacts at $v'$ less the
+expense give at least
+$(r+s+1-\delta-s)q\ell=2q\ell$.
+The constant line gives $sq\ell$ at $v'$
+in the second row, and three contacts of size
+$q\ell/2$ with expense at most $q\ell/2$ give
+the last row. Both roots $\alpha,\beta$ give
+parameters for $P$ different from those for
+$Q$. In the first row the difference is
+$T^q(T+1)^d$ there. In the last row the two
+powers are exchanged by squaring.
+
+The point $w$ is in the box with opposite
+vertices $v,v'$ in each row. This is the
+coordinate comparison of $(r,s,1)/z$ with
+$(1,1,1)$ and the third column. For example in
+the first row $1/z\ge1/r\ge1-\delta$. For
+any point $a$ of that box put
+\[
+ p(a)=2q-\sum_i(v_i-a_i)_+,\qquad
+ b(a)=Aq-\sum_i(v'_i-a_i)_+.
+\]
+In each row $p+b=\sum_i a_i$, since
+$\sum_i\max(v_i,v'_i)=(2+A)q$. Both functions
+are nonnegative. By the contact Lipschitz bound
+a reduction of a weight by $c$ costs at most
+$c\ell$ on either test. Increasing a weight
+cannot reduce contact by \eqref{eq:contact}
+and the nonnegative generic products in
+Section~\ref{sec:arc}. Consequently
+\[
+           \pair{\HS(a)}P\ge p(a)\ell,\qquad
+           \pair{\HS(a)}Q\ge b(a)\ell .
+\]
+Their sum is bounded above by \eqref{eq:pq}
+and \eqref{eq:trace}, so both are equalities.
+
+To recover the entire filtration start at $v$.
+Dropping the third mark gives $q\ct(M)$.
+Its product with $P$ is $q\ell$ and restoring
+the third mark raises that product by $q\ell$
+while moving by at most $q\sqrt\ell$. Thus
+$\HS(v)=q\ct(M)\co qP=2qP\co qQ$.
+Move to $w$ one coordinate at a time. On an
+increase by $c$, $b$ increases by $c$ and
+$p$ is unchanged. The distance bound forces
+addition of $cQ$. On a decrease by $c$ the
+old filtration is the new one plus $cP$.
+In this direction compute the new squared norm
+from the old one using the known new product
+with $P$. It is $(p^2+b^2)\ell$ at the new
+coefficients. The product with $pP\co bQ$ is
+at least that large, so equality follows. This
+avoids an unjustified cancellation of $cP$.
+
+Finally $p(w)/q$ is respectively $1+1/z$,
+$(2+\delta)/z$ and $4/z-1$ on the three
+ranges. These are precisely $(2u+g(\mu_0))/\mu_0$.
+The formula for $b$ follows from the sum.
+\end{proof}
+
+\paragraph{Reading the two fibres.}
+For a function $f$ on $I$ use $X_f^*,Y_f^*$
+for the two axes with this coefficient after
+\eqref{eq:fold}. Let $P_i^*(f)$, $i=\alpha,\beta$,
+be the graph with coefficient $f$ on the same
+parts and scalar $i^q$ on each part. These
+are in the residue ultrapower, with the
+displayed representatives at $h$. In particular
+$X^*_{\one_I}=X$ and $Y^*_{\one_I}=Y$.
+Write $B_f^*=X_f^*\co Y_f^*$. A constant inside
+one of these subscripts means that constant on $I$,
+zero elsewhere.
+
+\begin{proposition}\label{prop:res}
+Let $D$ be the merged residue HN filtration
+of \eqref{eq:base} in the factorial limit.
+For $\{i,j\}=\{\alpha,\beta\}$ its fibres and
+norm satisfy
+\begin{align}
+  D_i&=P_i^*(3u+g)\co P_j^*(3u-g),\label{eq:di}\\
+  \|D\|^2&=18u^2 L+2G^2 .\label{eq:dn}
+\end{align}
+Set $d_i=D_i\co3uB^-$. These are opposite,
+with $\|d_i\|=\sqrt2G$ and $\pair{d_i}X=-m_g$.
+For $C\ge2\delta u$,
+\begin{align}
+       d_i\co CX&=X^*_{C-g}\co Y^*_g,\label{eq:retract}\\
+       (d_i\co CX)\co X^*_g&=CX\co Y^*_g.\notag
+\end{align}
+The analogous identities hold after exchanging
+the axes.
+\end{proposition}
+
+\begin{proof}
+At $i$ the parameters of the two pullbacks are
+transverse. The fibre preserves their sum because
+their product is already zero generically and
+at $i$. The larger coefficient in \eqref{eq:box}
+lies on the graph of $i^q$. The complement can
+be any transverse line, in particular the graph
+of $j^q$, by writing the answer as the lower
+coefficient on the whole plane plus the excess
+on the first line.
+
+Partition at changes of $q$, at $ru,su$, and
+further into blocks of relative mesh at most
+$\epsilon$. Different blocks have zero cross
+products among all inputs, and their computed
+outputs at $i$ are orthogonal by the disjoint
+plane bounds. The
+\swat{ModP/Plane/Superadditivity}{252-L261}{addition
+criterion} adds the outputs at $i$. It applies
+successively since the computed partial output
+is supported on the union of the previous planes.
+Indeed, one may take on every block the pair of
+graphs $i^q,j^q$ as the two axes. Their families
+are bounded by their whole planes, and disjoint
+blocks add with zero cross products. Equivalently
+the joint norm and the lower bound on the product
+with the desired sum agree by \eqref{eq:super}.
+
+Divide by $h$. The error in the original weights
+from $x/x_0$ is $O(\epsilon u)$ in norm by the
+spectral isometry. The same estimate for the
+displayed answers follows from the Lipschitz
+bound for $g$. Refinement and the fibre distance
+bound give \eqref{eq:di} on restoring $uB$.
+For clarity, the ordinary positive characteristic
+calculation at heights of size $h$ represents
+the merged problem. One may approximate the
+original limiting inputs by integral flags with
+mesh $1/h$ after division, use the integral
+compatibility in Section~\ref{sec:pencil} and
+pass by the distance bound. Thus no homogeneity
+of the HN operation under a change of jump unit
+was used.
+
+Taking norms in the graph basis gives
+\eqref{eq:dn}. The two coefficients after the
+translation by $3uB^-$ are $g,-g$, interchanged
+at the other root. For the axis product use
+$D_i=B^*_{3u-g}\co2P_i^*(g)$ and the basis
+consisting of the first axis and that graph.
+After adding $CX$ its first-axis coefficient
+is at least the graph coefficient. Change the
+complement to the second axis, then remove
+$3uB$. This gives \eqref{eq:retract} and the
+last identity.
+\end{proof}
+
+\begin{example}\label{ex:phase}
+Write $\gx(\mu)=g(2\mu)=2g_{u/2}(\mu)$.
+The residue axes for $\gx$ on $I_{u/2}$ are
+exactly those for $g$ on $I_u$. In
+\eqref{eq:fold} the new power is $q/2$
+and the coordinate $x$ is unchanged. For the
+graphs, in contrast, the labels $\alpha,\beta$
+are interchanged. A comparison that ignored
+this change would misidentify the top line
+even though both norms in \eqref{eq:dn} agree.
+Nothing here yet identifies a horizontal
+digit flag with one of these residue formulas.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Forcing the reduction of a mixed line}\label{sec:force}
+
+Take any number field containing the two roots
+of $T^2+T+1$ and fix a place above two. Let
+$i$ run over the two roots, writing the same
+symbol for its reduction when it indexes a
+residue graph. Take the four weights
+\eqref{eq:base} and add at each $i$ the
+horizontal weight
+\begin{equation}\label{eq:high}
+           W_i=\tfrac12 B_g\co a P_i(g),
+                       \qquad 0\le a\le1/\delta .
+\end{equation}
+We will use positive $a$ only for a geometric
+test. We have no prior height bound for this
+test. Put $w_i=\overline{W_i}$ and $Z=\bar B_g$,
+where the latter denotes reduction of the entire
+point $B_g$. With $B$ again denoting residue
+information, we have
+\begin{align}
+  \|w_i\|^2&=(1/2+a+a^2)G^2,&
+   \pair{w_i}B&=(1+a)m_g,\label{eq:contraction}\\
+  d\left(w_i,\tfrac{1+a}{2}Z\right)&\le aG/\sqrt2 .\notag
+\end{align}
+Compute the norm and distance first horizontally
+in a basis containing the $i$-line. Apply norm
+preservation, contraction and the preserved
+opposite of $B$. In particular, we have not
+distributed the bar over \eqref{eq:high}.
+
+\begin{proposition}\label{prop:forcing}
+The fibre at any unmarked algebraic integer $t$
+for \eqref{eq:base}, \eqref{eq:high} is
+\begin{equation}\label{eq:answer}
+                          3uB\co(2+2a)P_t(g).
+\end{equation}
+Moreover
+\begin{equation}\label{eq:tight}
+                         \sum_i\pair{d_i}{w_i}=2aG^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $H$ be the horizontal fibre. The contribution
+of the four old marks in \eqref{eq:pencil},
+including the expense, is
+\begin{align*}
+ \int_I g(\mu)\big(\min(ru,\mu)+\min(su,\mu)+2u-\mu\big)\dnu
+                    &=\int_I g(3u+g)\dnu\\
+                    &=3u m_g+G^2 .
+\end{align*}
+At each new mark $ag\le u\le\mu$.
+Use $aP_i(g)$ for contact $aG^2$ and
+\eqref{eq:plane} for the further $G^2/2$.
+The constant test by $B$ gives the other
+lower bound
+\begin{align}
+  \pair H{P_t(g)}&\ge 3u m_g+2(1+a)G^2,\notag\\
+  \pair HB&\ge 6uL+2(1+a)m_g .\label{eq:two}
+\end{align}
+By \eqref{eq:super} their linear combination
+bounds the product of $H$ with \eqref{eq:answer}
+from below by the squared norm of that candidate,
+\begin{equation}\label{eq:target}
+       18u^2 L+12u(1+a)m_g+4(1+a)^2G^2 .
+\end{equation}
+
+In the residue problem the two new marks are
+distinct and meet none of the other marks.
+Write $D_i=3uB\co d_i$. Products with $w_i$
+split across this translation. Thus
+Proposition~\ref{prop:collision},
+\eqref{eq:second} and \eqref{eq:dn} give
+\begin{align*}
+  \|H\|^2
+  &\le18u^2L+2G^2+12u(1+a)m_g\\
+  &\hspace{12mm}{}+2\sum_i\pair{d_i}{w_i}
+                            +(2+4a+4a^2)G^2 .
+\end{align*}
+By \eqref{eq:contraction} and opposition of
+the two $d_i$,
+\[
+   \sum_i\pair{d_i}{w_i}
+      \le\frac{1+a}{2}\sum_i\pair{d_i}Z+2aG^2
+      \le 2aG^2 .
+\]
+This gives precisely \eqref{eq:target}. Equality
+is necessary everywhere, proving both conclusions.
+\end{proof}
+
+\begin{corollary}\label{cor:line}
+On the full period one has
+\begin{equation}\label{eq:mixed}
+                    \overline{P_i(\one_I)}=P_i^*(\one_I)
+\end{equation}
+with the label $i^q$ from \eqref{eq:fold}.
+\end{corollary}
+
+\begin{proof}
+Use $a=1/\delta$ in \eqref{eq:tight}. Only
+now let $\delta$ decrease to zero through the
+dyadic values. In $L^2(\nu)$ we have
+$g/\delta\to u\one_I$. Thus $w_i\to u p_i$
+for $p_i=\overline{P_i(\one_I)}$ and
+$d_i/\delta\to u e_i$ with
+$e_i\co B=2P_i^*(\one_I)$. For the latter
+convergence the folding function $q$ at each
+factorial is independent of $\delta$ and the
+profile error is the ordinary $L^2$ error on
+the period. All assertions used to obtain
+\eqref{eq:tight} were first proved in the
+factorial limit for each fixed $\delta$.
+
+Divide \eqref{eq:tight} by $\delta u^2$ and
+take the limit. It gives $\sum_i\pair{e_i}{p_i}=2L$.
+But $\pair B{p_i}=L$ and
+\[
+  \pair{e_i}{p_i}+L\le
+        2\pair{P_i^*(\one_I)}{p_i}\le2L .
+\]
+Equality for each root identifies the two flags.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering each residue axis}\label{sec:projection}
+
+To identify an angular function we need more
+than the image of the entire mixed line. We
+first specify the independence used in separating
+the two axes. This is a point where replacing
+primitive reductions by arbitrary residue flags
+could change the answer.
+
+\begin{lemma}\label{lem:block}
+Put the two bits in disjoint infinite collections
+of sites, each with a full supply of each alphabet.
+Let $A,A'$ be reductions of mean-zero horizontal
+flags on the first and second collections
+respectively. Let $T$ be a residue flag on the
+second collection. For tight flags,
+\begin{equation}\label{eq:block}
+         \pair A{A'}=0,\qquad
+         \pair{A\co A'}T=\pair{A'}T .
+\end{equation}
+The corresponding horizontal sum reduces
+term by term.
+\end{lemma}
+
+\begin{proof}
+At a finite grid each step $U$ on the first
+side is a primitive reduction. For every local
+subspace $V$ on the second side we have
+$\rk(U\cap V)=\rk U\,\rk V$ on the product row.
+This is the \jdeg{330-L354}{one primitive factor
+identity of j21} at depth one. It applies also to
+sums and intersections in the grid of $A',T$,
+which are arbitrary local terms on that side.
+
+For detail, on a successive interval $U_0\le U_1$
+of the first chain take
+\[
+        V\longmapsto ((U_1\cap V)+U_0)/U_0 .
+\]
+This scales every rank by $\rk U_1-\rk U_0$.
+It preserves sums and intersections, since the
+two natural inclusions and modularity give equality
+of ranks in both. Consequently the grid of the
+other two flags is reproduced on every first-chain
+interval. Equivalently, for a decreasing list
+$V_1\ge\cdots\ge V_e$ of grid elements and an
+increasing chain $0=U_0\le\cdots\le U_e$,
+the sum of $U_j\cap V_j$ has rank
+$\sum_j(\rk U_j-\rk U_{j-1})\rk V_j$. Indeed
+its $j$th addition meets the preceding sum in
+$U_{j-1}\cap V_j$. Intersecting with any one
+second-side step $T_t$ replaces $V_j$ by
+$V_j\cap T_t$ in this rank formula. The inclusion
+in one direction is immediate, and in the other
+one uses the successive interval images, which
+are contained in the intersections of the
+corresponding images.
+
+Sort by the sum of the first and second heights
+to get just such a decreasing list in the
+second chain. Hence the law needed to compute
+$\pair{A\co A'}T$ is the product of the law
+of $A$ and the joint law of $(A',T)$, followed
+by addition of the first two heights. The mean
+of $A$ is zero. This proves \eqref{eq:block}
+by approximation and the factorial limit.
+The horizontal product is also zero by the
+disjoint product formula, so reduction preserves
+the sum.
+\end{proof}
+
+\paragraph{Placing the flags on the collections.}
+The flags $X_g,Y_g$ can be placed as in the
+lemma with $T$ equal to the corresponding
+spectral axis on the second side, or with
+the roles reversed. We give the justification
+since dependence on a variable is defined by
+permutations. Use the
+\jlaw{320-L370}{copy maps of the Gaussian model}
+sending the whole system into either collection.
+They agree on each finite centered expression
+with a local permutation of the sites involved,
+by covariance of the coefficient flags and of
+the finite section equations. Arrange to fix
+the specified bit. Since its digit point is
+fixed by all such permutations, approximating
+by finite expressions shows that copying fixes
+that point. The expressions use finite lists
+of steps on the collection at each stage, up to
+rank and metric approximation. The same argument
+in the fixed residue model works for the centered
+spectral axis on its uniform bit at every factorial.
+Thus the full second-side grid used above belongs
+to the local rank completion on its collection.
+These flags have mean zero, as do the generating
+Gaussian flags. Section degrees add the means
+under an unmarked HN operation.
+
+\begin{theorem}\label{th:axes}
+For every $u>0$ and every fixed dyadic
+$\delta=2^{-n}$, $n\ge1$, one has
+\begin{equation}\label{eq:axis}
+             \overline{X_g}=X_g^*,\qquad \overline{Y_g}=Y_g^* .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $x=\overline{X_g}$, $y=\overline{Y_g}$.
+Exchange of the two bits gives
+\[
+                    M_0=\pair{X_g^*}x=\pair{Y_g^*}y .
+\]
+Use any $0<a\le1/\delta$ in \eqref{eq:high},
+and set $a_0=1/2$, $b_0=1/2+a$.
+Choose $C\ge\max(2\delta u,a\delta u)$.
+We claim that
+\begin{equation}\label{eq:big}
+          V_i=w_i\co CX=(CX\co a_0 x)\co b_0y .
+\end{equation}
+
+Indeed in the horizontal basis given by $X$ and
+$p=P_i(\one_I)$ the profiles of $W_i$ are
+$a_0g,b_0g$. Thus $W_i$ is split by $X$ and
+$p\co B^-$. This is an opposite pair even after
+reduction. By \eqref{eq:mixed} the reduced
+summands $X,\bar p$ add to $B$ and we may use the
+\jred{155-L195}{preserved opposite of a summand}.
+The sum $W_i\co CX$ therefore reduces to $V_i$.
+Horizontally $C+a_0g\ge b_0g$ allows replacing
+the complement by the second axis. The first
+axis sum reduces to $CX\co a_0x$ using the
+opposite $Y\co B^-$. Lemma~\ref{lem:block}
+then gives \eqref{eq:big}.
+
+Now \eqref{eq:super} and \eqref{eq:retract} give
+\begin{align*}
+ \pair{d_i}{w_i}-C m_g
+  &\le\pair{d_i}{V_i}\\
+  &\le\pair{CX\co Y_g^*}{V_i}
+        -C\pair X{V_i}-\pair{X_g^*}{V_i}\\
+  &=\pair{Y_g^*}{V_i}-\pair{X_g^*}{V_i}\\
+  &=b_0 M_0-(C m_g+a_0 M_0).
+\end{align*}
+The first equality uses the splitting by $X$
+and $Y\co B^-$ of all the terms of
+\eqref{eq:big} and of $Y_g^*$. The second uses
+\eqref{eq:block} on both sides, then ordinary
+translation along $X$ for the remaining first-axis
+term. Thus $\pair{d_i}{w_i}\le aM_0$. Summing
+and using \eqref{eq:tight} yields $G^2\le M_0$.
+Equality in Cauchy--Schwarz proves \eqref{eq:axis}.
+\end{proof}
+
+This argument determines the reductions of the
+two individual profiles by a comparison on their
+common plane. It does not assert that fixed-place
+reduction is an isometry on all horizontal digit
+flags.
+
+\Needspace{8\baselineskip}
+\ntitle{Returning to the preceding period}\label{sec:down}
+
+We now use only one axis at the two new points.
+This is the step that turns the residue calculation
+into an arithmetic construction. Take any $K$,
+and a finite extension $K'$ containing both
+primitive cube roots. By Theorem~\ref{th:field}
+all first-digit flags used here agree with
+their base constructions after extension.
+We can therefore do the geometry over $K'$
+with a single generic choice.
+
+\begin{proposition}\label{prop:down}
+For the four data \eqref{eq:base} and the same
+further weight at the two cube roots, the
+following table gives the actual fibre at
+$t=2$:
+\begin{equation}\label{eq:recur}
+\begin{array}{c|c}
+ \text{weight at each root}& H_2\\ \hline
+   Y_{\gx}/2 & 3uB\co P_2(g)\\
+   B_g/2 & 3uB\co 2P_2(g).
+\end{array}
+\end{equation}
+Both additional weights and both answers are
+extensions of the stated flags over $K$. They
+also equal their separate constructions over
+$K'$.
+\end{proposition}
+
+\begin{proof}
+Begin with the first line and use $Y_{\gx}/2$
+at both roots. By Theorem~\ref{th:axes} applied
+at $u/2$, and Example~\ref{ex:phase}, each
+reduces to $Y_g^*/2$ in the notation at $u$.
+Equation \eqref{eq:di} gives
+$\pair{D_i}{Y_g^*}=3u m_g-G^2$, by the basis
+consisting of the top line and the second axis.
+The collision comparison and \eqref{eq:second}
+give the upper bound
+\begin{equation}\label{eq:cap}
+ \|H_2\|^2\le18u^2 L+2G^2+2(3u m_g-G^2)+G^2
+                  =18u^2L+6u m_g+G^2 .
+\end{equation}
+There is no loss from using two equal half
+weights since their norm sum is $G$.
+
+Use the pencil $\Omega_g$ over $K'$. The four
+old contacts less expense give $3u m_g+G^2$.
+The new contacts are nonnegative. Indeed the
+integer recovery fibres for the pencil are
+centered and depend on the pair of bits, hence
+have nonnegative product with $Y_{\gx}$ by
+\jfull{247-L258}{acuteness}. The generic product
+is therefore nonnegative by the recovery means.
+Apply \eqref{eq:contact}. Together with the
+constant test this gives
+\[
+  \pair{H_2}{P_2(g)}\ge3u m_g+G^2,\qquad
+  \pair{H_2}B\ge6uL+m_g .
+\]
+The product with $3uB\co P_2(g)$ is at least
+the right side of \eqref{eq:cap}, its squared
+norm. This proves the first line. The second
+follows from Proposition~\ref{prop:forcing} at
+$a=0$.
+
+Finally descent of these calculations involves
+no choice of a particular conjugate root.
+For an increasing list $A_k$ of allowed Taylor
+steps at both roots, in characteristic zero
+the coefficient conditions are exactly that,
+for every $k$, the remainder modulo
+$(T^2+T+1)^{k+1}$ have coefficients in $A_k$.
+This follows by taking both vanishing conditions
+modulo $A_k$ and, conversely, reading the
+coefficient of order $k$. The resulting systems
+are over $K$. This is the descent used in
+\eqref{eq:eval} and \eqref{eq:variation}.
+\end{proof}
+
+\begin{theorem}\label{th:price}
+There is an absolute constant $C$ such that
+for every $u>0$ and every dyadic $\delta$
+as above,
+\begin{equation}\label{eq:trapezoid}
+          \Phi(X_g),\quad\Phi(Y_g),\quad\Phi(P_2(g))
+                                     \ \le C u^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $b_\Lambda(u)=H_\Lambda(P_2(g_u))$ at
+fixed $\delta$. Each axis has $H_\Lambda$ at
+most $b_\Lambda(u)$ by independence and
+\eqref{eq:absorb}. Apply \eqref{eq:eval} to the
+first line of \eqref{eq:recur} over the base,
+using the same approximant for both roots.
+The sum of input norms is at most $7u\sqrt L$.
+After removing $3uB$ we get
+\begin{equation}\label{eq:decrease}
+ b_\Lambda(u)\le H_\Lambda(Y_{\gx})+C_0u^2
+                    \le 2 b_\Lambda(u/2)+C_0u^2 .
+\end{equation}
+At this point the estimate $b_\Lambda(v)=O(\Lambda v)$
+would be insufficient.
+
+We use the second line of \eqref{eq:recur}
+to improve the boundary estimate. For a
+mean-zero flag $x$ on one bit in the centered
+cone, and copies $x_1,x_2$ on independent bits,
+\begin{equation}\label{eq:penalty}
+             H_\Lambda(x_1\co x_2)\le2H_{\Lambda/\sqrt2}(x).
+\end{equation}
+Indeed take a finite-height approximant $y$
+in \eqref{eq:h}. Its mean can be removed at zero
+cost and this decreases squared distance by the
+square of that mean. Copy the entire approximant
+onto two disjoint collections of sites. The
+disjoint product formula gives zero products
+between different copies, also for the mixed
+pairs $x_i,y_j$, $i\ne j$. The copies of $x$
+are the prescribed flags by the placement
+argument following Lemma~\ref{lem:block}.
+The copies of $y$ need not be centered in the
+sense of generation. They are formed on its
+definable approximants by renaming sites and
+padding with unused sites. This operation is
+isometric and preserves the finite determinant
+by \jdeg{330-L354}{the product rule}, so does
+not increase $\Phi$ by the approximation
+theorem. Thus
+\[
+       d(x_1\co x_2,y_1\co y_2)^2\le2d(x,y)^2
+\]
+by \eqref{eq:super}. Now use subadditivity
+and take the infimum.
+
+Using \eqref{eq:eval} on the second line and
+then \eqref{eq:penalty} gives
+\[
+     b_\Lambda(u)\le\tfrac12 H_\Lambda(B_g)+C_1u^2
+          \le b_{\Lambda/\sqrt2}(u)+C_1u^2 .
+\]
+Iterate until the penalty is at most $u$ and
+compare with zero there. For $\Lambda\le u$
+use the zero comparison directly. We get
+\begin{equation}\label{eq:boundary}
+                    b_\Lambda(u)\le C_2u^2\log(1+\Lambda/u).
+\end{equation}
+Return to \eqref{eq:decrease} with the original
+penalty fixed. After $k$ iterations,
+\[
+ b_\Lambda(u)\le
+      2C_0u^2+C_2u^2\,2^{-k}\log(1+2^k\Lambda/u).
+\]
+The second term tends to zero at every finite
+$\Lambda$. Only then do we take the supremum
+in $\Lambda$. This proves \eqref{eq:trapezoid}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{First variation produces a sharp interval}\label{sec:jump}
+
+Take $\delta=1/4$. Thus $r=5/4$, $s=7/4$.
+Use \eqref{eq:base} with the second line of
+\eqref{eq:recur}. The fibre
+$H=3uB\co2P_2(g)$ has squared norm
+\begin{equation}\label{eq:r2}
+            R_0^2=18u^2 L+12u m_g+4G^2 .
+\end{equation}
+All input heights are $O(u^2)$ by
+Theorem~\ref{th:price}. To produce a discontinuity
+in an angular weight we vary an axis at its
+original point.
+
+\begin{proposition}\label{prop:jump}
+The following two directions on the original
+two bits have integrated height $O(u^2)$:
+\begin{align}
+ A_0&=3uB\co\big(2X_{g\one_{\mu>ru}}\co2Y_{g\one_{\mu<ru}}\big),
+                                                   \label{eq:aj}\\
+ A_\infty&=3uB\co\big(2Y_{g\one_{\mu>su}}\co2X_{g\one_{\mu<su}}\big).
+                                                   \notag
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Both squared norms are $R_0^2$ by the
+common-profile rules. They are tight. At zero
+the coefficient opposite for $X$ splits the
+first-axis flag by the uniform bit rule. The
+other-axis term pairs to zero with $X$ and
+with that particular opposite by independence
+on disjoint blocks. Thus the split condition
+also holds on the whole sum by
+\eqref{eq:super}. The analogous assertion holds
+for $Y$ at infinity. These are precisely the
+hypotheses on directions in \eqref{eq:variation}.
+
+Put $a=g\one_{\mu>ru}$, $b=g\one_{\mu<ru}$.
+When changing $ruX$ to $ruX\co\epsilon A_0$
+we may first give the $X$-line the profile
+\[
+                        ru+2\epsilon a-2\epsilon b
+\]
+on $I$, and then add $2\epsilon B_b$ and
+$3u\epsilon B$. All profiles used in these
+operations are nonnegative for small positive
+$\epsilon$, and the equality is in the axes
+flat. The first contribution to the change in
+the pencil test against $\Omega_g$ is at least
+\[
+         2\epsilon\int a^2\dnu-O(\epsilon^2u^2).
+\]
+Indeed above $ru$ the old contact uses $ru$
+and can increase, whereas below $ru$ it is
+clipped at $\mu$. The difference from this
+linear rule occurs only at
+$|\mu-ru|\le2\epsilon\|g\|_\infty$, of logarithmic
+length $O(\epsilon)$, with an error bounded by
+$O(\epsilon u^2)$ in the integrand. By
+\eqref{eq:contact} and \eqref{eq:plane} the
+further two additions contribute at least
+\[
+                2\epsilon\int b^2\dnu+3u\epsilon m_g .
+\]
+In particular the lower half of $g$ contributes
+through the plane, even though the old line
+contact there cannot increase.
+
+At $\epsilon=0$ the two tests in
+\eqref{eq:two} were exact. We obtain for the
+changed fibre $H_\epsilon$
+\begin{align*}
+ \pair{H_\epsilon}{P_2(g)}
+     &\ge\pair H{P_2(g)}+\epsilon(2G^2+3u m_g)-O(\epsilon^2u^2),\\
+ \pair{H_\epsilon}B
+     &\ge\pair HB+\epsilon(6uL+2m_g).
+\end{align*}
+The second estimate is the constant test by
+$B$. By \eqref{eq:super} their linear combination
+gives
+\[
+         \pair{H_\epsilon}H\ge R_0^2+\epsilon R_0^2
+                                             -O(\epsilon^2u^2).
+\]
+Using $d(H_\epsilon,H)^2\ge0$ proves the
+required lower bound for the derivative of
+$\Vs$. At infinity use the $Y$-line with
+breakpoint $su$ and exactly the same plane
+term below that breakpoint. The algebraic
+integer at which the fibre is read stays
+$2$ in both calculations. Equation
+\eqref{eq:variation} now gives the assertion.
+For a base field without the cube roots the
+two equal extra flags descend, and the
+perturbation at either axis is over the base.
+\end{proof}
+
+\begin{corollary}\label{cor:indicator}
+Write $\chi_u=\one_{(5u/4,7u/4]}$. Then
+\[
+           \Phi(X_{\chi_u}),\quad
+           \Phi(P_2(\chi_u))\ \le C u
+\]
+with an absolute constant.
+\end{corollary}
+
+\begin{proof}
+Remove $3uB$ at zero cost, divide by two,
+and project onto the first bit in both
+directions of \eqref{eq:aj}. The two first-axis
+functions add to
+\[
+             g\one_{\mu>ru}+g\one_{\mu<su}
+                              =g+\delta u\chi_u .
+\]
+The extra term is constant on its support.
+Consequently $X_f$ has height $O(u^2)$ for
+$f=(g+\delta u\chi_u)/2$, and the same holds
+for $Y_f$ by exchange of the bits. We have
+$f(\mu)\le\mu-u$ on $I$. Indeed on the overlap
+$f=\delta u$ and off it $f=g/2$. Apply case 2
+of Proposition~\ref{prop:four} to get $P_2(f)$
+of height $O(u^2)$.
+
+Use \eqref{eq:cut} with $V=E$, $W=2F$ and
+$c=\delta u/2$. The upper profile is exactly
+$(f-c)_+=c\chi_u$. All the profiles are full
+where required since we work inside $I$.
+This gives $\Phi(X_{c\chi_u})=O(u^2)$.
+Division by $c$ proves the first assertion.
+A second application of case 2, using $c\chi_u$
+on the other bit, gives the second.
+\end{proof}
+
+\paragraph{Every subinterval of one period.}
+For $J=(a,b]\subset I_u$ with $b/a\le7/5$,
+take the two intervals of ratio $7/5$ starting
+at $a$ and ending at $b$, respectively.
+Their intersection is $J$ and their union
+has ratio at most $49/25<2$. Thus both
+indicators add on the same mixed letter
+$E+2F$ within one full period. A cut at one
+gives $X_{\one_J}$ at cost $O(u)$. We can
+apply case 2 again using a period with left
+endpoint $v=3a/4$, since $b\le7a/5<2v$.
+The distance from $v$ to $a$ permits amplitude
+$a/4$. Hence $\Phi(P_2(\one_J))=O(u)$.
+For $7/5<b/a\le2$, partition into at most three
+intervals of the smaller ratio and add in the
+original period. In particular
+\begin{equation}\label{eq:whole}
+               \Phi(P_2(\one_{I_u}))\le C u .
+\end{equation}
+The proof has not priced a discontinuity by
+taking a limit with unbounded rescaling of
+\eqref{eq:trapezoid}. It has produced it from
+two finite-height Taylor flags.
+
+\paragraph{Conclusion of the price calculation.}
+Put $uP_2(\one_I)$ at the fifth point $2$ in
+case 1 of Proposition~\ref{prop:four} and
+evaluate at each $\lambda\in\cO_K$ outside
+$0,1,-1,2$. By \eqref{eq:whole} and division
+by $u$ this proves \eqref{eq:slope} with an
+absolute constant. The remaining labels were
+treated by incidence in Section~\ref{sec:incidence}.
+The implications of Sections~\ref{sec:letters}
+and~\ref{sec:field} now prove Theorem~\ref{th:main}
+and Corollary~\ref{cor:vector} with no further
+hypothesis.
+
+\Needspace{8\baselineskip}
+\ntitle{A second construction by strict contraction}\label{sec:fixed}
+
+The perturbation in Proposition~\ref{prop:raw}
+gives one reconstruction of a mixed line.
+The six-mark computation has another consequence.
+It singles out every binary trapezoid as the
+solution of a fixed point equation on one bit.
+
+Let $\cC_E$ be the closed convex subcone of
+centered flags depending on $E$. Use a local
+permutation interchanging the bits to place
+$A\in\cC_E$ on the second bit as $A'$. Keep
+the four marks \eqref{eq:base}, put
+$(A\co A')/2$ at each primitive cube root,
+and let $U(A)$ be the resulting fibre at $2$.
+Over a field without those roots use the
+descended section equations of
+Proposition~\ref{prop:down}, first on finite
+grids, then by continuity. Define
+\begin{equation}\label{eq:map}
+    \cF(A)=\operatorname{proj}_{\cC_E}
+       \left(\tfrac12\big(U(A)\co3uB^-\big)\co uY\right).
+\end{equation}
+The projection is the nearest point in the
+specified subcone. This makes the domain of
+iteration unambiguous even if an intermediate
+trial flag has extra dependence.
+
+\begin{theorem}\label{th:fixed}
+The map $\cF:\cC_E\to\cC_E$ has Lipschitz
+constant at most $1/\sqrt2$. Its unique fixed
+point is $X_g$, and
+\[
+           d\big(\cF^j(0),X_g\big)\le2^{-j/2}G .
+\]
+The mixed output
+$\tfrac12\big(U(\cF^j(0))\co3uB^-\big)$
+has distance at most $2^{-(j+1)/2}G$ from
+$P_2(g)$.
+\end{theorem}
+
+\begin{proof}
+Any $A$ in this domain can be placed in its
+own collection of sites by the approximation
+argument after Lemma~\ref{lem:block}. For
+$A,D\in\cC_E$ the mean-zero disjoint product
+formulas give
+\[
+      d(A\co A',D\co D')\le\sqrt2\,d(A,D).
+\]
+Indeed the two squared norms double and the
+product of the two sums is at least twice the
+original product. The two half weights together
+give this same distance bound on the sum of
+the changes of the data. Evaluation, each fixed
+addition and projection are nonexpanding. Division
+by two gives the strict contraction.
+
+By the second line of \eqref{eq:recur},
+removing the uniform term and dividing by two
+at $A=X_g$ gives $P_2(g)$. Beside $uY$ the
+letter $2F$ is absorbed because $g\le u$.
+The resulting $X_g\co uY$ projects to $X_g$
+by independence. Thus $X_g$ is fixed, and the
+two error estimates follow by iteration.
+\end{proof}
+
+This procedure has no digit flag among its
+inputs. The contraction is in the metric of
+flags. The height bound requires the different
+argument in Sections~\ref{sec:down} and
+\ref{sec:jump}. In particular the Lipschitz
+constant does not bound the cost of constructing
+the entire limiting flag.
+
+\paragraph{From this fixed point to a whole period.}
+For each dyadic cap take the limit in
+\eqref{eq:map}, read the mixed output and divide
+it by $\delta u$. This tends in the metric to
+$P_2(\one_I)$ as $\delta\downarrow0$. One may
+also take the same number of iterations at each
+cap for a prescribed absolute error in this
+normalized output, since $G\le\delta u\sqrt L$.
+The two ramps where $g\ne\delta u$ have total
+logarithmic length at most $2\delta$. Hence a
+finite pair $(j,n)$ produces a mixed approximation
+with distance at most
+\[
+                   2^{-(j+1)/2}\sqrt L+\sqrt{2^{1-n}}
+\]
+from the desired whole-period flag.
+
+\Needspace{8\baselineskip}
+\ntitle{The first digit on the original post-cut vector}\label{sec:cp}
+
+We apply both conclusions without changing the
+sample. Use the field $\Q(i)$ and the original
+prepared CP397 vector $V$ of
+\jrleft{137-L250}{j26}. Denote by $S$ the
+inert prime there, by $n$ its depth parameter,
+by $N_{\mathrm{bl}}$ the number of blocks $2^{16n}$ and
+by $z=O(n\log S)$ the given logarithmic house
+bound. The notation $N_{\mathrm{bl}}$ avoids confusion
+with the two-bit flag $B$ and with the integral
+cap used in that construction. Keep the identity
+sheet, the given Taylor order $l$ and every
+joint dependence between coordinates.
+
+We use the
+\href{\pbase/c7086331c9c1055be0eaeea6b746941344009fe4/research/foundations-rebuild/print/one-integer-interval-tests-the-height-of-the-cut.tex\#L1166-L1289}{ordered
+profiles and full norm of j30}. In its notation,
+for $1\le k\le n$ let $w_k$ put weight one
+on the first
+\[
+  f_k(\mu)=\#\{j\in\Z:k<j\le2k,\quad
+                          2k/j<\mu/S^2\le10k/j\}
+\]
+digits, starting at zero. Put
+\[
+  P_{l,k}=(34n-l-2k)_+/(16n),\quad P_{l,n+1}=0,\qquad
+  d_{l,k}=P_{l,k}-P_{l,k+1}.
+\]
+The post-cut profile for order $0\le l<34n$
+in each block is $\sum_k d_{l,k}w_k$ on that
+sheet. Let $\xi^{(0)}$ be the digit flag on
+the actual $V$ obtained by retaining just the
+entry on digit zero, with all higher entries
+set to zero.
+
+\begin{corollary}\label{cor:cp}
+The first-digit flag $\xi^{(0)}$ is compatible
+with extension and, uniformly in the penalty,
+\[
+   H_\Lambda(\xi^{(0)})\le\Phi(\xi^{(0)})
+      \ll N_{\mathrm{bl}} S^2 n z \ll N_{\mathrm{bl}} S^2 n^2\log S .
+\]
+For the elementary $k=1$ test of j30, with
+two independent ordinary centered integers $A,D$
+uniform modulo five, one also has
+\[
+              \Phi(\zeta_{w_1}(A+iD))\ll S^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+The first digit of $w_k$ is the indicator
+of $(S^2,10kS^2/(k+1)]$, since consecutive
+intervals in the count overlap. The original
+joint full norm applies to the smaller profiles.
+Use Theorem~\ref{th:main} and the joint sum
+rule. Each constituent costs at most $CS^2z$
+before multiplication by $d_{l,k}$. In one block
+\[
+  \sum_{l=0}^{34n-1}\sum_{k=1}^n d_{l,k}
+    =\sum_l P_{l,1}=\frac{(34n-2)(34n-1)}{32n}.
+\]
+This gives the first estimate. For $k=1$ the
+single interval is $(S^2,5S^2]$. It is a full
+period for $A$ by the rational box input at
+five and remains full upon the independent
+shift by $iD$. Its house is bounded.
+\end{proof}
+
+This is an estimate on a specified truncation.
+The profiles $w_k$ with $k>1$ can contain
+several simultaneous digit levels on an angular
+interval of positive length. Keeping just the
+first level in each of two overlapping intervals
+and adding puts weight two on digit zero in
+the overlap. The required weight there can
+instead be one on each of digits zero and one.
+The two squared profile norms on the overlap
+differ by a factor of two. Thus this argument
+does not price the full $\xi$ by splitting it
+into a sum of first-digit pieces. It also leaves
+the two original real metrics distinct from the
+arithmetic degree metric.
+
+\Needspace{8\baselineskip}
+\ntitle{Checks and scope}\label{sec:checks}
+
+From the repository root run the companion program
+with standard Python.
+\begin{center}
+\footnotesize\texttt{python3 -B computations/support/first\_digit\_height\_over\_a\_number\_field.py}
+\end{center}
+It checks 11,907 section comparisons, of which
+356 are strict, and the reversal in the degree-one
+example. The two labelled roots give 72 pullback
+tests. There are 9,216 coefficient and contact
+checks, 16,384 variations, 1,770 interval cuts,
+703 first-digit support checks on the CP397
+profiles, 31 exact couplings and 2,023 coefficient
+incidences. These computations use integer and
+rational arithmetic. They do not compute any
+ultralimit or certify a Lean proof.
+
+The horizontal procedure assumes the simultaneous
+Gaussian rank model. Its comparison with the
+source uses uniform boxes, the vertical restriction,
+absorption and generic parabolic inequality.
+The integrated price also requires the positive
+characteristic spectral and orbit theorems, the
+arithmetic determinant and first variation. Neither
+the construction of that model from the original
+sixteen symbols nor an adelic upper bound for
+all higher digits follows here.
+\end{document}
