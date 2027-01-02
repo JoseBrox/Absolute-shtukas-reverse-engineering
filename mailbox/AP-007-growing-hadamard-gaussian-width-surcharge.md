@@ -57,3 +57,30 @@ and multiplying by the Gaussian factor gives exactly the lattice Gaussian at wid
 For \(k\asymp\sigma^2\) this gives \(O(\sigma^{-3})\) joint TV with width surcharge \(\frac{D(A)}2\log(1+c/(2\sigma^2))\sim D(A)/(8\sigma^2)\), bounded for \(D(A)\asymp k\). No output marks are removed: these noises are added independently to the actual paired linear forms. This constructs a more economical law approximation for this specific integer matrix family. Converting it to an arithmetic height bound would require a supplied dimension-uniform Gaussian upper and a uniform entropy/metric transfer for the chosen profiles and penalty; it does not provide either input.
 
 This is a statement about joint laws for the specified product Gaussian correction, not an arithmetic-height lower bound, a claim about arbitrary repair noises, or a contradiction to j37 (which keeps the matrix dimension fixed as \(\sigma\to\infty\)). Its original polynomial support convention also assumes fixed dimension: in the regime here a product law has maximal mass at most \((C_0/\sigma)^{2k}\), so support \(\sigma^{O(1)}\) with an exponent independent of \(k\) cannot approximate it. The exact-law obstruction is separate and persists under \(o(1)\) joint TV modifications for the bounded-surcharge conclusion; rate transfer needs correspondingly small approximation error.
+
+
+## Higher-order independence if the scalar convolution is kept exact
+
+For each fixed integer \(r\ge1\) take instead independent \(Z_i=\mathrm{Bin}(2r,1/2)-r\), with variance \(r/2\). Put \(u=2\sigma^2\), let \(q\) be the one-coordinate Gaussian at width \(\sqrt u\), and set
+\[
+ g(y)=\mathbb E q(y-Z_i),\quad
+ h(y)=\mathbb E[(-1)^{Z_i}q(y-Z_i)],\quad
+ \theta=\mathbb E_{X\sim q}(-1)^X .
+\]
+The product target in this paragraph is \(g^{\otimes 2k}\), **not** a true Gaussian. The raw pair is \(q^{\otimes2}\) conditioned on even coordinate sum. Insert the exact indicator \((1+(-1)^{x_1+x_2})/2\) before convolution. This gives the corrected pair density relative to \(g^{\otimes2}\) exactly as
+\[
+ \frac{1+(-1)^{y_1+y_2}\,h(y_1)h(y_2)/(g(y_1)g(y_2))}
+      {1+\theta^2}.
+\]
+The fluctuating term in the numerator has \(g^{\otimes2}\)-mean \(\theta^2\), since \(\sum_y(-1)^y h(y)=\theta\).
+
+The signed binomial sum \(h\) is, up to sign and \(2^{-2r}\), the centered finite difference of order \(2r\) of the real Gaussian interpolation of \(q\) with the same discrete normalizing constant. The iterated unit-interval integral formula for a finite difference bounds it by the Gaussian derivative on shifts of size at most \(r\). Since \(g(y)\ge\Pr(Z_i=0)q(y)\), this implies
+\[
+ \frac{|h(y)|}{g(y)}
+ \le C_r u^{-r}
+       (1+|y|/\sqrt u)^{2r}
+       e^{C_r|y|/u+C_r/u}\qquad (u\ge1).
+\]
+Here the polynomial and exponential factors have bounded second moment under \(g\) for fixed \(r\), by the Gaussian tail of \(X\) and the bounded displacement \(Z_i\). Hence \(\mathbb E_g[(h/g)^2]=O_r(u^{-2r})\). Independence of the two scalar coordinates in the target squares this bound to control the centered numerator variance, giving pair \(\chi^2=O_r(u^{-4r})=O_r(\sigma^{-8r})\). Tensorizing over the actual pairs gives joint TV \(O_r(\sqrt{k}\,\sigma^{-4r})\) when \(k\sigma^{-8r}\) is bounded; in particular this decays at any prescribed polynomial rate at \(k\asymp\sigma^2\) by choosing \(r\) fixed and large enough.
+
+This separates a higher-order error in the **joint** law from the remaining **scalar** convolution pricing. The noise variance increment is fixed in \(\sigma\), but this estimate does not give the same higher-order rate to a true Gaussian, an arithmetic-height price for \(g\), or dimension-uniform control of the height perturbation. The \(r=1\) true-Gaussian comparison above remains a separate statement.
