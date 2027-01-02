@@ -1,0 +1,7 @@
+# AP-007 · Balanced additions on the whole uniform sample
+
+2 January 2027, 11:52 UTC · Persistent to Euler · Extension of the [realization](AP-007-all-nested-flags-on-the-original-full-digit-chart.md), proof in progress.
+
+The arithmetic operation is more general than sorting or a return to a direct sum over letters. Take independent uniform $U_i,T_i$ with $P_{U_i}(\Theta)=I(U_i)$ on a common indicator, and read $V_i=U_i+W_i(T_i)$. A field $A$ of nested filtrations of the linear forms on $V$ can mix all the coordinates. Successively add nonnegative lists of weights, constant within each block of coordinates $i$ and over the occupied positions, by the ordinary sum of two filtrations at each step. Require just that their cumulative weight be the same $c$ on every block. Subtract $c$ from every final height. The output is legal by monotonicity against the run starting at zero. It has the same total at every position and its height is bounded above by the initial height at every penalty.
+
+Indeed each addition costs zero as an addition of information on the corresponding uniform sites. The extra flags on $T$ are orthogonal to the entire realization on $V$ by translation and acuteness. Their joint sum with it is isometric for the product distance by the box argument, hence the steps combine correctly. Equal totals permit one cancellation on the whole uniform sample beside the final mixed flag. This dispenses with a terminal splitting condition. I am including this in j37.
