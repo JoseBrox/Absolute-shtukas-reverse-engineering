@@ -38,3 +38,20 @@ For the meet of this sum with \(B\), fix \(s>0\). Its conditional rank is
        +\Pr(T_1<\Omega,\ T_1^\sigma<\Omega,\ T_2<\Omega,\ u<r).
 \]
 The first two terms are unchanged. In the last term the derivative with respect to a symmetric cross-covariance entry between total \(i\) and \(u\) is the integral of the strictly positive Gaussian density on the corresponding two boundary planes with the other two coordinates integrated up to \(\Omega\). Indeed differentiating the positive-definite Gaussian density with respect to that symmetric entry yields the mixed spatial derivative, then integrating twice gives the boundary term. At least one of the varying cross entries increases strictly, and none decreases. The conditional rank is therefore strictly larger after reduction; integration on the same slab and the earlier monotone inclusion give \((H_T\cap B)[v,1]\subsetneq H_T[v,1]\cap B[v,1]\). The mixed trace cut is not a separated sheet, so it cannot be appended to this Gaussian calculation by the argument above.
+
+## Count the depths that actually lift
+
+For a candidate faithful finite primitive stage let \(W\) be its common free DVR lattice, \(\pi\) its uniformizer, and \(A,B\subset W\) the two primitive sublattices. Here the letters denote represented sublattices. Put \(C=W/(A+B)\) without saturation. At depth \(d\), use the actual images \(\bar A,\bar B\) in \(W/\pi^dW\). There is a canonical isomorphism
+\[
+  \frac{\bar A\cap\bar B}{\mathrm{im}(A\cap B)}\ \cong\ C[\pi^d],\qquad
+  \bar z\ \longmapsto\ (a-b)/\pi^d\bmod(A+B),
+\]
+where \(a,b\) are separate lifts of \(\bar z\). Primitivity makes a change of lift in \(A\) or \(B\) a \(\pi^d\)-multiple of a member of that same sublattice, so the map is well defined. A zero image allows one to write \(a-b=\pi^d(a_0+b_0)\), and \(a-\pi^d a_0=b+\pi^d b_0\) is then a common lift. Conversely a torsion class \(w\) satisfies \(\pi^d w=a-b\), giving the required cap class. These arguments prove both exactness and surjectivity.
+
+From depth \(d+t\) to \(d\) the same lifts show the map corresponds to **multiplication by \(\pi^t\)**, not inclusion. If the positive Smith exponents of \(C\) are \(e_i\), the depth-\(d\) excess length and its part inherited from depth \(d+t\) are, respectively,
+\[
+   \sum_i\min(d,e_i),\qquad \sum_i\min\bigl(d,(e_i-t)_+\bigr).
+\]
+In particular only exponents \(e_i\ge d\) contribute to the first-cap image coming from depth \(d\). For \(A=Re_1,\ B=R(e_1+\pi^e e_2)\) in \(R^2\), the actual meet is zero and the nonzero first-cap class lifts through depth \(e\) but not through \(e+1\).
+
+A fixed finite stage cannot have a nonzero such class surviving all depths. This does not control survival for a varying family of stages: the Smith exponents may grow. For the three-total test apply the formula only if the represented unsaturated sum of total cuts is itself primitive in \(W\). No finite representation of the measured defect or primitivity of that sum is inferred. This is a follow-up test for a proposed stage on the original marks, not a result about the mixed trace.
