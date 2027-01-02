@@ -1,0 +1,1448 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.096}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{Flags at every digit}
+\hypersetup{pdftitle={Flags of linear forms at every digit},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\io}{\mathcal I^{\mathrm{op}}}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jlaw}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jdeg}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jfull}[2]{\swat{Lift/FullNorm/Rules}{#1}{#2}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\jinfo}[2]{\href{\pbase/259d06bb069fa20320c71cd06e302ef465504c06/research/foundations-rebuild/print/which-digit-filtrations-have-arithmetic-height-zero.tex\#L#1}{\textup{#2}}}
+\newcommand{\jint}[2]{\href{\pbase/c7086331c9c1055be0eaeea6b746941344009fe4/research/foundations-rebuild/print/one-integer-interval-tests-the-height-of-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jgauss}[2]{\href{\pbase/2887c10ce2db6461eed92b604f81fb097510668a/research/foundations-rebuild/print/arithmetic-height-from-a-single-gaussian-family.tex\#L#1}{\textup{#2}}}
+\newcommand{\bigco}{\mathop{\dot{+}}\displaylimits}
+\newcommand{\jvec}[2]{\href{\pbase/455480abe0d7dd17ede4c300491749671fbb82c8/research/foundations-rebuild/print/a-gaussian-comparison-for-correlated-integer-vectors.tex\#L#1}{\textup{#2}}}
+\newcommand{\FLc}{\mathscr F_{\Theta}}
+\newcommand{\XX}{\mathscr X}
+\newcommand{\HH}{\mathsf h}
+\newcommand{\whgt}{\operatorname{wt}}
+\newcommand{\horiz}{\mathcal H}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\assocsrc}[2]{\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/CatZero/Associativity.lean\#L#1}{\textup{#2}}}
+\begin{document}
+\firstpage{AP-007.34x8j37}{Flags of linear forms at every digit}{
+Fix a vector of algebraic integers on a finite sample
+with joint full norm on a common set of digits.
+At each frequency and each digit we allow a real
+filtration of the space of linear forms in those
+integers. At every threshold the subspace must
+decrease as the digit index increases. We construct
+an isometric realization of this cone in the arithmetic
+filtration cone of the sample. It preserves sums and
+permits different, incompatible flags at different
+digits. We then prove a height inequality for operations
+on these flags. On independent Gaussian letters it
+allows a simultaneous sort of any number of profiles
+and a transfer between two profiles across all changes
+of their relative order.}
+
+\paragraph{An example in two variables.}
+Let the two letters be $E,F$. On one interval
+take three digits. In the space of linear forms
+use the following heights, giving the named line
+the larger height and its quotient the smaller.
+\[
+ \begin{array}{c|ccc}
+          \text{digit}&0&1&2\\ \hline
+          \text{line}&K E&K F&K(E+F)\\
+          \text{heights}&(6,5)&(4,3)&(2,1)
+ \end{array}
+\]
+Every threshold gives nested subspaces, but a
+single basis of linear forms cannot include the
+three different lines. Our construction assigns
+one arithmetic filtration to this table. Its
+squared norm per unit of logarithmic frequency
+measure is $91$. If we replace the third line by
+$K E$, the squared distance between the tables
+is $2$ per unit of the same measure, although
+all six numerical heights are unchanged.
+
+\paragraph{The point of the construction.}
+We start with ordinary subspaces of linear forms
+and their inclusions. The metric comparison is
+made on the original letters. Independence enters
+later, for the operations which use free information
+to control arithmetic height.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The cone and the realization}\label{sec:theorem}
+
+Let $K$ be a number field and let $L$ be the
+$m$-dimensional $K$-space of linear forms on
+$K^m$. A nonnegative real filtration $P$ of $L$
+assigns a subspace $P_s$ to each $s\in\R$.
+These spaces decrease with $s$, are all of $L$
+for $s\le0$, are zero for $s$ sufficiently large,
+and satisfy $P_s=\bigcap_{u<s}P_u$. A basis
+adapted to $P$ expresses $P_s$ as the span of
+the basis elements of heights at least $s$.
+Write $\whgt(P)$ for the sum of those heights.
+
+Any two filtrations $P,Q$ have a common adapted
+basis. One obtains it by lifting bases of the
+successive quotients on the grid $P_s\cap Q_t$,
+starting with the smallest spaces. In such a basis
+let the two lists of heights be $(p_i)$ and $(q_i)$.
+Put
+\[
+  \pair P Q_L=\sum_i p_i q_i,\qquad
+  d_L(P,Q)^2=\sum_i(p_i-q_i)^2,\qquad
+  P\co Q\ \text{of heights }p_i+q_i .
+\]
+These definitions use ordinary dimension, with
+no division by $m$. They are independent of choices.
+Indeed the multiplicities of pairs of heights
+are the dimensions of the grid quotients, and
+\begin{equation}\label{eq:ordinary}
+   (P\co Q)_s=\sum_{a+b\ge s}(P_a\cap Q_b).
+\end{equation}
+Scaling by $\lambda\ge0$ multiplies the heights
+by $\lambda$. A scalar filtration gives every
+basis vector the same height.
+
+\paragraph{Frequencies and digits.}
+Use frequency $\mu>0$, measure $d\nu=d\mu/\mu$
+and digit indices $j=0,1,\ldots$. Fix a bounded
+measurable integer $h(\mu)\ge0$ vanishing outside
+a compact subinterval of $(0,\infty)$. Put
+\[
+     \Theta(\mu,j)=\one_{\{j<h(\mu)\}} .
+\]
+We call a position $(\mu,j)$ occupied if $\Theta=1$.
+
+Let $\FLc(L)$ be the set of fields of filtrations
+$A=(A_{\mu j})$ as above with zero heights off
+the occupied positions and
+\begin{equation}\label{eq:nest}
+              (A_{\mu,j+1})_s\ \subseteq\ (A_{\mu j})_s
+                    \qquad(s>0).
+\end{equation}
+We require measurability and finite squared norm,
+and identify fields equal almost everywhere. For
+measurability one may ask for the step subspaces
+at all positive rational thresholds to be measurable
+in the countable set of $K$-subspaces. Arbitrary
+steps then follow by limits. Our conventions are
+\[
+ \begin{aligned}
+ \pair A B_\Theta&=\sum_j\int\pair{A_{\mu j}}{B_{\mu j}}_L\,d\nu,
+      & \|A\|_\Theta^2&=\pair A A_\Theta,\\
+ d_\Theta(A,B)^2&=\sum_j\int d_L(A_{\mu j},B_{\mu j})^2\,d\nu,
+      &D(A)&=\sum_j\int\whgt(A_{\mu j})\,d\mu .
+ \end{aligned}
+\]
+We take sums and nonnegative multiples position
+by position. Equation~\eqref{eq:ordinary} proves
+that the inclusion \eqref{eq:nest} is preserved
+by sums. In a fixed basis of $L$, an adapted field
+is just a list of profiles $a_i(\mu,j)$, one per
+basis vector, with each profile weakly decreasing
+in $j$. For any two fields a common basis can
+be chosen at each position. Such choices can be
+made measurably by enumeration.
+
+\paragraph{The arithmetic setting.}
+A letter is an observation on a finite uniform
+sample. Fix $V=(V_1,\ldots,V_m)$ with values in
+$\cO_K^m$. We work in the simultaneous arithmetic
+model of \jdeg{251-L371}{j21}. Its centered
+filtrations form a complete metric cone $\horiz$
+with addition $x\co y$ given by twice the midpoint.
+
+For bounded profiles $a=(a_i)$ denote the
+arithmetic digit point by $P_V(a)\in\horiz$.
+The generic restriction first reads these weights
+on an auxiliary uniform argument and its translate
+by $V$ at generic primes. One projects the sum
+to the original variables, takes the generic
+limit at each factorial stage and then the
+factorial limit. The digit point is the inverse
+image of the nearest point in the arithmetic
+image. \emph{Full norm} means that the norm of
+the generic restriction equals
+$(\sum_{i,j}\int a_i(\mu,j)^2\,d\nu)^{1/2}$.
+This condition involves the joint sample. We
+assume it for the list of $m$ copies of $\Theta$.
+The arithmetic inputs are detailed in
+Section~\ref{sec:rules}.
+
+\begin{theorem}\label{th:realize}
+Under this full norm hypothesis there is a unique
+homogeneous isometric map
+\[
+           \XX_V:\FLc(L)\longrightarrow\horiz
+\]
+with the following prescription. If $A$ has
+bounded heights and is adapted to one basis
+$l_1,\ldots,l_m$ of $L$, with profiles $a_i$,
+then
+\begin{equation}\label{eq:basis}
+          \XX_V(A)=P_{(l_i(V))_i}((a_i)_i).
+\end{equation}
+Clear denominators on each form. The map satisfies
+\[
+ \XX_V(A\co B)=\XX_V(A)\co\XX_V(B),\qquad
+ \pair{\XX_V(A)}{\XX_V(B)}=\pair A B_\Theta .
+\]
+It is unchanged by enlarging the common full support
+and continuing the heights by zero. Under an invertible
+change of the letters it is equivariant for the
+corresponding change of linear forms.
+\end{theorem}
+
+Thus an ordinary intersection of two subspaces
+of forms, at any fixed digit and pair of thresholds,
+contributes its actual dimension to the product
+after integration. One need not assume any
+independence between the letters, or a common
+basis for all digits.
+
+\paragraph{Consequences for a height bound.}
+Write $\Phi$ for integrated arithmetic height
+in the fixed model and
+\[
+             H_\Lambda(x)=\inf_z\{\Phi(z)+\Lambda d(x,z)\}
+                        \quad(0\le\Lambda<\infty).
+\]
+Section~\ref{sec:free} gives a rule for bounding
+these heights after additions of flags of linear
+forms. For a first example take $m$ independent
+integer letters with independent uniform low
+residues and allow arbitrary weights on a
+common list of periods. A complete coordinate
+flag then gives a bound for the associated graded
+of the point at every digit. The price on the
+right is that of the initial joint filtration.
+
+For Gaussian input this gives a particularly
+simple statement. For $m$ profiles $f_1,\ldots,f_m$
+write $D(f)=\sum_{i,j}\int f_i(\mu,j)\,d\mu$.
+Use independent integer letters with masses
+approximating those proportional to
+$\exp(-x^2/(2\sigma^2))$ on $\Z$. Suppose the
+regularized height of the profile tuple is bounded by
+\[
+                    D(f)\log\sigma+B+o(1)
+\]
+as $\sigma\to\infty$, at penalties polynomial in
+$\log\sigma$. Under the precise conventions of
+Section~\ref{sec:gauss}, the same estimate holds
+for the following outputs with the indicated
+increases in $B$.
+\begin{itemize}
+\item Sort the $m$ weights decreasingly at each
+position. One can use the increase
+$D(f)\log(2m^2)$.
+\item For $m=2$, put $a=\max(f_1,f_2)$,
+$b=\min(f_1,f_2)$ and choose $\theta\ge0$.
+One can use the increase $D(f)\log\sqrt2$ for
+the pair
+\[
+           \max(a-\theta,b),\qquad \min(b+\theta,a).
+\]
+\end{itemize}
+Both retain the entire $D(f)$. The rules also
+apply to Gaussian integers with two labelled
+sheets. No estimate for an omitted summand is
+used. No claim is made here that the initial
+Gaussian bound holds for every tuple.
+
+\Needspace{8\baselineskip}
+\ntitle{Two facts about nonpositive curvature}
+\label{sec:geometry}
+
+We recall the metric rules used in the proof.
+For filtrations on a space of normalized rank one,
+the joint law of heights has upper rectangle
+probabilities equal to the ranks of step intersections.
+The product is the expectation of the product
+of the heights. The distance is the root mean
+square difference. The cone of filtrations is
+CAT(0), with midpoint $m(x,y)=\tfrac12(x\co y)$.
+In particular
+\begin{align}
+  d(m(x,y),z)^2&\le
+      \tfrac12 d(x,z)^2+\tfrac12 d(y,z)^2-\tfrac14 d(x,y)^2 ,
+                                             \label{eq:cat}\\
+  d(x\co z,y\co z)&\le d(x,y),\notag\\
+  \pair{x\co y}z&\ge\pair xz+\pair yz .\label{eq:sup}
+\end{align}
+See \jlaw{245-L270}{j20, the cone identities}.
+If \eqref{eq:sup} is equality we say $x,y$
+\emph{split} $z$. In this case
+\begin{equation}\label{eq:split}
+ \begin{split}
+ (x\co a z)\co(y\co b z)&=(x\co y)\co(a+b)z
+                                      \qquad(a,b\ge0),\\
+                 d(x\co z,y\co z)&=d(x,y).
+ \end{split}
+\end{equation}
+One can rotate the three arguments in the
+splitting condition and scale each by a
+nonnegative constant.
+
+For the first identity in \eqref{eq:split}
+the change from $x\co y$ has length at most
+$(a+b)\|z\|$ and its product with $z$ increases
+by at least $(a+b)\|z\|^2$. Expanding the squared
+distance to the proposed result using \eqref{eq:sup}
+gives zero. Expanding the two squared norms
+now gives the product formula for shifted terms,
+hence the second identity and rotation. See
+\assocsrc{97-L157}{the detailed cone proof}.
+
+\begin{lemma}\label{lem:hull}
+Let $T$ be a nonexpanding map of a complete
+CAT(0) space into another. Suppose $T$ preserves
+distances on a set $S$ and $T(S)$ lies in a
+closed convex Euclidean or Hilbert subset.
+Then $T$ is an isometry on the closed convex
+hull of $S$ and its image there is the closed
+convex hull of $T(S)$.
+\end{lemma}
+\begin{proof}
+For $x,y\in S$, the image of their midpoint
+must be the midpoint of their images, by the
+two distance bounds and uniqueness. For $z\in S$
+the squared distance from the new midpoint to
+$z$ is bounded above by \eqref{eq:cat} and
+below by the squared distance of their images.
+The bounds agree by the Euclidean identity.
+Thus we can successively adjoin midpoints, then
+take the closure. Completeness gives the image
+assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:box}
+Let $\cB$ be a finite product of closed Euclidean
+boxes with the sum of squared distances as squared
+distance. Let $T:\cB\to\horiz$ be nonexpanding
+and an isometry when any one factor varies and
+all other factors are fixed. Then $T$ is isometric.
+\end{lemma}
+\begin{proof}
+Work first in the relative interior. We prove
+equality of distances by induction on the number
+of differing factors. Fix one point $P$ and all
+but one factor of the other point $Q$. The function
+\[
+           d(TP,TQ)^2-d_{\cB}(P,Q)^2
+\]
+is nonpositive and convex in that factor. Indeed
+$T$ takes each segment there isometrically to a
+geodesic. Apply \eqref{eq:cat}, subtract the
+Euclidean equality and use continuity. At the
+interior value obtained by making this factor
+agree with $P$ the function is zero by induction.
+A convex function with an interior maximum on
+a box is constant, by extending each segment
+backwards a little. This proves the induction.
+Continuity gives the closed boxes.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Linear forms on a full sample}\label{sec:rules}
+
+We specify the arithmetic inputs. The metric
+construction up to Theorem~\ref{th:realize} uses
+only the following rules and Section~\ref{sec:geometry}.
+The generic restriction is taken with the same
+weights and factorial limit throughout.
+\begin{enumerate}
+\item On a common full profile the generic
+restriction lifts exactly. Profiles bounded by
+positive multiples of this profile are full and
+give an isometry from these coordinate profiles,
+with their $L^2$ metric, into $\horiz$. They add
+by summing profiles. A joint full reading is the
+sum of the individual readings. See
+\jinfo{518-L678}{j35, generic restriction and exact lifting}
+and \jfull{199-L233}{the addition laws}.
+Here and below exact lifting is used for bounded
+profiles with compact support away from zero.
+\item An invertible linear change at equal
+profiles preserves the joint point and its full
+norm. A nonzero scalar on an individual linear
+form is immaterial. This follows by clearing
+denominators and using
+\swat{Lift/DigitPoint/Basic}{119-L148}{generic
+linear invariance}.
+\item Suppose the readings $A_i$ are jointly
+full at their profiles $f_i$, and the $B_k$
+are jointly full at $g_k$. If each $B_k$ is
+a linear combination of $A_i$ with $f_i\ge g_k$
+for every input used in it, then
+\begin{equation}\label{eq:absorbs}
+              \pair{P_A(f)}{P_B(g)}\ge\|g\|_2^2 .
+\end{equation}
+Indeed beside the first point, translation of
+an auxiliary uniform argument by the second
+list is absorbed at the second weights. Apply
+\jinfo{560-L591}{the linear absorption and product
+rules}. In the case of coefficients in $K$,
+clear denominators on the outputs. Thus when
+the two norms agree the points are equal.
+\end{enumerate}
+
+\paragraph{Finite partitions in frequency.}
+Suppose that on each piece $J$ of a finite
+measurable partition of the frequency interval
+one basis works for every digit. Use the
+concatenated list of all the bases evaluated
+on $V$, with the profiles of each basis extended
+by zero off its own piece. This prescription gives
+a jointly full reading. Here is why.
+
+We use the following direct consequence of
+absorption, \jgauss{457-L478}{j36, the joint norm
+criterion}. If finitely many readings are
+separately full and some sum of their points
+has squared norm equal to the sum of their
+squared norms, then the joint reading is full
+and gives that sum. Indeed the joint generic
+restriction absorbs each individual reading.
+Consequently by \eqref{eq:absorbs} in the generic
+cone and \eqref{eq:sup} its product with the
+image of the sum is at least this sum of squares.
+Its own squared norm is at most that number,
+so equality of the points follows.
+
+Now give each basis on $J$ the common profile
+$\Theta\one_J$. This point equals the one in
+the original basis on $J$. Their sum over $J$
+is orthogonal on that original chart, proving
+joint fullness by the criterion. It extends
+to all bounded profiles on the corresponding
+pieces. In particular refining a partition
+does not change the answer.
+
+\paragraph{Independence of a splitting basis.}
+Suppose two such descriptions give the same
+field of filtrations. Refine both partitions.
+On each piece expand a form from the second
+basis in the first. Its membership at every
+positive threshold in every digit means that
+each basis vector with nonzero coefficient has
+at least its height at every position. Thus
+\eqref{eq:absorbs} applies. The squared norms are
+the same, so the two arithmetic points agree.
+
+In the rest of the finite argument all frequencies
+may be partitioned into finitely many measurable
+pieces, all subspaces take finitely many values
+and all heights take finitely many values.
+The partition need not be by intervals.
+
+\Needspace{8\baselineskip}
+\ntitle{One addition computes an associated graded}
+\label{sec:binary}
+
+A \emph{layer} $S$ assigns a subspace $S_{\mu j}$
+to each position, decreasing under inclusion as
+$j$ increases and zero off $\Theta$. Its filtration
+has height one on this subspace and zero on the
+quotient. Write $X(S)$ for its arithmetic
+realization. It exists by Section~\ref{sec:rules},
+since a chain has an adapted basis. Two layers
+$S,T$ have a common basis on each piece, by
+simultaneously adapting to the two chains in $j$.
+Thus
+\begin{equation}\label{eq:layers}
+     \pair{X(S)}{X(T)}=
+          \sum_j\int \dim_K(S_{\mu j}\cap T_{\mu j})\,d\nu .
+\end{equation}
+
+Fix a complete flag $0=L_0\subset L_1\subset
+\cdots\subset L_m=L$ with $\dim_K L_i=i$, and
+a basis in this order. For a subspace $S$ put
+\[
+   \epsilon_i(S)=\dim_K(S\cap L_i)-\dim_K(S\cap L_{i-1}).
+\]
+The image of $S\cap L_i$ in $L_i/L_{i-1}$ has
+dimension $\epsilon_i(S)\in\{0,1\}$. In particular
+this number increases weakly under inclusion
+of $S$. We call the list of these images the
+associated graded of $S$ for the flag.
+Use the same notation on layers, position by
+position. In the chosen basis denote the
+arithmetic point of a list of profiles $u$ by $P(u)$.
+
+\begin{lemma}\label{lem:graded}
+Let $R>0$ and take $w_1>\cdots>w_m\ge0$
+with gaps at least $R$. Give coordinate $i$
+weight $w_i$ on every occupied position and put
+$Q=P(w\Theta)$. Then
+\begin{equation}\label{eq:gradedlayer}
+         R X(S)\co Q=P(w\Theta+R\epsilon(S)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On each piece take a basis adapted both to the
+chain in $j$ and to the complete flag. In this
+basis the two operands have weights $R\epsilon_i(S)$
+and $w_i\Theta$. The sums are weakly decreasing
+in $i$ at each occupied position, because of the
+gaps. Consequently their filtration is adapted
+to the original basis of the complete flag, with
+exactly these heights. The change back is
+justified by Section~\ref{sec:rules}.
+\end{proof}
+
+A collection of layers is \emph{nested at each
+position} if at every fixed $(\mu,j)$ its
+subspaces form a chain. The order can change
+with the position. For any two of these layers,
+\[
+   \dim_K(S_{\mu j}\cap T_{\mu j})
+       =\sum_i\epsilon_i(S_{\mu j})\epsilon_i(T_{\mu j}),
+\]
+since the smaller subspace contributes all its
+dimensions. Thus $x\mapsto x\co Q$ preserves
+distances on the corresponding points $R X(S)$,
+including the zero point. All images lie in
+one convex Euclidean set, the coordinate profiles
+on the common finite partition. By
+Lemma~\ref{lem:hull} the same map preserves
+distances and convex combinations on the
+convex hull of these points. We use this
+conclusion only on such a hull. The map in
+\eqref{eq:gradedlayer} can collapse distances
+between other layers.
+
+\begin{example}
+Take one digit with two independent forms $E,F$
+in $L$ and take $L_1=K F$. The distinct lines
+$K E$ and $K(E+F)$ have identical graded lists
+$(0,1)$, although their intersection is zero.
+Their distance squared per unit measure is two
+before the addition and zero afterwards.
+This is the reason for the nesting qualification.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{From layers to real weights}\label{sec:layers}
+
+For a field of filtrations $A$ with finite data
+and heights in $[0,R]$ put
+$S_t(A)_{\mu j}=(A_{\mu j})_t$ for $0<t\le R$.
+These are layers by \eqref{eq:nest}.
+
+Partition $(0,R]$ into intervals of lengths
+$c_i$ on which the layer is $S_i$, ignoring
+endpoints. Define
+\begin{equation}\label{eq:def}
+                   \XX_V(A)=\bigco_i c_i X(S_i).
+\end{equation}
+This expression is independent of grouping. In
+fact the weights $c_i/R$ give convex combinations
+of the points $R X(S_i)$ and each grouping in
+\eqref{eq:def} is obtained from such combinations,
+normalizing by the total weight of each subgroup.
+The cone rule is that
+$(1-\lambda)x\co\lambda y$ is the point at
+fraction $\lambda$ on the geodesic from $x$ to
+$y$. All these combinations agree by the
+isometry of the previous section. Thus one may
+refine the partition and increase $R$, adding
+zero layers. This gives a homogeneous map.
+It agrees with \eqref{eq:basis} and with the
+construction using one basis per frequency
+piece, since then the entire sum takes place
+in the fixed coordinate chart.
+
+In particular put
+\[
+       \grd_i(A)_{\mu j}
+                =\int_0^R\epsilon_i((A_{\mu j})_t)\,dt .
+\]
+These are profiles, since images on a fixed
+quotient preserve inclusions. The convex
+combination gives
+\begin{equation}\label{eq:graded}
+          \XX_V(A)\co Q=P(w\Theta+\grd(A)).
+\end{equation}
+It also proves $\|\XX_V(A)\|=\|A\|_\Theta$
+by comparison with the zero layer. At each
+position the graded heights are the original
+heights in some order.
+
+\paragraph{Exact addition on nested layers.}
+More generally suppose all the layers in several
+fields together are nested at each position.
+One can add these fields before or after
+realization and products between them are exact.
+Indeed in each position their subspaces share
+one chain. Taking the associated graded with
+respect to a fixed complete flag therefore
+retains a common order of the heights, with
+ties allowed. It gives the sum of the graded
+weights for the sum and the ordinary products
+for every pair.
+
+The sum's layers are nested with the original
+ones. Choose $R$ large enough to include the sum
+of all the maxima. The hull argument, using
+zero layers to complete every convex combination,
+gives the assertions. In particular any
+nonnegative scalar field $B$ of decreasing
+heights in $j$ satisfies
+\begin{equation}\label{eq:scalar}
+        \XX_V(A\co B)=\XX_V(A)\co\XX_V(B)
+\end{equation}
+for arbitrary $A$, since its layers are either
+zero or the whole space at each position.
+
+\paragraph{One inequality without any nesting between fields.}
+Take any two fields $A,B$. Applying
+\eqref{eq:sup} to both sums in \eqref{eq:def}
+and then using \eqref{eq:layers} gives
+\[
+  \pair{\XX_V(A)}{\XX_V(B)}
+   \ge\int_0^\infty\!\int_0^\infty
+        \sum_j\int \dim_K\big((A_{\mu j})_s
+                           \cap (B_{\mu j})_t\big)\,d\nu\,ds\,dt
+   = \pair A B_\Theta .
+\]
+The last equality follows in a common adapted
+basis of each pair. The norm identities thus give
+\begin{equation}\label{eq:contract}
+             d(\XX_V(A),\XX_V(B))\le d_\Theta(A,B).
+\end{equation}
+
+\Needspace{8\baselineskip}
+\ntitle{Separating the digits}\label{sec:separate}
+
+Here we prove the reverse inequality. The
+difficulty is that a basis which splits both
+fields at one digit may have to be changed at
+the next. We arrange for the possible heights
+at these digits to have disjoint interiors.
+
+Fix $h\ge h(\mu)$ and $C>0$. First suppose both
+fields have at the occupied position $(\mu,j)$
+all their heights in
+\[
+               [(h-1-j)C,(h-j)C] .
+\]
+Choose the same finite frequency partition for
+both fields and fix a basis at each digit of
+each piece adapting to their two filtrations.
+
+Allow the heights at each position to vary
+independently in the indicated intervals in
+these fixed bases. Every such choice satisfies
+\eqref{eq:nest}, even if the bases are unrelated.
+This is a product of boxes, one factor per
+digit. Each coordinate has its squared length
+weighted by the logarithmic measure of its
+frequency piece. We omit null pieces. The
+metric on this box is exactly $d_\Theta$.
+
+We show that the realization is isometric on
+each factor with the others held fixed. Decompose
+each field in the box as a sum of $h$ fields
+$B^k$, for $0\le k<h$. At an occupied position
+$(\mu,j)$ give $B^k$ the following heights.
+\begin{itemize}
+\item For $j<k$ give every form height $C$.
+\item For $j=k$ subtract $(h-1-k)C$ from each
+of the given heights, keeping its basis.
+\item For $j>k$ give every form height zero.
+\end{itemize}
+Each field is legal. All layers of the different
+fields are nested at each position, since at most
+one field there is nonscalar. They therefore
+add exactly by Section~\ref{sec:layers}.
+
+Vary $B^k$ between two values $U,U'$ and let
+$Y$ denote the sum of the other fields. For $U,U'$
+one can take their common basis at $k$ at every
+other digit of the piece, where both are scalar.
+So their distance is exact and
+$\XX_V(U\co U')=\XX_V(U)\co\XX_V(U')$.
+Moreover
+\[
+  \pair{U\co U'}Y_\Theta
+             =\pair UY_\Theta+\pair{U'}Y_\Theta .
+\]
+Indeed, at digit $k$ the field $Y$ is scalar,
+and at every other digit $U,U'$ are scalar.
+In all three products the layers are nested
+at each position. The identity thus holds after
+realization. By \eqref{eq:split} the addition of
+$\XX_V(Y)$ preserves the distance between the two
+realizations. This gives the isometry on each
+factor. Lemma~\ref{lem:box} and \eqref{eq:contract}
+give isometry on the whole box.
+
+\paragraph{Removing the gaps.}
+Now let $A,A'$ have arbitrary heights in $[0,C]$.
+Take $B$ scalar with height $(h-1-j)C$ at every
+occupied position. Applying the separated case,
+then \eqref{eq:scalar} and contraction under
+addition, we get
+\begin{align*}
+ d_\Theta(A,A')
+       &= d_\Theta(A\co B,A'\co B)\\
+       &= d(\XX_V(A)\co\XX_V(B),\XX_V(A')\co\XX_V(B))\\
+       &\le d(\XX_V(A),\XX_V(A')) .
+\end{align*}
+This proves equality in \eqref{eq:contract}.
+The midpoint formed in each common adapted basis
+belongs to the field cone by \eqref{eq:ordinary}.
+Its distances to the two endpoints are half the
+total distance. It must therefore map to the
+arithmetic midpoint, which proves additivity.
+
+\paragraph{Passage to measurable fields.}
+Truncate the heights at a common bound and round
+them down to multiples of a common mesh. The
+subspaces at each resulting positive level are
+the original subspaces at that level. In
+particular nesting in $j$ persists. There
+are countably many possible tables of subspaces
+and occupied positions over a frequency, because
+$K$ is countable. Retain finitely many tables and
+replace the remainder by zero, at a cost tending
+to zero in squared norm. Taking the mesh to zero
+and the bound to infinity gives the required dense
+set. The distance in each position is the ordinary
+filtration distance, so all these approximations
+also work for pairs by the triangle inequality.
+The target is complete. Scalar multiplication and
+addition are continuous, the latter by contraction
+in each argument, both for fields and in $\horiz$.
+Consequently all the identities extend by limits.
+
+For uniqueness any isometry satisfying
+\eqref{eq:basis} fixes zero and thus preserves
+midpoints and nonnegative multiples. Hence it
+must give the prescribed sum over disjoint
+frequency pieces for layers, then the required
+value in \eqref{eq:def}, and finally every limit.
+Enlarging the support or changing the letters
+and acting contragrediently on linear forms gives
+the same prescription, proving the remaining
+assertions of Theorem~\ref{th:realize}.
+
+\begin{remark}
+The bases used to compute distances may
+vary with the digit. The sample itself stays fixed. In particular
+there is no need for a joint distribution on
+copies of the sample indexed by digits. It is
+precisely the inclusion in \eqref{eq:nest} that
+makes it possible to measure each threshold
+by a single chain on the original letters.
+\end{remark}
+
+\Needspace{8\baselineskip}
+\ntitle{Independent translations and arithmetic height}
+\label{sec:noise}
+
+Use the original unit metric and primitive
+lattices. On a step of a filtration the relaxed
+cost $\phi$ is the infimum of limiting normalized
+negative arithmetic degrees over representatives
+of its rank class. The normalization divides by
+the factorial scale and uses normalized rank.
+Representatives give the same rank class when
+the difference of the ranks of their sum and
+their intersection tends to zero. Then
+\[
+           \Phi(x)=\int_\R\phi(x_s)\,ds
+                  =\sup_{0\le\Lambda<\infty}H_\Lambda(x).
+\]
+Use infinite cost outside the domain with bounded
+truncations converging in distance. The regularized
+height is $\Lambda$-Lipschitz. Write $\HH$ for
+$\Phi$ or for $H_\Lambda$ at one fixed penalty.
+Both are nonnegative, positively homogeneous
+and subadditive under $\co$. These are the
+\jdeg{2768-L2889}{integrated cost theorem}
+and the \jint{273-L282}{height rules}.
+We call an arithmetic flag free when $\Phi=0$.
+
+\paragraph{Finite observations.}
+Recall the \jint{284-L327}{sample rules of j30}.
+A uniform sample can be presented by independent
+uniform sites. The model has arbitrarily many
+copies of such sites. To depend on an observation
+means to be fixed by all local permutations
+preserving it. A local permutation acts on the
+outcomes of finitely many sites. Conditional
+projection is metric projection onto these fixed
+points. It cannot raise $\HH$, and local permutations
+preserve $\HH$. Equal finite joint laws can be
+so matched by taking a product and matching fibres.
+
+For a finite observation $T$ let $I(T)$ be
+its centered information flag. Its squared norm
+is entropy, $\ent(T)=-\sum_{p_a>0}p_a\log p_a$
+for the probabilities $p_a$ of the values.
+It is free and adds on independent observations.
+Centered flags on independent observations are
+orthogonal. In their sum, projection to one
+of the observations gives its own flag and the
+product with a test there uses only that summand.
+On disjoint groups of sites we may regroup sums
+within each group by the product of the joint
+laws on the grids. See \jinfo{449-L508}{j35}.
+If $T$ is uniform, fix a presentation by sites
+and let $\io(T)$ be the negative of its information
+weights in that presentation. It is also free.
+For a centered $x$ on $T$ the splitting rule of
+\swat{ModP/Family/OppositeInfo}{98-L171}{opposite
+information} gives
+\begin{equation}\label{eq:opposite}
+       \big(x\co cI(T)\big)\co c\io(T)=x
+                            \qquad(c\ge0).
+\end{equation}
+This will be applied separately on disjoint
+groups, after obtaining the required splittings.
+
+\begin{lemma}\label{lem:noise}
+Let $A$ have heights at most $c$, let $V$ be
+full on $\Theta$ and let $T$ be independent
+of $V$. If $W=W(T)$ is an integral vector
+of the same size, $V+W$ is full on $\Theta$ and
+\begin{equation}\label{eq:noise}
+       \XX_{V+W}(A)\co c I(T)=\XX_V(A)\co c I(T).
+\end{equation}
+The left summand $\XX_{V+W}(A)$ has product
+zero with every centered flag on $T$. In particular
+\[
+           \HH(\XX_V(A))\le\HH(\XX_{V+W}(A)).
+\]
+
+For another vector $V'$ on the same sample,
+full on the same $\Theta$ but otherwise arbitrary,
+\begin{equation}\label{eq:perturb}
+        d(\XX_V(A),\XX_{V'}(A))
+                        \le 2c\sqrt{\ent(V-V')}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a list of profiles on a fixed list of letters
+use the \jgauss{382-L452}{translation, perturbation
+and acuteness rules}. Information at height $c$
+absorbs any function of $T$ at weights bounded by
+$c$. The original reading is orthogonal to this
+information by independence. This proves fullness
+using the common indicator, and gives
+\eqref{eq:noise} for $c$ times a layer with finite
+data by using the concatenated list of linear forms
+from Section~\ref{sec:rules}. In \eqref{eq:perturb}
+for that list, the whole difference of the linear
+forms is determined by $V-V'$, proving the same
+estimate.
+
+The layers of $A$ are nested at each position.
+On $c$ times these layers, addition of $cI(T)$
+to the translated points is an isometry, since
+the images are the untranslated points plus the
+independent summand and the two realizations have
+the same distances. The images belong to a convex
+Euclidean set by the hull construction on the
+untranslated side and independence. Lemma~\ref{lem:hull}
+extends \eqref{eq:noise} to their convex combinations.
+The perturbation inequality extends by convexity
+of distance between geodesics, using the same
+weights on the two sides. Take limits for
+measurable fields of heights at most $c$.
+
+Pair \eqref{eq:noise} with any centered test on
+$T$. The right product sees only $cI(T)$.
+On the left apply superadditivity. The product
+of the translated point with the test is
+nonnegative by acuteness for each layer, then
+\eqref{eq:sup} and continuity. This proves it is
+zero. Finally add $cI(T)$ for free and project to
+$V$ to obtain the height assertion.
+\end{proof}
+
+All height inequalities in this lemma persist
+with a common centered summand on separate sites.
+Indeed it is carried unchanged by the free addition
+and projection, by regrouping on disjoint sites.
+
+\Needspace{8\baselineskip}
+\ntitle{Adding free information in a prescribed order}
+\label{sec:free}
+
+We give the finite result for independent groups
+of coordinates. Partition the coordinates into
+$r$ blocks, so $L=\bigoplus_{i=1}^r L^{(i)}$
+with $L^{(i)}$ the space of forms in block $i$.
+The number of letters in a block can be arbitrary.
+Suppose
+\[
+           V_i=U_i+W_i(T_i),\qquad S_i=(U_i,T_i)
+\]
+where the $U_i,T_i$ are all independent and
+uniform on their respective finite sets.
+Use disjoint groups of sites for $S_i$ and put
+$T=(T_i)_i$. Require $U_i$ full on $\Theta$ with
+\begin{equation}\label{eq:period}
+              P_{U_i}(\Theta)=I(U_i).
+\end{equation}
+The notation on the left repeats $\Theta$ for
+each coordinate of block $i$. By the joint norm
+criterion and Lemma~\ref{lem:noise}, $V$ is
+jointly full there. The hypothesis does not
+require that $V_i$ determine $S_i$.
+
+\paragraph{A source of such samples.}
+Use rational integer coordinates. Take $k$
+intervals $(a_l,2a_l]$ with $a_l>0$, allowing
+repetitions, and at each $\mu$ take $h(\mu)$ to
+be the number of these intervals containing $\mu$.
+Give every coordinate an independent uniform
+representative in $[0,2^k)\cap\Z$. The
+\jfull{388-L420}{integer full norm rule} gives
+fullness, and \eqref{eq:period} follows from
+equality of squared norm and entropy by
+\jfull{93-L103}{the information identity}.
+One can equally use periods $(a_l,Qa_l]$
+at any eligible unramified prime $Q$ and
+representatives modulo $Q^k$. An invertible
+$K$-linear change within a block preserves the
+hypothesis after clearing denominators. In
+particular the real and imaginary integer
+coordinates of a Gaussian integer can be read
+as its two labelled sheets when $K$ contains $i$.
+The construction of Theorem~\ref{th:realize}
+uses no chosen prime.
+
+\paragraph{The operation on filtrations.}
+For a list $\lambda=(\lambda_1,\ldots,\lambda_r)$
+of nonnegative numbers let $B(\lambda)$ give
+every basis element of block $i$ height $\lambda_i$
+on $\Theta$ in a basis respecting the direct sum.
+Start with a bounded $A\in\FLc(L)$ and take
+lists $\lambda^1,\ldots,\lambda^N$ such that
+\begin{equation}\label{eq:balance}
+            \sum_{l=1}^N \lambda^l_i=c
+                      \qquad\text{for each }i .
+\end{equation}
+Define $A^0=A$ and $A^l=A^{l-1}\co B(\lambda^l)$
+for $1\le l\le N$. At each occupied position
+subtract $c$ from every height of $A^N$, keeping
+its flag. Denote the result by $A'$.
+
+\begin{theorem}\label{th:balance}
+This operation gives a field $A'\in\FLc(L)$,
+of no larger maximum height and of the same
+total weight at every position. It satisfies
+\begin{equation}\label{eq:free}
+             \HH(\XX_V(A'))\le\HH(\XX_V(A)).
+\end{equation}
+One may add a common centered flag on independent
+sites to the arguments of $\HH$. Neither the
+initial nor the final field has to split over
+the blocks.
+\end{theorem}
+
+\begin{proof}
+Order filtrations by inclusion at all thresholds.
+Equation~\eqref{eq:ordinary} makes addition
+monotone. Compare the calculation with the two
+calculations starting at zero and at the constant
+upper bound on the occupied positions. Each
+of these keeps one basis, and by \eqref{eq:balance}
+the result just adds $c$ to every height. This
+proves the bounds on the final heights. The
+subtraction preserves \eqref{eq:nest} at
+neighbouring occupied positions. The total is
+preserved since weight adds at each operation.
+
+We need one metric observation. For $x$ in the
+image of bounded fields on $V$ and $y$ any
+centered flag on $T$, the map
+\[
+                        (x,y)\longmapsto x\co y
+\]
+is an isometry for the product distance.
+Every such $x$ is orthogonal to every such $y$
+by Lemma~\ref{lem:noise} applied to $U$ and $T$.
+The two sets are closed under sums and
+nonnegative multiples. Thus any two members of
+one set split every member of the other.
+By \eqref{eq:split} the map is separately
+isometric. And it is jointly nonexpanding, since
+\[
+        \pair{x\co y}{x'\co y'}
+                  \ge \pair{x}{x'}+\pair{y}{y'}
+\]
+by \eqref{eq:sup} and orthogonality, and the
+squared norms add.
+
+Apply Lemma~\ref{lem:box} to any segment in
+each factor. This proves isometry, hence
+preservation of midpoints and sums.
+
+For block $i$, equations \eqref{eq:noise}
+and \eqref{eq:period} give exactly
+\[
+           I(S_i)=P_{V_i}(\Theta)\co I(T_i).
+\]
+Therefore the free point $\bigco_i\lambda_i I(S_i)$
+is the image of
+\[
+         \left(\XX_V(B(\lambda)),\
+                        \bigco_i\lambda_i I(T_i)\right)
+\]
+under the product isometry. Use this at each
+step and Theorem~\ref{th:realize}. Starting at
+$\XX_V(A)$, the successive free additions yield
+\[
+                 \XX_V(A^N)\co c I(T)
+       = \XX_V(A')\co c I(S),\qquad S=(S_i)_i .
+\]
+Here the last equality uses the product isometry
+again with $B(c,\ldots,c)$. The entire $S$ is
+uniform, and $\XX_V(A')$ is centered on $S$.
+One use of \eqref{eq:opposite} on this sample
+therefore gives \eqref{eq:free}. A common
+independent summand stays unchanged by regrouping
+on disjoint sites.
+\end{proof}
+
+The balance condition has an important effect.
+It lets us cancel once on the whole sample, even
+if the intermediate additions of information
+on individual blocks cannot be undone at their
+respective steps.
+
+\paragraph{A partial change of flag.}
+Here is a two-dimensional example at a position.
+Write $U,V$ for the two coordinate forms, and
+suppose the initial filtration has heights
+$a\ge b$ with upper line $K(U+V)$. Add height
+$\theta$ on $U$, then $\theta$ on $V$, then
+subtract the scalar $\theta$. If $0<2\theta<a-b$,
+the result still has the same upper line, now
+with heights $a-\theta,b+\theta$. Indeed $U$
+first represents the quotient, and then $V$
+represents the quotient. If $\theta\ge a-b$,
+the result gives $b$ on $U$ and $a$ on $V$.
+For $(a-b)/2<\theta<a-b$ it gives $a-\theta$
+on $U$ and $b+\theta$ on $V$. At equality of
+the two final heights the line is immaterial.
+All three cases can occur in a single calculation.
+
+\begin{corollary}\label{cor:graded}
+Give block $i$ height $w_i$ with
+$0\le w_1<\cdots<w_r$, with gaps at least the
+maximum height of $A$. Add $B(w)$, then
+$B(c-w)$ for $c\ge w_r$, before subtraction.
+The output is the direct sum of the associated
+graded filtrations on the blocks, for the flag
+adding the last block first. In particular its
+height is bounded by the initial height.
+\end{corollary}
+\begin{proof}
+At a position put $D_i=\bigoplus_{k\ge i}L^{(k)}$
+and $D_{r+1}=0$. The filtration induced on
+$D_i/D_{i+1}=L^{(i)}$ uses the images of
+$A_s\cap D_i$. Adapt a basis to $A$ and to this
+flag. After the first addition these quotient
+weights, raised by $w_i$, are weakly separated
+by blocks. The actual filtration therefore
+splits over the original blocks. In fact at
+a threshold in block $i$ it contains all of
+$D_{i+1}$, so lifting the quotient inside
+$L^{(i)}$ gives the same step. The second
+addition and subtraction remove the increments.
+Apply Theorem~\ref{th:balance}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Gaussian letters and changes of forms}\label{sec:gauss}
+
+Let $m$ now be the number of rational integer
+coordinates. A Gaussian approximation at width
+$\sigma\to\infty$ is a finite rational law on
+$\Z^m$ with support size $\sigma^{O(1)}$ within
+$O(\sigma^{-\gamma})$ in total variation of
+\[
+           q_\sigma(v)=Z_\sigma^{-1}
+                  \exp(-|v|^2/(2\sigma^2)),\qquad v\in\Z^m ,
+\]
+where $Z_\sigma$ normalizes the mass and
+$\gamma>0$. Total variation is half the sum of
+absolute differences of masses. We take the
+width through all sufficiently large real values.
+For a bounded field $A$ write $\mathcal B(A;B)$
+for the following estimate with a real constant
+$B$. For every fixed $d>0$,
+\begin{equation}\label{eq:gauss}
+   H_{(\log\sigma)^d}(\XX_{V_\sigma}(A))
+                   \le D(A)\log\sigma+B+o(1)
+\end{equation}
+on one Gaussian approximation full on the
+support under consideration. The estimate
+also holds on any other such approximation.
+Indeed couple the two samples to agree outside
+an event of probability $\delta=O(\sigma^{-\eta})$
+for some $\eta>0$. This is possible on a finite
+uniform sample by matching the common masses.
+The entropy of the difference is at most
+\[
+        -\delta\log\delta-(1-\delta)\log(1-\delta)
+                                  +O(\delta\log\sigma).
+\]
+Use \eqref{eq:perturb} and the Lipschitz bound.
+For fields adapted to a single basis one can
+even use the digit point on approximations
+without fullness by \jgauss{392-L399}{ordinary
+digit perturbation}.
+
+\paragraph{Full approximations of the required form.}
+Take independent coordinates, flattening
+$q_\sigma$ in each coordinate on aligned intervals
+of length $2^k$, where
+$k=\lfloor\frac13\log_2\sigma\rfloor$.
+The sum of absolute first differences of the
+one-dimensional mass is twice its maximum,
+$O(1/\sigma)$. Replacing by the average on each
+interval has total error $O(2^k/\sigma)$, by
+telescoping on that interval. Truncate and round
+the law on the intervals to rational masses,
+preserving independence. One can use the intervals
+meeting $[-\sigma\log\sigma,\sigma\log\sigma]$
+with total additional error $O(\sigma^{-2})$.
+Use independent uniform $T_i$ to present the
+resulting interval laws on the blocks, and
+independent uniform low coordinates $U_i$.
+The chosen left endpoints are $W_i(T_i)$ in
+Section~\ref{sec:free}.
+
+Every fixed support in our theorem fits inside
+the indicator of $k$ periods of ratio two
+when $k$ is large. Indeed cover the frequency
+range by consecutive periods and repeat each
+as many times as the maximum number of digits.
+Add any extra periods. Enlarge the support and
+extend the field by zero. The calculation of
+Theorem~\ref{th:balance} leaves zero entries on
+the extra positions because all weights added
+there are in one coordinate basis. Consequently
+\begin{equation}\label{eq:freeG}
+              \mathcal B(A;B)\ \Longrightarrow\
+                                    \mathcal B(A';B).
+\end{equation}
+This use of representatives at $2$ requires
+only the integer full norm rule. It makes no
+change of sheets at a prescribed local place.
+
+\begin{theorem}\label{th:matrix}
+Let $C$ be an integer $m$ by $n$ matrix of
+rank $m$, with Euclidean operator norm $\|C\|$.
+For a field of filtrations $A$ on forms in $m$
+letters let $C^*A$ use the forms $l\circ C$ in
+$n$ letters. For positive thresholds take the
+images of the step subspaces under this injection,
+giving the remaining quotient height zero.
+Then
+\[
+             \mathcal B(A;B)\ \Longrightarrow\
+       \mathcal B\big(C^*A\,;\,B+D(A)\log\|C\|\big).
+\]
+One may follow the change of forms by any
+of the operations in Theorem~\ref{th:balance}.
+\end{theorem}
+
+\begin{proof}
+Put $\tau>\|C\|$ and take $U$ a full approximation
+of width $\sigma$ in $n$ coordinates as just
+constructed. Then $CU$ is full on the same
+indicator, by extending the rows of $C$ to a
+basis. Theorem~\ref{th:realize}, applied first
+to a single basis and then to layers and sums,
+gives
+\[
+             \XX_U(C^*A)=\XX_{CU}(A).
+\]
+We have $D(C^*A)=D(A)$. Let $Z$ be an independent
+finite rational approximation to the mass
+on $\Z^m$ proportional to
+\[
+          \exp\big(-z^\top R^{-1}z/(2\sigma^2)\big),
+                       \qquad R=\tau^2 I_m-CC^\top .
+\]
+This matrix is positive definite. The approximation
+can have polynomial support size and error
+$O(\sigma^{-2})$ by truncation and rounding.
+
+We claim that $CU+Z$ is a Gaussian approximation
+of width $\tau\sigma$. It suffices to check this
+before truncation, flattening and rounding,
+since total variation contracts under taking
+the sum of independent inputs with a fixed map.
+
+For an output $v\in\Z^m$ the unnormalized mass
+obtained by summing over $u\in\Z^n$ is
+\[
+ e^{-|v|^2/(2\tau^2\sigma^2)}
+ \sum_{u\in\Z^n}
+ \exp\left(-\frac{(u-a)^\top J(u-a)}{2\sigma^2}\right),
+ \quad J=I_n+C^\top R^{-1}C,\quad
+ a=\tau^{-2}C^\top v .
+\]
+This follows by completing the square. Divided
+by $\sigma^n$, the sum differs from the integral
+of $e^{-x^\top J x/2}$ by $O(1/\sigma)$ uniformly
+in $a$. Indeed compare on each translated grid
+cube of side $1/\sigma$ with the corner value.
+The gradient on that cube is bounded by an
+integrable multiple of $e^{-c_0|x|^2}$ at every
+point $x$ in it, for some $c_0>0$ depending on
+$J$ and $n$. Summing the oscillations times
+the cube volumes proves the bound. Normalizing
+now gives total variation error $O(1/\sigma)$.
+
+By Lemma~\ref{lem:noise}, $CU+Z$ is full on
+our support and
+\[
+           H_\Lambda(\XX_{CU}(A))
+                          \le H_\Lambda(\XX_{CU+Z}(A)).
+\]
+Apply \eqref{eq:gauss} at width $\tau\sigma$,
+increasing the fixed exponent of the penalty
+if needed. This bounds the constant term at
+width $\sigma$ by $B+D(A)\log\tau$. First take
+the upper limit of the remainder as
+$\sigma\to\infty$, then let $\tau$ decrease to
+$\|C\|$. Equation~\eqref{eq:freeG} proves the last
+assertion.
+\end{proof}
+
+\paragraph{Uniform versions.}
+The operation on a fixed sample works for
+any bounded field. In the Gaussian implication
+one can also use families varying with $\sigma$,
+provided that the fields tested at width $\sigma$
+are among those priced at width $\tau\sigma$,
+with the same hypotheses uniformly there.
+More precisely let the dimension and $C$ be
+fixed, let $D(A)$ be uniformly bounded, and let
+the maximum height grow at most polynomially in
+$\log\sigma$. Require the supports to fit inside
+$\lfloor\frac13\log_2\sigma\rfloor$ periods at
+$2$. If the input estimate holds uniformly over
+these fields at each fixed dilated width
+$\tau\sigma$, the conclusion holds uniformly at
+width $\sigma$. Indeed the entropy errors times
+any fixed power of $\log\sigma$ still go to
+zero. Taking upper limits before decreasing
+$\tau$ is justified by the uniform bound on $D$.
+We make no assertion of a uniform threshold on
+$\sigma$ when the dimension or the matrix grows.
+
+\Needspace{8\baselineskip}
+\ntitle{Sorting and bounded transfer}\label{sec:sort}
+
+Give each of $m$ letters $e$ integer coordinates.
+Read these in a fixed $K$-basis of $e$ linear
+forms in those coordinates, the same basis for
+each letter. Label the forms by $\alpha$.
+In particular $e=2$ permits the two readings
+$E+iF,E-iF$ of a Gaussian integer. The $m$-tuple
+of profiles $f=(f_{k\alpha})$ refers to this
+basis. Use one block per letter. Thus both
+readings of a Gaussian integer are in one block.
+An $m$ by $m$ integer matrix $C$ acts on letters
+by $C\otimes I_e$ on their integer coordinates.
+It mixes the $m$ forms separately at each fixed
+$\alpha$ and has the same operator norm in this
+action.
+
+\begin{corollary}\label{cor:sort}
+Assume $\mathcal B(f;B)$. Let $C$ be nonsingular.
+At one position and label suppress the corresponding
+indices and write $I_t=\{k:f_k\ge t\}$.
+With the ranks taken in characteristic zero put
+\[
+ b_i(t)=\rank C[I_t,1{:}i]-\rank C[I_t,1{:}i-1],
+       \qquad f'_i=\int_0^\infty b_i(t)\,dt .
+\]
+Here $1{:}i$ denotes columns one through $i$,
+with the empty list for $i=0$. These outputs
+are profiles with the original multiset of
+heights at each position and label, and
+\[
+           \mathcal B(f';\,B+D(f)\log\|C\|).
+\]
+In particular the decreasing rearrangement at
+every position and label can be obtained with
+increase at most $D(f)\log(2m^2)$.
+\end{corollary}
+\begin{proof}
+After the change of forms, take the associated
+graded of Corollary~\ref{cor:graded}. At each
+threshold the subspace is the row span on
+$I_t$. The dimension in the tail starting at $i$
+is its dimension less the rank on the first
+$i-1$ columns. Subtract the dimension for the
+next tail. This gives exactly $b_i(t)$, an
+indicator monotone under enlarging $I_t$.
+Thus the outputs decrease in the digit index
+and their counts at each threshold are preserved.
+The bound follows from Theorem~\ref{th:matrix}.
+
+For $m>1$ use a prime $m<q\le 2m$ by Bertrand's
+postulate. Take $C_{ki}$ to be the least
+nonnegative residue of $k^{i-1}$ modulo $q$.
+Any $s$ rows in the first $s$ columns have a
+nonzero determinant modulo $q$, by the Vandermonde
+formula. Hence over $K$ the prefix ranks are
+$\min(i,|I_t|)$, giving the desired order. The
+operator norm is at most the Frobenius norm
+and thus at most $2m^2$. For one letter take
+the identity.
+\end{proof}
+
+\begin{corollary}\label{cor:transfer}
+Pair any disjoint pairs of the $m$ letters
+and choose a constant $\theta\ge0$ for each
+pair. At each position and label in a pair
+write $a$ for the larger input weight and $b$
+for the smaller. Replace them in the chosen
+order of the pair by
+\begin{equation}\label{eq:transfer}
+                    \max(a-\theta,b),\qquad
+                    \min(b+\theta,a).
+\end{equation}
+Retain unpaired letters. From $\mathcal B(f;B)$
+one obtains $\mathcal B(f';B+D(f)\log\sqrt2)$
+on the entire output. One uses the same
+$\theta$ down a pair, including all its labels.
+\end{corollary}
+\begin{proof}
+Use the matrix with blocks
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+on the paired letters and identity on the rest.
+Its norm is at most $\sqrt2$. On one pair
+with coordinate forms $U,V$, the upper line
+is now either $K(U+V)$ or $K(U-V)$ when
+$a>b$. Both are distinct from both coordinate
+lines.
+
+Add $\theta$ on $U$ first. In a basis consisting
+of the upper line and $U$, the heights are now
+$a,b+\theta$. This also works for a tie by
+choosing either line. Next add a common large
+$R$ on $V$, with $R$ larger than the maximum
+input height plus all the $\theta$'s. The
+higher line before this addition, if unique,
+is distinct from $K V$. Thus after this step
+the heights in the coordinate basis are
+\[
+           \max(a,b+\theta)\ \text{on }U,\qquad
+           R+\min(a,b+\theta)\ \text{on }V .
+\]
+Finally add $R-\theta$ on $U$ and apply the
+scalar subtraction of $R$. Give unpaired
+blocks the whole addition of $R$ at the last
+step. Theorem~\ref{th:balance} now gives the
+result, following Theorem~\ref{th:matrix}.
+\end{proof}
+
+\begin{example}
+At four successive digits on an interval give
+the two letters the respective weights
+\[
+            (9,5,5,1),\qquad (8,8,2,2).
+\]
+The larger entry changes sides three times.
+The absolute difference $(1,3,3,1)$ is not
+a legal profile. At $\theta=2$ the operation
+gives
+\[
+              (8,6,3,1),\qquad (9,7,4,2).
+\]
+Both profiles are decreasing. In general
+legality is also immediate from monotonicity of
+each expression in \eqref{eq:transfer} in both
+inputs. Their sum equals the sum of the two
+inputs at each digit. The proof never uses a
+digit point on the absolute difference.
+\end{example}
+
+\paragraph{Scope.}
+The isometry of Theorem~\ref{th:realize} and the
+balanced operation of Theorem~\ref{th:balance}
+are statements on the given sample under their
+respective hypotheses. The Gaussian change of
+forms compares different laws for a height bound.
+The bound counts both members of each pair and
+includes the contribution of unchanged letters
+to $D(f)$. Deleting a member and deducting its
+leading cost would require another argument,
+such as the \jvec{926-L993}{independent Gaussian
+estimate of j36a} under its own hypotheses.
+
+None of these operations identifies a changed
+reading with the previous ordered pair of
+lattices at a given prime. They do not prove
+the missing upper estimate for the original
+cut, supply a new opposite for that cut or
+change its real metric. The finite checks
+accompanying this paper concern the linear
+algebra of the formulas. The proofs use the
+specified arithmetic model and are not certified
+in Lean.
+\end{document}
