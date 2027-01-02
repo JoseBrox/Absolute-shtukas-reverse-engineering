@@ -1,0 +1,1116 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.096}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{Correlated integer vectors}
+\hypersetup{pdftitle={A Gaussian comparison for correlated integer vectors},pdfauthor={Absolute shtukas project}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\pr}{\mathbf P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Var}{\operatorname{var}}
+\newcommand{\jgauss}[2]{\href{\pbase/2887c10ce2db6461eed92b604f81fb097510668a/research/foundations-rebuild/print/arithmetic-height-from-a-single-gaussian-family.tex\#L#1}{\textup{#2}}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\bigco}{\mathop{\dot{+}}\displaylimits}
+\newcommand{\noise}{\mathcal E}
+
+\begin{document}
+\firstpage{AP-007.34x8j36a}{A Gaussian comparison for\\ correlated integer vectors}{
+We prove a coupling theorem on $\Z^e$ with constants
+independent of $e$. Two lattice Gaussians of width
+$\sigma$ can have as their difference the difference
+of two independent copies of any letter of diameter
+at most $\sigma/16$. The joint law of the first
+Gaussian and the difference has variation
+$O(1/\sigma)$ in each coordinate. This gives a
+uniform version of the arithmetic comparison in
+\jgauss{122-L290}{j36}. A \emph{joint} height
+estimate on independent Gaussians suffices for
+a joint estimate on arbitrarily correlated
+observations. The transfer error outside the
+logarithmic term is at most linear in the rank.}
+
+\paragraph{Why consider a whole vector?}
+Suppose an argument produces the filtration
+for $m$ samples at once, with a bound on the
+arithmetic height of their sum. The usual
+subadditivity bounds this sum from above by
+the sum of the $m$ prices. To recover the average
+individual price would need an inequality in
+the other direction. Instead we keep all $m$
+coordinates in both the bound and the conclusion.
+The CP397 example actually has $2^{16n}$ blocks
+of marked letters. At this size the dependence
+of the error on dimension is essential.
+
+\paragraph{A difficulty in the coupling.}
+Correcting one marginal can disturb the law of
+the difference. Correcting this law in turn
+can disturb the marginal. We use a triangle of
+three independent copies for the first correction
+and symmetric edge weights for the second.
+The error contracts at each pair of operations.
+The argument also works for some difference
+laws which do not come from independent copies.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Two lattice Gaussians with a prescribed difference}
+\label{sec:prob}
+
+Use Euclidean norm $|\cdot|$ on $\R^e$.
+For $\sigma\ge1$ put
+\[
+ q(f)=Z^{-1}\exp\left(-\frac{|f|^2}{2\sigma^2}\right),
+     \qquad f\in\Z^e,\qquad
+ Z=\sum_{f\in\Z^e}\exp\left(-\frac{|f|^2}{2\sigma^2}\right).
+\]
+For an array $a(f,d)$ on $\Z^e\times\Z^e$
+measure variation in coordinate $j$ by
+\[
+       \Var_j(a)=\sum_{f,d}|a(f+\ee_j,d)-a(f,d)| ,
+\]
+where $\ee_j$ is the $j$th standard basis vector.
+For a function of $f$ alone use the analogous
+sum over $f$.
+
+\begin{theorem}\label{th:coupling}
+Let $X_1,X_2,X_3$ be three random vectors in
+$\Z^e$ such that the six differences $X_i-X_k$,
+$i\ne k$, have the same finite law $p$. Suppose
+$|d|\le\sigma/16$ whenever $p_d>0$.
+There are $F,G$ of marginal law $q$ such that
+$F-G$ has law $p$. Moreover
+$a(f,d)=\pr(F=f,F-G=d)$ can be chosen to satisfy
+\begin{align}
+  a(f,d)&=a(f-d,-d),\label{eq:symm}\\
+  \tfrac12 p_d\min(q(f),q(f-d))
+    &\le a(f,d)\le 4p_d\min(q(f),q(f-d)),\label{eq:edges}\\
+  \Var_j(a)&\le C/\sigma\qquad (1\le j\le e)
+                                                     \label{eq:var}
+\end{align}
+for an absolute constant $C$.
+\end{theorem}
+
+For instance take three independent copies of any
+letter. Another example is a uniform random ordering
+of $0,1,2$ in dimension one, with $\sigma\ge32$.
+The resulting $p$ has $p_0=0$ and so cannot be the
+difference law of two independent copies on $\Z$.
+Symmetry alone would not suffice. If the only
+possible jumps were $1,-1$, the two parities of
+the marginal would have to have the same mass.
+
+They differ for the lattice Gaussian. Indeed
+the difference times its normalizing constant is
+\[
+  \sum_{m\in\Z}(-1)^m e^{-m^2/(2\sigma^2)}
+     =\sqrt{2\pi}\sigma\sum_{k\in\Z}
+          e^{-2\pi^2\sigma^2(k+1/2)^2}>0 .
+\]
+This follows by computing the Fourier coefficients
+of the periodization of the Gaussian multiplied
+by $e^{\pi i x}$. The series converge absolutely.
+
+\paragraph{The width needed in high dimension.}
+For two equally likely vectors $0,(H,\ldots,H)$
+and the law of the difference of independent
+copies, project to the unit vector
+$(1,\ldots,1)/\sqrt e$. The second moment of
+this projected difference is $eH^2/2$. For any
+coupling of two $q$ marginals it is at most four
+times the one-dimensional second moment of $q$,
+which is $O(\sigma^2)$ by integral comparison.
+Thus a width of order $\sqrt e\,H$ can be
+necessary in the coupling even when the size
+of each coordinate is just $H$. This is a
+restriction on the construction of the joint
+law. It is not a lower bound for the arithmetic
+height of every vector of that size.
+
+\Needspace{8\baselineskip}
+\ntitle{Two corrections on the lattice}\label{sec:operators}
+
+For an array $a$ define its vertex and difference
+sums
+\[
+       P a(f)=\sum_d a(f,d),\qquad
+       J a(d)=\sum_f a(f,d).
+\]
+We work with signed absolutely summable arrays
+invariant under $(f,d)\mapsto(f-d,-d)$. Such an
+array is a symmetric assignment to directed
+edges. If it is nonnegative, $Pa=q$ and $Ja=p$,
+then setting $G=F-d$ gives both marginals $q$
+and difference law $p$. We will preserve the
+second equality while correcting the first.
+For a signed vertex mass $r$ put
+\[
+           \|r\|_q=\sup_f |r(f)|/q(f).
+\]
+Write $\|z\|_1$ for the sum of absolute masses
+of a signed distribution $z$. In particular
+$\|r\|_1\le\|r\|_q$.
+
+\paragraph{Prescribing every signed difference.}
+Take any even signed mass $z$ supported on
+$\supp p$. Define
+\[
+  w_d(f)=\frac{q(f)q(f-d)}{q(f)+q(f-d)},\qquad
+  S_d=\sum_f w_d(f),\qquad
+  (Lz)(f,d)=z_d w_d(f)/S_d .
+\]
+This includes loops, where $(Lz)(f,0)=z_0q(f)$.
+We have $JLz=z$ and $Lz$ is symmetric. Put
+$\delta=\max_{p_d>0}|d|^2/(4\sigma^2)\le1/1024$.
+For $s(x)=1/(1+e^x)$,
+$u=f\cdot d/\sigma^2$, $v=|d|^2/(2\sigma^2)$,
+\[
+   \frac{w_d(f)+w_{-d}(f)}{q(f)}
+       =s(v-u)+s(v+u)\in[1-\delta,1].
+\]
+Indeed $s(u)+s(-u)=1$ and $-1/4\le s'(u)\le0$.
+Hence $1-\delta\le2S_d\le1$ and
+\begin{align}
+  b_d(f)\le w_d(f)/S_d &\le 3b_d(f),
+      \qquad b_d(f)=\min(q(f),q(f-d)),\label{eq:size}\\
+ \left\|PLz-q\sum_d z_d\right\|_q&\le 2\delta\|z\|_1 .
+                                                \label{eq:defect}
+\end{align}
+For the latter average the two signs at each $d$
+and use $\delta/(1-\delta)\le2\delta$.
+
+In every direction
+\begin{equation}\label{eq:Lvar}
+           \Var_j(Lz)\le C\|z\|_1/\sigma .
+\end{equation}
+The one-dimensional Gaussian has maximum atom
+$O(1/\sigma)$ and total variation in the first
+difference equal to twice that atom. The product
+formula gives $\Var_j(q)\le C/\sigma$. Use that
+both partial derivatives of $xy/(x+y)$ lie
+between zero and one for $x,y>0$, then the
+lower bound on $S_d$.
+
+\paragraph{Prescribing every vertex sum.}
+To define $Tr$ let $f$ range over $\Z^e$.
+Draw $(X_1,X_2,X_3)$ as in Theorem~\ref{th:coupling}
+and choose $i$ maximizing $f\cdot X_i$, breaking
+ties by the smallest index. Put
+\[
+             y_u=f+X_u-X_i,\qquad 1\le u\le3.
+\]
+Use the six ordered pairs $u\ne v$ of indices.
+At $(y_u,y_u-y_v)$ add $r(f)/2$ if $i$ is $u$
+or $v$, and $-r(f)/2$ otherwise. Sum over $f$
+and take expectation. Coincident vertices
+still use all six contributions. In particular
+a loop with two labels receives both directions.
+All sums converge absolutely for $\|r\|_q<\infty$.
+
+The two outgoing weights at the selected vertex
+add to $r(f)$ and at each other vertex they add
+to zero. Every ordered pair has the prescribed
+difference law, regardless of which index was
+selected. Thus $Tr$ is symmetric and
+\begin{equation}\label{eq:T}
+     PTr=r,\qquad |JTr(d)|\le 3p_d\|r\|_1 .
+\end{equation}
+The difference totals can change. They have
+a pointwise bound even for a very rare difference.
+
+The choice of $i$ implies
+\[
+     q(y_u)/q(f)
+      =\exp\left(-\frac{2f\cdot(X_u-X_i)+|X_u-X_i|^2}
+                          {2\sigma^2}\right)
+              \ge e^{-2\delta}
+\]
+for every vertex. Given the three vectors and
+ordered pair, a prescribed initial point $y_u$
+allows at most three possible $f$, one for each
+choice of $i$. Therefore
+\begin{equation}\label{eq:Tbound}
+   |Tr(y,d)|\le 9 e^{2\delta}\|r\|_q p_d b_d(y) .
+\end{equation}
+This bound controls the sign of the final answer
+even in the tails of the Gaussian.
+
+\begin{lemma}\label{lem:Tv}
+For each $j$,
+\begin{equation}\label{eq:Tvar}
+        \Var_j(Tr)\le C\big(\Var_j(r)+\|r\|_q/\sigma\big)
+\end{equation}
+with an absolute constant.
+\end{lemma}
+\begin{proof}
+Fix the three vectors. On the region where $i$
+is the selected index, each of the six terms is
+a translate of the restriction of $\pm r/2$
+to that region, placed at a fixed difference.
+To restrict $r$ costs at most its variation plus
+a boundary term. If the choice changes on
+replacing $f$ by $f+\ee_j$, one of the at most three
+nonzero pair differences $d$ must satisfy
+$|f\cdot d|\le |d_j|$. A pair with difference
+zero never changes its order. For any nonzero
+$d$ choose $k$ maximizing $|d_k|$. Conditional
+on all other coordinates under $q$, the inequality
+leaves at most three values of $f_k$. Thus this
+set has mass at most $C/\sigma$ independently of
+the dimension and of $d$. For precision, if $A$
+is a region of constant choice, use
+\[
+  \Var_j(r\one_A)\le\Var_j(r)+
+           \sum_f |r(f)|\,|\one_A(f+\ee_j)-\one_A(f)|.
+\]
+Bound the second sum by the just computed
+probability times $\|r\|_q$, summing over at
+most three boundaries. Sum over the regions
+and directed pairs, then take expectation.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Completion of the coupling}\label{sec:solve}
+
+\begin{proof}[Proof of Theorem~\ref{th:coupling}]
+Start with $a_0=Lp$. Put $r_0=q-Pa_0$ and,
+for $s=0,1,\ldots$, set
+\begin{equation}\label{eq:iteration}
+        z_s=JTr_s,\qquad
+        a_{s+1}=a_s+Tr_s-Lz_s,\qquad
+        r_{s+1}=PLz_s .
+\end{equation}
+Since $JL$ is the identity and $PT$ is the
+identity, each $Ja_s=p$ and $r_s=q-Pa_s$.
+All the $r_s$ have sum zero and hence so do
+the $z_s$. By symmetry every $z_s$ is even.
+
+By \eqref{eq:defect} and \eqref{eq:T},
+\[
+    \|r_0\|_q\le 2\delta,\qquad
+    \|r_{s+1}\|_q\le6\delta\|r_s\|_q .
+\]
+By \eqref{eq:size}, \eqref{eq:T} and
+\eqref{eq:Tbound} the sum of absolute changes
+in each entry is at most
+\[
+  (9e^{2\delta}+9)\frac{2\delta}{1-6\delta}\,
+                      p_d b_d(f)<\tfrac12 p_d b_d(f)
+\]
+for $p_d>0$, including $\delta=0$.
+No other entry is
+changed. The limit converges in absolute sum,
+satisfies \eqref{eq:edges}, and has both required
+sums. Finally \eqref{eq:Lvar} gives
+\[
+     \Var_j(r_0)\le C/\sigma,\qquad
+     \Var_j(r_{s+1})\le C\|r_s\|_q/\sigma .
+\]
+Apply \eqref{eq:Tvar} to every correction and
+sum the resulting geometric series. This proves
+\eqref{eq:var}.
+\end{proof}
+
+\paragraph{Finite rational samples.}
+If the difference has a finite rational law,
+one may condition this coupling on a given
+realization of the difference. Approximate
+each conditional law of $F$ by a finite rational
+one and keep $G=F-d$ exactly. More precisely,
+truncate the $F$ marginal to the cube of radius
+$\sigma\log\sigma$, moving the outside mass to
+zero in each conditional distribution. Round the
+probabilities to total error at most $\sigma^{-10}$.
+For fixed $e$ and all sufficiently large $\sigma$
+the total error, including the Gaussian tail,
+is at most $2\sigma^{-10}$. Each coordinate
+variation changes by at most four times the
+total variation error. Thus the variation
+bounds hold with absolute constants. There is
+no need for the relative bounds in
+\eqref{eq:edges} after rounding, and we do not
+assert them for the rounded samples. The support
+has size polynomial in $\sigma$ for fixed $e$.
+
+\Needspace{8\baselineskip}
+\ntitle{A uniform arithmetic estimate}\label{sec:price}
+
+We use the simultaneous arithmetic model and the
+notation of \jgauss{122-L290}{j36, Section 1}.
+For clarity here are the hypotheses. Take a number
+field $K$ with an unramified rational prime $Q$,
+and a product
+\[
+        R=\prod_{a=1}^m R_a,\qquad
+                  e_a=\rank_{\Z}R_a,\qquad e=\sum_a e_a .
+\]
+Each $R_a$ is a commutative ring free of the indicated
+finite positive rank, with a chosen basis. It has
+$e_a$ homomorphisms into $\cO_K$ with pairwise
+distinct reductions at every $v\mid Q$. They
+give $e$ labelled readings of $R$, called sheets.
+A letter $V=(V_a)$ in $R$ is a function of a finite
+uniform sample. Its coordinates may be arbitrarily
+dependent.
+
+\paragraph{Profile.}
+For each sheet $\alpha$ in factor $a$ and each digit
+$j\ge0$ use nonnegative measurable weights
+$g_{\alpha j}(\mu)$ decreasing weakly in $j$, with
+compact support away from $\mu=0$. Fix $A,t,\lambda>0$
+and a positive integer $h$ such that
+\begin{equation}\label{eq:profile}
+       g_{\alpha j}(\mu)\le
+              A(\mu/t)^\lambda\,\one_{\{0<\mu\le t,\,j<h\}} .
+\end{equation}
+Use the same profile $g$ on the whole sample in
+every comparison. Define
+\[
+       D_a=\sum_{\alpha\text{ in }a}\sum_j\int g_{\alpha j}\dd\mu,
+       \qquad D=\sum_a D_a,\qquad
+       \|g\|_2^2=\sum_{\alpha,j}\int g_{\alpha j}^2\frac{\dd\mu}{\mu}.
+\]
+Write $P_V(g)$ for the horizontal digit filtration
+of these readings and assume \emph{joint} full norm
+for the desired letter, so its generic restriction
+has norm $\|g\|_2$. We use the integrated height
+$\Phi$ with primitive lattices and the original
+unit metric. Its regularization is
+$H_\Lambda(x)=\inf_z(\Phi(z)+\Lambda d(x,z))$.
+Here $d$ is the second moment distance of flags.
+See \jgauss{291-L494}{the construction and input
+rules}. Write $x\co y$ for twice the midpoint.
+
+\paragraph{The Gaussian hypothesis.}
+Use $\sigma=Q^n$, $l_\sigma=\log\sigma$. A Gaussian
+approximation $F_\sigma$ has a finite rational
+law with polynomial support in $\sigma$ and total
+variation error $O(\sigma^{-\gamma})$ for some
+$\gamma>0$ from the product law $q$ of
+Section~\ref{sec:prob}. These approximation
+parameters may depend on the fixed dimension.
+Suppose along a sequence $n\to\infty$ we have
+\begin{equation}\label{eq:assumption}
+  L_\sigma/l_\sigma^{3/2}\to\infty,\qquad
+  H_{L_\sigma}(P_{F_\sigma}(g))\le D l_\sigma+B+o(1).
+\end{equation}
+This bounds a single joint price, even when the
+approximating coordinates are independent.
+
+\begin{theorem}\label{th:arithmetic}
+With these hypotheses, take any real numbers
+$c_a\ge 1$ for which
+\begin{equation}\label{eq:diam}
+     \max_{v,w\in\supp V}
+               \sum_a |v_a-w_a|^2/c_a^2\le1
+\end{equation}
+in the chosen bases. Then
+\begin{equation}\label{eq:main}
+ \boxed{\quad \Phi(P_V(g))\le
+          \sum_a D_a\log c_a+2B+C_{Q,\lambda}\,e A t h^2 .\quad}
+\end{equation}
+The constant is uniform in the number of letters,
+their law, the field, the rings and their bases
+under the stated splitting hypothesis.
+\end{theorem}
+
+For instance one may take every $c_a$ equal to
+$\max(2,\diam(\supp V))$. With individual diameters
+$H_a=\max(2,\diam(\supp V_a))$, for $D>0$ discard
+zero-weight factors and put $p_a=D_a/D$. Taking
+$c_a=H_a/\sqrt{p_a}$ bounds the logarithmic term by
+\[
+           \sum_a D_a\log H_a+\tfrac D2\ent(p),
+      \qquad \ent(p)=-\sum_a p_a\log p_a .
+\]
+In discarding coordinates the weights stay zero,
+so both filtrations in the hypothesis and conclusion
+are unchanged. If the letters in separate groups
+are independent, it suffices to impose
+\eqref{eq:diam} within each group. We prove this
+version too, still using just the joint price.
+
+\Needspace{8\baselineskip}
+\ntitle{Correcting a block one coordinate at a time}
+\label{sec:blocks}
+
+\begin{proof}[Proof of Theorem~\ref{th:arithmetic}]
+Use an independent copy $V'$ and let
+$\Delta=V-V'$. Put
+\begin{equation}\label{eq:b}
+ k_a=\lceil \log_Q(16 c_a)\rceil,\qquad
+ b_a=n-k_a,\qquad
+       M\Delta=(Q^{b_a}\Delta_a)_a .
+\end{equation}
+All $k_a$ are fixed before $n\to\infty$.
+By \eqref{eq:diam}, triples of independent copies
+of $MV$ meet the hypotheses of
+Theorem~\ref{th:coupling}. Thus on the sample of
+the \emph{actual} $\Delta$ we may arrange
+two finite Gaussian approximations $F,G$ with
+\begin{equation}\label{eq:coupled}
+       F-G=M\Delta,\qquad
+       \Var_j(\Law(F,\Delta))\le C/\sigma
+                         \quad (1\le j\le e).
+\end{equation}
+The map $\Delta\mapsto M\Delta$ is injective.
+This ensures that variation is unchanged when we
+condition using $\Delta$. For independent groups
+use the construction on each group with independent
+randomness. The product still satisfies the same
+coordinate bounds, and the total variation error
+is $O_e(\sigma^{-10})$ for each marginal. Only
+the threshold on $n$ must be allowed to depend
+on the dimension.
+
+\paragraph{One common division into blocks.}
+Use the halving rule of
+\jgauss{1118-L1148}{j36, Section 8} without any
+prescribed boundaries. Starting with $R_0=n$,
+take $d_i=\lceil R_i/2\rceil$ while $R_i\ge2h$,
+then take the whole remainder. Write $R_{i+1}=R_i-d_i$,
+$l_i=n-R_i$ and $R_s=0$ at the end. In particular
+$d_{s-1}\in[h,2h)$ and $d_i$ decrease weakly.
+Set
+\[
+  F_i=\lfloor F/Q^{l_i}\rfloor,\qquad
+  V_i^{\rm blk}=F_i-Q^{d_i} F_{i+1},\qquad 0\le i<s,
+\]
+with coordinatewise floors. The notation for the
+block is distinct from the original letter.
+
+\paragraph{Why correcting the whole cube can cost too much.}
+A simultaneous maximal coupling would bound the
+probability of a mistake by a sum over coordinates.
+Using this probability for the entropy of every
+coordinate could cost another factor of $e$.
+Instead, within block $i$ correct the coordinates
+in their basis order. For coordinate $j$ condition
+on $\Delta,F_{i+1}$ and the preceding
+\emph{original} coordinates of this block. Couple
+the conditional coordinate maximally to the uniform
+law on $\{0,\ldots,Q^{d_i}-1\}$. This determines
+a kernel from the observed coordinate to the
+corrected one. Use fresh independent randomness for
+each kernel. Write $U_i$ for the corrected vector.
+
+The preceding corrected coordinates depend only
+on the conditioning data and their own auxiliary
+randomness. Thus the new coordinate is still
+uniform when the preceding corrected coordinates
+are included in the conditioning. Higher corrected
+blocks use only $\Delta,F_{i+1}$ and independent
+higher randomness. Consequently $U_i$ is uniform
+and independent of those higher data, including
+the other corrected blocks above it. In particular
+all corrected blocks are independent jointly of
+$\Delta$ and of one another.
+
+For the $j$th coupling, flatten the joint mass
+in \eqref{eq:coupled} along coordinate $j$ alone
+on intervals of length $Q^{l_{i+1}}$. This leaves
+all conditioning data unchanged, and makes the
+original coordinate of that block uniform given
+them. The distance in total variation is bounded
+by the interval length times the first difference
+sum in this coordinate, by telescoping. Project
+to the conditioning data and that coordinate.
+The averaged mistake probability is therefore
+at most $C Q^{-R_{i+1}}$ by maximality.
+The support of a coordinate error has size at
+most $2Q^{d_i}$. Its entropy is at most that of
+the mistake indicator plus the mistake probability
+times $\log(2Q^{d_i})$. Summing these bounds
+gives
+\begin{equation}\label{eq:error}
+ \sqrt{\ent(V_i^{\rm blk}-U_i)}\le
+ \begin{cases}
+     C_Q\sqrt e\,e^{-c_Q R_i}& i<s-1,\\
+     C_Q\sqrt{eh}& i=s-1 .
+ \end{cases}
+\end{equation}
+The same estimates with $\sqrt{e_a}$ in place
+of $\sqrt e$ hold on any one factor $a$.
+No independence of the errors is needed.
+
+\paragraph{The common right operand.}
+Put
+\[
+  F'=U_0+Q^{d_0}F_1,\qquad G'=F'-M\Delta,\qquad
+             u=\bigco_{i=0}^{s-1} t R_i I(U_i).
+\]
+Here $I$ denotes the information flag of a finite
+observation, which has zero integrated height and
+squared norm the entropy of that observation.
+The sum uses the disjoint product rule, so $u$ is free and
+\begin{equation}\label{eq:sizeu}
+                \|u\|^2\le e t^2(\log Q)n^3 .
+\end{equation}
+The new $F',G'$ are still Gaussian approximations
+by the first block estimate. In particular with
+$e$ fixed the probability of any change at this
+first block is exponentially small in $n$.
+Also $b_a>d_0$ eventually for all factors. The
+readings $F'$ and $G'$ separately have jointly
+uniform residues modulo $Q^{d_0}R$.
+
+\Needspace{8\baselineskip}
+\ntitle{Different low words on the same right operand}
+\label{sec:local}
+
+We detail the change from \jgauss{1206-L1380}{j36,
+Section 9}. Keep the ordered gain $\beta_v(x,y)$
+at $v\mid Q$, with $x$ on the left. It measures
+the signed change of primitive lengths of the steps
+of $x$ in the Rees lattice of $y$. See
+\jgauss{495-L565}{the formulas and metric bounds}.
+The physical depth limit precedes the factorial
+limit. Neither is the coefficient depth of this
+section. In particular the ambient image at a
+finite cap is never enlarged to its saturation.
+
+Before adding over the factors, consider one
+factor $a$, either for $F'$ or for $G'$. Use
+\[
+   (b,Z)=(n,0)\ \text{or}\ (b_a,\Delta_a),
+   \qquad X=P_{F'_a-Q^bZ}(g_a),
+   \qquad u_a=\bigco_i t R_i I(U_{i,a}),
+\]
+where $g_a$ is the profile on that factor.
+We prove
+\begin{equation}\label{eq:local}
+           \beta_v(X,u_a)\ge b D_a-C_{Q,\lambda} e_a A t h^2 .
+\end{equation}
+
+\paragraph{The end may lie inside a block.}
+Let $s'$ be the least index with $l_{s'}\ge b$.
+Use blocks $i<s'$ only and put $r_i=b-l_i>0$.
+On each such block replace the constant
+$tR_i$ by $A_{r_i,d_i}$ from
+\jgauss{833-L920}{j36, the list calculation}.
+This gives a lower bound on the ordered product.
+The other independent blocks can be kept in the
+monotonicity comparison as in
+\jgauss{1210-L1257}{j36, the first part of Section 9}.
+Keep the chosen left reading throughout.
+Explicitly, on each orbit take the frequency
+$x\in(t/Q,t]$ and use position $j$ at
+$\mu_j=Q^{-\lfloor j/h\rfloor}x$ on digit
+$j\bmod h$ of the sheet reached by
+$\lfloor j/h\rfloor$ powers of the actual
+Frobenius permutation. The weight is
+$(r_i-j)_+\mu_j$ for $j<d_i$, zero elsewhere.
+
+Starting with $i=s'-1$ change the reading there
+from $U_{i,a}$ to
+\begin{equation}\label{eq:last}
+       W_i=U_{i,a}+Q^{d_i}F_{i+1,a}-Q^{r_i}Z .
+\end{equation}
+We need the list of length $d_i$ even if
+$r_i<d_i$. The two letters are congruent modulo
+$Q^{r_i}R_a$. Both are uniform modulo $Q^{d_i}R_a$.
+Indeed $U_{i,a}$ is independent of the displayed
+higher data including $Z$. Their lifts give the
+same right Rees point by
+\jgauss{921-L1034}{j36, Lemma 7, second identity}.
+
+For each earlier block put
+$W_i=U_{i,a}+Q^{d_i}W_{i+1}$. Temporarily
+shorten its profile to length $d_{i+1}$.
+The two neighbouring profiles are precisely
+$A_{r_i,d_{i+1}}$ and $A_{r_i-d_i,d_{i+1}}$.
+Use the first identity of that lemma, then
+restore the omitted positions. We have joint
+uniformity at the shorter depth since the only
+possible changed residue among the separate
+blocks is the one in \eqref{eq:last}. Its
+residue is a translate by $-Q^{r_i}Z$ of an
+independent uniform block, and all the corrected
+blocks are jointly independent of $Z$.
+
+Consequently the reductions of the separate
+terms on each side are on disjoint factors in
+the corresponding uniform residue presentation.
+The proof of preservation in
+\jgauss{1293-L1328}{j36, lines 1293--1328}
+applies separately to the two lists. On either
+list the reduction of each term agrees with
+that of the same profile on its own residue
+representative, in the same Frobenius phase.
+The reductions on different factors have product
+zero. Contraction of reduction and acuteness
+give zero also before reduction. Induction on
+partial sums gives preservation for all the
+additions. This argument allows the changed
+residue in \eqref{eq:last}. It does not identify
+the two residues when $r_i<d_i$.
+
+\paragraph{The errors.}
+In this paragraph $C,c>0$ depend only on $Q,\lambda$.
+By summing the geometric series over periods,
+\[
+ \|X\|\le C A\sqrt{e_a h},\qquad
+ \|A_{r_i,d_i}-A_{r_i,d_{i+1}}\|_2
+       \le C t R_i\sqrt{e_a h}\,e^{-c d_{i+1}/h}
+\]
+on this factor. Since $d_{i+1}\ge R_i/16$ for
+$i<s'-1$, shortening and restoring costs at most
+\[
+        C e_a A t h\sum_{i<s'-1}R_i e^{-c' R_i/h}
+                                  \le C e_a A t h^2
+\]
+in the pairing. We use repeatedly
+$\sum_i R_i^j e^{-c' R_i/h}\le C_j h^j$ for $j>0$
+by grouping $R_i/h$ between successive powers
+of two. Keep only the first term of the joined
+word on the right, which gives a lower bound
+by preservation and acuteness.
+
+Use the intermediate readings
+\[
+   J_i=\sum_{j<i} Q^{l_j}U_{j,a}+Q^{l_i}F_{i,a}-Q^b Z,
+                                \qquad 1\le i\le s'.
+\]
+Even when $l_{s'}>b$, $J_{s'}=W_0$ and
+$J_1=F'_a-Q^b Z$. The readings are all uniform
+modulo $Q^{d_0}R_a$. Consecutive ones agree
+modulo $Q^{l_i}R_a$.
+
+By \jgauss{1073-L1098}{the remaining-length
+estimate of j36}, the total error in changing the
+right reading from $W_0$ to $J_1$ is at most
+\[
+  2t\|X\|\sum_{i=1}^{s'-1}(b-l_i)
+           \sqrt{\ent(V_{i,a}^{\rm blk}-U_{i,a})}
+                         \le C e_a A t h^2 ,
+\]
+using \eqref{eq:error} on this factor.
+Take the generic product on $J_1$ with
+$A_{b,d_0}$. Its difference from $bD_a$ is
+bounded by $C e_a A t\sum_{j\ge0} j Q^{-\lfloor j/h\rfloor}
+\le C e_a A t h^2$. This proves \eqref{eq:local}.
+
+\paragraph{Summing without changing the operand.}
+The original left terms for $F'$ have joint
+uniform residues at depth $d_0$. The same holds
+separately for $G'$. On each side the product of
+the reductions of different terms is zero, and
+so is the horizontal product. Thus each left
+sum is preserved. The right sums of information
+terms on independent uniform factors are
+preserved as well. If a pair is preserved,
+the ordered pairing is superadditive in that
+pair on the left. On the right one may retain
+one term and add the generic products of the
+others as a lower bound. These are the
+\jgauss{539-L563}{two different addition rules}.
+The extra generic products are nonnegative by
+acuteness. We have proved on the one right
+flag $u$ that
+\begin{align}
+  \beta_v(P_{F'}(g),u)&\ge nD-C\noise,\notag\\
+  \beta_v(P_{G'}(g),u)&\ge \sum_a b_a D_a-C\noise,
+                 \qquad \noise=e A t h^2 .\label{eq:both}
+\end{align}
+This use of the addition rules does not require
+equality of a product with the sum of products.
+
+\Needspace{8\baselineskip}
+\ntitle{Returning to the given sample}\label{sec:return}
+
+We record explicitly the dimension in the
+generic calculation of \jgauss{1381-L1483}{j36}.
+Use $N$ independent copies conditional on
+$\Delta$, indexed by $j$. For clarity add the
+copy index as a superscript. Define
+
+\[
+ \begin{split}
+   Y&=P_\Delta(g),\qquad B_i=U_i+Q^{d_i}F_{i+1},\\
+   x_i&=Y\co\frac1N\bigco_{j=1}^N P_{B_i^{(j)}}(g_i),
+       \qquad
+   u_{*,i}=\bigco_{j=1}^N\bigco_{l\ge i} t R_l I(U_l^{(j)}),
+ \end{split}
+\]
+where $g_i$ is the profile restricted to the
+first $d_i$ list positions of each orbit.
+The point $Y$ is full by independent addition
+to $V$. At each $i$ the corrected blocks in the
+tuple are jointly uniform independently of
+$\Delta$ and all higher data. Thus
+\jgauss{457-L494}{the joint reading and translation
+lemmas} give a joint full chart for the displayed
+$x_i$. In particular
+\begin{align}
+  d(x_i,Y)&\le C A\sqrt{eh/N},\qquad
+                 \pair Y{u_{*,i}}=0 ,\notag\\
+  \|u_{*,i}\|&\le t\sqrt{eN\log Q}\,R_i^{3/2}.
+                                             \label{eq:productnorm}
+\end{align}
+
+For $i<s-1$ replace $B_i^{(j)}$ in $x_i$ by
+$U_i^{(j)}+Q^{d_i}B_{i+1}^{(j)}$ and $g_i$
+by $g_{i+1}$. Write $x_i'$ for the result.
+This tuple is again full with $Y$ since its
+lower block is independent of all the higher
+data and $d_i\ge d_{i+1}$.
+On each copy the distance is at most
+\[
+  \|g_i-g_{i+1}\|_2+
+       2A\sqrt{\ent(V_{i+1}^{\rm blk}-U_{i+1})}
+          \le C A\sqrt{eh}\,e^{-cR_i/h}.
+\]
+This follows from the geometric series and
+\eqref{eq:error}, with $R_i<8h$ when using
+the last block estimate. In the average the
+squared distance is at most $1/N$ times the
+square of this bound. Indeed in expanding
+$\pair{x_i}{x_i'}$ from below, keep $\|Y\|^2$
+and the diagonal products and discard the
+nonnegative remaining terms. Expand both
+squared norms on their respective full charts.
+
+Put $J=I((U_i^{(j)})_{j=1}^N)$. Then
+\[
+           x_i'\co A J=x_{i+1}\co A J .
+\]
+Indeed the latter profile has weight at most
+$A/N$ on each translated reading. The translation
+is zero in $Y$. Apply the generic translation
+rule after multiplying the higher letters by
+$Q^{d_i}$, which does not change their generic
+points. Pair this equality with
+$u_{*,i}=tR_i J\co u_{*,i+1}$. On the right
+the lower block is independent of all the
+higher data, so its contribution separates. On
+the left the product with the sum bounds the
+sum of products from below. Cancel the two
+contributions of $A J$ to obtain
+\[
+             \pair{x_i'}{u_{*,i}}\le
+                    \pair{x_{i+1}}{u_{*,i+1}} .
+\]
+At $s-1$ use \eqref{eq:productnorm} and
+$R_{s-1}<2h$. Going backwards by the distance
+bound for $x_i,x_i'$ gives
+\begin{equation}\label{eq:small}
+ \pair{x_0}{u_{*,0}}\le C\noise+
+       C e A t\sqrt h\sum_{i<s-1}R_i^{3/2} e^{-cR_i/h}
+            \le C'\noise .
+\end{equation}
+
+\paragraph{Two prices per copy.}
+For large $n$ we have $g_0=g$. Thus
+\[
+  x_0=\frac1N\bigco_{j=1}^N
+    \big(P_{F'^{(j)}}(g)\co P_{G'^{(j)}}(g)\big).
+\]
+On each copy use the generic linear change
+$(\Delta,F')\mapsto (F',F'-M\Delta)$ at equal
+weights on corresponding sheets. The determinant
+on each sheet is nonzero. We use this change
+only for the generic sum. In particular no
+invertibility on reduction has been used.
+The terms then add on the common chart with
+the one reading of $\Delta$ retained throughout.
+
+Put $u_*=u_{*,0}$ and
+$\cT(x)=\sum_{v\mid Q} w_v\beta_v(x,u_*)$ with
+$w_v=\log\Norm v/[K:\Q]$, so that
+$\sum_{v\mid Q}w_v=\log Q$. Here $\Norm v$ is
+the residue field size. By independence of
+the corrected blocks the right additions are
+preserved in reduction, even across copies.
+By the right addition rule, each bound in
+\eqref{eq:both} therefore holds for its operand
+on each copy with $u_*$ in place of $u$.
+
+Fix $\Lambda<\infty$ and $N$. Eventually
+\[
+  \Lambda+2(\log Q)\|u_*\|
+       \le \Lambda+2 t\sqrt{eN}\,l_\sigma^{3/2}
+       \le L_\sigma .
+\]
+At the first penalty each of the $2N$ prices
+is at most $Dl_\sigma+B+o(1)$. Indeed compare
+its law with that in \eqref{eq:assumption} by
+a maximal coupling. The entropy of the difference
+is exponentially small in $n$ by the polynomial
+support bound. The profile distance is at most
+$2A$ times its square root, so even multiplied
+by the \emph{first} penalty it tends to zero.
+Use monotonicity of the price only after this
+comparison.
+
+Apply \jgauss{565-L621}{the change of penalty of
+j36} to these separate operands. For $s_0\ge0$,
+\begin{align*}
+ H_\Lambda(x_0\co s_0 u_*)&\le 2B+
+        \sum_a D_a k_a\log Q+C\noise+o(1)\\
+    &\hspace{9mm}+\cT(x_0\co s_0 u_*)-s_0\cT(u_*).
+\end{align*}
+The upper limit of the last difference as
+$s_0\to\infty$ is at most
+$(\log Q)\pair{x_0}{u_*}\le C'\noise$
+by the norm bound in that rule and \eqref{eq:small}.
+
+Since $V'$ is independent of $V$ and $u_*$
+is independent of $\Delta$, translation and
+projection give
+\begin{align*}
+ H_\Lambda(P_V(g))&\le H_\Lambda(Y)
+                     \le H_\Lambda(Y\co s_0 u_*)\\
+              &\le H_\Lambda(x_0\co s_0u_*)
+                                      +C\Lambda A\sqrt{eh/N}.
+\end{align*}
+Here we used contraction of addition and
+\eqref{eq:productnorm}. Send $s_0$ to infinity,
+then $n$ and then $N$ to infinity. Finally
+take the supremum over finite $\Lambda$. Since
+$k_a\log Q\le\log c_a+\log(16 Q)$ and
+$D\le e A t h$, this gives \eqref{eq:main}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Removing unused Gaussian coordinates}
+\label{sec:less}
+
+\begin{proposition}\label{pr:delete}
+Let $Z$ be any centered filtration on finitely
+many sites independent of the sites of
+$F_\sigma$. With the Gaussian and profile
+conventions of Section~\ref{sec:price}, for
+all large $n$ and all $0\le\Lambda<\infty$,
+\begin{equation}\label{eq:delete}
+ H_\Lambda(Z)+ D l_\sigma\le
+   H_{\Lambda+2t\sqrt e\,l_\sigma^{3/2}}
+           (Z\co P_{F_\sigma}(g)) + C_{Q,\lambda}\noise .
+\end{equation}
+The joint upper hypothesis \eqref{eq:assumption}
+is unnecessary. For fixed $e,A,t,\lambda,h$ the
+profile may vary with $n$ provided that it
+vanishes below $t Q^{-\lfloor n/(3h)\rfloor}$.
+The threshold on $n$ can depend on the Gaussian
+approximations and the fixed parameters, and is
+independent of $\Lambda,Z$.
+\end{proposition}
+
+\begin{proof}
+This is the uniform version of
+\jgauss{1484-L1556}{j36, Theorem 3 and its proof}.
+Take $\Delta=0$, $N=1$ and omit $Y$ throughout
+the block argument. Thus $u_*=u$ on sites
+independent of $Z$. We use the Gaussian rounded
+in Section~\ref{sec:solve}. At large $n$ the
+low block contains the stated profile support.
+By \eqref{eq:both} and \eqref{eq:small},
+\[
+    \beta_v(P_{F'}(g),u)\ge nD-C\noise,\qquad
+                   \pair{P_{F'}(g)}u\le C\noise .
+\]
+Use a maximal coupling to the original
+$F_\sigma$ independent of $Z$. The two bounds
+continue to hold with a changed absolute
+multiple of the error, by \eqref{eq:sizeu} and
+the exponentially small distance. The disjoint
+site rules give the same bounds for the one
+operand $Z\co P_{F_\sigma}(g)$. Its sum with
+$s_0 u$ projects to $Z$ for every $s_0\ge0$.
+Apply the change of penalty once and let
+$s_0$ tend to infinity. These steps do not
+compare two heights with different sample laws
+at an unbounded penalty.
+\end{proof}
+
+In particular suppose \eqref{eq:assumption} is
+given for $M$ independent Gaussian letters with
+the same profile. A price of the same form
+follows for any $1\le m'<M$ of them. Use
+\eqref{eq:delete} for the omitted letters and
+subtract their $D l_\sigma$. The resulting
+remainder is bounded by the original $B$ plus
+$C_{Q,\lambda} e_{\rm omitted} A t h^2$, where
+$e_{\rm omitted}$ is their total rank. The
+new penalty still satisfies the divergence in
+\eqref{eq:assumption}. If necessary pass first
+to independent rational approximations at
+penalty $\min(L_\sigma,l_\sigma^2)$, using
+the same maximal coupling argument as above.
+The Gaussian points can be taken to be full
+by keeping their corrected first blocks.
+
+\Needspace{8\baselineskip}
+\ntitle{How many Gaussian integers are needed for CP397?}
+\label{sec:cut}
+
+We use exactly the parameter choices and the
+joint full reading in \jgauss{701-L832}{j36,
+Section 5}. To avoid confusion, denote the
+growing integer in that cut by $n_0$, keeping
+$n$ for the width exponent of an auxiliary
+Gaussian. With $K=\Q(i)$ and $Q=Q_0>40$
+fixed, the cut has $B_{\rm bl}=2^{16 n_0}$
+blocks of Gaussian integers of house at most
+$e^z$, with $z/n_0\to\infty$.
+On a Gaussian integer let $w_k$ put ones on the
+first $f_k(\mu/S^2)$ digits on the identity
+sheet, zero elsewhere, with
+\[
+    f_k(x)=\sum_{b=k+1}^{2k}
+                   \one_{(2k/b,10k/b]}(x),
+           \qquad 1\le k\le n_0 .
+\]
+Thus $A=Q_0$, $\lambda=1$, $t=10S^2$ and $h=k$
+are admissible. For each Taylor order
+$0\le l<34 n_0$ put the same profile
+$\sum_k d_{l,k} w_k$ in all blocks, with
+\[
+  d_{l,k}=P_{l,k}-P_{l,k+1},\qquad
+  P_{l,k}=\frac{(34 n_0-l-2k)_+}{16 n_0}\quad(k\le n_0),
+           \qquad P_{l,n_0+1}=0 .
+\]
+All other positions carry zero weight.
+This is the positive post-cut operand $\xi$.
+In particular its coefficient law and lifts
+are the given ones.
+
+\begin{corollary}\label{cor:cp}
+Suppose for each $S,n_0,k$ there is some
+$1\le M_k\le B_{\rm bl}$ for which
+\eqref{eq:assumption} holds on $M_k$ Gaussian
+integers with profile $w_k$ on each and
+remainder $B_k$. Then
+
+\begin{equation}\label{eq:cpheight}
+ \Phi(\xi)\le z D(\xi)+
+     2\sum_{l,k}d_{l,k}
+             \left\lceil B_{\rm bl}/M_k\right\rceil B_k
+                 +O(B_{\rm bl} S^2 n_0^3),
+\end{equation}
+where $D(\xi)$ denotes $D$ of the displayed
+profile on the full sample. In particular
+$B_k\le C M_k S^2 k^2$ suffices for
+\begin{align*}
+ H_{\Lambda_*}(\xi)&=zD(\xi)+O(B_{\rm bl} S^2 n_0^3),\\
+ \Phi(\xi)&=zD(\xi)+O(B_{\rm bl} S^2 n_0^3),\\
+ D(\xi)&= B_{\rm bl}S^2
+       \left(\frac{817}{3}\log(2)\,n_0^2+O(n_0)\right).
+\end{align*}
+Here $\Lambda_*$ is the actual comparison
+penalty of \jgauss{701-L728}{j36}.
+\end{corollary}
+
+\begin{proof}
+For fixed $l,k$ partition the $B_{\rm bl}$
+positions into groups of $M_k$, with a possible
+short last group. Apply Proposition~\ref{pr:delete}
+as just explained if a short group occurs. This
+costs $O(M_k S^2 k^2)$ even if only one position
+is needed. For a group of size $m'$ use
+Theorem~\ref{th:arithmetic} on the actual
+vector of Gaussian integers with basis $(1,i)$.
+Full norm on this subprofile follows from joint
+full norm on the uniform period. One may take
+$c_a=2\sqrt{m'}\,e^z$ on the whole group.
+Then $\log c_a\le z+O(n_0)$. Thus each group
+costs at most
+\[
+  m' z D(w_k)+2 B_k+
+            O\big(m' n_0 D(w_k)+M_k S^2 k^2\big).
+\]
+
+The points on all groups and profiles add on the
+given full chart with nonnegative coefficients
+$d_{l,k}$. Use subadditivity of integrated
+height. Now $\lceil B_{\rm bl}/M_k\rceil M_k
+\le2 B_{\rm bl}$, $D(w_k)\le t k$ and
+$\sum_{l,k}d_{l,k}=O(n_0)$. These prove
+\eqref{eq:cpheight}. Use
+\jgauss{749-L810}{the unconditional lower bound
+of j36} and $H_{\Lambda_*}\le\Phi$ for the
+last assertions.
+\end{proof}
+
+\paragraph{Scope.}
+The coupling is unconditional. The transfer uses
+the joint arithmetic model, including its metric,
+primitive reductions and determinant inequality.
+The final upper estimate requires a Gaussian
+height bound for several digits. Its proof is
+not supplied by the coupling. It would be
+sufficient to construct the required profiles
+on a large number of auxiliary sites with a
+\emph{single} total estimate. For instance
+$M_k=2^{15k}$ is permitted. The proof makes no
+independence assumption on different blocks of
+the original sample. It does not identify a
+physical Gram matrix with the arithmetic metric,
+change any chosen opposite or imply the
+corresponding signed lower estimate.
+
+\paragraph{Reproduction.}
+Run from the root with the Python standard library
+\begin{center}\small
+\texttt{python3 -B computations/support/gaussian\_coupling\_by\_triangles.py}
+\end{center}
+The program checks the corrections with rational
+masses on finite periodic grids, including
+coincident vertices and rare jumps. It checks
+conditional block couplings, words with different
+shift depths and the accounting for the last
+group. These finite computations do not verify
+analytic bounds in the tails or any limiting
+lattice identity. The mathematical arguments
+above have not been verified in Lean.
+\end{document}
