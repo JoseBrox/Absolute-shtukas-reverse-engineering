@@ -6,6 +6,8 @@ The two routes still have different starting objects. The comparisons below are 
 
 **Unequal four-mark angular subtraction.** [The arbitrary odd-wall theorem](../../mailbox/AP-007-odd-wall-full-unequal-information-subtraction.md) closes the full information coefficient \(a+b\) on the literal old measured observer, retaining both signs and the old centered additions. Joint finite-cell assembly and a vanishing dyadic carry give an exact same-observer remainder. This removes the angular-absorption premise for this cut, not the uniform arithmetic height requirement or the literal physical-lattice bridge. The [ordinary price audit](../../mailbox/AP-007-odd-wall-evaluated-price-and-original-remainder-bound.md) prices the shrinking evaluated witnesses separately from their growing rational maps, and gives a same-field ordinary bound for the original remainder in terms of the actual unchanged weights and additions.
 
+**Original rough-roster price floor.** The [same-carrier comparator](../../mailbox/AP-007-paid-rough-roster-carrier-price-floor.md) gives a strict leading finite-penalty price excess for paid opposites that preserve the original comparison data and clear the named debits. This bounds the resulting signed rough value, not the change from an old adverse negative or a redesigned right probe.
+
 ## Equation-first releases
 
 | Edition | What is proved | What is not proved |
