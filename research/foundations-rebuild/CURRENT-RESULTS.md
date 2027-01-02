@@ -10,6 +10,8 @@ The two routes still have different starting objects. The comparisons below are 
 
 **Mixed same-carrier positives.** An [actual priced mixed-chart tie](../../mailbox/AP-007-same-carrier-mixed-chart-rough-envelope.md) shows the scalar optimal placement is not rigid. Exact five-reduction recovers the orbitwise depth histogram in one common primitive linear chart, ruling out a principal rough-score improvement there; it does not identify optimum price or multiple changing charts.
 
+**Original pole-pair phase.** The [minimal dyadic augmentation](../../mailbox/AP-007-original-pole-pair-dyadic-phase.md) retains the literal old pole and infinity caps alongside the inherited least-lift pairing on one actual CP397 rectangle. A raw mod-four pole read misses a direction detected by that pairing. The augmentation works on old labels only: the two original least maps force unbounded dyadic enlargement if iterated.
+
 ## Equation-first releases
 
 | Edition | What is proved | What is not proved |
