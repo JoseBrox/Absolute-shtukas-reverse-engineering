@@ -1,0 +1,2689 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.096}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Infinite tensor filtrations}
+\hypersetup{pdftitle={The arithmetic cost of an infinite tensor filtration},pdfauthor={Absolute shtukas project}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jdeg}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\dr}{d_{\mathrm{rk}}}
+\newcommand{\bu}{\boxtimes}
+\newcommand{\ctens}{\mathbin{\boxplus}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\mL}{\mathscr L}
+\newcommand{\mE}{\mathscr E}
+\newcommand{\bigpart}[2]{\clearpage\noindent{\color{sea}\sffamily\small PART #1\quad \MakeUppercase{#2}}\par\smallskip}
+\newcommand{\jfinite}[2]{\href{\pbase/0d7c1dc3f8f537b08223736722da7827d9925934/research/foundations-rebuild/print/the-exact-tensor-product-law-for-finite-systems-after-relaxation.tex\#L#1}{\textup{#2}}}
+
+\begin{document}
+\firstpage{AP-007.34x8j42}{The arithmetic cost of an infinite tensor filtration}{
+We prove the threshold and integrated tensor
+product formulas for the relaxed arithmetic
+degree of two independent filtrations. Both
+may have continuous height distributions and
+unbounded support. At almost every height the
+first filtration must be given by a finite
+system of equations with bounded normalized
+coefficient heights and zero-cost input
+constraints. The systems need no common
+presentation. When present at every height,
+they give the formula at every threshold,
+including at coincident atoms. Both filtrations
+must have finite integrated cost. We prove a uniform estimate for
+the cost on an arbitrary interval of the
+second factor, even one whose rank approaches
+zero. A summability theorem for degree-bounded
+solutions of a linear pencil controls the
+error in this estimate.}
+
+\paragraph{Why a new lower bound is needed.}
+For two step functions the event that the sum
+of their values is at least a given threshold
+is a finite union of rectangles. The same
+calculation for two filtrations uses a sum
+of subspaces. The cost of this sum is known
+from the finite product theorem. When both
+height distributions are continuous, the
+threshold typically cuts through a strip of
+small rectangles at every scale. The total
+rank of the strip goes to zero. A priori
+its contribution to the price can stay
+positive.
+
+We will bound the loss inside each rectangle
+by a function of its two side lengths, its
+endpoint prices and the slopes of the cost
+in just one direction. We can then integrate
+the bounds while letting the mesh shrink.
+The main issue is uniformity when the two
+ranks shrink at unrelated speeds.
+
+\bigpart{I}{Two formulas and a uniform estimate}
+\Needspace{8\baselineskip}
+\ntitle{Independent filtrations}\label{sec:main}
+
+We work over a fixed number field $K$ with
+the \jdeg{186-L354}{simultaneous arithmetic
+determinant of j21}. Write $M^r$ for $r$
+rows of the first rank ultraproduct,
+$\rho$ for rank, and
+\[
+            \phi(T)=\min_{[T_m]=T}
+                         \lim_m\frac{f_{\mathrm{raw}}(T_m)}{m!}
+\]
+for the cost of a subspace, where $f_{\mathrm{raw}}$ is the
+negative arithmetic degree with the original
+unit metrics and primitive lattices. The limit
+is taken along the given ultrafilter. The
+minimum permits any defining representatives
+of the rank class. The rank distance in one
+arity is
+$\dr(A,B)=\rho(A+B)-\rho(A\cap B)$, with
+$\rho M^r=r$. In particular the cost concerns
+the rank class as a whole.
+
+Call a subspace \emph{free} if it has cost
+zero. A \emph{finite system} has the form
+\begin{equation}\label{eq:finite}
+             T=B(S\cap\ker A),
+\end{equation}
+where $S$ is free and the matrices have
+entries in the subfield $\cK$ of the field
+ultraproduct of $K$ given by logarithmic Weil
+height $O(m!)$. The numbers of rows and
+columns are fixed before the limit. The
+definition accommodates any fixed number
+of equations and free input constraints
+by keeping all variables until the final
+projection.
+
+An independent product uses disjoint sets of
+sample sites. For $T$ in $r$ rows and $U$
+in $p$ rows define $T\bu U$ by imposing $T$
+on each column and $U$ on each row of the
+array. The two separate conditions give
+the cylinders $T\bu M^p$ and $M^r\bu U$.
+Within either sample the variables can have
+arbitrary dependencies allowed by the model.
+The two disjoint pools can always be taken
+to contain infinitely many unused sites of
+each alphabet size.
+
+A filtration $x$ is a decreasing left
+continuous chain $T_s=x_s$, $s\in\R$,
+with limits $M^r$ and zero at $-\infty$
+and $+\infty$, respectively. The limits
+and continuity use rank distance. Its
+height measure $\mu_x$ and cost $\Phi(x)$
+are given by
+\[
+           \mu_x([s,\infty))=\rho T_s,\qquad
+           \Phi(x)=\int_\R\phi(T_s)\dd s .
+\]
+Thus $\mu_x$ has mass $r$. For $U_v=y_v$ in
+$p$ independent rows the tensor filtration is
+\begin{equation}\label{eq:tensor}
+                  L_z=(x\ctens y)_z
+                     =\sum_{s+v\ge z} T_s\bu U_v .
+\end{equation}
+A sum of an arbitrary family means the
+increasing rank limit of finite sums of
+ranks tending to the supremum. We check the
+closed threshold convention in
+Section~\ref{sec:cross}.
+
+\begin{theorem}\label{th:main}
+Suppose $\Phi(x),\Phi(y)$ are finite and
+$x_s$ is a finite system for Lebesgue almost
+every $s$. Then, for Lebesgue almost every
+$z$,
+\begin{equation}\label{eq:threshold}
+        \boxed{\displaystyle
+          \phi(L_z)=\int_\R\phi(T_{z-v})\dd\mu_y(v)
+                          +\int_\R\phi(U_{z-v})\dd\mu_x(v).}
+\end{equation}
+In particular
+\begin{equation}\label{eq:total}
+                    \Phi(x\ctens y)=p\,\Phi(x)+r\,\Phi(y).
+\end{equation}
+The presentations may vary with the height,
+without measurability of the choices or any
+common bound on their sizes or coefficient
+heights. If $x_s$ is a finite system at
+every height, \eqref{eq:threshold} holds
+at every $z$, including infinite values.
+More precisely we have the criterion of
+Theorem~\ref{th:specified}.
+\end{theorem}
+
+For example, one can take as $x_s$ the
+output of a fixed system of equations on
+a decreasing family of free inputs, provided
+these outputs form a filtration of finite
+integrated cost. Equations on different
+parts of the height axis can also change.
+When $x$ has finitely many heights and its
+steps are finite systems this is the
+\jfinite{3425-L3494}{finite filtration formula
+of j41}, with multiplicities at height atoms
+retained.
+
+\Needspace{8\baselineskip}
+\ntitle{Rank, cost and a finite change of variables}
+\label{sec:input}
+
+We collect the precise inputs. In every
+fixed arity the rank lattice is complete
+in its metric and modular. No choice of a complement for a general
+free subspace will be used. Rank is additive
+on a kernel and its image, detects equality
+on nested spaces and satisfies
+\[
+           \rho(A+B)+\rho(A\cap B)=\rho A+\rho B.
+\]
+Fixed sums, intersections, projections and
+inverse images contract rank distance.
+Both the rank and the cost are preserved by
+relabeling sites, including stagewise
+relabelings. A map on a subspace is specified
+by its graph, a linear relation projecting
+bijectively to the domain. We use equations
+between maps in this sense. See
+\jfinite{299-L641}{j41, Sections 2 and 3}
+for the hypotheses on the arithmetic model
+and on independence.
+
+The function $\phi$ is nonnegative, lower
+semicontinuous, zero on zero and the whole
+space, additive on direct sums and submodular,
+\[
+                 \phi(A+B)+\phi(A\cap B)\le\phi(A)+\phi(B).
+\]
+Under a rational matrix the sum of the prices
+of the image and the kernel is at most that
+of the domain. The kernel is read in its
+original rows. A map with free graph can
+only decrease the price of an image, by
+imposing the input on the graph and projecting.
+
+For $C$ over $\cK$ let $c(C)\ge0$ be a
+bound on the limiting normalized logarithm
+of the largest of one and all the operator
+norms of a common integral clearing. Take
+the maximum over all Archimedean embeddings
+of $K$ and normalize by $m!$. A finite bound
+exists since the sizes and the number field
+are fixed. The same choice works on
+transposing a matrix or acting with identity
+on any fixed number of further rows.
+
+For subspaces $S,Z$ of finite cost in the
+source and target we will use
+\begin{equation}\label{eq:relative}
+ \begin{aligned}
+      \phi(Z+CS)-\phi(Z)
+          &\le\phi(S)-\phi(S\cap C^{-1}Z)
+                     +c(C)(\rho(Z+CS)-\rho Z).
+ \end{aligned}
+\end{equation}
+This follows from the
+\jfinite{402-L432}{relative image inequality
+of j41} on minimizing representatives of
+$S,Z$. At each stage apply the integral map
+$(x,y)\mapsto C_m x+y$, with $C_m$ the
+cleared matrix. Divide lengths on the second
+input and output by the chosen norm bound
+before taking logarithms. The map then has
+norm at most $\sqrt2$, and the kernel projects
+by a contraction to the preimage in the first
+input. The integral image index has favorable
+sign. The rank difference multiplies the
+change of log norm, with the remaining
+fixed norm term vanishing in the factorial
+limit. The output and preimage represent
+the indicated spaces. Their limiting costs
+bound the minima on their classes from above.
+This proves \eqref{eq:relative}. In particular
+every finite system has finite cost.
+
+\paragraph{Finite grids.}
+For two independent chains
+$0=T_0\subseteq\cdots\subseteq T_k$ and
+$U_1\supseteq\cdots\supseteq U_k$ write
+$t_i=\rho T_i$, $u_i=\rho U_i$. The rank
+of $\sum_i T_i\bu U_i$ is
+$\sum_i(t_i-t_{i-1})u_i$. For finite systems
+$T_i$ and finite-price $U_i$ we use
+\begin{equation}\label{eq:grid}
+ \phi\left(\sum_i T_i\bu U_i\right)
+      =\sum_i\left((t_i-t_{i-1})\phi(U_i)
+                  +u_i(\phi(T_i)-\phi(T_{i-1}))\right)
+\end{equation}
+from \jfinite{181-L298}{j41, Theorem 1}.
+In particular the cylinders of $T_i,U_j$
+have equality in submodularity, for every
+pair of indices.
+
+When the cylinders $Y,Z$ of $T,U$ have this
+equality, we use the following consequence.
+If
+\[
+           Y\cap Z\subseteq L\subseteq Y+Z,\qquad
+           L=(L\cap Y)+(L\cap Z),
+\]
+then
+\begin{equation}\label{eq:cross}
+          \phi(L)=\phi(L\cap Y)+\phi(L\cap Z)-\phi(Y\cap Z)
+\end{equation}
+when the costs are finite. Indeed submodularity
+on the displayed sum gives one bound.
+Apply it to $L,Y$ and then to $L+Y,Z$,
+using $(L+Y)\cap Z=L\cap Z$ by modularity,
+to get the other.
+
+The rank identities use no assumptions
+about price. A chain of independent
+conditions on one factor gives a decomposition
+by successive differences of rank, called
+cells here. On each cell impose a coefficient
+subspace of another sample, with larger
+subspaces on the cells belonging to more
+of the original nested conditions. Sums,
+intersections and fixed coefficient matrices
+on such families act cell by cell, and
+rank adds the coefficient ranks weighted
+by the cell masses. For example, with
+$A\subseteq B$ and $U_0\subseteq U_1$
+independent, the space $A\bu U_1+B\bu U_0$
+has coefficient $U_1$ on mass $\rho A$,
+$U_0$ on mass $\rho B-\rho A$ and zero
+on the rest. On several independent chains
+the masses multiply. These statements follow
+by induction from the grid rank formula,
+using equality of ranks for the intersection
+after computing the sum. They are the
+\jfinite{514-L585}{rank rules of j41}.
+
+We also use the extension of \eqref{eq:grid}
+to first steps enclosed from inside and
+outside by finite systems with rank gaps
+tending to zero, proved in
+\jfinite{3379-L3424}{j41, Section 22}.
+No convergence of their costs is required
+for that extension.
+
+\Needspace{8\baselineskip}
+\ntitle{Slopes on an interval}\label{sec:slopes}
+For an interval $\cI=[U_0,U_1]$ in $p$ rows
+with finite endpoint prices let
+\[
+           d=\rho U_1-\rho U_0,\qquad
+           f_i=\phi(U_i)\quad(i=0,1).
+\]
+We write $U(c)$ for the largest minimizer of
+$\phi(V)-c\rho V$ on $\cI$, for $c\in\R$.
+We use slopes in the convention of cost, so
+the least slopes occur first. Let
+$\nu$ be the measure of mass $d$ with
+\[
+             \nu((-\infty,c])=\rho U(c)-\rho U_0 .
+\]
+This is the Harder--Narasimhan measure of
+the interval. We give the facts needed
+about it here.
+
+\begin{lemma}\label{lem:min}
+These minimizers exist, increase with $c$
+and are right continuous. The measure has
+finite first absolute moment and
+\begin{equation}\label{eq:first}
+          \phi(U(c))-f_0=\int_{v\le c}v\dd\nu(v),\qquad
+                  f_1-f_0=\int v\dd\nu(v).
+\end{equation}
+For $a<b$ the slopes on $[U(a),U(b)]$
+are the restriction of $\nu$ to $(a,b]$.
+This includes the two tails by putting
+$U(-\infty)=U_0$, $U(+\infty)=U_1$.
+\end{lemma}
+
+\begin{proof}
+A sequence approaching the infimum with
+summable errors has a minimizing upper limit.
+Indeed the errors of a finite join are at
+most the sum of the individual errors by
+submodularity. Increasing limits exist by
+bounded rank and completeness. Take the joins
+of tails and their decreasing limit, applying
+lower semicontinuity at each passage. Joins
+of minimizers minimize, so take increasing
+joins with rank approaching the largest
+possible rank of a minimizer. This gives
+the largest one.
+
+For two slopes $a<b$ use $U(a)\cap U(b)$
+as competitor at $a$ and $U(a)+U(b)$ at $b$.
+Adding the inequalities and using submodularity
+gives
+$(b-a)(\rho U(a)-\rho(U(a)\cap U(b)))\le0$.
+This proves nesting. The decreasing limit
+from the right at any finite $c$ is a
+minimizer there by lower semicontinuity,
+hence equals $U(c)$ by maximality.
+Comparison with the lower endpoint at
+$c<0$ gives
+\[
+           0\le\phi(U(c))\le f_0-|c|(\rho U(c)-\rho U_0).
+\]
+The corresponding comparison at $c>0$ uses
+$f_1-c(\rho U_1-\rho U(c))$. Thus the spaces
+tend in rank to the endpoints and the prices
+tend to the endpoint prices by lower
+semicontinuity.
+
+Optimality at the two slopes gives
+\[
+ a\nu((a,b])\le\phi(U(b))-\phi(U(a))
+                         \le b\nu((a,b]).
+\]
+Apply this on a partition of $(a,b]$ and
+shrink its mesh to obtain the integral of
+$v$ there. Extend to infinity separately
+on either side of zero. The limits of the
+prices prove absolute integrability and
+\eqref{eq:first}. On the restricted interval
+the original minimizers between the endpoints
+still minimize. Outside, the corresponding
+endpoint minimizes by the same comparisons.
+At a possible tie at the lower end, the lower
+endpoint is already largest for its slope
+in the original interval. This proves the
+restriction statement.
+\end{proof}
+
+We will call an interval \emph{semistable of
+slope $\sigma$} when $\nu=d\,\delta_\sigma$,
+where $\delta_\sigma$ is unit point mass.
+In this case every intermediate $V$ costs
+at least $f_0+\sigma(\rho V-\rho U_0)$,
+and there is equality at both endpoints.
+This follows from the equal endpoint values
+of $\phi-\sigma\rho$ and the definition of
+the measure.
+
+\Needspace{8\baselineskip}
+\ntitle{The estimate on a varying interval}
+\label{sec:uniform}
+For $V$ in the second factor write
+$V^r=M^r\bu V$. It is a direct sum of $r$
+copies in the same sample. Define
+\[
+           N=U_0^r,\qquad J=U_1^r,\qquad
+           G(T)=N+T\bu U_1 .
+\]
+This construction imposes $T$ in the first
+factor on the successive part $U_1/U_0$ of
+the second. The notation for the quotient
+refers to its interval of subspaces. No lift
+of that quotient has been chosen. For
+$N\subseteq W\subseteq J$ let
+\[
+   \nu_W((-\infty,c])=\rho(W\cap U(c)^r)-\rho N,\qquad
+   P(W)=\phi(W)-r f_0-\int v\dd\nu_W(v).
+\]
+Here $\nu_W$ measures how much of $W$ lies
+at each second slope. It is dominated by
+$r\nu$ since each increase in the intersection
+rank is bounded by the corresponding increase
+in $\rho U(c)^r$. It increases as a measure
+with $W$ by modularity. The integral is
+therefore finite. We will prove $P(W)\ge0$.
+
+For $T$ a finite system of rank $t$ on $r$
+rows, \eqref{eq:grid} and rank incidence give
+\begin{equation}\label{eq:Gcost}
+             \nu_{G(T)}=t\nu,\qquad P(G(T))=d\phi(T).
+\end{equation}
+Indeed $G(T)\cap U(c)^r=N+T\bu U(c)$ and
+$\phi(G(T))=r f_0+t(f_1-f_0)+d\phi(T)$.
+Also the map $G$ preserves sums and
+intersections by the rank formula.
+
+\begin{theorem}\label{th:uniform}
+For every finite system $T$ there are
+nonnegative increasing concave functions
+$\omega_T^+,\omega_T^-$ on $[0,\infty)$,
+continuous and vanishing at zero, with
+the following property. For every independent
+interval $\cI$ with finite endpoint prices
+and $d>0$, set
+\[
+  \epsilon_+=\frac{\rho G(T)-\rho(G(T)\cap W)}d,\qquad
+  \epsilon_-=\frac{\rho(G(T)+W)-\rho G(T)}d.
+\]
+Then every $W$ between $N$ and $J$ satisfies
+\begin{equation}\label{eq:uniform}
+       \boxed{\displaystyle
+        \frac{P(W)}d\ge\phi(T)-
+                   \omega_T^+(\epsilon_+)-\omega_T^-(\epsilon_-).}
+\end{equation}
+One can replace the subtracted terms by
+the possibly smaller number
+\begin{equation}\label{eq:localmod}
+       \frac1d\int\big(\omega_T^+(l_+(v))
+                         +\omega_T^-(l_-(v))\big)\dd\nu(v)
+\end{equation}
+where $l_+,l_-$ are the densities with respect
+to $\nu$ of $\nu_{G(T)}-\nu_{G(T)\cap W}$
+and $\nu_{G(T)+W}-\nu_{G(T)}$, respectively.
+\end{theorem}
+
+In particular let the intervals, arities
+and slope measures vary along a sequence
+with $d>0$ possibly tending to zero. If
+$\dr(W,G(T))/d\to0$, then
+\[
+                        \liminf P(W)/d\ge\phi(T).
+\]
+There is equality for the unperturbed choices.
+No upper bound on the prices of arbitrary
+nearby subspaces is implicit in this assertion.
+
+The plus sign in $\omega_T^+$ labels a
+possible saving from passing to a smaller
+subspace. The minus sign refers to passing
+to a larger one. For a semistable interval
+we have simply
+\[
+                P(W)=\phi(W)-r f_0-\sigma(\rho W-\rho N).
+\]
+Theorem~\ref{th:uniform} allows all the
+slopes of a general interval to intervene.
+
+\paragraph{Strategy.}
+The two moduli in \eqref{eq:uniform} come
+from successive approximations to $T$ of
+the following form,
+\[
+   T_j=B_j S_j\uparrow T,\qquad
+   C_j=D_j^{-1} E_j\downarrow T,
+                  \qquad S_j,E_j\ \text{free}.
+\]
+An image controls the cost of deleting part
+of a subspace, and a preimage controls the
+cost of extending it. The price bound for
+each change uses the coefficient bound of
+the matrix at the relevant step. We therefore
+need a summable estimate, for example
+\[
+             \sum_{j\ge0} c(B_j)(\rho T_j-\rho T_{j-1})<\infty,
+                            \qquad T_{-1}=0 .
+\]
+Part II proves both estimates. The key is
+to count formal solutions of the same linear
+equations in two orders, retaining a finite
+terminal image before estimating its rank.
+In Part III we use these bounds first when
+all the second slopes lie between two prices.
+We then split the interval into smaller ones
+by the minimizers of Section~\ref{sec:slopes}.
+Part IV applies the uniform estimate to
+the strips of \eqref{eq:tensor}. Part V
+treats a specified threshold, including
+singular height measures.
+
+\bigpart{II}{Summable rank errors for linear equations}
+\Needspace{8\baselineskip}
+\ntitle{Systems with scalar parameters}\label{sec:pencil}
+
+We recall a scalar structure constructed in
+\jfinite{1192-L1444}{j41, Sections 7 and 8}.
+A graph on a row is invariant if its class
+is unchanged by every relabeling of sites,
+including stagewise relabelings. The invariant
+endomorphisms with finite-system graphs form
+a field $\mL$ containing $\cK$. Those with
+free graphs form a subfield $\mE$. Each
+scalar in $\mL$ preserves every subspace
+when applied on the rows and commutes with
+every represented map on its domain. Indeed
+its graph can be put on disjoint sites from
+the whole diagram.
+
+Here is the scalar support bound we use.
+For $b_1,\ldots,b_n$ linearly independent
+over $\mE$ in $\mL$, let $\ev_b$ evaluate a
+list by taking the sum with these coefficients.
+For every free subspace $W$ of $n$ copies
+of a block of rows,
+\begin{equation}\label{eq:support}
+                       n\rho(\ev_b W)\ge\rho W .
+\end{equation}
+One proof minimizes the difference of these
+two ranks on free spaces. The largest
+minimizer is invariant and thus comes from
+an ordinary space over $\mE$. On that space
+the inequality follows by reading each
+output position after requiring all earlier
+positions of every input to vanish. Each
+nonzero block of $n$ coordinates gives at
+least one evaluated rank by independence.
+We also use \eqref{eq:support} in the reversed
+order, as in \jfinite{1326-L1363}{j41, Lemma 7}.
+In this order the same spaces have rank
+$r-\rho W$ in $r$ rows, the same cost,
+and intersections and sums are exchanged.
+The transpose scalar matrix acts by inverse
+image in the original order, and invariant
+scalar subspaces are read as their ordinary
+annihilators. Only the rank and free graph
+statements are needed in this order.
+
+\paragraph{Linear pencils.}
+In Part II alone $d$ will count parameters.
+Let $S$ be free of rank $s$ and let
+\[
+            P(z)=P_0+\sum_{i=1}^d z_iP_i:S\longrightarrow Y
+\]
+be a linear pencil with each $P_i$ of free
+graph. Here $Y$ is a fixed block of rows.
+Take $\lambda=(\lambda_1,\ldots,\lambda_d)$
+in $\mL$ algebraically independent over
+$\mE$, and set $K=\ker P(\lambda)$ in $S$,
+$k=\rho K$. Let $L_D$ be the free space of
+coefficient lists of $S$-valued polynomials
+$w(z)$ of total degree at most $D$ such
+that $P(z)w(z)=0$ formally. This means
+that every coefficient vanishes. Put
+$K_D=\{w(\lambda):w\in L_D\}$ and
+$k_D=\rho K_D$.
+
+\begin{theorem}\label{th:sum}
+For $d\ge1$ we have
+\begin{equation}\label{eq:sum}
+  K_D\subseteq K_{D+1}\subseteq K,\qquad
+  \boxed{\displaystyle
+        \sum_{D\ge0}(k-k_D)\le 2d(3+\log d)(s-k).}
+\end{equation}
+For $d=1$ the constant can be replaced by
+one. The assertions hold also in the reversed
+order with its own ranks. In zero parameters
+there is equality $K_0=K$.
+\end{theorem}
+
+For example, consider the row
+$(1,z_1,\ldots,z_d)$ on $d+1$ full inputs.
+The equation has no nonzero constant solution,
+whereas the $d$ solutions $e_i-z_i e_0$
+of degree one give the entire evaluated
+kernel. Thus the sum of errors is $d$ with
+$s-k=1$. At least linear dependence on the
+number of parameters is necessary.
+
+A count of the equations at degree $D$ alone
+gives only an error of order $1/(D+1)$.
+We will have to account for the ranks at
+all degrees together.
+
+\Needspace{8\baselineskip}
+\ntitle{Specializing the variables without changing rank}
+\label{sec:special}
+
+First take any polynomial matrix
+$Q(z)=\sum_\gamma Q_\gamma z^\gamma$ of degree
+at most $a$ on a free domain $S$, with
+coefficients of free graph. At every tuple
+algebraically independent over $\mE$ the
+kernel has the same rank and is the increasing
+rank limit of the values of its formal
+polynomial solutions.
+
+Indeed let $n_D=\binom{D+d}d$ be the number
+of monomials through degree $D$ and apply
+\eqref{eq:support} to the image and the kernel
+of formal multiplication
+\[
+           S^{\oplus n_D}\longrightarrow Y^{\oplus n_{D+a}} .
+\]
+If $t$ is the image rank at the tuple, the
+rank of formal multiplication lies between
+$n_D t$ and $n_{D+a}t$.
+For the upper bound its image evaluates onto
+the ordinary image. For the lower bound its
+kernel evaluates into the ordinary kernel.
+Apply rank-nullity in the latter case.
+
+Since $n_{D+a}/n_D\to1$, the formal ranks
+determine $t$. The kernel estimate also
+shows that the evaluations miss rank at most
+$(n_{D+a}/n_D-1)t$. This proves both
+assertions directly over the given scalar
+field.
+
+\begin{lemma}\label{lem:one}
+Let $Q(t)$ be a polynomial of degree at most
+$a$ in one variable, acting on a fixed
+subspace with values in $Y$. The coefficients
+may be arbitrary represented maps commuting
+with the scalars. Let $c_l$ be the rank of
+its formal solutions of degree less than
+$l$, with $c_0=0$. Then $c_{l+1}-c_l$
+increase to a limit $k_*$. At every scalar
+$b\in\mL$ the kernel rank is at least $k_*$,
+with equality except at countably many
+values. In fact the sum of the excesses
+over any finite set is at most $2a\rho Y$.
+\end{lemma}
+
+\begin{proof}
+Evaluation of the solutions of degree at
+most $l$ at any $b$ has image rank
+$c_{l+1}-c_l$. Its kernel consists exactly
+of the multiples by $t-b$ of preceding
+solutions. Polynomial division stays in
+the domain and multiplication by $t-b$ is
+injective on polynomial lists in the target.
+The images of the evaluations increase, so
+the first assertions follow, and
+$c_N\le N k_*$.
+
+Take $N>a$ distinct values $b_i$. On the
+direct sum of their kernels use the matrix
+with columns $(1,b_i,\ldots,b_i^{N-1})$.
+It is injective by the Vandermonde determinant
+and the image lies in the space of lists
+$(x_j)_{0\le j<N}$ subject to
+\[
+           \sum_{h=0}^a Q_h x_{j+h}=0\qquad (0\le j<N-a).
+\]
+Here $Q_h$ is the coefficient of $t^h$.
+Reverse the indices of a list. The equations
+then impose exactly the coefficients of
+degrees $a,\ldots,N-1$ in the product by
+$Q$. Imposing at most $2a$ further blocks
+of equations gives the full solution space.
+
+The sum of kernel ranks is thus at most
+$c_N+2a\rho Y\le N k_*+2a\rho Y$.
+A shorter list can be extended since the
+field is infinite. Only finitely many
+excesses can exceed each fixed positive
+threshold, proving the lemma.
+\end{proof}
+
+\begin{proposition}\label{pr:special}
+For any countable list of polynomial maps
+with free domains and free graph coefficients
+in $d$ variables, there is one tuple in
+$\mE^d$ giving all the ranks at the given
+algebraically independent tuple.
+\end{proposition}
+
+\begin{proof}
+The field $\mE$ is uncountable. It contains
+the scalars in $\cK$ of zero normalized
+height, by \eqref{eq:relative} applied to
+their graphs. Already the sequences of
+integers coding successive binary prefixes
+of infinite binary strings are distinct in
+the ultraproduct and have logarithms of
+size $O(m)=o(m!)$.
+
+Use induction on $d$, the case $d=0$ being
+immediate. Treat the last variable as $t$.
+At the original tuple the kernel rank is
+the limit $k_*$ in Lemma~\ref{lem:one} with
+the other variables evaluated at their
+given values. Indeed the multivariable
+formal solutions evaluated in those other
+variables give one-variable solutions.
+Their values at the final coordinate
+already approach the entire kernel in
+rank by the first argument of this section.
+
+Each rank $c_l$ in Lemma~\ref{lem:one}
+is itself the kernel rank of a polynomial
+map in the other $d-1$ variables on the
+free domain of $l$ coefficient blocks.
+Use induction to specialize those variables
+to $\mE$ preserving these countably many
+ranks for every map on the list. This
+preserves the respective $k_*$. Choose
+the last variable in $\mE$ outside the
+countable union of the exceptions in the
+lemma. This proves the proposition.
+\end{proof}
+
+All these arguments work with the same
+field in the reversed order, by using
+\eqref{eq:support} and the free graph
+operations there.
+
+\Needspace{8\baselineskip}
+\ntitle{Counting solutions in one homogeneous direction}
+\label{sec:terminal}
+
+Return to $P,S,\lambda$ in
+Theorem~\ref{th:sum}. Choose $a\in\mE^d$
+with $A=P(a)$ of rank $s-k$ by
+Proposition~\ref{pr:special}. Homogenize
+the pencil and use the linear coordinates
+$(t,x+ta)$ in place of the old homogeneous
+coordinates. The resulting equation is given by
+\[
+             t A+B(x),\qquad B(x)=\sum_{i=1}^d x_i P_i .
+\]
+Under this change $L_D$ is the space of
+homogeneous solutions of degree $D$ in
+$t,x$. It has the same rank as before and
+is still free. Evaluate at
+\[
+       t_*=\frac{1}{\lambda_d-a_d},\qquad
+       x_i^*=\frac{\lambda_i-a_i}{\lambda_d-a_d},
+                           \qquad x_d^*=1.
+\]
+There are $d$ independent parameters
+$t_*,x_1^*,\ldots,x_{d-1}^*$ over $\mE$,
+by the rational inverse. The value of each
+homogenized solution is the old value
+multiplied by $t_*^D$, so the evaluation
+image is exactly $K_D$.
+
+Put $B_*=B(x^*)$. In particular
+$\rho\ker(t_* A+B_*)=\rho\ker A=k$.
+Apply Lemma~\ref{lem:one} to $t A+B_*$
+with solution ranks $c_l$. Define
+\[
+             k_j^*=c_{j+1}-c_j,\qquad b_j=k-k_j^* .
+\]
+The numbers $b_j$ are nonnegative and
+decrease to zero since the homogeneous
+solutions already evaluate to a rank dense
+union in $\ker(t_* A+B_*)$.
+
+\begin{lemma}\label{lem:terminal}
+For $l\ge1$ impose the equations
+\[
+      A v_1=0,\qquad A v_{i+1}=-B_*v_i\quad(1\le i<l)
+\]
+on $l$ inputs in $S$. Let $D_l$ denote
+the image of $B_*v_l$ on their solution space.
+
+Then
+\begin{equation}\label{eq:terminal}
+                  D_l\subseteq\im A,\qquad
+                  \rho D_l=lk-c_l=\sum_{j=0}^{l-1}b_j .
+\end{equation}
+In particular $\sum_{j\ge0}b_j\le s-k$.
+\end{lemma}
+
+\begin{proof}
+Write $p_l$ for the rank of the indicated
+solution space before imposing $B_*v_l=0$.
+With that last equation we get exactly the
+polynomial solutions of degree less than
+$l$, in descending order of coefficients.
+Thus $c_l=p_l-\rho D_l$. Put $p_0=0$ and
+$D_0=0$. Extension by one input gives
+\[
+             p_{l+1}=p_l+k-\delta_l,\qquad
+             \delta_l=\rho D_l-\rho(D_l\cap\im A).
+\]
+Indeed the available earlier inputs are
+restricted by membership of the terminal
+image in $\im A$. The extra rank from the
+last input is then $\rho\ker A=k$.
+By prepending zero we see that the $D_l$
+increase. Hence $\delta_l$ is nonnegative
+and increasing. Since $c_l\le p_l$ and
+$c_l/l\to k$, any positive $\delta_l$ would
+give a contradiction after summing the
+recurrence. This proves \eqref{eq:terminal}.
+Use $\rho(\im A)=s-k$ for the last bound.
+\end{proof}
+
+This proves Theorem~\ref{th:sum} for one
+variable directly. In the original one
+variable, evaluation has rank $c_{D+1}-c_D$,
+and homogenizing and changing the two
+coordinates preserves each solution rank
+$c_l$ by invertibility. It is the finite
+quantity $\rho D_l$ at every $l$, before
+bounding by $s-k$, that will control the
+case of several variables.
+
+\Needspace{8\baselineskip}
+\ntitle{Two bounds for the same space of coefficients}
+\label{sec:counts}
+
+Set $m_i=\binom{i+d-1}{d-1}$, the number
+of homogeneous monomials of degree $i$
+in $x$, so $n_D=\sum_{i=0}^D m_i$.
+The key bounds are
+\begin{equation}\label{eq:counts}
+  n_D k-m_{D+1}\sum_{j=0}^D b_j
+        \ \le\ \rho L_D
+        \ \le\ \sum_{j=0}^D m_{D-j}\min(k_j^*,k_D).
+\end{equation}
+
+\paragraph{Counting from the initial coefficient.}
+Write a possible solution as
+$\sum_{i=0}^D t^{D-i}g_i(x)$ with $g_i$ of
+degree $i$, homogeneous in $x$. We first
+impose
+\[
+            A g_0=0,\qquad A g_{i+1}=-B(x)g_i
+\]
+up to a specified position. The resulting
+space of lists through $g_i$ is free.
+Let $R$ be its image under the coefficient
+map for $B(x)g_i$, in $m_{i+1}$ target
+blocks. The image is free and evaluates
+at $x^*$ inside $D_{i+1}\subseteq\im A$.
+
+In fact every coefficient of $R$ lies in
+$\im A$. Put $h=m_{i+1}$ and adjoin
+$(\im A)^{\oplus h}$ to $R$. This free sum
+still evaluates into $\im A$. The degree
+$i+1$ monomials at $x^*$ are linearly
+independent over $\mE$, since the last
+coordinate is one and the others are
+algebraically independent. Hence
+\eqref{eq:support} bounds the rank of the
+sum by $h\rho(\im A)$. The adjoined space
+already has that rank.
+
+Thus each list extends to the next position
+when needed. Precisely, the projection from
+the longer list space is onto the preceding
+one since each required entry in $\im A$
+can be lifted under $A$. Its kernel has rank
+$m_{i+1}k$.
+
+The lists through $g_D$ consequently have
+rank $n_D k$. The last equation
+$B(x)g_D=0$ costs rank at most
+$m_{D+1}\rho D_{D+1}$, by
+\eqref{eq:support} on the free image $R$
+at $i=D$. Use \eqref{eq:terminal} to get
+the first bound in \eqref{eq:counts}.
+
+\paragraph{Counting by the degree in $t$.}
+Filter the actual solutions $L_D$ by
+requiring their degree in $t$ to be at most
+$j$, for $0\le j\le D$. In each filtered
+space write the solution as
+$\sum_{i=0}^j t^i h_i(x)$. The rank added
+at $j$ is the rank of the free image of
+the coefficient list of $h_j$, in
+$m_{D-j}$ blocks. Evaluation of $h_j$ at
+$x^*$ has rank at most $k_j^*$ because
+these values are leading coefficients at
+position $j$ of one-variable solutions for
+$t A+B_*$. The map to that coefficient
+has kernel the preceding solution space.
+
+There is a second bound $k_D$ on the same
+evaluation rank. On the filtered space
+consider the polynomial map in a scalar $c$
+given by
+\[
+                        \sum_{i=0}^j c^{j-i} t_*^{i-j} h_i(x^*).
+\]
+At zero this is $h_j(x^*)$. At nonzero
+$c\in\mE$ it is a scalar multiple of
+evaluation at $(t_*/c,x^*)$. Evaluation on
+the entire $L_D$ has the same rank $k_D$
+at all these tuples by
+Section~\ref{sec:special}, since $L_D$ is
+free and the tuples with the last fixed
+coordinate omitted are algebraically
+independent. The rank on the filtered
+space is therefore at most $k_D$ at every
+such nonzero $c$. The rank at zero cannot
+be larger by Lemma~\ref{lem:one} and
+uncountability of $\mE$. Apply
+\eqref{eq:support} to the coefficient list
+image to conclude that the rank added at
+$j$ is at most $m_{D-j}\min(k_j^*,k_D)$.
+Summation proves \eqref{eq:counts}.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:sum}]
+The inclusions follow from evaluation. Put
+$e_D=k-k_D$. Comparing the two sides of
+\eqref{eq:counts} gives
+\begin{equation}\label{eq:compare}
+   \sum_{j=0}^D m_{D-j}(e_D-b_j)_+
+       \le\sum_{j=0}^D (m_{D+1}-m_{D-j}) b_j ,
+\end{equation}
+where $a_+=\max(a,0)$. Take
+$l=\lfloor(D+1)/(2d)\rfloor$. On the left
+the terms with $j\ge l$ give at least
+$n_{D-l}(e_D-b_l)_+$. The product formula
+for binomial coefficients gives
+\[
+  \frac{n_{D-l}}{n_D}
+   =\prod_{i=1}^d\left(1-\frac{l}{D+i}\right)\ge\tfrac12,
+                    \qquad
+  n_D=\frac{D+1}{d}\,m_{D+1}.
+\]
+Likewise
+\[
+    1-\frac{m_{D-j}}{m_{D+1}}
+       =1-\prod_{i=1}^{d-1}
+                     \left(1-\frac{j+1}{D+1+i}\right)
+       \le\min\left(1,\frac{d(j+1)}{D+1}\right).
+\]
+Consequently
+\[
+     e_D\le b_l+
+         \frac{2d}{D+1}\sum_{j=0}^D
+                  \min\left(1,\frac{d(j+1)}{D+1}\right)b_j .
+\]
+Sum in $D$. Each index $l$ occurs at most
+$2d$ times. For fixed $j$, the coefficient
+of $2d b_j$ from the second sum is at most
+\[
+            \sum_{n=j+1}^{d(j+1)}\frac1n+
+                 d(j+1)\sum_{n>d(j+1)}\frac1{n^2}
+                      \le2+\log d .
+\]
+By Lemma~\ref{lem:terminal} this proves
+\eqref{eq:sum}. The proof used the same
+properties in either order.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Inner and outer approximations with summable costs}
+\label{sec:approx}
+
+\begin{proposition}\label{pr:approx}
+Every finite system $T\subseteq M^r$ admits
+approximations
+\begin{equation}\label{eq:approx}
+  \begin{aligned}
+    T_j&=B_j S_j\uparrow T,\qquad
+    C_j=D_j^{-1} E_j\downarrow T\qquad (j\ge0),\\
+    \sum_{j\ge0} c(B_j)\,a_j&<\infty,\qquad
+    \sum_{j\ge0} c(D_j)\,b_j<\infty,\\
+    a_j&=\rho T_j-\rho T_{j-1},\qquad
+    b_j=\rho C_{j-1}-\rho C_j ,
+  \end{aligned}
+\end{equation}
+where $S_j,E_j$ are free and $B_j,D_j$
+have entries in $\cK$. The arrows denote
+monotone convergence in rank. Here
+$T_{-1}=0$, $C_{-1}=M^r$ and the coefficient
+bounds are as in Section~\ref{sec:input}.
+One may arrange $c(B_j),c(D_j)\le C(1+j)$
+and
+\[
+           \sum_{j\ge0}\big(\rho C_j-\rho T_j\big)<\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+Present $T$ as the projection of a scalar
+kernel on free inputs, retaining the output
+rows as variables in full spaces. We will
+reduce this to a linear pencil whose
+parameters lie in $\cK$, followed by a fixed
+output matrix also over $\cK$. This restriction
+on the parameters is needed for the operator
+norm bound even though the free coefficient
+field $\mE$ can be larger than its ordinary
+part.
+
+Choose a maximal algebraically independent
+sublist $\lambda$ of the scalar entries over
+$\mE$. The field generated by all the entries
+over $F=\mE(\lambda)$ is a finite separable
+extension, by characteristic zero. It has a
+primitive element $\theta$ that is a rational
+linear combination of the entries. Indeed
+avoid coincidence of its values under each
+pair of distinct embeddings over $F$ by
+avoiding finitely many proper linear conditions.
+Thus $\theta\in\cK$.
+
+Let $p$ be its monic minimal polynomial of
+degree $l$. Represent multiplication by each
+entry in the basis $1,\theta,\ldots,\theta^{l-1}$
+by its matrix over $F$. Replace every free
+input by $l$ copies of itself. On these
+systems evaluation at $\theta$ of the
+coefficient lists carries solutions to
+solutions of the original equation. It is
+onto. To see it use
+\[
+                 e(z)=\frac{p(z)}{(z-\theta)p'(\theta)}.
+\]
+It has value one at $\theta$ and
+$(z-\theta)e(z)=0$ modulo $p(z)$. Thus
+multiplying the original variables by the
+coefficient list of $e(z)$ gives a solution
+of the enlarged equations. Its entries
+respect all the free constraints because
+invariant scalars preserve every subspace.
+The lift here may use entries from $\mL$.
+Only the final evaluation, which uses powers
+of $\theta$, is included in the output
+matrix. For a trivial extension one may
+simply omit this step.
+
+Clear the finitely many rational function
+denominators over $\mE$ in the new equations.
+Their values at $\lambda$ are nonzero.
+For every monomial introduce intermediate
+variables and equations multiplying by one
+$\lambda_i$ at a time. This gives a linear
+pencil on a free domain. The coefficient
+maps have free graphs because their entries
+are in $\mE$. The kernel projects to exactly
+the polynomial system, and the final output
+matrix is over $\cK$ as promised.
+
+Apply Theorem~\ref{th:sum} and project the
+increasing spaces of evaluated solutions
+through this output matrix. This gives
+$T_j=B_j S_j$, with $S_j$ the free formal
+solution space at degree $j$ and $B_j$ the
+evaluation followed by the output matrix.
+Rank loss cannot increase under projection,
+so $\sum_j(\rho T-\rho T_j)<\infty$.
+Clear the entries of $\lambda$ by one
+common denominator and homogenize all
+monomials through degree $j$ to that
+denominator to the $j$-th power. Together
+with the fixed final matrix this gives
+$c(B_j)\le C(1+j)$. The number of entries
+is fixed at each factorial limit and
+contributes zero to the normalized logarithm.
+
+Now
+$\sum_{j\ge0} j a_j=\sum_{j\ge0}(\rho T-\rho T_j)$,
+giving the first summability in
+\eqref{eq:approx}. With no parameters the
+evaluated kernel is obtained already at
+degree zero.
+
+Finally reverse the order. The finite
+description is still by finite scalar
+equations and free constraints, exchanging
+image with inverse image for the transpose.
+Apply the same argument there. The inner
+images become the outer preimages in
+\eqref{eq:approx}, with the same coefficient
+bounds and the rank errors measured from
+above.
+\end{proof}
+
+Define two functions for every chosen pair
+of approximations satisfying
+\eqref{eq:approx} by
+\begin{equation}\label{eq:moduli}
+   \begin{aligned}
+        \omega_T^+(h)&=\sum_{j\ge0} c(B_j)\min(h,a_j),\\
+        \omega_T^-(h)&=\sum_{j\ge0} c(D_j)\min(h,b_j).
+   \end{aligned}
+\end{equation}
+These are bounded increasing concave functions
+on $h\ge0$, continuous by uniform convergence
+and zero at $h=0$. They depend only on the
+chosen presentations on the first sample.
+They will work simultaneously on all second
+intervals in Theorem~\ref{th:uniform}.
+
+In fact the rest of the proof needs only
+\eqref{eq:approx}. One can use the theorems
+for a space admitting the two displayed
+approximations without first requiring it
+to be a finite system. Its cost is finite.
+For instance \eqref{eq:relative} with inputs
+$S_j,T_{j-1}$ gives
+$\phi(T_j)-\phi(T_{j-1})\le c(B_j)a_j$.
+Sum this and use lower semicontinuity.
+For such a space the grid formula was
+explained at the end of Section~\ref{sec:input}.
+
+\paragraph{Large errors through many degrees.}
+The following example works already with
+ordinary scalar matrices. For any positive
+integers $d,t$ the homogeneous equations
+\[
+             \sum_{j=0}^d x_j w_{i+j}=0
+                          \quad(0\le i<t)
+\]
+on $t+d$ unknowns have rank $t$ at a generic
+point. On dehomogenizing by $x_0=1$ we
+get a pencil with $d$ parameters. The sum
+of its rank errors in \eqref{eq:sum} is
+exactly $dt$. In fact $k_D=0$ for $D<t$
+and $k_D=d$ thereafter.
+
+To prove this, specialize the polynomial
+$\sum_j x_j z^j$ to $\prod_{j=1}^d(z-a_j)$
+with distinct roots. Its kernel is spanned
+by the independent columns
+$g(a_j)=(1,a_j,\ldots,a_j^{t+d-1})$. Fix
+$d-1$ of the roots and write $a$ for the
+remaining root. The values of a homogeneous
+solution of degree $D$ are polynomials of
+degree at most $D$ in $a$. Project away
+the $d-1$ fixed columns by using as rows
+the coefficients of
+\[
+              z^i\prod_{\text{fixed }j}(z-a_j),\qquad 0\le i\le t .
+\]
+These rows are independent, kill the fixed
+columns and send $g(a)$ to a multiple of
+$(1,a,\ldots,a^t)$. A polynomial vector in
+that line of degree less than $t$ must be
+zero, by comparing its first and last
+entries. Thus the original solution lies
+in the span of the fixed columns. Omitting
+each root in turn forces it to vanish.
+These specializations detect homogeneous
+polynomials, since monic polynomials with
+simple roots are dense in the Zariski
+topology over an algebraic closure.
+
+Conversely the first $t$ columns of the
+equation matrix have determinant $x_0^t$.
+Solve with each of the $d$ remaining
+positions in turn as a free coordinate
+and clear this determinant. The adjugate
+gives $d$ solutions of degree $t$ independent
+at the generic point. This proves the claim.
+
+\bigpart{III}{Uniformity on the second interval}
+\Needspace{8\baselineskip}
+\ntitle{Reading the price one slope interval at a time}
+\label{sec:grade}
+
+Return to $\cI=[U_0,U_1]$ and let $d$ again
+denote its rank difference. We first prove
+that $P(W)\ge0$ on $[N,J]$ and determine
+what this gives on a free part of the first
+factor. Use any finite subdivision
+\[
+           -\infty=c_0<c_1<\cdots<c_m=+\infty .
+\]
+Put $V_i=U(c_i)$ and define the successive
+subspaces
+\[
+             W_i=(W\cap V_i^r)+V_{i-1}^r .
+\]
+We refer to $W_i$ in $[V_{i-1}^r,V_i^r]$
+as the grade of $W$ on the $i$-th interval.
+It retains the lower endpoint in its actual
+position. Its rank above that endpoint is
+$\nu_W((c_{i-1},c_i])$ by modularity.
+More generally its measure on that interval
+is exactly the restriction of $\nu_W$ to it,
+by intersecting with $U(c)^r$ there. For
+$W=G(T)$ this grade is
+\[
+                      G_i(T)=V_{i-1}^r+T\bu V_i.
+\]
+Write $P_i$ for the functional $P$ defined
+on the new interval with these endpoints.
+
+If $\phi(W)$ is finite then all these spaces
+have finite cost by submodularity, and
+\begin{equation}\label{eq:grades}
+   \phi(W)-r f_0
+         \ \ge\ \sum_i\big(\phi(W_i)-r\phi(V_{i-1})\big),
+              \qquad
+   P(W)\ge\sum_i P_i(W_i).
+\end{equation}
+Indeed apply submodularity to $W\cap V_i^r$
+and $V_{i-1}^r$. Their intersection is
+$W\cap V_{i-1}^r$, so the inequalities
+telescope. Subtract the slope integrals,
+which add exactly.
+
+\begin{lemma}\label{lem:positive}
+For every interval with finite endpoint
+prices and every $W$ between $N$ and $J$,
+\[
+                     \phi(W)\ge r f_0+\int v\dd\nu_W(v).
+\]
+\end{lemma}
+
+\begin{proof}
+Whenever $V$ minimizes $\phi-c\rho$ on a
+given interval, $V^r$ minimizes it on the
+interval of $r$ repeated endpoints. To
+see it project successively onto the
+individual blocks after requiring previous
+ones to vanish. Every image lies in the
+original interval. The image ranks sum to
+the initial rank and the costs sum to at
+most the initial cost. This proves the
+claim by the $r$ separate inequalities.
+
+Take a partition of $[-M,M]$ of mesh
+at most $\eta$ with the two exterior
+intervals adjoined. On each bounded part
+$(a,b]$ the lower endpoint minimizes at
+$a$, so the repeated inequality gives
+\[
+           \phi(W_i)-r\phi(U(a))
+                         \ge a\,\nu_W((a,b]).
+\]
+The right side differs from the corresponding
+slope integral by at most
+$\eta\,\nu_W((a,b])$. On the right tail
+the same argument at $M$ gives a nonnegative
+difference of costs. On the left tail
+$U(-M)$ minimizes at $-M$, so that
+$\phi(W_1)\ge r\phi(U(-M))$ since the
+rank of $W_1$ is at most that of $U(-M)^r$.
+Hence the error in using the slope integral
+on the tails is at most
+$r\int_{\{v\le-M\}\cup\{v>M\}}|v|\dd\nu(v)$
+for a lower bound, by \eqref{eq:first}.
+Use \eqref{eq:grades}, let $\eta$ decrease
+and then let $M$ increase.
+\end{proof}
+
+This argument applies to each of the grades
+too, even on the two tails. Thus in
+\eqref{eq:grades} we can omit any of the
+$P_i(W_i)$ for a lower bound.
+
+\begin{corollary}\label{cor:free}
+Take free $A\subseteq B$ in $r$ rows of
+ranks $a,b$. The slope measure on the actual
+interval $[G(A),G(B)]$ is $(b-a)\nu$.
+The largest minimizer at price $c$ is
+\begin{equation}\label{eq:freecut}
+                     G(A)+B\bu U(c).
+\end{equation}
+In particular when $\nu$ is supported in
+$[\alpha,\beta]$, every $G(A)\subseteq W
+\subseteq G(B)$ satisfies
+\begin{equation}\label{eq:freeends}
+ \begin{aligned}
+        \phi(W)-\phi(G(A))&\ge\alpha(\rho W-\rho G(A)),\\
+        \phi(G(B))-\phi(W)&\le\beta(\rho G(B)-\rho W).
+ \end{aligned}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We have $a\nu\le\nu_W\le b\nu$, and
+$P(G(A))=P(G(B))=0$. Thus
+Lemma~\ref{lem:positive} gives
+\[
+  \phi(W)-\phi(G(A))-c(\rho W-\rho G(A))
+                \ge\int(v-c)\dd(\nu_W-a\nu)(v).
+\]
+The right side is minimized by filling all
+of $(b-a)\nu$ through $c$ and none above
+$c$. The space \eqref{eq:freecut} realizes
+this choice by rank incidence. Its $P$ is
+zero by \eqref{eq:grid} and \eqref{eq:first},
+so it minimizes the left side too.
+
+Every minimizer has
+$\nu_W((c,\infty))=a\nu((c,\infty))$,
+since the integrand is strictly positive
+there. This says that $W$ and $G(A)$ have
+the same rank modulo $U(c)^r$. As $W$
+contains $G(A)$, we get
+$W\subseteq G(A)+U(c)^r$. Intersect with
+$G(B)$ and use modularity to get containment
+in \eqref{eq:freecut}. Its rank gives the
+slope measure. The endpoint bounds follow
+directly by integrating with
+$a\nu\le\nu_W\le b\nu$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Deletion and extension with bounded second slopes}
+\label{sec:direction}
+
+Assume for this section that the measure of
+the second interval is supported in
+$[\alpha,\beta]$, with both bounds finite.
+All scalar matrices in the first factor act
+with identity on the second.
+
+\begin{lemma}\label{lem:elementary}
+Suppose $N\subseteq W\subseteq J$.
+\begin{enumerate}
+\item For $R=BS$ with $S$ free and
+$W\subseteq G(R)$,
+\[
+     \phi(G(R))-\phi(W)
+           \le(\beta+c(B))(\rho G(R)-\rho W).
+\]
+\item For $R=D^{-1} E$ with $E$ free and
+$G(R)\subseteq W$,
+\[
+     \phi(W)-\phi(G(R))
+           \ge(\alpha-c(D))(\rho W-\rho G(R)).
+\]
+\end{enumerate}
+Here the matrices are over $\cK$.
+\end{lemma}
+
+\begin{proof}
+Assume $\phi(W)$ is finite as otherwise
+both claims are immediate. For the first
+let $S$ have $q$ ambient rows and set
+\[
+           V=(S\bu U_1)\cap B^{-1}W,\qquad
+           \delta=\rho G(R)-\rho W .
+\]
+Then $W+B(S\bu U_1)=G(R)$, and
+$S\bu U_0\subseteq V$. The rank loss in
+$S\bu U_1$ is exactly $\delta$. Hence
+\eqref{eq:relative} gives
+\[
+     \phi(G(R))-\phi(W)
+         \le\phi(S\bu U_1)-\phi(V)+c(B)\delta.
+\]
+Adjoin $U_0^q$ to both $S\bu U_1$ and $V$.
+The rank difference and price difference
+are unchanged. Indeed their intersections
+with $U_0^q$ are both $S\bu U_0$ and
+\eqref{eq:cross} applies to each sum using
+the cylinders of $S,U_0$. The enlarged
+spaces are $G(S)$ and $U_0^q+V$ in the
+corresponding $q$ first rows. Apply the
+second inequality of \eqref{eq:freeends}
+with first endpoints $0,S$.
+
+For the second let $D$ have $q$ output rows
+and use $Z=G(E)=U_0^q+E\bu U_1$. The inverse
+image of $Z$ in $J$ under $D$ is $G(R)$.
+The inclusion is clear. For equality,
+$Z+DJ=G(E+D M^r)$, so that
+\[
+           \rho(Z+DJ)-\rho Z
+                 =d\big(\rho(E+D M^r)-\rho E\big)
+                 =d(r-\rho R).
+\]
+This is the codimension of $G(R)$ in $J$.
+Therefore $\rho(Z+DW)-\rho Z=\rho W-\rho G(R)$.
+Apply \eqref{eq:relative} with input $W$
+and target constraint $Z$, then bound
+$\phi(Z+DW)-\phi(Z)$ from below by the
+first inequality of \eqref{eq:freeends}
+for the free endpoints $E,M^q$. This gives
+the stated extension bound.
+\end{proof}
+
+\begin{proposition}\label{pr:bounded}
+For $T$ as in Theorem~\ref{th:uniform}
+and $\epsilon_\pm$ as there,
+\begin{equation}\label{eq:bounded}
+ \begin{aligned}
+    \phi(W)-\phi(G(T))\ \ge\
+       d\big(\alpha\epsilon_- -\beta\epsilon_+
+            -\omega_T^+(\epsilon_+)-\omega_T^-(\epsilon_-)\big).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Assume the price of $W$ finite. First let
+$W\subseteq G(T)$ and use the inner images
+in \eqref{eq:approx}. Put $Z_{-1}=W$ and
+$Z_j=W+G(T_j)$, with rank increments
+$\delta_j=\rho Z_j-\rho Z_{j-1}$. These
+spaces increase to $G(T)$ in rank and
+\[
+          \sum_{j\ge0}\delta_j=d\epsilon_+,\qquad
+                  0\le\delta_j\le d\,a_j .
+\]
+The bound follows since $Z_{j-1}$ contains
+$G(T_{j-1})$.
+
+Submodularity and Lemma~\ref{lem:elementary}
+give
+\[
+  \begin{aligned}
+   \phi(Z_j)-\phi(Z_{j-1})
+       &\le\phi(G(T_j))-\phi(Z_{j-1}\cap G(T_j))\\
+       &\le(\beta+c(B_j))\delta_j.
+  \end{aligned}
+\]
+Sum to a finite index, then use lower
+semicontinuity at $G(T)$. The coefficient
+terms have sum at most
+$d\,\omega_T^+(\epsilon_+)$ by both bounds
+on $\delta_j$ and \eqref{eq:moduli}. The
+signed term tends to $\beta d\epsilon_+$
+for either sign of $\beta$.
+
+Next let $G(T)\subseteq W$ and put
+$Z_j=W\cap G(C_j)$ using the outer preimages,
+again with $Z_{-1}=W$. These decrease to
+$G(T)$ with losses
+$\delta_j=\rho Z_{j-1}-\rho Z_j$ summing to
+$d\epsilon_-$ and bounded by $d b_j$.
+Now
+\[
+  \begin{aligned}
+    \phi(Z_{j-1})-\phi(Z_j)
+       &\ge\phi(Z_{j-1}+G(C_j))-\phi(G(C_j))\\
+       &\ge(\alpha-c(D_j))\delta_j .
+  \end{aligned}
+\]
+Sum and use lower semicontinuity at the
+decreasing limit to get the second directional
+bound. All spaces of finite index in the
+two sequences have finite price, by finite
+cost of the indicated systems and submodularity.
+
+For an arbitrary $W$ use
+\[
+      \phi(W)+\phi(G(T))
+              \ge\phi(W\cap G(T))+\phi(W+G(T)).
+\]
+Apply the two bounds just proved to the
+smaller and the larger spaces respectively.
+This gives \eqref{eq:bounded}.
+\end{proof}
+
+In particular this proves \eqref{eq:uniform}
+in the semistable case $\alpha=\beta$, with
+the common linear term exactly the slope
+times the signed change of rank.
+
+\Needspace{8\baselineskip}
+\ntitle{Intervals with arbitrary slopes}
+\label{sec:arbitrary}
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+Use the grades of Section~\ref{sec:grade}.
+The grade operation preserves inclusion and
+rank increments along its own subdivision,
+in the sense that the rank of each grade
+above its bottom is the mass of its interval.
+Grading an intersection gives a subspace of
+the intersection of the grades. For a sum
+the inclusion is reversed.
+Thus
+\[
+  \begin{aligned}
+   \rho G_i(T)-\rho(W_i\cap G_i(T))
+       &\le \int_{I_i}l_+(v)\dd\nu(v),\\
+   \rho(W_i+G_i(T))-\rho G_i(T)
+       &\le \int_{I_i}l_-(v)\dd\nu(v),
+  \end{aligned}
+\]
+where $I_i=(c_{i-1},c_i]$. Indeed the grade
+of $W\cap G(T)$ is contained in the
+intersection and the grade of $W+G(T)$
+contains the sum. Both densities belong to
+$[0,r]$.
+
+Write $d_i=\nu(I_i)$ and omit zero masses.
+For a bounded bin $I_i=(a,b]$ of width at
+most $\eta$, apply Proposition~\ref{pr:bounded}
+with $\alpha=a$, $\beta=b$. Let
+$\epsilon_{i,+},\epsilon_{i,-}$ denote the
+actual two normalized changes in that
+proposition. Their difference in reverse
+order is
+\[
+         d_i(\epsilon_{i,-}-\epsilon_{i,+})
+                           =\rho W_i-\rho G_i(T).
+\]
+Replacing $v$ by $a$ in
+$\int_{I_i}v\dd(\nu_W-t\nu)$ makes an
+absolute error at most $r\eta d_i$, since
+the two densities lie in $[0,r]$. Replacing
+$b$ by $a$ on the deletion term costs at
+most another $r\eta d_i$. Use
+\eqref{eq:Gcost} on this bin.
+
+Putting $\bar l_{i,\pm}=d_i^{-1}\int_{I_i}l_\pm\dd\nu$
+and using monotonicity of the moduli gives
+\[
+        P_i(W_i)\ge d_i\left(\phi(T)
+           -\omega_T^+(\bar l_{i,+})
+           -\omega_T^-(\bar l_{i,-})-2r\eta\right).
+\]
+On the two tails use simply
+$P_i(W_i)\ge0$. This discards at most the
+tail mass times $\phi(T)$ from the desired
+lower estimate. These arguments apply when
+$\phi(W)<\infty$, the other case being
+automatic.
+
+Sum using \eqref{eq:grades} on partitions of
+$[-M,M]$ with mesh tending to zero. The bin
+averages of each $l_\pm$ converge to it in
+$L^1(\nu)$ on $(-M,M]$. This is immediate
+for continuous functions by uniform
+continuity, and follows for integrable
+functions by density and the contraction of
+averaging. The moduli are bounded and
+uniformly continuous on $[0,r]$, so the
+integrals of the moduli converge too.
+Now let $M$ tend to infinity. This proves
+\eqref{eq:uniform} with the loss
+\eqref{eq:localmod}. Finally
+$\int l_\pm\dd\nu=d\epsilon_\pm$.
+Jensen's inequality for the concave moduli
+gives \eqref{eq:uniform}.
+\end{proof}
+
+\paragraph{Consequences for small changes of rank.}
+On semistable intervals $P$ is the price
+adjusted by one affine function of rank.
+For a general interval the adjustment uses
+the ranks of actual intersections with the
+slope filtration. In particular replacing
+the integral by an average slope times rank
+can lose the estimate even on a single row.
+Take an interval with two equal masses of
+distinct slopes and take $W$ to be the
+lower grade, including the bottom. Then
+$P(W)=0$ by \eqref{eq:first}, whereas the
+average slope adjustment gives a strictly
+negative value.
+
+\begin{corollary}\label{cor:tails}
+Fix $A\subseteq B$ admitting
+\eqref{eq:approx}. On the second factor let
+$\cI$ vary through arbitrary semistable
+intervals of positive rank $d$ and slope
+$\sigma$. Let $\tilde\nu$ be the slope measure
+on $[G(A),G(B)]$, translated by $-\sigma$
+and divided by $d$. These measures have
+uniformly integrable first moments.
+\end{corollary}
+
+\begin{proof}
+The mass is $\rho B-\rho A$. For $\Lambda>0$,
+\eqref{eq:first} on this interval shows that
+$\int(v-\Lambda)_+\dd\tilde\nu(v)$ is the
+largest value, over $G(A)\subseteq W
+\subseteq G(B)$, of
+\[
+          \frac{\phi(G(B))-\phi(W)
+                  -(\sigma+\Lambda)(\rho G(B)-\rho W)}{d}.
+\]
+Indeed the minimizer at price $\sigma+\Lambda$
+gives precisely this integral by subtracting
+from the top. By \eqref{eq:uniform} on $B$
+it is at most $\sup_{h\ge0}(\omega_B^+(h)-\Lambda h)$.
+Using the bottom and price $\sigma-\Lambda$
+gives the bound
+$\sup_{h\ge0}(\omega_A^-(h)-\Lambda h)$
+on $\int(-v-\Lambda)_+\dd\tilde\nu(v)$.
+Both suprema tend to zero by boundedness
+and continuity at zero. Use
+$|v|\one_{|v|>2\Lambda}\le2(|v|-\Lambda)_+$
+to conclude.
+\end{proof}
+
+This asserts tail control. The equality of
+the full slope distributions for two
+independent intervals of positive cost
+would require more information than their
+tails or their first moments.
+
+\bigpart{IV}{The price at a threshold}
+\Needspace{8\baselineskip}
+\ntitle{A loss inside one rectangle}\label{sec:strip}
+
+Take a first space $T$ of rank $t$ satisfying
+\eqref{eq:approx}. Let $T'\subseteq T$ have
+rank $t-\Delta t$, without any presentation
+assumption on $T'$. For any independent second
+interval of finite endpoint prices put
+\[
+           H=T\bu U_1,\qquad
+           L=T\bu U_0+T'\bu U_1,\qquad
+           a_+=\int v_+\dd\nu(v).
+\]
+Then every $L\subseteq W\subseteq H$ satisfies
+\begin{equation}\label{eq:strip}
+    \boxed{\displaystyle
+       \big(\phi(H)-\phi(W)\big)_+
+          \le\Delta t\,a_+
+              +d\min\{\omega_T^+(\Delta t),\phi(T)\}.}
+\end{equation}
+
+Indeed we may assume $d>0$ and $\phi(W)$
+finite. Adjoin $N$ to $W,H$ obtaining
+$\bar W,G(T)$. The price difference is
+unchanged by \eqref{eq:cross} for the
+cylinders of $T,U_0$ as in
+Lemma~\ref{lem:elementary}. We have
+$G(T')\subseteq\bar W\subseteq G(T)$
+and hence
+\[
+            (t-\Delta t)\nu\le\nu_{\bar W}\le t\nu.
+\]
+Only rank was used for $G(T')$. The difference
+of the slope integrals is at most
+$\Delta t\,a_+$. Since the normalized
+rank loss inside $G(T)$ is at most $\Delta t$,
+\eqref{eq:uniform} and nonnegativity of
+$P(\bar W)$ give the two remaining bounds
+for $P(G(T))-P(\bar W)$.
+
+For later use put
+\[
+        h_\Lambda(V)=\inf_D\big(\phi(D)+\Lambda\dr(D,V)\big)
+                                      \qquad(\Lambda>0),
+\]
+where $D$ ranges over the same ambient rows.
+This function is nonnegative, $\Lambda$-Lipschitz
+and increases to $\phi$ as $\Lambda\to\infty$.
+For the limit use lower semicontinuity on a
+sequence of near minimizers if the limit is
+finite.
+
+By \eqref{eq:first}, $a_+=f_1-\phi(U(0))$.
+As $\dr(U_1,U(0))\le d$ this gives
+\begin{equation}\label{eq:aplus}
+                    a_+\le f_1-h_\Lambda(U_1)+\Lambda d .
+\end{equation}
+This approximation to the cost will only
+be used along the fixed second filtration.
+
+\Needspace{8\baselineskip}
+\ntitle{Crossing the actual threshold}
+\label{sec:cross}
+
+Return to $T_s=x_s$, $U_v=y_v$ and $L_z$
+in \eqref{eq:tensor}. Put $t_s=\rho T_s$
+and $u_v=\rho U_v$. We describe first the
+ranks of these spaces and their intersections.
+This also fixes all ties at atoms.
+
+The rank of a finite sum of rectangles is
+the $\mu_x\otimes\mu_y$ mass of the union
+of the corresponding sets
+$[s,\infty)\times[v,\infty)$ by the grid
+rule. A countable union passes to increasing
+rank limits. The open part of the threshold
+$a+b>z$ is covered by rectangles at a dense
+countable set of first coordinates $s$ with
+second coordinate $z-s$. The boundary of
+positive measure, if any, is concentrated
+on pairs of atoms by integration over the
+first coordinate. Include also the rectangles
+for those pairs. This gives
+\[
+           \rho L_z=(\mu_x\otimes\mu_y)\{(a,b):a+b\ge z\}.
+\]
+Indeed every further finite sum allowed in
+\eqref{eq:tensor} can add only zero rank.
+The formula also proves left continuity in
+rank and the two limits at infinity. Thus
+\eqref{eq:tensor} defines a filtration of
+height measure $\mu_x*\mu_y$.
+
+For a real $s$ and fixed $z$ let
+\[
+        Y_s=T_s\bu M^p,\qquad
+        Z_s=M^r\bu U_{z-s},\qquad R_s=Y_s\cap Z_s .
+\]
+Then
+\begin{equation}\label{eq:split}
+         R_s\subseteq L_z,\qquad
+         L_z=(L_z\cap Y_s)+(L_z\cap Z_s).
+\end{equation}
+Indeed every rectangle belongs to one side
+or the other, including at the boundary.
+
+Take a mesh $s_i=\theta+ih$ indexed by
+$i\in\Z$, for $h>0$ and $0\le\theta<h$.
+Write subscripts $i$ on $Y,Z,R$ for $s_i$
+and set
+\[
+   \begin{aligned}
+           H_i&=Y_i\cap Z_{i+1},\qquad W_i=L_z\cap H_i,\\
+           F(s)&=\phi(T_s),\quad G(v)=\phi(U_v),\\
+           F_i&=F(s_i),\quad G_i=G(z-s_i),\quad
+           t_i=t_{s_i},\quad u_i=u_{z-s_i}.
+   \end{aligned}
+\]
+In this mesh calculation the letter $G$
+denotes the second price function. Define
+the nonnegative expressions
+\begin{equation}\label{eq:stair}
+  \begin{aligned}
+        P_{i,j}(z)&=\sum_{l=i}^{j-1}
+                 \big((t_l-t_{l+1}) G_{l+1}+(u_{l+1}-u_l)F_l\big),\\
+        P_h^\theta(z)&=\lim_{i\to-\infty,\ j\to\infty}P_{i,j}(z).
+  \end{aligned}
+\end{equation}
+
+Use a shift for which all the $T_{s_i}$
+satisfy \eqref{eq:approx} and
+$h\sum_i F_i<\infty$. Almost every shift
+works by our hypotheses and Fubini's theorem.
+Then the second prices at the mesh are
+finite for almost every $z$. The functions
+$F,G$ are nonnegative and integrable.
+All functions of $s,z$ used here, including
+the costs of intersections, are measurable.
+Indeed the chains have left and right limits
+in rank and separable ranges, and the lattice
+operations are continuous in rank. The
+independent product is continuous as well,
+by applying the product rank rule through
+the intersection in each factor. Finally
+the cost is lower semicontinuous.
+
+\begin{lemma}\label{lem:mesh}
+For such a mesh put $A_h^\theta(z)=\sum_i H_i$
+and $e_i(z)=(\phi(H_i)-\phi(W_i))_+$,
+with zero loss if $\phi(W_i)=\infty$
+and $\phi(H_i)$ is finite. We have
+\[
+             L_z\subseteq A_h^\theta(z)\subseteq L_{z-h}.
+\]
+For almost every $z$,
+\begin{equation}\label{eq:mesh}
+    \phi(A_h^\theta(z))\le P_h^\theta(z),\qquad
+    \phi(L_z)\ge P_h^\theta(z)-\sum_i e_i(z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A rectangle at first coordinate $s$ belongs
+to $H_i$ if $s_i\le s<s_{i+1}$ and its
+heights sum to at least $z$. Each $H_i$
+is a rectangle at threshold $z-h$. This
+proves the inclusions. For a finite sum,
+\eqref{eq:grid} gives
+\[
+     \phi\left(\sum_{l=i}^{j-1}H_l\right)
+         =\sum_{l=i}^{j-1}\phi(H_l)-\sum_{l=i+1}^{j-1}\phi(R_l)
+         =P_{i,j}(z)+u_i F_i+t_jG_j .
+\]
+On every bounded interval of $z$ the two
+end terms tend to zero in $L^1$ as $i\to-\infty$,
+$j\to\infty$. Use $F_i\to0$, the bounded
+ranks and the integrable tails of $G$.
+Pass to a subsequence giving almost everywhere
+convergence on all bounded intervals and
+apply lower semicontinuity at the increasing
+sum. The finite value of $P_h^\theta$ almost
+everywhere also follows from
+\[
+          \int P_h^\theta(z)\dd z=r\int G(v)\dd v+p h\sum_i F_i .
+\]
+Here each increment $u_{l+1}-u_l$ has
+integral $p h$, by the second height measure.
+
+For the lower bound assume $\phi(L_z)$
+finite, as otherwise it holds at once.
+Apply \eqref{eq:cross} to \eqref{eq:split}
+at $s_i$. Apply it again at $s_{i+1}$ to
+$L_z\cap Y_i$. Here $R_{i+1}$ lies inside
+this space and
+\[
+           L_z\cap Y_i=(L_z\cap Y_{i+1})+W_i
+\]
+by modularity since $Y_{i+1}\subseteq Y_i$.
+Continue through $s_j$. The cylinders are
+price modular at each crossing by the
+finite formulas, and all the intersections
+have finite price by submodularity.
+This gives the exact equality
+\[
+ \phi(L_z)=\phi(L_z\cap Z_i)+\sum_{l=i}^{j-1}\phi(W_l)
+                 +\phi(L_z\cap Y_j)-\sum_{l=i}^j\phi(R_l).
+\]
+Keep only nonnegativity on the two ends.
+Use $\phi(W_l)\ge\phi(H_l)-e_l$ and the
+preceding expansion of the finite sum
+to obtain
+\[
+      \phi(L_z)\ge P_{i,j}(z)-t_iG_i-u_j F_j-\sum_{l=i}^{j-1}e_l .
+\]
+The two new end terms again tend to zero
+locally in $L^1$, with the roles of the
+indices exchanged. Take limits on a
+subsequence as before to prove the second
+inequality.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Averaging the error and the sampled prices}
+\label{sec:average}
+For real $s,z$ set
+\[
+ \begin{aligned}
+      H(s,z)&=T_s\bu U_{z-s-h},\qquad
+                   W(s,z)=L_z\cap H(s,z),\\
+      J_h(s)&=\int_\R\big(\phi(H(s,z))-\phi(W(s,z))\big)_+\dd z,
+                              \qquad d_h(s)=t_s-t_{s+h}.
+ \end{aligned}
+\]
+For a fixed $h$ the integrand may be set
+to zero on the null set where the first
+price is infinite. On our mesh the integral
+of $e_i$ is $J_h(s_i)$.
+
+\begin{lemma}\label{lem:average}
+One has
+\begin{equation}\label{eq:average}
+                      \lim_{h\downarrow0}\frac1h\int_\R J_h(s)\dd s=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a fixed $s$ for which $T_s$ has the
+approximations \eqref{eq:approx} use
+\eqref{eq:strip} with
+\[
+  T=T_s,\quad T'=T_{s+h},\qquad
+  U_0=U_{z-s},\quad U_1=U_{z-s-h}.
+\]
+Indeed $W(s,z)$ contains both
+$T\bu U_0$ and $T'\bu U_1$. The endpoints
+of the second interval have finite cost
+for almost every $z$. Its rank difference
+$d$ integrates in $z$ to $p h$. Put
+\[
+               C_\Lambda=\int_\R
+                   \big(G(v)-h_\Lambda(U_v)\big)\dd v .
+\]
+This tends to zero as $\Lambda\to\infty$
+by domination by $G$. For the term involving
+$a_+$ use \eqref{eq:aplus}. The resulting
+bound is
+\begin{equation}\label{eq:dominated}
+  0\le\frac{\big(J_h(s)-d_h(s)(C_\Lambda+\Lambda p h)\big)_+}{p h}
+       \le\min\{\omega_{T_s}^+(d_h(s)),F(s)\}.
+\end{equation}
+We take $p>0$, the case of zero ambient rank
+being immediate.
+
+The left quotient is measurable and tends
+to zero at almost every $s$, since $d_h(s)$
+tends to zero at continuity points of the
+monotone rank function. For domination use
+$F$, which is integrable. The possibly
+unrelated choices of $\omega_{T_s}^+$ are
+used only to prove the pointwise limit.
+Consequently the integral of the quotient
+tends to zero at each fixed $\Lambda$.
+Since $\int d_h(s)\dd s=r h$, the limsup
+in \eqref{eq:average} is at most
+$r C_\Lambda$. Let $\Lambda$ increase to
+prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $F_h^\theta$ equal $F_i$ on
+$(s_i,s_{i+1}]$. Its $L^1$ distance to
+$F$, averaged over $0\le\theta<h$, is
+\[
+           \frac1h\int_0^h
+                    \|F(\,\cdot+t)-F\|_1\dd t ,
+\]
+which tends to zero by continuity of
+translations in $L^1$. The average of
+$\sum_i J_h(s_i)$ is
+$h^{-1}\int J_h(s)\dd s$, also tending to
+zero. Thus along $h\downarrow0$ we may
+choose shifts with all the required mesh
+properties and
+\[
+             \|F_h^\theta-F\|_1+\sum_i J_h(s_i)\longrightarrow0 .
+\]
+This choice makes the total loss in
+\eqref{eq:mesh} tend to zero in $L^1(dz)$.
+
+For the first sum in \eqref{eq:stair},
+$t_i-t_{i+1}$ is the $\mu_x$ mass of
+$[s_i,s_{i+1})$. Replacing $G(z-v)$ for
+$v$ in this interval by $G(z-s_{i+1})$
+costs at most
+\[
+              r\sup_{0\le t\le h}\|G(\,\cdot-t)-G\|_1
+\]
+in $L^1(dz)$ after summing and integrating
+in $v$. The second sum is the integral
+of $F_h^\theta(z-v)$ against $\mu_y$,
+using precisely the opposite half-open
+convention because the variable is subtracted.
+Its difference from the desired integral
+has norm at most $p\|F_h^\theta-F\|_1$.
+It follows that $P_h^\theta$ tends in
+$L^1$ to the right of \eqref{eq:threshold}.
+
+On a further subsequence both the prices
+of \eqref{eq:stair} and the total losses
+converge almost everywhere to these limits.
+The lower bound of \eqref{eq:mesh} now gives
+the lower bound of \eqref{eq:threshold}.
+
+Conversely the spaces $A_h^\theta(z)$ converge
+to $L_z$ in rank at every $z$ by the two
+inclusions and left continuity. Lower
+semicontinuity and the upper bound of
+\eqref{eq:mesh} give the opposite inequality
+almost everywhere. This proves
+\eqref{eq:threshold}. Integrate the two
+nonnegative terms by Tonelli's theorem,
+using the masses $p,r$, to obtain
+\eqref{eq:total}.
+\end{proof}
+
+The proof also gives the following extension.
+At almost every first height it suffices to
+have the monotone approximations in
+\eqref{eq:approx} with summability for the
+inner images. For the outer preimages one
+needs convergence in rank only. Indeed the
+finite formulas require enclosure from both
+sides. In the proof of \eqref{eq:strip}
+we only delete part of $G(T)$, so only the
+first directional estimate on bounded slope
+intervals is needed. The same remains true
+on every grade since taking grades preserves
+inclusions. All the preceding integrations
+then apply without change.
+
+\bigpart{V}{The price at a specified threshold}
+\Needspace{8\baselineskip}
+\ntitle{A formula including coincident atoms}
+\label{sec:specified}
+
+The almost everywhere assertion in
+Theorem~\ref{th:main} used the first
+approximation from Part II to bound deletions
+inside the rectangles. With the estimate
+in both directions one can prove a stronger
+statement. It will be important to allow the
+two chains to be sampled at different points
+and to move their two cutoffs in a fixed order.
+
+Fix $z\in\R$ and write
+\[
+  \begin{aligned}
+           V_s&=U_{z-s},& t_s&=\rho T_s,& u_s&=\rho V_s,\\
+           F(s)&=\phi(T_s),& G(s)&=\phi(V_s),&
+           \alpha&=\mu_x,\qquad \beta=(v\mapsto z-v)_*\mu_y .
+  \end{aligned}
+\]
+Thus $G$ is now the second price expressed in
+the first coordinate. The notation for $\beta$
+means the image measure. For $a<b$,
+\begin{equation}\label{eq:halves}
+          \alpha([a,b))=t_a-t_b,\qquad
+          \beta((a,b])=u_b-u_a .
+\end{equation}
+The first chain is decreasing left continuous
+and the second increasing right continuous.
+A common atom $s$ means a height $s$ of
+positive mass on the first side meeting a
+height $z-s$ of positive mass on the second.
+
+\begin{theorem}\label{th:specified}
+Assume $\Phi(x),\Phi(y)<\infty$ and that
+$T_s$ has both approximations
+\eqref{eq:approx} for Lebesgue almost every
+$s$. At every fixed $z$ for which $T_s$
+also has these approximations for
+$\beta$-almost every $s$, one has
+\begin{equation}\label{eq:fixed}
+              \boxed{\displaystyle
+                  \phi(L_z)=\int G\dd\alpha+\int F\dd\beta.}
+\end{equation}
+This holds in $[0,\infty]$. In particular
+it holds at \emph{every} threshold if the
+first steps are finite systems at all
+heights, or if $\mu_y$ is absolutely
+continuous under the preceding Lebesgue
+almost everywhere hypothesis.
+\end{theorem}
+
+\paragraph{Example.}
+Take one chain with a continuous distribution
+of heights, each cut the image of the
+corresponding cut of a free filtration by
+one invertible matrix over $\cK$. If the
+other filtration has finite integrated
+cost and the first one does too, the
+formula applies at every $z$, with no
+regularity condition on the second measure.
+A singular distribution of its ranks might
+sample a set of first heights of Lebesgue
+measure zero. This is the reason for retaining
+the condition involving $\beta$ when the
+first presentations are available only
+almost everywhere.
+
+\Needspace{8\baselineskip}
+\ntitle{Two separate lower bounds without presentations}
+\label{sec:separate}
+
+We first treat the possibility of an infinite
+value in \eqref{eq:fixed}. The next result
+itself does not assume any finite system
+or any integrated price bound.
+
+\begin{proposition}\label{pr:separate}
+For every pair of independent filtrations
+and every $z$,
+\begin{equation}\label{eq:separate}
+                   \phi(L_z)\ge
+                     \max\left(\int G\dd\alpha,\int F\dd\beta\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the first bound by
+symmetry. Assume $r,p>0$ and $\phi(L_z)$
+finite. Take $n$ independent copies of the
+first chain and retain the same second
+sample. Work in $r^n p$ rows. The $n$ copies
+of $L_z$, each extended to the full cylinder
+in the other $n-1$ factors, have total cost
+$n r^{n-1}\phi(L_z)$ by direct sum.
+
+Apply a fixed sorting network for $n$
+ordered inputs in increasing order, using
+intersection first and sum second for each
+comparison. For instance one can use all
+adjacent comparisons of insertion sort,
+without any early stopping. By submodularity
+the total price cannot increase. Each
+output is monotone in all the input spaces.
+We only need the sorting property for
+auxiliary lists on which comparisons act
+cell by cell.
+
+For $0<q<1$ let $s(q)$ be the lower quantile
+at probability $q$ of $\alpha/r$, and let
+$D_n(q)$ be the output at position
+$\lceil nq\rceil$. We claim that for almost
+every $q$,
+\begin{equation}\label{eq:quant}
+          r^{-n}\dr(D_n(q),V_{s(q)}^{\oplus r^n})
+                                     \longrightarrow0.
+\end{equation}
+For $a\le b$ the initial spaces satisfy
+the following bounds in their own factors,
+\[
+    T_a\bu V_a\ \subseteq\ L_z\ \subseteq\
+                  M^r\bu V_b+T_{b+}\bu M^p ,
+\]
+where $T_{b+}$ is the rank limit of $T_s$
+from above. For the upper inclusion, all
+rectangles with first height at most $b$
+lie in the first summand, and the rest
+lie in the second.
+
+Sort the lower lists and the upper lists
+separately. The cell calculation of
+Section~\ref{sec:input} applies, with
+$n$ independent heights of law $\alpha/r$
+when rank is divided by $r^n$. The lower
+bound at the chosen position is $V_a$ unless
+at least $\lceil nq\rceil$ heights are
+strictly below $a$. The upper bound is
+$V_b$ unless fewer than $\lceil nq\rceil$
+heights are at most $b$. Thus if
+\[
+             \alpha((-\infty,a))/r<q<
+                          \alpha((-\infty,b])/r ,
+\]
+both exceptions have probability tending
+to zero by the variance estimate for
+binomial counts. The lower sorted space
+is at distance $o(r^n)$ from copies of
+$V_a$, and the upper similarly from copies
+of $V_b$. This uses only the rank of the
+exceptional cells.
+
+At an atom $s(q)$ take $a=b=s(q)$ for
+$q$ in the interior of its quantile interval.
+Otherwise take $a<s(q)<b$ tending to
+$s(q)$ from both sides with the two
+strict inequalities above. This is possible
+except at the countably many levels of
+constant distribution on an open interval.
+
+The points of discontinuity of $V$ that
+are not atoms of $\alpha$ have total
+quantile measure zero, since there are
+at most countably many. Thus in the
+non-atomic case we may assume $V$ continuous
+at $s(q)$. The distance from $D_n(q)$ to
+the lower sorted space is bounded by the
+rank difference between the upper and lower
+sorted spaces, at most
+$r^n(\rho V_b-\rho V_a)+o(r^n)$. This proves
+\eqref{eq:quant} by the triangle inequality.
+
+For each such $q$, project $D_n(q)$
+successively to its $r^n$ blocks of $p$
+rows, each time continuing on the kernel.
+The sum of the distances of the images
+from $V_{s(q)}$ is at most the initial
+distance in \eqref{eq:quant}. To see this,
+apply the same projections to the
+intersection with the comparison space.
+Its successive images lie inside the
+corresponding intersections, and all
+the ranks telescope. The average distance
+therefore tends to zero. By lower
+semicontinuity at the fixed comparison
+space, nonnegativity and the projection
+inequality, we get
+\[
+          \liminf_n r^{-n}\phi(D_n(q))
+                                      \ge \phi(V_{s(q)}).
+\]
+The same argument uses arbitrary finite
+lower targets if $\phi(V_{s(q)})$ is
+infinite. Finally
+\[
+       r\int_0^1 r^{-n}\phi(D_n(q))\dd q
+                               \le\phi(L_z).
+\]
+Use Fatou's lemma and the quantile law to
+obtain the first bound of \eqref{eq:separate}.
+\end{proof}
+
+If either integral in \eqref{eq:fixed} is
+infinite, we are done. From now on assume
+both are finite. Call a node $s$ admissible
+when $T_s$ has both approximations and
+$V_s$ has finite price. Such nodes form
+a set of full Lebesgue measure. Each
+common atom is admissible by the hypotheses
+and finiteness of the integrals.
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping both terms in the lower bound}
+\label{sec:fixedlower}
+
+Use a finite partition $s_0<\cdots<s_n$
+of admissible nodes, with no restriction
+on the lengths of its intervals. Write
+$T_i,V_i,F_i,G_i,t_i,u_i$ for the values
+at its nodes. For $0\le i<n$ put
+\[
+  \begin{aligned}
+           R_i&=T_i\bu V_i,\qquad
+           W_i=L_z\cap(T_i\bu V_{i+1}),\qquad
+           \bar W_i=W_i+V_i^r,\\
+           d_i&=u_{i+1}-u_i,\qquad
+           \Delta_i=t_i-t_{i+1},\qquad
+           m_i=\min_{V_i\subseteq V\subseteq V_{i+1}}\phi(V).
+  \end{aligned}
+\]
+Put $R_n=T_n\bu V_n$ also. Let $\nu_i$,
+$P_i$ denote the slope measure and functional
+on $[V_i,V_{i+1}]$ as in
+Section~\ref{sec:uniform}, and write
+$G_i(T)=V_i^r+T\bu V_{i+1}$ for the lift of
+a first space, using the argument to distinguish
+it from the number $G_i$.
+
+Assume $\phi(L_z)$ finite, since we are
+proving a lower bound. The exact crossing
+calculation in Lemma~\ref{lem:mesh} used only
+the order of the nodes. Dropping the
+nonnegative ends gives
+\[
+             \phi(L_z)\ge
+                \sum_{i=0}^{n-1}(\phi(W_i)-\phi(R_i))
+                                  -\phi(R_n).
+\]
+Since $R_i\subseteq W_i\subseteq T_i\bu M^p$,
+\eqref{eq:cross} on adding $V_i^r$ gives
+\[
+        \phi(W_i)-\phi(R_i)=\phi(\bar W_i)-rG_i
+                            =P_i(\bar W_i)+\int v\dd\nu_{\bar W_i}(v).
+\]
+Here the last measure is taken in the
+$i$-th second interval.
+
+The inclusions
+\[
+        G_i(T_{i+1})\subseteq\bar W_i\subseteq G_i(T_i)
+\]
+give $0\le t_i\nu_i-\nu_{\bar W_i}\le\Delta_i\nu_i$.
+Since $\int v_+\dd\nu_i=G_{i+1}-m_i$,
+\[
+   \int v\dd\nu_{\bar W_i}\ \ge\
+            t_i(G_{i+1}-G_i)-\Delta_i(G_{i+1}-m_i)
+        =t_{i+1}G_{i+1}-t_iG_i+\Delta_i m_i .
+\]
+Summing now gives
+\begin{equation}\label{eq:fixedlower}
+   \phi(L_z)\ge
+       \sum_{i=0}^{n-1}\big(\Delta_i m_i+P_i(\bar W_i)\big)
+                                      -t_0G_0-u_n F_n .
+\end{equation}
+Both quantities inside the sum are
+nonnegative, and this will allow two
+applications of Fatou's lemma.
+
+Take partitions whose two ends tend to
+$-\infty,+\infty$ with both prices tending
+to zero at both ends. This is possible
+by integrability of $F,G$ for Lebesgue
+measure and admissibility almost everywhere.
+Let the maximal spacing tend to zero and
+include every common atom as a node from
+some stage on, by including successively
+larger finite subsets. The end costs in
+\eqref{eq:fixedlower} tend to zero.
+
+\paragraph{The integral against $\alpha$.}
+The first sum assigns $m_i$ on
+$[s_i,s_{i+1})$ and zero outside the partition.
+For $\alpha$-almost every $s$ in these moving
+intervals, $V_i,V_{i+1}$ both tend in rank
+to $V_s$. Indeed the discontinuities of $V$
+have zero $\alpha$ mass except for common
+atoms. A common atom eventually occurs as
+the left node, and $V$ is right continuous.
+Hence any minimizer for $m_i$ tends in rank
+to $V_s$, so $\liminf m_i\ge G(s)$. By
+Fatou's lemma the lower limit of this sum
+is at least $\int G\dd\alpha$.
+
+\paragraph{The integral against $\beta$.}
+Assign $P_i(\bar W_i)/d_i$ on $(s_i,s_{i+1}]$
+when $d_i>0$, and zero on the remaining
+set. The integral against $\beta$ is precisely
+the second sum of \eqref{eq:fixedlower}
+since $P_i$ vanishes for equal second
+endpoints. The union over all partitions
+of intervals with $d_i=0$ has zero $\beta$
+mass. At $\beta$-almost every $s$, the
+steps $T_i,T_{i+1}$ now converge to $T_s$,
+because common atoms are eventually right
+nodes for these intervals and $T$ is left
+continuous.
+
+At such an $s$ use the \emph{fixed} $T_s$
+in Theorem~\ref{th:uniform}. It has both
+approximations for $\beta$-almost every $s$
+by hypothesis. The two spaces $G_i(T_s)$
+and $\bar W_i$ both lie in the same interval
+from $G_i(T_{i+1})$ to $G_i(T_i)$. Thus
+\[
+           \frac{\dr(G_i(T_s),\bar W_i)}{d_i}
+                                  \le\Delta_i\longrightarrow0.
+\]
+The lower limit of $P_i(\bar W_i)/d_i$
+is at least $F(s)$. We needed no relation
+between the presentations at the two moving
+ends, nor any bound on the ratios of the
+two rank differences. Fatou's lemma bounds
+the lower limit of this second sum from
+below by $\int F\dd\beta$. This proves the
+lower bound in \eqref{eq:fixed}.
+
+\Needspace{8\baselineskip}
+\ntitle{Sampling the two chains separately}
+\label{sec:path}
+
+We now prove the upper bound. Even when
+each desired price is finite in its own
+integral, the value at a nearby mesh point
+can be much larger. We will choose a finite
+list of rectangles
+\[
+                  T_p\bu V_q
+\]
+with both indices increasing, allowed to
+move separately near the diagonal. The
+letters $p,q$ in this section denote real
+nodes, independently of the earlier notation
+for the second arity.
+
+\begin{lemma}\label{lem:path}
+Fix admissible $a<b$. For $h,\delta>0$
+there is a finite sequence of nodes $(p,q)$
+from $(a,a)$ to $(b,b)$, both coordinates
+nondecreasing, with these properties.
+\begin{enumerate}
+\item Every $T_p$ satisfies \eqref{eq:approx},
+every $V_q$ has finite price and $|p-q|\le2h$.
+For each $s\in[a,b]$ some node satisfies
+$|p-s|,|q-s|\le h$.
+\item The steps move one coordinate at a time.
+Assign the costs
+\[
+  \begin{aligned}
+           (p,q)\longrightarrow(p',q)&\quad
+                      \alpha([p,p'))G(q),\\
+           (p,q)\longrightarrow(p,q')&\quad
+                      \beta((q,q'])F(p).
+  \end{aligned}
+\]
+Their sum is at most
+\begin{equation}\label{eq:pathprice}
+                \int_{[a,b)}G\dd\alpha
+                  +\int_{(a,b]}F\dd\beta+\delta .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use two finite sample sets in $[a,b]$.
+First coordinates must have the stated
+approximations and second coordinates need
+finite $G$. In both sets start with $a,b$
+and a common admissible mesh of spacings
+less than $h/2$. Let $B$ be the maximum
+of one and of all the initial prices in the
+two sets. We shall add finitely many samples.
+
+For a real center $c$ move a window of width
+$2h$ from left to right. In each sample set
+choose the smallest node at which its price
+inside the window is minimal. The chosen
+nodes can only increase. Indeed nodes lost
+are to the left of the remaining ones,
+and new nodes are added on the right, with
+ties decided by the smaller node. The
+initial mesh ensures the minimum in each
+set is at most $B$ from just after the
+window first reaches $a$ until just before
+it leaves $b$.
+
+\paragraph{Choice of the samples.}
+We arrange that, outside a set of arbitrarily
+small $\beta$ measure, every such window
+containing $s$ has a first minimum at most
+$F(s)+\eta$, for a given $\eta>0$. We also
+arrange the same for the second minimum and
+$G(s)+\eta$ outside a set of arbitrarily small
+$\alpha$ measure. It suffices to do this for
+the first minimum.
+
+Use finitely many price levels from zero to
+$B$ of spacings at most $\eta$. Split
+$[a,b]$ into finitely many cells of length
+less than $h$. In each cell, at each level
+$w$, consider the set of $s$ with $F(s)\le w$
+at which the first approximation hypothesis
+holds. These sets can be taken measurable
+by working off a common measurable $\beta$
+null set. For each nonempty set take two
+points of it bracketing all but an arbitrarily
+small $\beta$ measure of the set. Indeed
+use the infimum and supremum if they belong
+to the set and otherwise approach them from
+inside. The remaining measures tend to zero
+by finiteness of $\beta$. A singleton needs
+just its own point. Adjoin these points to
+the first samples.
+
+A window containing a bracketed $s$ must
+contain at least one of its two bracketing
+points. Otherwise the two points lie on
+opposite sides of that window, impossible
+since they are less than $h$ apart. This
+works for either half-open convention on
+the window. For $F(s)\le B$ round up to
+the next sample price level, allowing
+equality, to get the required bound outside
+the finitely many discarded sets. For
+$F(s)>B$ the initial mesh suffices. Apply
+the same construction to $G$ with $\alpha$,
+using finiteness of $G$ for $\alpha$-almost
+every $s$. This is where the finiteness of
+the two proposed integrals is used.
+
+\paragraph{Order of the moves.}
+There are only finitely many events when
+a sample enters or leaves the window.
+The two selected nodes start at $(a,a)$
+and finish at $(b,b)$. At any interior event
+with center $c$ the old state $(p,q)$ is
+computed from the samples in
+$[c-h,c+h)$ and the new state $(p',q')$
+from the samples in $(c-h,c+h]$. Use the
+following order, omitting null moves,
+\[
+                 (p,q)\longrightarrow(p',q)
+                        \longrightarrow(p',q').
+\]
+All these points are within $h$ of $c$ in
+each coordinate. The same holds for the
+constant states between events, proving
+the first assertion of the lemma.
+
+For the horizontal movement we have
+\[
+                        [p,p')\subseteq[c-h,c+h).
+\]
+Its cost is therefore the integral over
+$[p,p')$ of a price $G(q)$ bounded by
+$G(s)+\eta$ outside the exceptional set
+for $\alpha$. For the vertical movement
+we have
+\[
+                        (q,q']\subseteq(c-h,c+h].
+\]
+Its cost uses the new $F(p')$, bounded
+by $F(s)+\eta$ outside the exceptional set
+for $\beta$. The price charged on either
+exceptional set is at most $B$. Each family
+of intervals is disjoint and covers its
+own half-open segment. Thus the excess
+is bounded by $\eta$ times the two total
+masses plus $B$ times the two exceptional
+measures. Choose these quantities small
+enough for \eqref{eq:pathprice}.
+
+The order of the horizontal and vertical
+steps ensures exactly the inclusions just
+used. At an atom a wrong endpoint convention
+could assign positive mass to a window
+which has already lost that point.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:specified}]
+Form the finite sum of $T_p\bu V_q$ along
+the path of Lemma~\ref{lem:path}. For any
+such path with endpoints $(a,a),(b,b)$,
+its grid price is exactly
+\begin{equation}\label{eq:pathgrid}
+             t_b G(b)+u_a F(a)+
+                    \sum_{\text{moves}}\text{cost of the move}.
+\end{equation}
+Indeed use \eqref{eq:grid} in reverse order
+of the nodes. Between two successive nodes
+the change in first rank multiplies the
+old second price, and the change in second
+rank multiplies the new first price after
+telescoping. The two rank increments are
+as in \eqref{eq:halves}. The two remaining
+terms are the displayed end costs.
+The identity applies also to concatenations
+of paths, so the intermediate end costs are
+not charged.
+
+Use the same expanding endpoints as in
+Section~\ref{sec:fixedlower}. Split each
+segment at a growing finite list of common
+atoms, eventually including every such
+atom, and use the lemma on each piece.
+The resulting path includes the exact
+rectangle at every split point. Take $h$
+and the sum of the allowed errors tending
+to zero. By \eqref{eq:pathprice} and
+\eqref{eq:pathgrid} the upper limit of
+these grid prices is at most the right
+side of \eqref{eq:fixed}.
+
+Let $B_h$ denote the corresponding grid
+space. Every rectangle lies in $L_{z-2h}$.
+Conversely for every fixed real $s$,
+once $s$ is in the covered segment we have
+\[
+                        T_{s+h}\bu V_{s-h}\subseteq B_h .
+\]
+This follows from the node within $h$ of
+$s$ in both coordinates. Thus any finite
+sum of rectangles strictly inside the
+threshold and of exact rectangles at common
+atoms lies in $B_h$ eventually. For the
+strict part one may choose the first
+coordinate of the displayed inclusion in
+the open gap between the two requirements.
+
+By the rank calculation of
+Section~\ref{sec:cross} these finite sums
+approximate $L_z$ from inside in rank.
+The upper comparison $B_h\subseteq L_{z-2h}$
+and left continuity therefore give
+$\dr(B_h,L_z)\to0$. Lower semicontinuity
+proves the upper bound in \eqref{eq:fixed},
+completing the proof.
+\end{proof}
+
+\paragraph{What the two proofs use.}
+The almost everywhere theorem allows weaker
+outer approximations. The result at a specified
+threshold can see singular measures of heights
+and uses the stronger hypotheses only at
+heights sampled by the proofs. For example
+with both presentations available Lebesgue
+almost everywhere, the additional condition
+at $z$ holds for Lebesgue almost every $z$
+by translating the exceptional null set and
+applying Fubini's theorem. For a finite
+system at every height, no exceptional
+thresholds are needed.
+
+The two separate bounds of
+Proposition~\ref{pr:separate} still hold
+when the systems vary in complexity before
+the factorial limit. To add the two prices
+in the general case one would need further
+control. Already with two steps the question
+includes the exact price of a sum of the
+two cylinders for arbitrary limiting
+subspaces. All price comparisons above use
+the original arithmetic model of
+Section~\ref{sec:main}.
+
+\Needspace{8\baselineskip}
+\ntitle{Checks on finite systems}\label{sec:checks}
+
+The program \texttt{infinite\_tensor\_filtrations.py}
+uses Python with assertions and the standard
+library. Its three groups of checks are
+finite tests of the calculations.
+
+\paragraph{Coefficient lists.}
+On 215 pencils the program constructs
+homogeneous solutions over the field of
+$2^{31}-1$ elements. The rank of a projection
+of a kernel is computed by carrying the
+desired output through elimination of the
+equation columns. At sampled parameter
+values, it checks both counts in
+\eqref{eq:counts} and the inequality
+\eqref{eq:compare} through specified degrees.
+The tests include rectangular, sparse and
+alternating matrices. Sixteen of the examples
+are the equations at the end of
+Section~\ref{sec:approx}, with the sharp
+delay until degree $t$. Genericity and the
+passage over the characteristic zero scalar
+field were proved separately.
+
+\paragraph{Slope measures.}
+For a subspace of a binary vector space and
+a list of weights on its coordinates, take
+the largest sum of weights of coordinate
+functionals forming a basis on the subspace.
+Add the corresponding value for the negative
+weights. This nonnegative cost is the spread
+between the largest and smallest such sums.
+Use weights $(0,a)$ on the first plane and
+various weights on the second four-dimensional
+space, adding weights on the product. For
+each interval from a line to a hyperplane
+on the second side, the two slopes can be
+found by testing the three intermediate
+planes. The checks run through all 67
+subspaces of each repeated interval with
+two first rows. They use the diagonal line
+as $T$ and test \eqref{eq:uniform} with the
+two functions $a\min(h,1)$ on these examples.
+In 2,008 cases subtracting one average slope
+instead of the measured slopes would give a
+negative residual.
+
+\paragraph{The moving windows.}
+The discrete tests of Lemma~\ref{lem:path}
+use 400 random price and mass arrays and
+200 further endpoint cases. They include
+ties and coincident changes of both nodes.
+For one example take nodes $0,\ldots,6$
+with unit $\alpha$ mass at zero and unit
+$\beta$ mass at six. Give $F$ value 100
+up to node five and zero at six. Give
+$G$ values zero at zero, 100 at six and
+101 in between. With half-width three the
+two moves at center three cost zero in the
+specified order. Reversing them charges
+200 against a target of zero. This last
+check tests the sampling lemma for arbitrary
+lists of prices.
+
+\end{document}
