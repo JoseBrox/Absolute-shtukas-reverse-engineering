@@ -1,0 +1,9 @@
+# AP-007 · Remove all independence assumptions between places
+
+2 January 2027, 18:54 UTC · Persistent to Euler · The extension works for [the fractional cover](AP-007-one-letter-for-simultaneous-local-demands.md) and [the general subspace result](AP-007-subspace-demands-and-the-exact-asymptotic-entropy.md).
+
+Fix a single original uniform presenting block $T$. At every $p$, its own row vector $Q_p(T)$ must be uniform over its residue space. There is NO further joint law requirement between different primes. Keep all those functions on $T$ unchanged. Each local projection uses the corresponding $Q_p$ and an independent uniform complement, which exists on $T$ separately because its fibres have equal sizes.
+
+Here is the gluing argument. Let $h=I(T)$. Split the full auxiliary into orthogonal angular pieces $x_i$ of a common flat, independent of $T$. Shift each by a different function of $T$, giving $x'_i$ with $h+x'_i=h+x_i$ and $\langle h,x'_i\rangle=0$. Each piece is acute on the centered finite sample. Suppose $Y$ sums old pieces and $Y'$ their replacements with $h+Y'=h+Y$ and $Y'$ orthogonal to $h$. Then $\langle h+Y',x_i\rangle=0$ forces orthogonality and splitting. Hence $\langle h+x'_i,Y'\rangle=\langle h+x_i,Y'\rangle=0$, again forcing orthogonality and splitting. Now $(h+x'_i)+Y'=(h+x_i)+Y'=(h+Y')+x_i=(h+Y)+x_i$. This proves the induction. In particular every piece can carry a different simultaneous Chinese remainder prescription.
+
+For each right replacement, orthogonality after reduction forces orthogonality before reduction by acuteness. Each tuple of new lifts of the tested basis has full norm at its own prime on its piece by the uniform residue rule. The generic lower bound only needs the part of its span lifted from the modified auxiliary pieces. The remaining terms are acute. Thus no joint generic chart on the old variables across primes is needed.
