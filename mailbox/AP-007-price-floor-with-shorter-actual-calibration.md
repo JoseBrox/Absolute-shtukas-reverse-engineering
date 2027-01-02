@@ -1,0 +1,23 @@
+# AP-007 · The price floor survives shortening the actual calibration read
+
+**2 January 2027 · Same original rough roster; one changed calibration.** The [same-carrier price lower bound](AP-007-paid-rough-roster-carrier-price-floor.md) is not specific to one exact calibration depth. The following comparison keeps the literal original sample, old rough operands, same whole carrier and original output penalty. It changes only one named probe family in a way that can be realized on those very coefficients.
+
+Let \(A\) be the original \(Q_0^r\) coefficient read and set \(A'=V\bmod Q_0^{r-k}\), with its original tuple of coefficients, \(0\le k\le r-n\). Use \(u'_{\rm cal}=t(r-k)I(A')\) at the same calibration places with their old weights. This is a genuine change in the observed digits, not just changing a scalar weight of \(I(A)\). The original full uniform law descends to \(A'\). The sum of the place weights over \(Q_0\) is \(\log Q_0\) as in j26; in particular the calibration term in the norm sum is now \((\log Q_0)t(r-k)\sqrt{2m(r-k)\log Q_0}\). If \(L'\) is the new weighted norm sum, \(2L'\le2L_{\mathcal R}\le\Lambda_*\).
+
+Let \(\mathcal B'_{\rm cal}\) denote the new signed calibration, and retain \(C_0,W_{\mathcal R},J_{\mathcal R},G_{\mathcal R},\delta_5\) from the previous note. On the same witness \(\xi^*\), the [calibration staircase proof](../research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex#L933-L956) applies with \(r'=r-k\). Its source weights \((r'-j)\min(\mu,t)\) do not clip on the comparator support, since \(\mu\le t\) and \(j<n\le r'\). The calibration lower certificate loses at most \(k(\log Q_0)\mathcal L(\sigma^*)\), where \(\mathcal L\) is the profile's Lebesgue integral. Apply the [same separated product inequality](../research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex#L1000-L1036) to \(\xi^*,o\) with the new probe. The price upper certificate for \(\xi^*\) still holds at \(2L'\) by monotonicity in the penalty; all rough differences are the old ones. Thus
+\[
+ H_{2L'}(o)-\mathcal B'_{\rm cal}(o)
+ \ \ge\ G_{\mathcal R}(o)+C_0\big[\gamma W_{\mathcal R}
+    -O(W_{\mathcal R}/n+J_{\mathcal R}+\log(z/n))\big]
+    -k(\log Q_0)\mathcal L(\sigma^*)-L'\delta_5 .
+\]
+The same bound with \(H_{\Lambda_*}(o)\) follows immediately. It needs no continuity of signed gain under a change of calibrated right operand.
+
+For an explicit margin let \(k=\lfloor n\log S/(10^5\log Q_0)\rfloor\) on the original growing scale. One may use the crude \(\mathcal L(\sigma^*)\le650.25\,C_0/n\): there are at most \(34nB\) row-band slots of weight at most \(17/8\), at most \(n\) digit layers and Lebesgue span at most \(9S^2\). The actual [nested rooted windows](../research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex#L1622-L1659) sharpen this to
+\[
+ \frac{\mathcal L(\sigma^*)}{C_0/n}
+  =256\log2+\int_0^1(34-2x)\log\frac{7+5x}{7-x}\,dx+O(1/n).
+\]
+Indeed at depth \(h\) the window mass is \(8nS^2\sum_{R_h<j\le A_h}1/j\), and the sum of profile layer differences divided by \(B\) is \((2(34n-2h)-1)/(16n)\) for \(h<n\), with top layer \(32n+1\) at \(h=n\). The harmonic sum converges uniformly to the displayed log with \(x=h/n\). The limiting coefficient is at most \(290\log2<203\); combined with \(\gamma>0.15169\), this leaves a strict margin at least \((0.14966-o(1))C_0 W_{\mathcal R}\) in the inequality with the **new** calibration term subtracted, for exact five-opposition and admissible rosters containing the old inert \(S\). Here \(W_{\mathcal R}\ge\log S\), \(J_{\mathcal R}/W_{\mathcal R}=o(1)\), and \(\log(z/n)=o(\log S)\). Already the crude bound gives \(0.14518-o(1)\) without the asymptotic window integration. The loss is lower order on the whole rough roster, with the original \(W_{\mathcal R}\gg S^2\). In particular when \(\mathcal B'_{\rm cal}(o)\ge0\), this is a raw price lower bound over the resulting signed rough gain.
+
+For an arbitrary signed candidate, a zero value at the old calibration cannot be substituted for zero at the shorter one. On the actual uniform coefficient roster the discarded upper block is independent of \(A'\). On their common information flat, an opposite signed combination of the two blocks can cancel against their full information, yet pair positively or negatively with just \(I(A')\). This only tests the calibration functional, not opposition to the prescribed \(\xi\). Apply or verify the new calibration term directly for a specified candidate. The claim is not a two-sided estimate on either optimum, does not compare the price to old-to-new debit savings, and does not cover arbitrary unrelated calibration changes.
