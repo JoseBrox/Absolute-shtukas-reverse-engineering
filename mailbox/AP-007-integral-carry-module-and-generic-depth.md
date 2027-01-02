@@ -29,6 +29,16 @@ There is a useful exact subtraction, not a way to identify the whole flag. In th
 \]
 On each reading the kernels are top coefficient tails. The tail \(\mathcal J(\mathcal F^{-1}K_{j-1})\) has length \(\dim K_{j-1}/5\) and lies in \(K_j\); divisibility of \(L\) makes the count exact. For nonzero \(\Delta\) the resulting quotient has dimension zero generically and \((4/5)L\,\mathbf 1_{v_5(\Delta)\ge j}\) in the actual residue calculation at five. For \(\Delta=0\) it has dimension \((4/5)L\) in both readings. Thus this subtraction gives the correct equality-versus-depth contact on these marked inputs. At five it uses the newly computed kernel of the actual reduced operator, not the reduction of its characteristic-zero kernel. No common primitive quotient lift across those readings is inferred.
 
+
+At the fixed place the same signed subtraction is valid through a growing but shallow range of actual caps, with a sharp failure of the construction just beyond that range in one case. Write \(B_\Delta=t^{5^{v_5(\Delta)}}V+5C\) with \(V\) a unit (for \(\Delta\ne0\)). The binomial coefficients give
+\[
+  B_\Delta^{m_j}\equiv t^{m_j5^{v_5(\Delta)}}V^{m_j}
+      \pmod{5^{1+v_5(m_j)}} ,
+\]
+since \(v_5(\binom{m_j}{i}5^i)\ge v_5(m_j)-v_5(i)+i\ge v_5(m_j)+1\). So for every actual cap \(e\le v_5(L)-j+1\) the same top-tail computation holds over \(\mathcal O_v/5^e\), giving *length* \(e(4/5)L\,\mathbf 1_{v_5(\Delta)\ge j}\) with the same zero-difference convention. This range grows for factorial \(L\) with fixed \(j\), but taking \(e\to\infty\) first at fixed \(L\) is not allowed.
+
+For the literal difference \(\Delta=5\), at \(j=2\), put \(m=L/25\) and take the next depth \(e=v_5(m)+2\). Then \(B_5^{5m}=0\) in the width-\(L\) cap, so \(\mathcal J(1)=t^{L-L/5}\) belongs to the proposed denominator. Yet \(B_5=t^5+5(t+2t^2+2t^3+t^4)\), and \(B_5^m\mathcal J(1)\) has nonzero coefficient \(5m\) at \(t^{L-4}\pmod{5^e}\); terms with two or more correction factors vanish modulo \(5^e\). Hence the proposed denominator is no longer inside the numerator. The explicit correction is not an unlimited-depth primitive construction.
+
 ## What has not transferred
 
 The [source generic digit filtration](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/DigitFiltration.lean#L209-L257) is the conditional projection of an actual spectral comparison of the ordered pair \((E,E+U)\). Its [centered number-field digit point](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Basic.lean#L7-L17) is defined by a different projection. A primitive graph or even the exact pairwise contact ranks do not identify either projection.
