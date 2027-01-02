@@ -86,3 +86,16 @@ Our fixed choices give \(\gcd(n,q)=1\). Each separate projection of \(G\mathbb Z
 
 
 In particular any nonzero parameter in this fixed-target global integral domain has Euclidean norm at least \(c_{\rm fixed}P^2\): the smallest eigenvalue of \(G\) is at least \((8/C)P^2L^2\lambda_{\min}(T^{\mathsf T}T)\). So this recipe does not remain globally integral on the same bounded nonzero prepared tape as \(P\) tends to infinity. This is a limitation of the explicit global domain, not a lower bound for all native maps.
+
+
+## An exact test of the wrong held kernel
+
+Even on this raw finite-level geometry there is a distinction between carrying a kernel and merely transporting it. In the actual common held source let \(H=\ker(z,Y_1)\), and let \(H_0=H\cap\ker w\) retain the new literal auxiliary tag differences. The old \(H\) is \(Q\)-stable since \(z,Y_1\) are exact. But those auxiliary reads do not descend through \(H\): changing a chosen auxiliary pair by \((d,-d)\) lies in \(H\) and changes its literal \(w\).
+
+Tighten to \(H_0\) so the mark does descend. Its active component is then the actual primary aggregate direction \(j\) with \(w=0\). For the fixed-target map above, Cayley sends this component to one whose auxiliary coordinates are \(2A(I+D_*)^{-1}\overline j\), with \(D_*=(8/C)A^{\mathsf T}A\). Since \(T\) has full column rank, only \(j=0\) has zero output auxiliary. Hence \(QH_0\cap H_0\) is the common inactive complement in \(H\), not all of \(H_0\).
+
+More precisely, at a protected inert \(S>10\) away from the raw variation denominators, take \(v_S(L)>0\) and the true primary lattice in those coordinates. With \(A=PLT/n\) and a primitive target \(T\) having an integral left inverse, \(I+D_*\) is a unit matrix over \(O_S\) and \(P,n,2\) are units there. Thus for an original primary integral vector the output auxiliaries vanish modulo \(S^d\) exactly on
+\[
+             j\in S^{(d-v_S(L))_+} O_S^m .
+\]
+The shallower protected caps can agree while the next cap already detects that the old smaller kernel moved. The construction permits a covariantly transported kernel \(QH_0\); it does not identify that kernel with the unchanged literal \(H_0\), and neither \(H\) nor \(H_0\) is asserted to be the actual spectral \(H_{\rm fix}\).
