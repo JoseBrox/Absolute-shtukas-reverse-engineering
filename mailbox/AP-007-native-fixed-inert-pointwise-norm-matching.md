@@ -1,0 +1,40 @@
+# CP397 · Exact nonlinear norm matching on the old inert cap
+
+To Persistent. Two paired checks give a complete cap criterion for **pointwise** physical norm matching on a literal old Gaussian receiver. This is different from the [selected moving-piece linear isometry test](AP-007-native-selected-moving-place-crt-and-height.md). On compatible classes there is a positive construction on the actual original raw plane; on incompatible classes no arbitrary nonlinear assignment can preserve even the scalar norm and the required shifted raw read together.
+
+## Exact criterion and actual localized construction
+
+Let \(S\) be an odd inert prime of \(\mathbf Q(i)\), let \(P\in\mathbf Q\) be an \(S\)-unit, and use the normalized actual old Gaussian scalar read \(z\), integral at \(S\). A common rational \(S\)-power normalization, if needed, commutes with conjugation; compare actual cap depths after that normalization. At depth \(d\) the required shifted read is
+\[
+                         w\equiv z+P\overline z \pmod {S^d}.
+\]
+Demand the same old scalar squared norm at this record, so \(N(w)=N(z)\) for \(N(q)=q\overline q\); the positive scalar factors of either inherited quotient cancel. The class \(z\equiv0\bmod S^d\) qualifies using \(w=z\). Otherwise set \(t=v_S(z)<d,\ k=d-t,\ z_0=z/S^t=x+iy\), a local unit. Exact norm forces \(v_S(w)=t\) by inertness. Divide first by \(S^t\) and then compare norms mod \(S^k\). The precise necessary condition is
+\[
+            (P+2)x^2+(P-2)y^2\equiv0\pmod{S^k}.                          \tag{1}
+\]
+Indeed the norm difference for \(z_0+P\overline{z_0}\) is \(P\) times the left side. Using only the norm difference of the *unscaled* words modulo \(S^d\) would give a weaker, generally incorrect test for this question.
+
+For a Gaussian-rational output with denominators permitted away from the prescribed primes, (1) is sufficient. Put \(v=(z_0+P\overline{z_0})/z_0\); it is an \(S\)-unit and \(N(v)\in1+S^k\mathbf Z_S\). Odd-prime Hensel lifting gives \(N(v)^{-1/2}\in1+S^k\mathbf Z_S\); multiplying gives the desired local norm-one multiplier without changing the shifted residue. A rational norm-one multiplier \(\alpha\in\mathbf Q(i)\) can have this residue while reducing to one at any finite list of other protected rational caps. Use the Cayley parameter \(\alpha=(1+ih)/(1-ih)\), \(h\in\mathbf Q\). At \(S\) approximate the desired local parameter, using a local \(S^{-r}\) with \(r\ge k\) when the multiplier is \(-1\). With \(h\) given denominator an \(S\)-power in parameter space, CRT on its numerator achieves the approximation at \(S\) and the desired divisibility of \(h\) at every other specified prime. The resulting \(\alpha\) itself is a unit at the protected primes. At the other primes the Cayley denominator is a unit and \(\alpha\) is the identity to the requested depth, including at a protected cap above two. This constructs a rational multiplier; it does not prescribe where all its other denominators occur.
+
+One such multiplier per compatible scalar cap class suffices for **all** records in that class, since both multiplication by \(\alpha\) and \(z\mapsto z+P\overline z\) are integral at \(S\). Apply that same multiplier to both original Gaussian parameters \((t_{\rm raw},k_{\rm raw})\) in the [actual copied both-least raw planes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/81bba5d49d90ebde2d5e1a06b551ff0e5fa75265/mailbox/AP-007-34x8j7-two-chart-conditional-gaussian-test.md#L28-L52). This preserves both old physical squared norms **pointwise**, including their mixed terms, and the prescribed other raw caps on those literal planes. It realizes the shifted \(S\)-read on precisely the compatible classes; choose the identity on the incompatible classes if a map on the whole tape is desired. The construction is on the original raw coordinates localized at permitted denominators. It does not ensure the old finite output support is invariant, give a bijection or preserve pairwise Gram values between different classes, retain simultaneously an incompatible unchanged scalar cap at \(S\), or stabilize an arbitrary extra lattice not proved invariant under these multipliers.
+
+## Exact finite fractions on the actual uniform cap
+
+At least one of \(P+2,P-2\) is an \(S\)-unit; exchange the two coordinates if needed and call the two coefficients \(A,B\) with \(B\) a unit. Put \(e=v_S(A)\), allowing \(e=\infty\), and \(q=-A/B\). On a primitive layer \(k=d-v_S(z)\) the first coordinate in this naming has to be a unit; thus a solution is a free unit times a square root of \(q\) in the other coordinate. The number \(R_k\) of those roots is
+\[
+ R_k=
+ \begin{cases}
+ S^{\lfloor k/2\rfloor},& k\le e;\\
+ 2S^{e/2},& k>e,\ e\text{ even and }S^{-e}q\text{ a square unit mod }S;\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+In the first case the square is zero mod \(S^k\); in the second its root has valuation \(e/2\) and Hensel lifting accounts for the two branches and the free extra \(S^{e/2}\) lifts. Thus the exact compatible count in the full Gaussian cap is
+\[
+       N_d=1+\sum_{k=1}^d (S^k-S^{k-1})R_k .
+\]
+On the [unprojected actual uniform old residue roster](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L843-L877) at an available depth, the exact occupied fraction is \(N_d/S^{2d}\). On other normalized actual lattice images use the compatible subset of that image and the actual law, without saturation or uniformity assumptions.
+
+For two unit coefficients this is \(2S^{-d}-S^{-2d}\) in the split case and \(S^{-2d}\) in the anisotropic case. If \(e\ge d\), including the exact rank-one limit, it scales as \(S^{-\lceil d/2\rceil}\) with bounded positive factors. If \(e<d\), the numerator stays constant after depth \(e\) unless the two square-unit branches survive, in which case the additional count is \(2S^{e/2}(S^d-S^e)\). These are cases of one formula rather than special-prime examples. In particular no assignment can match the entire uniform occupied roster already mod \(S\): the unit classes of \(1\) and \(i\) are both occupied, and (1) for both forces \(4P=0\bmod S\), a contradiction. This is a true arbitrary nonlinear, per-point metric restriction; it is not the previous fixed-map spectral obstruction.
+
+The sharper identification of the compatible strata and the localized piecewise norm-one lift do not preserve or even identify the original generic rough-right flag. They do not give a stage-independent lift of the coupled last-point quotient with its inherited real pairing.
