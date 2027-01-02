@@ -43,3 +43,23 @@ The two signed records together determine the pair, but one literal signed arm a
   H(F\bmod 5\mid E\pm F)\ge (121/125)\log3.
 \]
 Use fresh independent uniform \(U\) modulo five. The two information points on \((U,E\pm F)\) and on \((U+F\bmod5,E\pm F)\) are exactly the corresponding independent information sums. The mutual-information upper bound on their pairing gives distance squared at least \(2H(F\bmod5\mid E\pm F)\), since the comparison of the two first residues retrieves \(F\bmod5\). Thus a unit information flag of a single literal signed arm cannot absorb this derivative translation, with error at least \(\sqrt{(242/125)\log3}\). This is a test of paying for a derivative separately at that one arm. It cannot be extended to the two signs at a common mark, or to their two-mark HN fibre, without another argument; it does not contradict the signed endpoint above.
+
+## Unequal odd pullbacks give genuinely tiny pairing cells, not blanket coverage
+
+There is a useful fixed-unequal pairing test, although it does not yet give shear absorption. On the literal four old marks with \(g_i=0\) use the [odd pullback of unequal orders](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightUpperBound/Tree/OddPullback.lean#L51-L67). Its orders are odd \(M\ge N\) at the coordinate and signed marks respectively, with degree \(M+N-1\). The evaluator is \(i\) itself when \(M\equiv N\pmod4\); the other phase changes the evaluator and cannot be identified on the fixed observer. The source [local interlaced pencil condition](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/Pencil/Pairs.lean#L61-L79), on a fixed compact cell \(J\), uses two value digits and one derivative digit, i.e. profiles \((1,1)\) and \((1,0)\). Here the literal old \(E,F\) box is full modulo \(25\), and the cell is covered by one five-period repeated twice. Take weights \(a/M,b/N\) before pullback. With \(\nu=d\mu/\mu\) the local lower per arm is \(t\,\nu(J)+\int_J\min(t,\mu)\,d\nu\) at those weights. Multiply by the pullback orders and subtract the degree times the local gap integral \(\int_J\mu\,d\nu\). This gives an actual lower pairing on the same \(E+iF,F\) test of
+\[
+  \int_J\bigl[3(a+b)+\mu-|a-M\mu|-|b-N\mu|\bigr]\,d\nu .
+\]
+This is a numerical marked pairing estimate, not the norm saturation required for translation absorption.
+
+For the literal interior choice \(a=5,\ b=1\), take \(N\) odd, \(M=5N\). At the same evaluator \(i\), on the fixed cell \(J_N=[6/(6N+1),\,6/(6N-1)]\) the bound exceeds \(3(a+b)\nu(J_N)\) by at least
+\[
+             -6\log(1-(6N)^{-2})>0 .
+\]
+Indeed integrate the two linear pieces of \(\mu-6|1-N\mu|\) against \(d\mu/\mu\). This exhibits arbitrarily small genuine cells for fixed unequal weights. Each cell and its multiplicities are fixed before any auxiliary-box limit.
+
+But this family of same-evaluator lower certificates does not cover every small frequency. For this ratio put \(x=1/\mu=N+e\) with \(N\) nearest odd and \(|e|\le1\); a valid wall inequality forces such a nearest odd, up to endpoints of measure zero. Write \(M=5N+4j\). The condition is \(|5e-4j|+|e|\le1\), which holds exactly on
+\[
+ [-5/6,-3/4]\ \cup\ [-1/6,1/6]\ \cup\ [3/4,5/6].
+\]
+This has total length \(1/2\) per unit pair of width 2 in \(x\), hence asymptotic logarithmic measure fraction \(1/4\) as \(\mu\) tends to zero (use \(d\mu/\mu=-dx/x\)). Uncovered cells are a limitation of this explicit **family of certificates**, not counterexamples to a different wall or to the actual fibre's absorption. The other phase is not interchangeable with this fixed evaluator. No combined-cell estimate, optional-addition claim in this pullback calculation, or height upper follows.
