@@ -40,6 +40,8 @@ The [existing-mark Taylor determinant audit](../../mailbox/AP-007-taylor-determi
 
 The [fixed-horizontal last-point test](../../mailbox/AP-007-fixed-horizontal-shear-loses-last-point-relation.md) gives zero projected overlap on the actual retained thresholds under a fixed literal shear, even with the correct shared band; the moving relation is positive. Separately, [the Gaussian two-digit comparison](../../mailbox/AP-007-two-digit-gaussian-local-rees-does-not-price-height.md) has exact local right Rees equality with a cheaper first-digit surrogate at both places over 5, but different leading heights on one Gaussian law. Neither is a general obstruction to a coupled calculation.
 
+The [common full-envelope nested chart](../../mailbox/AP-007-nested-full-envelope-generic-isometry-audit.md) preserves the generic metric on the original actor. On the [actual protected Taylor rows](../../mailbox/AP-007-nested-taylor-chart-protected-place-tests.md), two such flags have distinct generic points but the same fixed-place reduction; matched primitive lengths must still use the real original lattices. The [rational Gaussian controls](../../mailbox/AP-007-rational-gaussian-shell-and-marginal-obstructions.md) exclude shell-label-only pricing and independent refunds for a generic chart with Gaussian marginals but dependent rows.
+
 ## Next decisive tests
 
 1. On the named live intersection, give one map of the two original primitive restrictions that preserves the actual reads and the inherited real infimum norm. Keep the actual charged kernel and verify the remaining second last-point restriction on this same map.
