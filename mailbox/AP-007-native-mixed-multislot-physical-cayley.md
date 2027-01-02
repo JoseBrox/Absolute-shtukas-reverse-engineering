@@ -99,3 +99,10 @@ More precisely, at a protected inert \(S>10\) away from the raw variation denomi
              j\in S^{(d-v_S(L))_+} O_S^m .
 \]
 The shallower protected caps can agree while the next cap already detects that the old smaller kernel moved. The construction permits a covariantly transported kernel \(QH_0\); it does not identify that kernel with the unchanged literal \(H_0\), and neither \(H\) nor \(H_0\) is asserted to be the actual spectral \(H_{\rm fix}\).
+
+
+For the fixed primitive \(T\) there is also an exact check on the seemingly harmless replacement of \(H_0\) by its invariant closure. Work at a good local stage where the displayed old primary and auxiliary amplitude coordinates split the actual held lattice, \(2\) and the raw variation denominators are units, and \(F\) is invertible. At the split moving prime use the pair of conjugate places together. Write \(\alpha=PL/n\). The auxiliary image of the whole primary part of \(H_0\) under \(Q\) is exactly \(\alpha T O^m\): its formula is \(2\alpha T F^{-1}\overline j\), and the other factors are invertible. Hence
+\[
+        H_0+QH_0=H_0+(0,\alpha T O^m).
+\]
+The right-hand side is preserved by \(J_A\). The exact block inverse of \(I-J_A\) preserves it as well: the primary solved coordinate uses the unit matrix \(F^{-1}\), and the change to the auxiliary coordinate is in the image of \(A=\alpha T\). The analogous assertion for \(I+J_A\) gives stability under both \(Q\) and \(Q^{-1}\). Consequently this is the smallest invariant enlargement, already before saturation. Its auxiliary quotient is \(O^q/(\alpha T O^m)\simeq O^{q-m}\oplus (O/(\alpha))^m\), using the primitive splitting of \(T\). At the moving prime \(P\), \(M\) is a unit and the actual new shift \(w'/M\) is itself in the killed submodule \(\alpha T O^m\). Thus taking the invariant closure erases the intended shift at depth two **even if one retains the remaining torsion**. It is not a remedy for this literal kernel. A separately carried nonstable cut, another map, and the unidentified spectral kernel are outside this conclusion.
