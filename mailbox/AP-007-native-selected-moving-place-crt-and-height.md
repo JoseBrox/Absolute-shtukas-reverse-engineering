@@ -30,3 +30,19 @@ The coefficient also forces size in the actual **occupied** raw outputs. Fix the
         w_j(z+D_0)+i w_j(z+iD_0)-(1+i)w_j(z)=2D_0 b
 \]
 where the displayed shifts act only in slot \(j\). For integral outputs the nonzero right side has modulus at least \(p^{(e+1)/2}\), so an occupied output has modulus at least \(p^{(e+1)/2}/(2+\sqrt 2)\). For rational outputs, the height inequality for this three-term combination gives maximum log height at least \((e+1)\log p/6-O(1)\). These are coefficient and occupied-output heights in this exact linear-stage implementation. They are not \(H_\Lambda\), do not bound all nonlinear maps, and do not give a stage-independent primitive representative carrying the original inherited real and finite data.
+
+## Required flag depths, and the stronger cost of exact unused numeric depths
+
+The symmetric depth-\(D\) congruences are convenient for matching both numeric outputs through \(D\), but the tested second-block flag diagram uses only two digits of the first row and at most \(e=3n\) active digits of the conjugate rough row. To implement just those marks, use the smaller modulus \(\mathfrak q^2\overline{\mathfrak q}^{\,e}(M_{\rm cap})\), with the same respective coefficient prescriptions. The actual stage raw linear map is still invertible modulo \(p\); the prescriptions realize the named first depth-two marks and the entire weighted right. They make no assertion about unused numeric depths. The modulus has a Gaussian generator of modulus \(M_{\rm cap}p^{(e+2)/2}\), so centered square representatives give
+\[
+ |a|,|b|\le M_{\rm cap}p^{(e+2)/2}/\sqrt2 .
+\]
+Compare the unavoidable integral \(|b|\ge S^d p^{(e+1)/2}\) when the fixed old cap requires \(b\in S^d\mathcal O_S\). Thus the height grows even if one asks only for the used depths, and in the linear integral construction the upper and lower exponents of \(p\) differ by one half. With a fixed auxiliary denominator \(Q^k\) prime to \(pS\), making \(|b|\le\epsilon\) while keeping these exact stage and old-cap conditions forces
+\(k\log Q\ge (e+1)\log p/2+d\log S+\log(1/\epsilon)\).
+This is a size tradeoff for this raw construction, not a comparison of the unknown quotient heights.
+
+There is also a per-word obstruction if one insists on **both literal numeric outputs** through depth \(D\), rather than just the weighted shape of the right. Fix any nonzero occupied original word \(z\) before \(p\). For all sufficiently large \(p\), \(z\) is a unit at the selected \(\mathfrak q\). Any per-record \(w\) satisfying those exact numeric conditions, linear or nonlinear, has \(2w-z\in\overline{\mathfrak q}^{\,D}\) at the opposite place, while \(2w-z\equiv z\ne0\bmod\mathfrak q\) at the chosen one. Thus \(h(2w-z)\ge D\log p/2\), and the height triangle inequality gives
+\[
+       h(w)\ge D\log p/2-h(z)-\log3 .
+\]
+If \(w\) is integral then \(|w|\ge (p^{D/2}-|z|)/2\). This last bound requires the actual numeric output on the same input word. It does not apply to a map preserving only the right flag, or to an operation performed solely on the auxiliary uniform noise.
