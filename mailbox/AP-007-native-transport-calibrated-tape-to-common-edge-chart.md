@@ -65,3 +65,30 @@ For exact common leastness with a specified retained edge pair after drift, writ
       5\mid T,J,\qquad J\equiv1785T\bmod28712
 \]
 on each limb. The congruences are solvable iff \(5\mid T\); choose the centered residue of \(1785T\) modulo \(143560\) to minimize the integral shared-cap detector drift. At \(J=0\) they recover the exact-two-original-value condition from above. In the actual semilocal ring at two and seven the same least-cap criterion becomes \(J\equiv T\bmod8\), since the other denominators are units there. With denominators away from two and seven one can make drift small without setting it exactly to zero, so the centered-integral optimum is not asserted in that semilocal case.
+
+## Sharp metric compromise requires macroscopic edge drift
+
+Here keep the prepared parameter \(a\in\mathbf Z\setminus\{0\}\), raw cap \(M\), and receiving chart fixed. Work pointwise on the actual Gaussian slots \(\ell\ne0\) with \(t=a\ell\) and \(M\mid t\) on each limb. Let \(B|\ell|^2=(E_7+E_{15})/2\) and put \(q_0=620252/313075663\). Explicitly
+\[
+ B=6914088069\,a^2-17221680\,a+10724>q_0
+\]
+(the minimum on nonzero integer \(a\) is \(6896877113\), at \(a=1\)). The cap-feasible drift grid is \(j\in t+4M\mathbf Z[i]\). Along its exact-scalar affine line, the receiving two-edge quotient is
+\[
+ Q_{\rm new}(j)=q_0|\ell|^2+C|j-j_*|^2,\quad
+ C=\frac{4\cdot9^2+20\cdot23^2}{5}+\frac9{86136},\quad
+ j_*=\frac{4\cdot3301955/313075663-20+16065a}{9}\,\ell.
+\]
+Indeed the direction is \((9,-23)\), the upper contrast changes by \(-3j\), and \(v'=4\nu_*\) at the unconstrained scalar minimum.
+
+For any common receiving squared length \(E\), the maximum error against the two old lengths is exactly \(15|t|^2+\bigl|E-B|\ell|^2\bigr|\). In the quotient, the best possible error \(15|t|^2\) occurs on the circle about \(j_*\) of radius \(R=|\ell|\sqrt{(B-q_0)/C}\). Round its point closest to the origin to \(t+4M\mathbf Z[i]\); the distance moved is at most \(2\sqrt2 M\). This exact-cap edge pair therefore adds at most
+\[
+ 4\sqrt2 M\sqrt{C(B-q_0)}\,|\ell|+8CM^2
+\]
+to the best possible maximum error. For an actual raw integral lift use the explicit affine construction above, then round the raw least lift in \(M\) times the actual integral kernel inside the site-three-zero sublattice. With the prepared free coordinates fixed at zero, use the rank-eleven lattice cut out by the three upper sums and the contrast in the fifteen unpinned upper tags. Both the explicit record and the real least lift lie in this sublattice. For an explicit basis, first subtract the respective zero-contrast tag \(0321,1320,2031\) to eliminate each upper sum. The divided contrast row on the resulting twelve coordinates is \((46,-46,51,-51,55,-55,55,-55,0,0,0,0)\), denoted \(r\). Set \(u_0=10e_0-9e_2\), \(v_0=51e_0-46e_2\); their determinant on those two coordinates is \(-1\), and \(r(u_0)=1,r(v_0)=0\). Thus \(v_0\) and \(e_i-r_i u_0\) for the other ten indices are a primitive integral basis of the kernel. Its fixed covering radius gives at most \(O_{\mathrm{chart}}(M^2)\) excess by orthogonality, and the two raw squared forms remain equal there. Rounding in the full receiver kernel would not guarantee this last equality. No ambient saturated lattice enters the argument.
+
+The exact-two-edge comparison proved above gives \(Q_{\rm new}(0)>B|\ell|^2\), so \(|j_*|>R\). Any single common receiving length, even allowing real drift, whose maximum error is at most \(15|t|^2+\epsilon|\ell|^2\) must satisfy
+\[
+ |j|\ \ge\ |j_*|-|\ell|\sqrt{(B-q_0+\epsilon)/C}
+\]
+when the right side is positive, since its actual squared length is at least the two-edge quotient. Thus for \(\epsilon=o(1)\), at fixed parameters, approaching the best metric compromise needs order-\(|\ell|\) drift; the rounded construction attains the leading drift threshold. The bounded drift sufficient for scalar transport does not achieve that compromise. This is a pointwise tradeoff on the receiving chart, not an exact old isometry, a statement about occupancy as \(|\ell|\) increases, or a primitive moving-quotient identification. In particular the floor \(15|t|^2\) is for one common length, not for two unrelated raw squared lengths.
+
