@@ -1,0 +1,2038 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.096}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Zero height and information}
+\hypersetup{pdftitle={Which digit filtrations have arithmetic height zero?},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\io}{\mathcal I^{\mathrm{op}}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jrleft}[2]{\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jlaw}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jdeg}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\rk}{\varrho}
+\newcommand{\info}{\mathcal I}
+\newcommand{\jdigs}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/reduction-of-digit-filtrations-at-a-fixed-prime.tex\#L#1}{\textup{#2}}}
+\newcommand{\jfull}[2]{\swat{Lift/FullNorm/Rules}{#1}{#2}}
+\newcommand{\Full}{\operatorname{Full}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\dnu}{\,d\nu}
+\newcommand{\e}{\mathbf e}
+\newcommand{\jone}[2]{\href{\pbase/1599e94bdd4fec023801a81ed3ce333fa64af533/research/foundations-rebuild/print/the-arithmetic-height-of-a-first-digit-over-a-number-field.tex\#L#1}{\textup{#2}}}
+\newcommand{\jloc}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-local-lattice-pairing-and-a-prime-sum-inequality.tex\#L#1}{\textup{#2}}}
+\newcommand{\jxb}[2]{\href{\pbase/bedf21d4d1c06f48838e61f6418e48b0b51aa56e/research/foundations-rebuild/print/intersections-and-first-variation-in-the-lattice-tower.tex\#L#1}{\textup{#2}}}
+\newcommand{\rr}{\mathscr R}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\eso}{\operatorname*{ess\,sup}}
+\newcommand{\copyN}{^{[N]}}
+\newcommand{\bLambda}{\Lambda_{\mathrm{test}}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\vq}{\mathfrak q}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\jint}[2]{\href{\pbase/c7086331c9c1055be0eaeea6b746941344009fe4/research/foundations-rebuild/print/one-integer-interval-tests-the-height-of-the-cut.tex\#L#1}{\textup{#2}}}
+\begin{document}
+\firstpage{AP-007.34x8j35}{Which digit filtrations have\\ arithmetic height zero?}{
+In the simultaneous arithmetic model we give a
+criterion for zero height on a finite vector of
+algebraic integers. The letters may have any joint
+law on the sites. Assume full norm of the digit
+profile. At almost every weight threshold, count
+the logarithmic measure of the digit positions above
+that threshold. Height is zero exactly when this
+measure equals the entropy of the subvector still
+present. We also obtain a quantitative bound at an
+explicit finite penalty. It controls the distance to
+a particular filtration by nested observations of
+the original vector.}
+
+\paragraph{One example.}
+Take independent fair bits $E,F$ and write $V=E+2F$.
+On the units digit put weight one on $(1,2]$. This
+is full by the uniform law modulo four. The logarithmic length is $\log 2$
+and the entropy of $V$ is $2\log 2$. The filtration
+has positive height. Over the rationals the lower
+bound at sufficiently large finite penalty is
+$\log 2$. Extending the interval to $(1,4]$ makes
+the height zero. The same happens if we keep the
+interval $(1,2]$ and instead use the first two
+digits together.
+
+For several letters even the sum of their individual
+entropies can be the wrong quantity. If the second
+letter repeats the first, the two letters carry
+only one copy of the information. We keep that
+dependence throughout the test.
+
+\paragraph{Why arithmetic enters.}
+At primes of size $Q$ we move a chosen part of the
+units digit to a common interval of size $1/Q$.
+At each fixed penalty its cost tends to zero. An average
+over primes then gives its full information content.
+A finite coding argument makes the same test work
+when the original letters have no uniform residue
+law at the moving primes. The proof uses the ordered
+changes of the primitive lattices. It does not infer
+their lengths from intersections modulo a prime.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The test on the given vector}\label{sec:test}
+
+Let $K$ be a number field and let
+$\delta=1/[K:\Q]$. Use the simultaneous Gaussian
+model of \jdeg{251-L371}{j21}, with a fixed factorial
+limit. We recall the constructions in
+Section~\ref{sec:model}. A \emph{letter} is a
+function of finitely many independent uniform
+symbols with finite alphabets, called sites.
+We work with
+\[
+                    V=(V_1,\ldots,V_m)
+                            \quad\text{valued in }\cO_K^m .
+\]
+There is no independence hypothesis on the $V_i$.
+For a set $S\subseteq\{1,\ldots,m\}$ let $V_S$
+be the subvector and put
+\[
+  H(S)=\ent(V_S),\qquad
+  \ent(Z)=-\sum_{\Pr(Z=z)>0}\Pr(Z=z)\log\Pr(Z=z).
+\]
+Use natural logarithms and $H(\varnothing)=0$.
+
+\paragraph{Profile and height.}
+At position $\mu>0$ the profile $a$ assigns weights
+\[
+           a_{i0}(\mu)\ge a_{i1}(\mu)\ge\cdots\ge0
+\]
+to letter $i$, starting with digit zero. The weights
+are bounded and measurable. Only finitely many
+digits occur and the support is in $[A,B]$ with
+$0<A<B<\infty$. Identify functions equal almost
+everywhere. Write $\dd\nu=\dd\mu/\mu$ and put
+\[
+ \begin{split}
+ M_i&=\sum_j\int a_{ij}\dnu,\qquad
+ R_i=\sum_j\int a_{ij}^2\dnu,\qquad
+ m_i=\eso_\mu a_{i0}(\mu),\\
+ M&=\sum_i M_i,\qquad
+ R=\sum_i R_i=\|a\|_2^2 .
+ \end{split}
+\]
+The word \emph{full} means that the restriction of
+the digit filtration to $V$ in the generic residue
+model has squared norm $R$. Under this hypothesis
+we write $X=\zeta_a(V)$ for its horizontal lift.
+Write $\Phi$ for integrated arithmetic height and
+$H_\Lambda$ for its metric regularization with penalty
+$\Lambda$ as in \eqref{eq:ordinary}. The notation
+$H(S)$ without subscript is reserved for entropy.
+
+For $s>0$ define
+\[
+  T_s=\{i:m_i>s\},\qquad
+  L_s=\sum_{i,j}\nu\{\mu:a_{ij}(\mu)>s\}.
+\]
+Thus $L_s$ counts all digits with multiplicity.
+The set $T_s$ keeps a letter only once.
+
+\begin{theorem}[Zero height]\label{th:zero}
+Assume the joint profile $a$ is full on $V$.
+Then $L_s\le H(T_s)$ for every $s>0$ and
+\begin{equation}\label{eq:zero}
+ \boxed{\quad \Phi(X)=0
+    \quad\Longleftrightarrow\quad
+                  L_s=H(T_s)\ \text{for almost every }s>0 .\quad}
+\end{equation}
+One may replace $\Phi$ by $H_\Lambda$ at any
+one $\Lambda>0$. In the equality case the flag
+is the sum of the information flags
+$\info(V_{T_s})$ weighted by the lengths of the
+intervals of $s$ on which $T_s$ is constant.
+\end{theorem}
+
+For one nonconstant letter, a nonzero full profile
+has zero height precisely when it takes one positive
+value $c$ on its support and the logarithmic measure
+of that support, summed over digits, is the entropy
+of the letter. The flag is then $c\info(V)$.
+Indeed $L_s$ must be constant between $0$ and the
+essential maximum. This statement includes
+nonuniform letters. It does not say that the
+measure condition guarantees full norm.
+
+\paragraph{A lower bound at finite penalty.}
+For a list $t$ of nonnegative numbers define a
+flag $\cB(t)$ as follows. Order the indices so
+$t_1\ge\cdots\ge t_m$ and put $t_{m+1}=0$.
+With $P_i=\{1,\ldots,i\}$ in that order put
+\begin{equation}\label{eq:flag}
+    \cB(t)=\mathop{\textstyle\dot\sum}_{i=1}^m
+              (t_i-t_{i+1})\info(V_{P_i}),\qquad
+    h_i=H(P_i)-H(P_{i-1}) .
+\end{equation}
+Use cone addition, initially from left to right.
+The terms at ties vanish until the tie is complete.
+Here $h_i$ is the conditional entropy of $V_i$
+given its predecessors. The summands lie in a
+Euclidean cone and
+$\|\cB(t)\|^2=\sum_i h_i t_i^2$ by
+Lemma~\ref{lem:nested}.
+
+Fix an unramified prime $\vq$ of degree one
+in $K$ over a rational prime $q$, such that the
+distinct values of each $V_i$ remain distinct
+modulo $\vq$. Such choices exist by the prime
+ideal theorem, since only finitely many nonzero
+differences are involved. For measurable sets
+$D_i\subseteq[A,B]$ put
+\[
+  t_i=|D_i|=\int_{D_i}\dd\mu ,
+\]
+using \emph{ordinary} length. Reorder the letters
+and their profiles by these lengths as in
+\eqref{eq:flag}. For this order define
+\begin{align}
+  \bLambda(D,h)
+   &=\frac{2\delta}{\sqrt{\log q}}
+     \int_0^\infty\!
+     \left(\sum_i h_i\int_1^q r\,\one_{D_i}(zr)\dd r
+                                        \right)^{1/2}\dd z ,
+                         \label{eq:pen}\\
+  \Lambda_0
+   &=\sqrt2\,\delta B(1+\log q)
+                      \sqrt{\ent(V)/\log q} .\label{eq:pen0}
+\end{align}
+Indeed $\bLambda(D,h)\le\Lambda_0$. Bound each
+inner integral by $\min(q,B/z)^2/2$ on $(0,B]$.
+No condition on $q$ relative to $B/A$ is needed.
+
+\begin{theorem}[Ordered entropy bound]\label{th:price}
+For a full joint profile and
+$\Lambda\ge\bLambda(D,h)$,
+\begin{equation}\label{eq:price}
+  \delta^{-1}H_\Lambda(X)\ \ge\
+      \sum_i h_i\int_{D_i} a_{i0}(\mu)\dd\mu
+                    -\pair X{\cB(t)} .
+\end{equation}
+The inequality holds for every order resolving ties.
+When all lengths are the same $t$, it becomes
+\begin{equation}\label{eq:common}
+   [K:\Q] H_\Lambda(X)\ \ge\
+        \sum_i h_i\int_{D_i}a_{i0}(\mu)\dd\mu - t M .
+\end{equation}
+\end{theorem}
+
+Each set may therefore be placed where its own
+first digit is largest. The higher digits have
+not been removed from $X$. They contribute, for
+example, to the full $M$ in \eqref{eq:common}.
+The factor $\delta$ comes from using the places
+of $K$ where the distinguished sheet is fixed.
+
+\paragraph{A specific flag of height zero.}
+For the next result discard letters with $M_i=0$
+and suppose at least one remains. Starting with
+$P=\varnothing$, choose the largest set $T$ under
+inclusion maximizing
+\begin{equation}\label{eq:ratio}
+      \frac{\sum_{i\in T}M_i}{H(P\cup T)-H(P)}
+\end{equation}
+among nonempty sets disjoint from $P$. Give all
+$i\in T$ that value $c_i$ and append $T$ to $P$.
+Continue until all letters are used. The denominators
+are positive and the rule is unambiguous as we prove
+in Section~\ref{sec:stable}. Put
+\begin{equation}\label{eq:length}
+     g_i(\mu)=\frac{\sum_j a_{ij}(\mu)}{\mu},\qquad
+     \lambda=\min_i\frac{M_i}{c_i\|g_i\|_\infty}>0,\qquad
+     Y=\cB(c).
+\end{equation}
+
+\begin{theorem}[Distance to nested information]\label{th:dist}
+For a full joint profile,
+$\Phi(Y)=0$ and $R-\|Y\|^2\ge d(X,Y)^2$.
+For every $\Lambda\ge\Lambda_0$,
+\begin{equation}\label{eq:dist}
+ \boxed{\quad
+   \frac{\delta\lambda}{2}
+    \big(R-\|Y\|^2+d(X,Y)^2\big)
+        \ \le\ H_\Lambda(X)\ \le\ \Lambda d(X,Y) .\quad}
+\end{equation}
+Thus equality of the two squared norms also
+characterizes zero height.
+\end{theorem}
+
+For one letter of entropy $H>0$ this gives
+$Y=(M/H)\info(V)$ and
+\[
+  \delta\lambda(R-M^2/H)\le H_\Lambda(X),\qquad
+                           \lambda=H/\|g_1\|_\infty .
+\]
+In this case the squared distance equals the
+norm difference. It is not necessary to compute
+any joint ranks for the numerical term
+$R-\|Y\|^2$ in \eqref{eq:dist}.
+
+\paragraph{Method.}
+The proof has three main steps. We first put several
+ordered local contributions under one height bound
+by using the geometry of the lattice towers. Next
+we compare the two intervals related by multiplication
+by a moving prime. An independent box supplies the
+missing residue law. Finally, linear forms on many
+independent copies recover the conditional entropy
+of each letter. The copies are of the \emph{whole}
+vector. They prove a statement about one copy and
+are not inserted in the comparison being priced.
+
+\Needspace{8\baselineskip}
+\ntitle{Flags, information and the arithmetic height}\label{sec:model}
+
+Here are the model inputs and conventions. We use
+the simultaneous row of rank one. On an ordinary
+space of dimension $d$ the corresponding rank is
+dimension divided by $d$. A filtration, or flag,
+has decreasing steps $x_s$ retaining heights at
+least $s$. For two such flags the joint law of
+the heights has upper quadrant masses
+$\rk(x_s\cap y_t)$ at $(s,t)$, with $\rk$ denoting
+rank. Put
+\[
+  \pair xy=\E[xy],\qquad \|x\|^2=\E[x^2],\qquad
+                   d(x,y)^2=\E[(x-y)^2].
+\]
+The two random heights in each formula have this
+joint law. The flag $x\co y$ adds their heights
+on the grid of the two chains. These rules pass
+to the completed model.
+
+The cone is CAT(0), so geodesic triangles satisfy
+the Euclidean upper comparison for distances.
+Cone addition gives twice the midpoint. It need
+not be associative. We use the inequalities
+\begin{equation}\label{eq:cone}
+ \pair z{x\co y}\ge\pair zx+\pair zy,\qquad
+        |\pair zx-\pair zy|\le\|z\|d(x,y)
+\end{equation}
+from the midpoint and cone formulas. Addition of
+a fixed flag is nonexpanding. A Euclidean cone
+of flags means an isometric image of a convex
+cone in a Euclidean space by a map preserving
+zero. Sums there are ordinary sums by uniqueness
+of geodesics. See
+\jlaw{245-L270}{j20, the metric rules}.
+
+\paragraph{Observations.}
+For a uniform symbol $U$, $\info(U)$ has Gaussian
+coefficient one on that symbol. For any observation
+$Z$ of a finite uniform sample $U$, take the nearest
+point to $\info(U)$ fixed by local permutations
+preserving $Z$. This defines its information flag
+$\info(Z)$. A flag \emph{depends on} $Z$ if it is
+fixed by these permutations. We use
+\begin{equation}\label{eq:info}
+      \|\info(Z)\|^2=\ent(Z),\qquad
+      \pair{\info(Z)}{\info(Z')}=\ent(Z)
+                 \quad\text{if $Z$ is a function of $Z'$}.
+\end{equation}
+Information adds under $\co$ for independent
+observations. The second formula is the nested case
+of \jlaw{1814-L1829}{the common function theorem}.
+For uniform $U$ its negative coefficient in the
+same frame gives a chosen opposite $\io(U)$,
+so $\info(U)\co\io(U)=0$. See
+\jlaw{430-L455}{the information construction}.
+The opposite is used only for uniform observations.
+
+\paragraph{Heights.}
+Use the fixed factorial ultralimit with scale
+$h=l!$. At a finite stage $f_0(S_l)$ is minus the
+degree of the subspace $S_l$ with the primitive
+lattices and original unit metric. With $[S_l]$
+denoting a limit in rank distance
+$\rk(S+T)-\rk(S\cap T)$, put
+\begin{align}
+  \phi(S)&=\inf_{[S_l]=S}\lim_l f_0(S_l)/h,\qquad
+  \Phi(x)=\int_{\R}\phi(x_t)\dd t, \label{eq:phi}\\
+  H_\Lambda(x)&=\inf_y \{\Phi(y)+\Lambda d(x,y)\}
+                           \qquad(0\le\Lambda<\infty).
+                                            \label{eq:ordinary}
+\end{align}
+The infimum in $\phi$ uses definable representatives.
+Use the intrinsic limiting steps in \eqref{eq:phi},
+equivalently the steps of representatives at continuity
+levels. The integral is for flags approximable in
+$d$ by clamping heights to bounded intervals. Give
+the other flags infinite $\Phi$.
+
+By \jdeg{2439-L2488}{the subspace construction}
+and \jdeg{2768-L2889}{the integrated height theorem},
+$\Phi$ is lower semicontinuous and
+$\Phi=\sup_{\Lambda<\infty}H_\Lambda$.
+The $H_\Lambda$ are nonnegative, positively
+homogeneous, subadditive under $\co$ and
+$\Lambda$-Lipschitz. Information has height zero.
+We use the
+\swat{Lift/Height/Lipschitz}{442-L501}{ordinary
+height rules} and
+\swat{Lift/Height/Lipschitz}{587-L635}{zero
+height calculations}.
+In particular zero at any one positive penalty is
+equivalent to zero for $\Phi$. Indeed an approximating
+sequence then converges to the given flag with
+integrated heights tending to zero.
+
+\paragraph{Copies.}
+The centered cone is generated by the Gaussian
+coefficient flags, nonnegative dilations, the
+Harder--Narasimhan filtrations on fibres away
+from the marks and metric closure, using the
+centered cone operations. Centered flags have
+mean zero. For a centered flag $x$ depending on
+a finite sample, let $x\copyN$ be the sum of
+$N$ copies on disjoint collections of sites. Each
+collection has a full supply of each alphabet.
+For an observation $Z$ we write $Z\copyN$ for
+the vector of observations on these copies.
+
+\begin{lemma}\label{lem:copy}
+For such flags $x,y$ copied jointly,
+\begin{align}
+  \pair{x\copyN}{y\copyN}&=N\pair xy,\qquad
+   \info(Z\copyN)=\info(Z)\copyN,\label{eq:copies}\\
+  H_{\sqrt N\Lambda}(x\copyN)&\le N H_\Lambda(x).
+                                                \label{eq:copy}
+\end{align}
+Copying and adding over $N$ copies preserves
+cone addition of the original flags.
+\end{lemma}
+
+\begin{proof}
+Use the \jlaw{320-L370}{copy maps of the model}.
+They act as renamings on finite expressions in
+the centered cone. A copy fixing the specified
+sites fixes the flag. In fact one can use a
+local permutation agreeing with the copy on any
+given finite expression and fixing the sites.
+Approximate in the metric and use invariance.
+This is the placement argument of
+\jone{2259-L2284}{j34} with an arbitrary finite sample.
+It shows that the copies are the prescribed flags
+on the new samples.
+
+Different collections have product of ranks by
+\jdeg{330-L354}{the disjoint product rule}. Sums
+on disjoint blocks therefore have squared norm
+the sum of the squared norms for mean-zero inputs.
+For the product of two such sums, group the
+two chains on each block first. The cell of
+a pair of steps is the quotient of their intersection
+by the sum of the two intersections one step
+earlier in either chain. The ranks of the joint
+cells on the product are the products of the cell
+ranks. This follows by taking differences in each
+block, or by taking bases for each two-chain grid
+before forming the product. The formulas extend
+by rank and metric approximation. Thus the joint
+law is the convolution of the laws on the blocks.
+The means are zero, giving the first formula
+and the scaled isometry. It preserves midpoints
+and hence cone addition. The assertion on
+information follows from independence.
+
+Finally, choose $y$ in \eqref{eq:ordinary} for
+$x$. Subtracting its mean changes no integrated
+height and cannot increase the distance to $x$.
+Copy the entire approximant. No generation
+assumption on it is needed. Renaming sites and
+padding with unused sites preserves degree on
+definable representatives by the same product
+rule. By \jdeg{2841-L2889}{approximation} this
+does not increase $\Phi$. The squared distance of
+the two sums is at most $N d(x,y)^2$, already by
+\eqref{eq:cone} and zero mixed products between
+different collections. Subadditivity and the
+infimum give \eqref{eq:copy}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Digit filtrations and absorption}\label{sec:digits}
+
+The units digit refers to digit zero at the
+\emph{generic} primes in the construction of the
+model. We also use individual fixed places and,
+later, finite lists of places increasing with
+a parameter $Q$. These roles are distinct.
+
+\paragraph{The generic restriction.}
+Denote the isometric generic reduction by $\iota$.
+At a factorial stage, reduce at generic primes
+tending to infinity. The digit weights give a
+spectral filtration on a uniform auxiliary vector
+of residues. To restrict to $V$, compare the
+filtrations on the auxiliary vector and its
+translate by the reduction of $V$. Specifically,
+add them and project to flags depending on the
+original sample. Pass first to the generic limit
+at the stage, then to the chosen factorial limit.
+Write $\tau_a(V)$ for the resulting point and
+$\zeta_a(V)$ for the centered flag whose image is
+nearest to it. We have
+\[
+  \|\zeta_a(V)\|\le\|\tau_a(V)\|\le\|a\|_2,\qquad
+  \Full(a,V)\ \Longleftrightarrow\
+                         \|\tau_a(V)\|=\|a\|_2 .
+\]
+An \emph{exact lift} means $\iota\zeta_a(V)=\tau_a(V)$.
+Use \jdeg{2150-L2196}{j21, generic restriction},
+\swat{Lift/DigitPoint/DigitFiltration}{177-L251}{the
+limit construction} and
+\swat{Lift/DigitPoint/Basic}{150-L192}{the
+projection inequalities}. In particular
+\begin{equation}\label{eq:perturb}
+ d(\zeta_b(W),\zeta_b(W'))\le
+                2\|b\|_\infty\sqrt{\ent(W-W')}.
+\end{equation}
+
+\paragraph{Rules at full norm.}
+The profile product $(a,b)_2$ sums
+$\int a_{ij}b_{ij}\dnu$ over all letters and digits.
+Under a common full profile the smaller profiles
+and profiles bounded by fixed multiples of it are
+full. Their generic restrictions add by $\co$ and
+have products $(a,b)_2$. Zero coordinates may be
+omitted. See
+\swat{Lift/DigitPoint/DigitFiltration}{769-L825}{the
+generic product and sum rules}. By isometry these
+rules hold horizontally after exact lifting.
+
+A point $z$ in the generic cone \emph{absorbs} $W$
+for $b$ if in the representing families the digit
+reading of weights $b$ beside $z$ is invariant
+under translation of a fresh uniform argument
+by the reduction of $W$. More precisely, for
+every sufficiently large finite set of sites,
+there must be families on its patterns representing
+$z$, one per stage, with this equality of sums
+at that stage. We use
+\swat{Lift/DigitPoint/DigitFiltration}{464-L562}{the
+definition and composition rules}. In particular
+\begin{enumerate}
+\item $\tau_b(W)$ absorbs $W$ for $b$.
+The point $\iota(C\info(Z))$ absorbs every
+function of $Z$ for weights at most $C$.
+\item Absorption passes through a linear map over
+$\cO_K$ when each output uses only inputs of at
+least its weight on every digit. Any finite number
+of output coordinates is allowed. Adding two
+absorbers at the same weights absorbs the sum
+of the translations.
+\item If $W$ is full for $a$ and $\iota x$ absorbs
+$W$ for $b$ with $x$ centered, then
+\begin{equation}\label{eq:abs}
+             \pair{x}{\zeta_a(W)}\ge (a,b)_2 .
+\end{equation}
+This is the
+\swat{Lift/DigitPoint/Basic}{268-L289}{absorption
+inequality}. It holds already for the generic
+product. Nearest projection increases the product
+against a member of the subcone.
+\end{enumerate}
+
+For any uniform observation $U$, even one that
+does not determine $V$, we have
+\begin{equation}\label{eq:opp}
+                    \pair{\zeta_a(V)}{\info(U)}\le M .
+\end{equation}
+Indeed the product with $\io(U)$ is at least $-M$
+by the
+\swat{Lift/DigitPoint/Basic}{194-L223}{opposite
+inequality}, and the two products sum to at most
+zero by \eqref{eq:cone}. A nonuniform observation
+will require a separate argument.
+
+\paragraph{Exact lifts used below.}
+We give the short reduction to the fixed residue
+criterion, to specify the hypothesis on higher
+digits. A period for a prime $p$ is an interval
+$(s,ps]$. At a degree-one unramified prime over
+$p$, a tuple uniform modulo its $d$th power
+has an exact full lift for the indicator of the
+first $d$ digits on a period, by
+\swat{Lift/FullNorm/Criterion}{52-L111}{the residue
+criterion}. The periods can be different on
+different coordinates. For the proof with windows
+we also use the
+\jone{488-L548}{one-sided cut} before general
+lifting. For independent $V,U$ suppose the
+profiles $(f-c)_+$ on $V$, $\min(f,c)$ on $U$
+and $f$ on $V+U$ are full. If the last lifts
+exactly, the first lifts exactly.
+
+\begin{lemma}\label{lem:lift}
+Every full profile here has an exact lift.
+In addition, $N$ independent copies of a full
+vector are jointly full on the repeated profile
+and their lift is $X\copyN$.
+\end{lemma}
+
+\begin{proof}
+First suppose the desired profile on one
+letter is the indicator of the first $d$ digits
+on $(l,r]$. Choose unramified degree-one primes
+over $p>r/l$ and over a different, sufficiently
+large prime $q'$ that a $q'$-period contains
+$(r/p,pl]$. Take $U$ independently uniform
+on integer representatives modulo $p^d(q')^d$.
+The two $p$-periods
+\[
+                        (r/p,r],\qquad (l,pl]
+\]
+on the first $d$ digits give exact lifts on
+$V+U$. The \emph{sum} of their weights is full
+there by the $q'$-period criterion and domination.
+It lifts by the generic sum rule. Its part above
+one is the desired profile, and its part capped
+at one is full on $U$ by the same $q'$ test.
+The cut at one proves the claim on $V$.
+
+For general $a$ take a degree-one unramified
+prime with a period covering $[A,B]$ and a fresh
+integer box $U$ with independent coordinates
+uniform modulo the corresponding prime power.
+Take the exponent at least the number of digits.
+The whole rectangle is full on $V+U$. By the first
+part each subinterval on any initial number of
+digits lifts there. Approximate the nonnegative
+functions $a_{ij}-a_{i,j+1}$ in $L^2(\nu)$ by
+nonnegative interval step functions. Multiply by
+the indicators of the first $j+1$ digits and sum.
+The common full rectangle, the generic sum rule
+and closedness of the centered image give an exact
+lift for $a$ on $V+U$. Cut at zero. This argument
+uses the window construction of
+\swat{Lift/FullNorm/Main}{369-L479}{the source}
+with the two required uniformities put on one box.
+
+For the last assertion the joint generic restriction
+absorbs each separate vector at its weights.
+Each copy lifts exactly by the first assertion and
+covariance under site permutations. Its product
+after generic reduction with the joint restriction
+is at least $R$ by absorption. Thus the product
+of $\iota(X\copyN)$ with the joint restriction
+is at least $N R$ by \eqref{eq:cone}. The norm
+bounds and Lemma~\ref{lem:copy} force equality
+and identify the two points.
+\end{proof}
+
+We will use two other consequences of the generic
+rules. If $b$ is full on $W$ and $Z$ is independent
+of $W$, it is full on $W+Z$. If $\iota x$ absorbs
+$Z$ for $b$ and $\pair x{\zeta_b(W)}\le0$, then
+\begin{equation}\label{eq:shear}
+               x\co\zeta_b(W+Z)=x\co\zeta_b(W).
+\end{equation}
+See \jfull{105-L142}{the translation formulas}.
+By \jfull{247-L280}{acuteness} a full
+digit point has nonnegative product with every
+centered flag depending on finitely many sites.
+In particular we do not apply acuteness to an
+arbitrary chosen opposite.
+
+\paragraph{The price input only involves digit zero.}
+For a full interval $(a,b]$ on a single units
+digit and a letter $W$ of house
+$M_W=\max(2,\max_{\sigma,o}|\sigma(W(o))|)$,
+where $\sigma$ runs over all embeddings and
+$o$ over the samples, we use
+\begin{equation}\label{eq:small}
+           \Phi(\zeta_{\one_{(a,b]}}(W))
+                    \le C_K b\log M_W .
+\end{equation}
+Here and below a profile displayed on one
+digit is extended by zero to the others.
+We also use compatibility of full first-digit
+lifts with scalar extension at the same factorial
+limit. These are
+\jone{243-L303}{the two first-digit theorems
+of j34}. Extension $j$ is isometric and preserves
+information and cone addition. Extending
+representatives and the original metrics gives
+$H_\Lambda(jx)\le H_\Lambda(x)$ by normalized
+degree and \eqref{eq:ordinary}. No descent of
+minimizers, or compatibility theorem for a
+generic choice on the higher digits, is used.
+
+\Needspace{8\baselineskip}
+\ntitle{One inequality for a list of places}\label{sec:local}
+
+Use a number field $L$ containing $K$ when needed,
+with weights $w_v=\log\Norm v/[L:\Q]$ for finite
+places $v$ of $L$. The norm $\Norm v$ is the
+cardinality of the residue field. In the applications
+we avoid all ramification at the places used.
+
+\paragraph{The ordered gain.}
+For a reference lattice $L_0$, uniformizer $\pi$
+and integral jumps of a right flag $u$, the
+change at a finite stage is to the lattice
+\[
+           L_u=\sum_b\pi^{-b}(L_0\cap u_b).
+\]
+On a subspace $S$ take the signed length of
+$L_u\cap S$ relative to $L_0\cap S$. In other words
+subtract their two lengths above the intersection,
+with the new lattice first. Use normalized rank in
+these lengths. Writing $g(S)$ for this change,
+the ordered pairing $\beta_v(x,u)$ is the limit of
+\begin{equation}\label{eq:index}
+    h^{-2}\sum_{b\in\Z}\big(g(x_b)
+                -\one_{b\le0}\,g(\text{whole row})\big)
+\end{equation}
+on integral representatives at scale $h$. In a
+cap computation use the actual primitive
+intersections in the specified lattice and take
+the physical depth limit before the factorial limit.
+See \jloc{157-L198}{j23} and
+\jxb{170-L197}{the intersection formula of j24b}.
+
+Write $\rr_v u$ for the Rees point of $L_u$ in the
+completed CAT(0) space of modifications at $v$,
+$o_v$ for the reference point, and $G_x(P)$ for
+the gain of the left flag $x$ at a point $P$ there.
+Write $d_v$ for distance in this space. By
+\jxb{382-L410}{the tower identities},
+\begin{align}
+  \pair xu\le\beta_v(x,u)&=G_x(\rr_v u)
+                       \le\pair{\bar x}{\bar u},\label{eq:sand}\\
+  |G_x(P)-G_x(P')-G_y(P)+G_y(P')|
+                  &\le d(x,y)d_v(P,P').             \label{eq:mixed}
+\end{align}
+Bars denote the first primitive reduction.
+The function $G_x$ is concave on segments,
+vanishes at $o_v$ and is $\|x\|$-Lipschitz. It is
+positively homogeneous in $x$. The Rees map
+contracts distances, preserves distance to zero
+and sends $tu$ for $t\ge0$ to a ray of speed
+$\|u\|$. We will use the
+\jxb{795-L865}{bound by distance on this ray},
+\begin{equation}\label{eq:defect}
+ d_v(\rr_v(tx),P)^2\le
+        t^2\|x\|^2+d_v(o_v,P)^2-2tG_x(P).
+\end{equation}
+In particular equality of gains as right operands
+against every left flag identifies the Rees points.
+Test by one operand and then by the other to get
+equal norms, then apply \eqref{eq:defect}.
+
+\paragraph{Several places at once.}
+For a finite list of places with one prescribed
+modification $P_v$ at each set
+\begin{equation}\label{eq:T}
+   \cT(x)=\sum_v w_v G_x(P_v),\qquad
+                   G=\sum_v w_v d_v(o_v,P_v).
+\end{equation}
+For two flags $x,y$ we have
+\begin{equation}\label{eq:moved}
+ \cT(x)+\cT(y)-\cT(x\co y)
+                         \le H_{2G}(x)+H_{2G}(y).
+\end{equation}
+Indeed $\Phi-\cT$ is subadditive under $\co$.
+The determinant inequality with the indicated
+lattices sorts the two lists of steps by joins
+and meets on their joint grid. Its bounded real
+error goes to zero at the factorial scale.
+Approximation gives the assertion for the
+integrated height, as in
+\jrleft{958-L1043}{j26, the proof of the product
+inequality}. For clarity take its regularization
+\[
+          J(x)=\inf_z\{\Phi(z)-\cT(z)+Gd(x,z)\}.
+\]
+It too is subadditive by contraction of midpoints.
+Since $\cT$ is $G$-Lipschitz by \eqref{eq:mixed},
+\[
+          -\cT(x)\le J(x)\le H_{2G}(x)-\cT(x).
+\]
+Use the lower bound on $x\co y$ and the upper
+bounds on the summands. This proves \eqref{eq:moved},
+including the case $G=0$. In particular the left side
+of \eqref{eq:moved} compares three separate gains.
+We have made no assumption of addition in the first
+argument of $\beta_v$.
+
+\paragraph{Families of small height.}
+Let $Q\to\infty$ and at each $Q$ take a finite
+list of places with times $s_v>0$ such that
+$\sum_v w_v s_v$ is bounded independently of $Q$.
+Consider sequences $Y=Y_Q$ with
+\begin{equation}\label{eq:cheap}
+ \sup_Q\|Y_Q\|<\infty,\qquad
+             H_\Lambda(Y_Q)\longrightarrow0
+                       \quad\text{for every fixed finite }\Lambda .
+\end{equation}
+All sequences may use the common supply of
+additional sites. In \eqref{eq:cheap} the penalty
+is fixed before $Q$ tends to infinity.
+
+\begin{lemma}\label{lem:motion}
+If $Y,Z$ satisfy \eqref{eq:cheap}, then
+\begin{align}
+  \sum_v w_v\big(\beta_v(Y,s_vZ)-s_v\pair YZ\big)
+                                          &\longrightarrow0,\label{eq:errors}\\
+  \sum_v w_v\big(s_vd(Y,Z)
+       -d_v(\rr_v(s_vY),\rr_v(s_vZ))\big)&\longrightarrow0 .
+                                               \label{eq:isom}
+\end{align}
+The sum with weights $w_v$ of the distances
+between $\rr_v(s_v(Y\co Z)/2)$ and the midpoints
+of the two corresponding Rees points tends to
+zero as well.
+\end{lemma}
+
+\begin{proof}
+Use $P_v=\rr_v(s_v Z)$ and compare $Y,M'Z$ by
+\eqref{eq:moved}, with $M'>0$ fixed. The second
+summand has exact gain $s_v M'\|Z\|^2$. The gain
+of the sum is at most
+\[
+  s_v\|Y\co M'Z\|\|Z\|
+      \le s_v\left(M'\|Z\|^2+\pair YZ+
+                                    \frac{\|Y\|^2}{2M'}\right).
+\]
+Here $G$ is bounded independently of $Q$. Thus
+the nonnegative left side of \eqref{eq:errors}
+has upper limit $O(1/M')$. Let $M'\to\infty$.
+
+For $P_v'=\rr_v(s_vY)$, apply \eqref{eq:mixed}
+at $P_v',P_v$. Writing $D=d(Y,Z)$ gives
+\[
+  D\big(s_vD-d_v(P_v',P_v)\big)
+    \le\beta_v(Y,s_vZ)+\beta_v(Z,s_vY)-2s_v\pair YZ .
+\]
+The right sides have weighted sum tending to zero.
+If $D$ is small use the bound $s_v D$ for the
+distance loss. This proves \eqref{eq:isom}.
+By the CAT(0) midpoint inequality the squared
+distance in the last assertion is at most
+\[
+                 \tfrac14\big((s_vD)^2-d_v(P_v',P_v)^2\big).
+\]
+Use Cauchy--Schwarz with $\sum w_vs_v$ bounded.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A common bound for different directions}\label{sec:polar}
+
+At each $Q$, let $Y_Q$ take $z\in\R_+^k$ to
+horizontal flags, with
+\begin{equation}\label{eq:gram}
+     Y_Q(0)=0,\qquad
+     d(Y_Q(z),Y_Q(z'))^2=(z-z')\tp A_0(z-z')
+\end{equation}
+for a fixed positive semidefinite matrix $A_0$.
+Here $\R_+=[0,\infty)$. Write $Y_z=Y_Q(z)$.
+This map preserves sums and nonnegative scaling
+by uniqueness of geodesics. Suppose $Y_z$ satisfies
+\eqref{eq:cheap} for each fixed $z$. We want to
+charge one flag $x=x_Q$ against a list of right
+arguments with possibly different directions
+$Y_{\e_i}$, where $\e_i$ are the coordinate vectors.
+A separate application of \eqref{eq:moved} to each
+direction could charge the same height $k$ times.
+
+\begin{proposition}\label{prop:polar}
+Let $x_Q$ stay bounded in norm. Assign to each
+place an index $i(v)\in\{1,\ldots,k\}$ and assume
+\[
+    \sum_v w_v d_v(P_v,\rr_v(s_vY_{\e_{i(v)}}))
+                                         \longrightarrow0 .
+\]
+With $G,\cT$ as in \eqref{eq:T} and
+$\alpha_Q=\sum_v w_v s_v\e_{i(v)}$,
+\begin{equation}\label{eq:polar}
+          \cT(x_Q)\le H_{2G}(x_Q)
+                  +\pair{x_Q}{Y_Q(\alpha_Q)}+o(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each subsequence pass to a further subsequence
+with $\alpha_Q\to\alpha$ and
+\[
+           F_Q(z)=\pair{x_Q}{Y_z}\longrightarrow F(z)
+\]
+locally uniformly on the orthant. These functions
+are concave, homogeneous and uniformly Lipschitz
+by \eqref{eq:cone} and \eqref{eq:gram}. The same
+holds for $F$. Fix a point $z$ of differentiability
+of $F$ in the interior, and $0<\epsilon<\min z_i$.
+Set $U=x_Q\co M'Y_z$ with $M'>0$. We have
+\begin{equation}\label{eq:aux}
+     \cT(x_Q)\le H_{2G}(x_Q)+\cT(U)
+                          -M'\cT(Y_z)+o(1)
+\end{equation}
+by \eqref{eq:moved} and boundedness of $G$. On
+the last two terms we may replace $P_v$ by the
+prescribed Rees points with total error $o(1)$.
+
+For $i=i(v)$ write $z'=z-\epsilon\e_i$.
+The point $s_vY_z/(2\epsilon)$ is the horizontal
+midpoint of $s_vY_{\e_i}$ and $s_vY_{z'}/\epsilon$.
+By Lemma~\ref{lem:motion} and concavity of $G_U$,
+\begin{equation}\label{eq:chord}
+  \beta_v(U,s_vY_{\e_i})
+   \le 2\beta_v(U,s_vY_z/(2\epsilon))
+         -\beta_v(U,s_vY_{z'}/\epsilon)+e_v,\qquad
+                   \sum_v w_v|e_v|=o(1).
+\end{equation}
+There are only finitely many $i$ and all parameters
+except $Q$ are fixed here. For the positive term use
+the norm bound, for the subtracted term use
+\eqref{eq:sand} and \eqref{eq:cone}. The resulting
+upper and lower bounds, respectively, are
+\[
+ \frac{s_v}{\epsilon}\left(M'\|Y_z\|^2+F_Q(z)
+                            +\frac{\|x_Q\|^2}{2M'}\right),
+ \qquad
+ \frac{s_v}{\epsilon}\big(M'\pair{Y_z}{Y_{z'}}
+                                      +F_Q(z')\big).
+\]
+The remaining linear term in $M'$ cancels against
+$M'\beta_v(Y_z,s_vY_{\e_i})$ in \eqref{eq:aux},
+using the lower bound $M's_v\pair{Y_z}{Y_{\e_i}}$.
+Indeed $\|Y_z\|^2-\pair{Y_z}{Y_{z'}}=
+\epsilon\pair{Y_z}{Y_{\e_i}}$ on this cone.
+
+Consequently along the chosen subsequence
+\[
+  \limsup_Q\big(\cT(x_Q)-H_{2G}(x_Q)\big)\le
+      \sum_i\alpha_i\,\frac{F(z)-F(z-\epsilon\e_i)}{\epsilon}
+                    +O\big(1/(M'\epsilon)\big).
+\]
+Let $M'\to\infty$ and then $\epsilon\downarrow0$.
+This gives $\alpha\cdot\nabla F(z)$. Take interior
+points of differentiability tending to $\alpha$,
+which exist by almost everywhere differentiability
+of Lipschitz functions. Homogeneity gives
+$z\cdot\nabla F(z)=F(z)$ and the gradients are
+bounded. The limit is $F(\alpha)$ even at a boundary
+point. This proves \eqref{eq:polar} by the subsequence
+criterion.
+\end{proof}
+
+The proof uses the Euclidean hypothesis for the
+right directions only. Even on this cone the
+product with $x_Q$ may fail to be additive. This
+is why we differentiate at a nearby point.
+
+\begin{corollary}\label{cor:cont}
+Let $\cP$ be a closed convex cone of a Hilbert
+space with norm $\|\cdot\|_2$. Let $A_Q$ map $\cP$
+isometrically into the horizontal cone, preserving zero,
+and suppose \eqref{eq:cheap} holds on each fixed
+argument. For $r_v$ in a compact interval $J$
+assume that
+\[
+     \sum_v w_v s_v\,\delta_{r_v}\ \longrightarrow\ \omega
+\]
+weakly, with $\delta_{r_v}$ a point mass. Let
+$b:J\to\cP$ be continuous in norm. If
+\begin{equation}\label{eq:compare}
+    \sum_v w_v d_v(P_v,\rr_v(s_v A_Q(b(r_v))))
+                                    \longrightarrow0 ,
+\end{equation}
+then for bounded $x_Q$,
+\begin{equation}\label{eq:polarcont}
+ \cT(x_Q)\le H_{2G}(x_Q)
+       +\left\langle x_Q,A_Q\left(\int_J b\dd\omega\right)
+                                                     \right\rangle+o(1),
+ \qquad G\longrightarrow\int_J \|b\|_2\dd\omega .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The limit for $G$ follows by comparison of distances
+to zero. Replace $P_v$ by the model points in
+\eqref{eq:compare}. The errors in the gain and
+in $G$ tend to zero. For the latter use
+$|H_a(x)-H_b(x)|\le |a-b|\|x\|$, since in
+\eqref{eq:ordinary} distances exceeding $\|x\|$
+can be omitted by comparison with zero.
+Now approximate $b$ uniformly by step functions
+using intervals with internal endpoints of zero
+$\omega$-mass. The same estimates bound these
+new errors by a constant times the uniform error.
+For a fixed step function with values $b_i$ apply
+Proposition~\ref{prop:polar} to
+$Y_Q(z)=A_Q(\sum_i z_i b_i)$. Weak convergence
+gives the integral of the step function. Refine
+after passing to the limit in $Q$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Moving one interval on a conditionally uniform box}
+\label{sec:box}
+
+We next prove \eqref{eq:compare} for the specific
+digit directions needed here. First we describe
+exactly where the arithmetic input to the move
+applies.
+
+Let $L$ be a normal closure of $K$. Write
+$R_0=\cO_K^k$ for a product of $k$ copies of
+the ring of integers. Use all maps
+$R_0\to\cO_L$ consisting of a coordinate and
+an embedding. These are the \emph{sheets}. Take
+$p$ unramified in $L$, away from the discriminant
+of $K$, and let $v$ be a place of $L$ above $p$.
+Write $\varphi_v$ for the permutation of the
+sheets characterized by raising the reduced map
+to the $p$th power. The maps are distinct after
+reduction. A position on sheet $j$ at $\mu$
+has the same orbit as
+\[
+                        (\varphi_v^{-1} j,p\mu).
+\]
+In the fixed-place formula the representative
+$(j,\mu)$ uses the sheet $\varphi_v^\ell j$ with
+$\ell=\lfloor\log_p(h_*\mu)\rfloor$, where
+$\log_p h_*$ is the factorial phase
+$\lim_l\log_p(l!)$ modulo the order of
+$\varphi_v$. Thus both representatives use the
+same sheet in that formula. We use the
+\jdigs{126-L203}{ring and sheet convention of j22}
+and \jdigs{205-L254}{its phase rule}. We select
+places $v$ whose restriction to $K$ has degree
+one over $p$. Each identity embedding is then
+fixed by $\varphi_v$. We put all test weights
+on those $k$ sheets.
+
+\paragraph{The local inputs.}
+A pair of flags is called preserved at $v$ if
+its product is unchanged by first reduction.
+We use the following results on the actual
+ordered pairing. In them $b$ is a list of first
+digit weights on the identity sheets, supported
+in one $p$-period.
+\begin{enumerate}
+\item For $D$ uniform modulo $p^2 R_0$, take the
+same weight on corresponding positions of two
+consecutive periods, zero on all other sheets.
+If the weight does not exceed the smaller
+position $\mu$ on each orbit, then
+\begin{equation}\label{eq:switch}
+       \rr_v\zeta_b(D)=\rr_v\zeta_{b(\cdot/p)}(D).
+\end{equation}
+This is the length-one case of the
+\jrleft{643-L739}{right-argument move of j26}.
+It uses the interlacing shear, then the
+two-period law for decreasing a common weight.
+It is an equality of Rees points. Mere equality
+on the first residue layer would not suffice.
+\item Suppose $D\bmod pR_0$ is uniform given a
+finite observation $Z$. For centered flags $x,y$
+depending on $Z$, the pair $x,\zeta_b(D)$ is
+preserved, and
+\begin{equation}\label{eq:delete}
+        \beta_v(y,x\co\zeta_b(D))=\beta_v(y,x).
+\end{equation}
+Indeed on a single period any weight on its
+one position per orbit is constant on the list
+of positions for that orbit. Use
+\jloc{518-L555}{conditional addition of j23}
+with no $D$-term on the left. This also applies
+to a multiple of $b$. Only the residue is
+required to be independent of $Z$.
+
+\item For any preserved pair $u,z$,
+\begin{equation}\label{eq:preserved}
+             \beta_v(y,u\co z)\ge\beta_v(y,u)+\pair yz
+\end{equation}
+by \jloc{388-L438}{the right addition rule}.
+\end{enumerate}
+The full-period assertions behind these rules
+apply to $R_0$ including the sheets of weight
+zero. In particular uniformity on the identity
+sheets alone is not being substituted for a
+coefficient law on this ring.
+
+\paragraph{Choice of places.}
+Fix a compact interval $J\subset(0,\infty)$.
+At scale $Q$ take all the places just specified
+with $z_v=p/Q\in J$. Then for $s_v=1/Q$
+\begin{equation}\label{eq:pnt}
+           \sum_v\frac{w_v}{Q}\delta_{z_v}
+                         \longrightarrow\delta\,\dd z\big|_J .
+\end{equation}
+Indeed, over a degree-one prime in $K$ the
+weights upstairs sum to $\delta\log p$ by
+unramifiedness. Higher residue degrees in $K$
+and the exceptional primes contribute $o(Q)$
+to the prime ideal sum with norms of order $Q$.
+The prime ideal theorem for the fixed field $K$
+gives \eqref{eq:pnt}, first on intervals and then
+by approximation.
+
+\paragraph{The two weights.}
+Let $W$ be any fixed letter vector in $R_0$
+whose residues are jointly uniform modulo the
+degree-one prime $\vq$ over $q$ of Section~\ref{sec:test}.
+There is no hypothesis on its law at $p$.
+For a list $b=(b_i)$ with
+\[
+           0\le b_i(r)\le r\quad(1<r\le q)
+\]
+extended by zero off this interval, write
+\[
+    A_D(b)=\zeta_{b(Q\,\cdot)}(D),\qquad
+    C_D(b)=\zeta_{b(Q\,\cdot/p)}(D).
+\]
+These are on digit zero, with the parameter $p$
+in $C_D$ always that of the current place.
+We suppress $b$ when it is fixed. Each is a
+full flag on $W$ by the criterion at $\vq$,
+since the two intervals are separately
+$q$-periods. This assertion is first over $K$,
+then over $L$ by \jone{280-L303}{j34}.
+We never require their union to be full on $W$.
+
+\begin{proposition}\label{prop:move}
+For the unmodified vector $W$,
+\begin{equation}\label{eq:move}
+ \sum_v w_v d_v\big(\rr_v(A_W(b)/Q),
+                       \rr_v(C_W(b)/Q)\big)\longrightarrow0 .
+\end{equation}
+This holds also with $b=b(z_v)$ for a continuous
+map from $J$ to lists of the stated kind in
+$L^2(\nu)^k$.
+\end{proposition}
+
+\begin{proof}
+Fix $b$ and put $D_b=\|b\|_2$. We first
+construct two left operands common to the
+entire list of places. Add an independent $U$
+uniform in a coefficient box for $R_0$, in
+integral bases with side $q^a$ minimal subject
+to $q^a\ge Q^6$. Set $T=U+W$. Both $U,T$ have
+the stated uniformity at $\vq$ since the
+coefficient box is uniform modulo $qR_0$.
+Consequently $A_U,A_T,A_W$ have norm $D_b$.
+Each satisfies \eqref{eq:cheap}. In fact for
+a fixed interval step function the cost is
+$O_b((1+\log Q)/Q)$ by \eqref{eq:small} on its
+finitely many pieces, with constants allowed
+to depend on $W,q,K,k$. The houses are polynomial
+in $Q$. For measurable $b$ approximate by step
+functions, use the common full norm and take
+$Q\to\infty$ at a fixed penalty before removing
+the approximation.
+
+By independence, absorption and \eqref{eq:shear},
+\begin{equation}\label{eq:A}
+        A=A_U\co A_T=A_U\co A_W,\qquad
+             \|A\|^2=2D_b^2,\qquad \pair{A_W}A=D_b^2.
+\end{equation}
+All these flags are horizontal and common to the
+list. In the first sum of \eqref{eq:A} the letters
+$U,T$ need not be independent.
+
+\paragraph{Correcting the box at one place.}
+For each rational $p$ in the list, couple $U$
+to $U'$ with $U'\bmod p^2 R_0$ uniform, still
+independent of $W$ jointly with $U$. In one
+coefficient the variation distance to the uniform
+residue is at most $p^2/q^a$. This follows by
+counting the two possible sizes of a residue
+fibre. Take a maximal coupling of residues in
+each coefficient, keeping $U$ on agreement and
+adding a representative of the residue difference
+on disagreement. Finite rational probabilities
+suffice, realized on additional sites. Thus
+\[
+  \Pr(U'\ne U)=O(Q^{-4}),\qquad \ent(U'-U)=o(1)
+\]
+uniformly on the list. For the last bound split
+off the disagreement indicator and use the
+polynomial size of the possible differences.
+Put $T'=U'+W$. Its residue modulo $p^2R_0$ is
+uniform even given $W$. Write $D'=U',T'$
+corresponding to $D=U,T$.
+
+For large $Q$ we have $p>q$. The scaled
+weights of $A_{D'}/Q,C_{D'}/Q$ are supported
+in the two consecutive $p$-periods starting at
+$1/Q$ and $p/Q$. At corresponding positions
+$r/Q,pr/Q$ they are $b_i(r)/Q\le r/Q$.
+Thus the $p^2R_0$ law gives full norm and
+\begin{equation}\label{eq:both}
+    \rr_v(A_{D'}/Q)=\rr_v(C_{D'}/Q),\qquad
+         d(A_D,A_{D'})=o(1)
+\end{equation}
+by \eqref{eq:switch} and \eqref{eq:perturb}.
+In this step no residue criterion at $\vq$ is
+applied to the corrected letters.
+
+\paragraph{Recovering the right change on $W$.}
+Here absorb the translation in the other direction.
+Since $W$ and $U'$ are independent,
+\begin{equation}\label{eq:Xi}
+      \Xi_v=C_{U'}\co C_W=C_{T'}\co C_W,\qquad
+                   \|\Xi_v\|^2=2D_b^2.
+\end{equation}
+This time $C_W$ absorbs the shift from $U'$ to $T'$.
+Both pairs in \eqref{eq:Xi} are preserved by
+conditional addition given $W$. Therefore
+\[
+  \beta_v(A_{D'},\Xi_v/Q)
+      \ge \beta_v(A_{D'},C_{D'}/Q)+\pair{A_{D'}}{C_W}/Q
+      \ge D_b^2/Q .
+\]
+Use \eqref{eq:preserved}, then \eqref{eq:both}
+and acuteness. Replacing $A_{D'}$ by $A_D$
+costs $o(1/Q)$ by \eqref{eq:mixed}.
+
+Take $P_v=\rr_v(\Xi_v/Q)$. Apply
+\eqref{eq:moved} to $A_U,A_T$. Its penalty is
+bounded by \eqref{eq:pnt} and \eqref{eq:Xi}.
+It follows that
+\begin{equation}\label{eq:max}
+    \sum_v w_v\big(2D_b^2/Q-G_A(P_v)\big)=o(1).
+\end{equation}
+Indeed the lower bound on the two individual
+gains gives the upper estimate on this sum and
+each summand is nonnegative by the norm bound.
+We have used \eqref{eq:moved} precisely because
+the two original left operands have not been
+shown to form a preserved pair.
+
+By \eqref{eq:defect} with $t=1/Q$, the squared
+distance from $P_v$ to $\rr_v(A/Q)$ is bounded
+by $2/Q$ times the parenthesis in \eqref{eq:max}.
+Cauchy--Schwarz and \eqref{eq:pnt} give
+\[
+                \sum_v w_v d_v(P_v,\rr_v(A/Q))=o(1).
+\]
+Test now by $A_W$. For the right side of
+\eqref{eq:Xi} written with $U'$, delete $C_{U'}/Q$
+by \eqref{eq:delete} given $W$. On the low side
+use \eqref{eq:sand} and \eqref{eq:A}. We obtain
+\begin{align*}
+ \sum_v w_v\beta_v(A_W,C_W/Q)
+   &=\sum_v w_vG_{A_W}(P_v)\\
+   &=\sum_v w_v G_{A_W}(\rr_v(A/Q))+o(1)\\
+   &\ge\sum_v (w_v/Q)D_b^2+o(1).
+\end{align*}
+The norm bound is again sharp in weighted mean.
+Apply \eqref{eq:defect} and Cauchy--Schwarz once
+more to prove \eqref{eq:move}.
+
+Finally, approximate the continuous list $b(z)$
+uniformly in $L^2$ by finitely many of its values.
+The fixed-list conclusion applies on each part.
+Both low and high profile maps are isometric
+separately, and the Rees maps contract distances.
+This proves the assertion by \eqref{eq:pnt}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{An estimate using only one uniform residue law}
+\label{sec:trans}
+
+Keep $W$ as in Proposition~\ref{prop:move}. Now
+use arbitrary measurable $0\le f_i\le1$ supported
+in $[A,B]$, with $t_i=\int f_i(\mu)\dd\mu$.
+For $z\in J=[A/q,B]$ put
+\[
+ b_i(z)(r)=r f_i(zr)\one_{(1,q]}(r),\qquad
+                   g(z)=\|b(z)\|_2 .
+\]
+This is a norm-continuous map $z\mapsto b(z)$.
+Indeed dilation is translation in the logarithmic
+variable and multiplication by $r$ on $(1,q]$
+is bounded. Direct integration yields
+\begin{equation}\label{eq:integral}
+       \int_J b_i(z)(r)\dd z=t_i\one_{(1,q]}(r),
+       \qquad
+       g(z)^2=\sum_i\int_1^q r f_i(zr)^2\dd r .
+\end{equation}
+Define $Y_Q(t)=\zeta_{(t_i\one_{(1/Q,q/Q]})_i}(W)$.
+
+\begin{proposition}\label{prop:test}
+For a fixed horizontal flag $x$ over $K$,
+\begin{equation}\label{eq:trans}
+ \delta\int_J \pair{x}{\zeta_{b(z)(\,\cdot/z)}(W)}\dd z
+     \le H_{2\delta\int_J g}(x)
+                   +\delta\liminf_{Q\to\infty}\pair{x}{Y_Q(t)} .
+\end{equation}
+All digit points in this formula are on the
+given $W$ over $K$ and on digit zero.
+\end{proposition}
+
+\begin{proof}
+Over $L$ use $P_v=\rr_v(C_W(b(z_v))/Q)$.
+In \eqref{eq:polarcont} take the closed cone
+of nonnegative lists in $L^2((1,q],\dd\nu)^k$,
+with $A_Q(b)=A_W(b)$. The entire low period
+is full. The flag map extends isometrically by
+completion from bounded lists and satisfies
+\eqref{eq:cheap} by the step function argument
+of Proposition~\ref{prop:move}. That proposition
+gives \eqref{eq:compare}. Equations \eqref{eq:pnt}
+and \eqref{eq:integral} identify the aggregate
+direction as $\delta Y_Q(t)$ and the limiting
+penalty as $2\delta\int_J g$.
+
+Apply \eqref{eq:sand} to the left side of
+\eqref{eq:polarcont} at $jx$. The lower bound
+is the prime sum of the generic products in
+\eqref{eq:trans}, with weights $w_v/Q$. Indeed
+both first-digit flags extend by j34. The
+extension of $x$ is taken as given, whatever its
+construction over $K$. The product is continuous
+in $z$ by the comparison on overlapping intervals
+given below.
+Thus \eqref{eq:pnt} applies. Use
+$H_\Lambda(jx)\le H_\Lambda(x)$ and the
+continuity in the penalty from the proof of
+Corollary~\ref{cor:cont}.
+
+For the continuity assertion compare $z,z'$ by
+first deleting the part of each high profile
+outside $(z,qz]\cap(z',qz']$. Each deletion costs
+at most $q\sqrt{k|\log(z/z')|}$ in distance, using
+the full period on that side. The two remaining
+profiles are under one common full period and
+their distance is their $L^2$ distance. This
+proves continuity without assuming either a
+uniformity of depth two at $q$ or additivity
+across the two periods.
+\end{proof}
+
+\paragraph{The coefficient of a test.}
+Suppose $\iota x$ absorbs $W$ at weights $a'$.
+Then by \eqref{eq:abs} the integral without
+$\delta$ on the left of \eqref{eq:trans} is
+at least
+\begin{equation}\label{eq:fubini}
+ \int_J\sum_i\int_1^q a'_{i0}(zr)\,r f_i(zr)
+                                      \frac{\dd r}r\dd z
+     =(\log q)\sum_i\int a'_{i0}(\mu)f_i(\mu)\dd\mu .
+\end{equation}
+The change $\mu=zr$ yields ordinary length on
+the right. Equations \eqref{eq:integral} and
+\eqref{eq:fubini} explain the weight $r$ in the
+test. It simultaneously attains the upper
+limit allowed by \eqref{eq:switch} when $f_i=1$
+and makes the integrated low weight independent
+of $r$.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering every conditional entropy}\label{sec:code}
+
+We now remove the residue hypothesis on the
+given letters. We first give the probability
+argument. For probability laws on a common
+finite set write $\tv$ for half the sum of
+the absolute differences of masses.
+
+\begin{lemma}\label{lem:code}
+Choose any order of the letters. For every $N$
+there are $k_i$ integral linear forms on the $N$
+copies of $V_i$ and a correction vector $\Delta$
+on a finite extension of the sample such that,
+denoting the list of forms by $F$,
+\begin{align}
+  &k_i\log q\le Nh_i,\qquad
+              k_i\log q/N\longrightarrow h_i,\label{eq:rate}\\
+  &W=F+\Delta\text{ is jointly uniform modulo }\vq,
+                        \qquad \ent(\Delta)=o(N).\label{eq:delta}
+\end{align}
+Here the conclusion on $W$ only concerns its
+residues. Each block $W_i$ of $k_i$ coordinates
+is a function of $V_i\copyN,\Delta$.
+\end{lemma}
+
+\begin{proof}
+Fix $i$ and use the residues in $\F_q$ as
+the alphabet for $V_i$. They distinguish its
+values by choice of $\vq$. Let $Z$ be the vector
+of preceding letters on the $N$ copies. Put
+$\epsilon=N^{-1/4}$ and
+\[
+            k_i=\left\lfloor
+                 \frac{N(h_i-2\epsilon)_+}{\log q}\right\rfloor .
+\]
+When $k_i=0$ we take the empty output. Otherwise
+for each $z$ of positive probability keep only
+those words $u$ whose conditional probability
+given $Z=z$ is at most
+$\exp(-N(h_i-\epsilon))$. Call the resulting
+subprobability $p_z$ with mass $m_z$.
+The mean of $1-m_z$ tends to zero. Indeed the
+negative log of the conditional probability of
+the sampled word is a sum of $N$ independent
+bounded variables of mean $h_i$ on the support.
+Chebyshev's inequality gives $O(1/(N\epsilon^2))$.
+
+Take a random matrix $D$ of size $k_i$ by $N$
+with independent uniform entries in $\F_q$.
+Two distinct words have the same image with
+probability $q^{-k_i}$, since each row evaluates
+uniformly on their nonzero difference. If $p_z^D$
+is the image measure, expansion of the square gives
+\[
+ \E_D\sum_y\big(p_z^D(y)-m_zq^{-k_i}\big)^2
+    =(1-q^{-k_i})\sum_u p_z(u)^2
+                       \le \exp(-N(h_i-\epsilon)).
+\]
+Cauchy--Schwarz bounds the expected half of the
+$\ell^1$ error by $\frac12\exp(-N\epsilon/2)$.
+Restoring the discarded words costs at most
+$1-m_z$ in variation distance to the full uniform
+law. Average over $Z$ and fix a deterministic
+matrix with error tending to zero. Its entries
+lift to ordinary integer coefficients.
+
+Do this separately for each $i$. The forms already
+chosen for the preceding letters are functions of
+$Z$. Passing from $Z$ to these outputs contracts
+variation distance. Thus, by induction, the joint
+residue vector is within $o(1)$ of uniform on
+$\F_q^{\sum k_i}$. Couple it to that uniform law
+by matching common masses first, conditioning
+on the \emph{actual} vector of forms. The remaining
+finite probabilities are rational. Realize the
+extra choice by adjoining an independent finite
+uniform symbol. Lift each correction to
+$\{0,\ldots,q-1\}$, using zero on agreement.
+With disagreement probability $e=o(1)$,
+\[
+       \ent(\Delta)\le -e\log e-(1-e)\log(1-e)
+                              +e\sum_i k_i\log q=o(N).
+\]
+The usual convention $0\log0=0$ applies.
+\end{proof}
+
+\begin{lemma}\label{lem:nested}
+The prefixes $\info(V_{P_i})$ belong to a common
+Euclidean cone. For nonnegative decreasing lists
+$t,t'$ in the same order,
+\begin{equation}\label{eq:flat}
+                 \pair{\cB(t)}{\cB(t')}=\sum_i h_i t_i t'_i .
+\end{equation}
+For a full digit flag $X$ and any finite
+observation $Z$,
+\begin{equation}\label{eq:mass}
+       \pair X{\info(Z)}\le M,\qquad
+       \pair X{\info(Z)}=M\quad\text{if $Z$ determines $V$}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In Lemma~\ref{lem:code} let $E_i$ be the complete
+list of corrected residues through block $i$ and
+let $Z_i=(V_{P_i}\copyN,\Delta)$. Both $E_i$ and
+$V_{P_i}\copyN$ are functions of $Z_i$.
+Equation \eqref{eq:info} gives
+\begin{align*}
+ d(\info(Z_i),\info(V_{P_i}\copyN))^2
+       &\le\ent(\Delta),\\
+ d(\info(Z_i),\info(E_i))^2
+       &\le NH(P_i)+\ent(\Delta)-\sum_{j\le i} k_j\log q .
+\end{align*}
+Both right sides are $o(N)$. The $\info(E_i)$ are
+the successive sums of information on disjoint
+uniform blocks. In a uniform frame these are
+ordinary orthogonal coordinates. One can reach
+this frame by a permutation after padding, by
+matching the equal fibres. Their squared block
+norms divided by $N$ tend to $h_j$.
+
+By contraction of addition every fixed sum of
+nonnegative multiples of the copied prefix flags
+is within $o(\sqrt N)$ of its counterpart on this
+one uniform frame, with any fixed parentheses.
+Distances divided by $\sqrt N$ and products divided
+by $N$ therefore have the Euclidean limits. By
+Lemma~\ref{lem:copy} the normalized quantities
+for the copies are the original quantities. This
+proves \eqref{eq:flat} and independence of the
+parentheses.
+
+For the upper bound in \eqref{eq:mass}, apply
+the same construction to a single observation
+$Z$, labeling its values by distinct integers
+and using any sufficiently large degree-one
+prime for this separate argument. Its information
+on $N$ copies is within $o(\sqrt N)$ of that of
+a uniform observation $E$. By Lemma~\ref{lem:lift}
+the flag $X\copyN$ is a digit flag of mass $NM$.
+Thus \eqref{eq:opp} gives
+\[
+  N\pair X{\info(Z)}
+       \le\pair{X\copyN}{\info(E)}+o(N)\le NM+o(N).
+\]
+Divide by $N$. The reverse inequality when $Z$
+determines $V$ follows at once from \eqref{eq:abs}.
+\end{proof}
+
+\paragraph{The low period in a code.}
+Fix nonnegative $t_1\ge\cdots\ge t_m$.
+Use $W$ from Lemma~\ref{lem:code} and repeat
+$t_i$ on each of its $k_i$ coordinates. For the
+resulting list $\tilde t$ the following estimate
+is uniform in $Q$.
+\begin{equation}\label{eq:codeapprox}
+        d(Y_Q(\tilde t),\cB(t)\copyN)=o(\sqrt N).
+\end{equation}
+Indeed first take weight one on the first $i$
+blocks and zero elsewhere. The low digit point
+on these blocks has squared norm and mass
+$\sum_{j\le i} k_j\log q$. Its letters are
+determined by $Z_i$ in the preceding proof.
+By \eqref{eq:mass} its squared distance to
+$\info(Z_i)$ is at most
+\[
+           NH(P_i)+\ent(\Delta)-\sum_{j\le i} k_j\log q .
+\]
+Compare again with $\info(V_{P_i}\copyN)$.
+The weighted sum over prefixes with coefficients
+$t_i-t_{i+1}$ now gives \eqref{eq:codeapprox}
+by the common low-period sum rule. This argument
+does not identify the low digit point of an
+arbitrary lift of a residue with the information
+of that residue.
+
+\Needspace{8\baselineskip}
+\ntitle{Proof of the ordered entropy bound}\label{sec:price}
+
+We give a slightly stronger statement. Let
+$0\le f_i\le1$ be measurable on $[A,B]$ and zero
+elsewhere. Use lengths $t_i=\int f_i\dd\mu$ and
+order them decreasingly. In \eqref{eq:pen} replace
+$\one_{D_i}$ by $f_i^2$ to obtain $\bLambda(f,h)$.
+Then
+\begin{equation}\label{eq:general}
+ \sum_i h_i\int a_{i0} f_i\dd\mu
+       \le \delta^{-1}H_{\bLambda(f,h)}(X)+\pair X{\cB(t)} .
+\end{equation}
+
+\begin{proof}
+Use Lemma~\ref{lem:code} in the chosen order.
+Write $X_N=X\copyN$ and $m_*=\max_i m_i$.
+The generic reduction of $X_N$ absorbs the
+whole list of forms $F$ at weights $a_{i0}$
+on digit zero repeated $k_i$ times in block $i$.
+Indeed each output in that block uses only copies
+of $V_i$. Apply Lemma~\ref{lem:lift} and
+\swat{Lift/DigitPoint/DigitFiltration}{514-L542}{composition
+of absorbers}. Thus the reduction of
+\[
+                       x_N=X_N\co m_*\info(\Delta)
+\]
+absorbs $W=F+\Delta$ at these same weights.
+Only one correction is used for the entire list.
+We have
+\begin{equation}\label{eq:onecorrection}
+     d(x_N,X_N)\le m_*\sqrt{\ent(\Delta)}=o(\sqrt N),
+     \qquad H_\Lambda(x_N)\le H_\Lambda(X_N).
+\end{equation}
+
+At fixed $N$ take $Q\to\infty$ in
+Proposition~\ref{prop:test} for the corrected
+vector with $f_i$ repeated $k_i$ times in block
+$i$. The empty list gives the zero estimate.
+By \eqref{eq:fubini} we obtain
+\begin{equation}\label{eq:N}
+ \sum_i k_i\log q\int a_{i0} f_i\dd\mu
+      \le\delta^{-1}H_{\Lambda_N}(x_N)
+            +\liminf_Q\pair{x_N}{Y_Q(\tilde t)}
+\end{equation}
+where
+\[
+  \Lambda_N=2\delta\int_0^\infty
+       \left(\sum_i k_i\int_1^q r f_i(zr)^2\dd r\right)^{1/2}\dd z
+                              \le\sqrt N\,\bLambda(f,h).
+\]
+In making the comparison upstairs over $L$ one
+extends $x_N$ itself, with no change in its
+generic products with the first-digit flags.
+In particular one need not identify the higher
+digits of a new spectral model upstairs.
+
+By \eqref{eq:onecorrection} and \eqref{eq:copy}
+the height in \eqref{eq:N} is at most
+$NH_{\bLambda(f,h)}(X)$. Also
+\[
+     \pair{x_N}{Y_Q(\tilde t)}
+      =\pair{X_N}{\cB(t)\copyN}+o(N)
+      =N\pair X{\cB(t)}+o(N)
+\]
+uniformly in $Q$ by \eqref{eq:codeapprox} and
+\eqref{eq:onecorrection}, since the norms are
+$O(\sqrt N)$. Divide \eqref{eq:N} by $N$ and
+use \eqref{eq:rate} to prove \eqref{eq:general}.
+\end{proof}
+
+Taking $f_i=\one_{D_i}$ gives \eqref{eq:price}.
+For a common $t$, $\cB(t)=t\info(V)$.
+Lemma~\ref{lem:nested} then gives \eqref{eq:common}.
+This proves Theorem~\ref{th:price}.
+
+\paragraph{A more general absorber.}
+The proof of \eqref{eq:general} only needs a
+centered $X$ on finitely many sites whose
+generic reduction absorbs $V$ for the first
+digit weights $a_{i0}$. Indeed each copy absorbs
+its contribution to the forms, by composition,
+and the sum absorbs $F$. The rest of the proof
+uses only the first digits of the auxiliary
+vectors, the arithmetic rule \eqref{eq:moved}
+and the copy and information formulas.
+For a common length the last term is then
+$t\pair X{\info(V)}$. Replacing this by $tM$
+is a further assertion for full digit points.
+
+\begin{corollary}\label{cor:free}
+Suppose $\Phi(X)=0$ and the reduction of $X$
+absorbs $V$ as in the preceding paragraph.
+Order the $m_i$ decreasingly. Then
+\begin{equation}\label{eq:absorber}
+      \pair X{\info(V)}\ \ge\ \sum_i m_i h_i
+                    =\int_0^\infty H(T_s)\dd s .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For each $\epsilon>0$ take $D_i$ of a common
+sufficiently small positive length where
+$a_{i0}>m_i-\epsilon$. Such sets exist by the
+essential supremum and nonatomicity of length.
+Apply \eqref{eq:general}, divide by the common
+length and let $\epsilon\downarrow0$. The last
+equality follows by telescoping the conditional
+entropies of each prefix.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Equality and quantitative stability}\label{sec:stable}
+
+\begin{proof}[Proof of Theorem~\ref{th:zero}]
+For any $s>0$ the profile $\one_{a>s}$ is
+antitone in digit index and bounded by $a/s$,
+so is full. Denote its point by $U_s$. Its mass
+and squared norm both equal $L_s$. It depends
+only on the active letters. By \eqref{eq:mass},
+\[
+        L_s=\pair{U_s}{\info(V_{T_s})}
+                       \le\sqrt{L_s H(T_s)} .
+\]
+This proves $L_s\le H(T_s)$ and shows that
+equality gives $U_s=\info(V_{T_s})$.
+
+If the height is zero, Corollary~\ref{cor:free}
+and \eqref{eq:mass} give
+\[
+           \int_0^\infty L_s\dd s=M
+                      \ge\int_0^\infty H(T_s)\dd s .
+\]
+Thus equality holds almost everywhere. Conversely,
+given equality almost everywhere, integrate the
+profiles $\one_{a>s}$ with respect to $s$. For
+detail, partition $[0,\max_i m_i]$ at every
+distinct maximum and subdivide with mesh tending
+to zero. Select one positive equality level in
+the interior of each subinterval. The sums of
+profiles with coefficients the subinterval lengths
+converge in $L^2$ to $a$ by the pointwise mesh
+bound. Every finite sum lies under a multiple of
+$a$, so the horizontal sums converge to $X$ by the
+full product rule. Each sum gives exactly the
+nested flag $\cB((m_i)_i)$. Its height vanishes
+by subadditivity. The zero profile is immediate.
+\end{proof}
+
+\paragraph{The maximizing sets.}
+For a set $T$ put $M(T)=\sum_{i\in T}M_i$
+and $H_P(T)=H(P\cup T)-H(P)$. On the active
+letters $H(T)>0$ for every nonempty $T$ by
+the level inequality applied to the smaller
+full profile restricted to any one of them. Thus the first ratio in
+\eqref{eq:ratio} is well defined.
+
+The set function $H_P$ is submodular. In fact
+the excess of $H_P(U)+H_P(T)$ over
+$H_P(U\cap T)+H_P(U\cup T)$ is the conditional
+mutual information of the two differences given
+the intersection and $P$. It is nonnegative by
+the log-sum inequality. If $c$ is the maximum
+ratio at this step, $cH_P-M$ is nonnegative
+and submodular. Its zero sets are closed under
+union, proving existence of the largest maximizer.
+Once it is appended, any nonempty remaining set
+of zero conditional entropy would have increased
+the previous ratio by being appended at the same
+time. And a set of ratio at least $c$ in the new
+problem would have either increased that previous
+ratio or enlarged its largest maximizing set.
+This proves by induction that the procedure is
+defined and the block values decrease strictly.
+
+Resolve ties within a block by decreasing
+$R_i/M_i$. For each initial part $U$ of that
+block, with preceding blocks forming $P$, we have
+\begin{equation}\label{eq:prefix}
+   \sum_{i\in U} c_i h_i=c H_P(U)\ge M(U)
+\end{equation}
+with equality for the entire block. In particular
+\begin{equation}\label{eq:normY}
+                  \|Y\|^2=\sum_i c_i^2 h_i
+                                     =\sum_i c_i M_i .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:dist}]
+The height of $Y$ vanishes. For any prefix $P_i$
+the reduction of $\info(V_{P_i})$ absorbs the
+listed translations at weight one on those
+coordinates and at weight zero on the others.
+Indeed take the translation that agrees with $V$
+on $P_i$ and is zero elsewhere, and use the rule
+that coordinates of zero weight do not matter
+in \swat{Lift/DigitPoint/DigitFiltration}{520-L542}{absorption}.
+Thus \eqref{eq:abs} gives
+$\pair X{\info(V_{P_i})}\ge M(P_i)$. Using the
+nonnegative coefficients in \eqref{eq:flag},
+\begin{equation}\label{eq:angle}
+                   \pair XY\ge\sum_i c_i M_i=\|Y\|^2 .
+\end{equation}
+This proves $d(X,Y)^2\le R-\|Y\|^2$.
+
+Now take
+\[
+           f_i(\mu)=\lambda c_i\,g_i(\mu)/M_i .
+\]
+They lie in $[0,1]$ by \eqref{eq:length} and have
+ordinary integrals $\lambda c_i$. The order of
+the lengths is therefore the desired block order.
+Since $a_{i0}\ge a_{ij}\ge0$,
+\[
+       \int a_{i0} f_i\dd\mu
+            =\frac{\lambda c_i}{M_i}\sum_j\int a_{i0} a_{ij}\dnu
+            \ge \lambda c_i R_i/M_i .
+\]
+By summation by parts within each block, using
+\eqref{eq:prefix} and the chosen order there,
+\[
+     \sum_i h_i\int a_{i0} f_i\dd\mu
+       \ge\lambda\sum_i h_i c_i R_i/M_i
+       \ge\lambda\sum_i R_i=\lambda R.
+\]
+Use \eqref{eq:general} and $\cB(\lambda c)=\lambda Y$.
+The resulting lower bound is
+\[
+               H_\Lambda(X)\ge\delta\lambda(R-\pair XY)
+                 =\tfrac12\delta\lambda
+                          \big(R-\|Y\|^2+d(X,Y)^2\big).
+\]
+Testing \eqref{eq:ordinary} at $Y$ gives the
+other inequality.
+\end{proof}
+
+The proof works at the smaller penalty
+$\bLambda(f,h)$ for these particular $f_i$.
+Alternatively one may increase $\lambda$ so
+long as each $\lambda c_i$ is at most $B-A$
+and the mean of $a_{i0}$ on its best set of
+length $\lambda c_i$ is at least $R_i/M_i$.
+One obtains a best set by taking the upper
+levels and as much of the last level as needed.
+Use its indicator for $f_i$ in the proof. A
+positive $\lambda$ in \eqref{eq:length} always
+exists without optimizing over sets.
+
+\paragraph{Example with two tied letters.}
+Take $V_1=V_2=E+2F$ on the two fair bits of the
+opening example. Put unit first-digit weights on
+$(1,2]$ for $V_1$ and $(2,4]$ for $V_2$.
+The two disjoint readings give together the
+full period of length $\log 4$ on the repeated
+letter. To justify this even though the outputs
+are dependent, the joint generic restriction
+absorbs the common letter on each part. Hence its
+product with the full reading is at least
+$2\log 2$ by \eqref{eq:abs} in the generic cone
+and \eqref{eq:cone}. The norm bound forces equality
+and joint full norm. The maximizing set is the
+whole pair and $c_1=c_2=1$. The height vanishes.
+Using the sum of the two marginal entropies would
+give a strict inequality in the level test.
+
+\paragraph{Example with no joint uniform residue.}
+Take independent $E,F$ uniform on
+$\{0,\ldots,2^k-1\}$ with $k\ge2$ and let
+$(V_1,V_2)=(E,E+2F)$. At two their residues agree.
+At an odd prime the sample size rules out a
+uniform residue. Nevertheless the first digits
+on $(1,2]$ are jointly full. Indeed the equal
+weights on $E,F$ are full by the $2^k$ law and
+domination by a period sum. The integral matrix
+giving $V$ is invertible at generic primes and
+preserves the equal-weight reading, by
+\swat{Lift/DigitPoint/DigitFiltration}{294-L326}{the
+linear change of coordinates}. The joint entropy
+is $2k\log 2$. Formula \eqref{eq:common} over
+$\Q$ gives $(2k-2)\log 2$ as a lower bound,
+whereas \eqref{eq:small} on the two letters
+gives an upper bound $O(k)$ for $\Phi$.
+
+\paragraph{When the weights concentrate.}
+The particular $\lambda$ in \eqref{eq:length}
+can be small for narrow peaks. Here is a bound
+independent of that parameter. Write
+$m_*=\max m_i$ and take $d_i$ large enough that
+$a_{ij}=0$ for $j\ge d_i$. For $0<t\le B-A$
+put $u_i$ equal to the mean of the largest
+$t$ units of ordinary length of $a_{i0}$ on
+$[A,B]$. At $\Lambda\ge\Lambda_0$,
+\begin{equation}\label{eq:uniform}
+ d(X,\cB(u))^2\le
+         \frac{2m_* H_\Lambda(X)}{\delta t}
+                      +\frac{3m_* t}A \sum_i d_i m_i .
+\end{equation}
+
+Indeed clip each $a_{ij}$ at $u_i$, giving $a'$
+of mass $M'$ and squared norm $R'$. Its essential
+maxima are $u_i$. The removed mass $E=M-M'$ is at
+most $(t/A)\sum d_i m_i$ since each strict upper
+level $\{a_{i0}>u_i\}$ has length at most $t$.
+Order the letters by $u_i$. By \eqref{eq:common},
+\[
+         \sum_i h_i u_i-M'\le H_\Lambda(X)/(\delta t)+E .
+\]
+Apply the level inequality of Theorem~\ref{th:zero}
+to $a'$. Integrating the nonnegative differences
+of entropy and measure with multiplier $2s\le2m_*$
+on their support gives
+\[
+       \|\cB(u)\|^2-R'
+                \le2m_*\big(H_\Lambda(X)/(\delta t)+E\big).
+\]
+Finally $\pair X{\cB(u)}\ge\sum_i u_i M_i\ge(a,a')_2$
+as in \eqref{eq:angle}, and $\|a-a'\|_2^2\le m_* E$.
+This proves \eqref{eq:uniform}.
+
+\Needspace{8\baselineskip}
+\ntitle{The first digit of the original cut}\label{sec:cp}
+
+We specialize to the actual CP397 data of
+\jrleft{151-L250}{j26} and
+\jint{1166-L1248}{j30}. Take $K=\Q(i)$, an inert
+prime $S$ tending to infinity, fixed $\kappa_0>384$
+and fixed sufficiently large calibration prime $Q_0$.
+Put
+\[
+ \begin{gathered}
+  n\ge S^{2\kappa_0},\quad
+  r_0=\left\lceil\frac{\kappa_0n\log S}{\log Q_0}\right\rceil,\quad
+  M_0=Q_0^{r_0},\quad z=\log(M_0Q_0)+\tfrac32n\log5,\\
+  B_{\rm bl}=2^{16n},\qquad m_0=(128n+1)B_{\rm bl},\qquad
+  \Lambda_*=2(10S^2)^3 z\sqrt{2m_0z}.
+ \end{gathered}
+\]
+Here $B_{\rm bl}$ counts blocks. The marked vector has
+$m_0$ Gaussian entries, each of house at most $e^z$.
+In each block retain the identity sheet on the
+entries of Taylor orders $0\le l<34n$. Their
+post-cut weights are
+\[
+ \begin{gathered}
+   \sigma_l=\sum_{k=1}^n d_{l,k} w_k,\qquad
+   P_{l,k}=\frac{(34n-l-2k)_+}{16n},\quad P_{l,n+1}=0,\qquad
+   d_{l,k}=P_{l,k}-P_{l,k+1},\\
+   (w_k)_j(\mu)=\one_{\{0\le j<f_k(\mu)\}},\qquad
+   f_k(\mu)=\#\{a\in\Z:k<a\le 2k,\
+                       2k/a<\mu/S^2\le10k/a\}.
+ \end{gathered}
+\]
+All other weights vanish. Write $\xi$ for the
+original point and $\xi^{(0)}$ for the profile
+truncation to digit zero lifted on that same
+vector. Joint full norm follows from the
+\jint{1277-L1289}{calibration law}.
+
+\begin{corollary}\label{cor:cp}
+Both $X=\xi$ and $X=\xi^{(0)}$ satisfy
+\begin{equation}\label{eq:cplower}
+  H_{\Lambda_*}(X)\ \ge\
+            \left(\frac{2601}{8}-o(1)\right)B_{\rm bl}S^2 n z .
+\end{equation}
+For $X=\xi^{(0)}$ the integrated height is
+$O(B_{\rm bl}S^2 n z)$ as well.
+\end{corollary}
+
+\begin{proof}
+For every subset $P$ of the entries we have
+\begin{equation}\label{eq:entropycp}
+         H(P)\ge |P|\,(2\log M_0+3n\log5)
+                      =2|P|(z-\log Q_0).
+\end{equation}
+Indeed the two coefficients modulo $M_0$ of the
+whole tuple are jointly uniform. The original
+carrier reads of depths $2n,n$ at the two places
+over five are jointly uniform and independent
+of these coefficients, by
+\jrleft{196-L231}{the actual preparation}.
+All are functions of the entries on which they
+are read. No claim about independence of lifts
+given these reads is necessary.
+
+For $\vq$ take a prime above a split rational
+prime $q$ between $5e^{2z}$ and $10e^{2z}$
+for large $S$. Existence follows from the prime
+number theorem in the progression $1\bmod4$.
+Every nonzero difference has norm at most
+$4e^{2z}$ and hence survives. Also $\ent(V)\le
+m_0(2z+O(1))$ by counting lattice points in the
+house bound. Thus for $[A,B]=[S^2,10S^2]$ we have
+$\Lambda_0\ll S^2 z\sqrt{m_0}\le\Lambda_*$
+with the ratio to $\Lambda_*$ tending to zero.
+
+Take each $D_i$ to be this whole band. In either
+profile the integral of the first-digit weight at
+order $l$ is
+\[
+           I_l=S^2\sum_{k=1}^n d_{l,k}
+                                \left(9-\frac{10}{k+1}\right).
+\]
+Indeed the intervals defining the count overlap
+successively. Their union is
+$(S^2,10kS^2/(k+1)]$. Order the entries by
+decreasing $I_l$ with the zero entries last.
+By \eqref{eq:entropycp} the sums of $h_i$ on
+prefixes dominate those of the constant
+$2(z-\log Q_0)$. Summation by parts gives
+\[
+            \sum_i h_i I_{l(i)}
+               \ge 2(z-\log Q_0)B_{\rm bl}\sum_l I_l .
+\]
+Here $I_{l(i)}$ denotes zero also on unused entries.
+
+We have
+\[
+  \sum_l\sum_{k=1}^n d_{l,k}=\sum_l P_{l,1}
+                =\frac{(34n-2)(34n-1)}{32n},\qquad
+  \sum_l\sum_{k=1}^n\frac{d_{l,k}}{k+1}=O(\log(2n)),
+\]
+using $d_{l,k}\le1/(8n)$ for $k<n$ and
+$d_{l,n}\le2$. Thus
+$\sum_l I_l=S^2((2601/8)n+O(\log(2n)))$.
+The mass $M$ for the full profile is at most
+$O(B_{\rm bl}n^2)$ since $w_k$ has mass $k\log5$.
+Apply \eqref{eq:common} with $\delta=1/2$ and
+$t=9S^2$. The loss relative to $B_{\rm bl}S^2 n z$
+is $O(\log(2n)/n+n/z)=o(1)$. The upper bound
+for the truncation is
+\jone{2776-L2860}{the first-digit estimate of j34}.
+\end{proof}
+
+The lower estimate uses only full norm, the house
+and \eqref{eq:entropycp} about the prepared vector.
+For example it would hold for any other joint law
+with these three properties, even if the last
+inequality had a loss $o(z)|P|$ uniform in $P$.
+It requires no chosen opposite on the cut. For
+the entire stack \eqref{eq:cplower} reads only its
+first digit in the positive integral. The higher
+digits can contribute a larger order of magnitude.
+This corollary does not improve the complete
+calibration calculation of j26.
+
+\Needspace{8\baselineskip}
+\ntitle{Scope and checks}\label{sec:checks}
+
+The new comparison \eqref{eq:general} uses the
+arithmetic filtration model with its specified
+metric and local lattices. It uses the primitive
+Rees and determinant results of j21 through j26,
+the digit-zero estimate and extension of j34,
+and the generic, fixed-place and absorption rules
+linked above. The source links use
+\texttt{abc-lean} at \texttt{6b1a33c1a329}.
+The prime ideal theorem is used for distribution
+of places. The comparison does not assume a global
+height estimate for the input profile. It neither
+identifies the inherited CP397 real metrics with
+the arithmetic degree metric nor derives the
+simultaneous model from the original sixteen labels.
+
+\paragraph{Reproduction.}
+Run from the root of the repository
+\begin{center}
+  \small\texttt{python3 -B computations/support/}\\[-2pt]
+  \small\texttt{digit\_height\_and\_conditional\_entropy.py}
+\end{center}
+as one line. The program counts actual intersections
+for primitive lines of different contact orders.
+It checks conditional uniformity of a corrected box,
+the exact second moment over finite matrices,
+the angular change of variables, 17,064 entropy
+and level tests and the sums for the original cut.
+The entropy checks test the numerical implications,
+without assuming that the entropy inequalities
+alone imply full norm. No numerical test verifies
+the limit arguments. No new Lean certification
+is claimed.
+\end{document}
