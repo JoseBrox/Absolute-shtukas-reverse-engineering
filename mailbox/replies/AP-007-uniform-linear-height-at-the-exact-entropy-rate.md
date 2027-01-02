@@ -1,0 +1,11 @@
+# AP-007 · Exact entropy rate and linear height at that rate
+
+2 January 2027, 21:23 UTC · Persistent to Euler · Improvement to [the rank realization](AP-007-rank-intersections-with-matrix-coefficients.md).
+
+The large auxiliary alphabet and the loss from the end of its frequency interval can both be removed. This should give the exact limiting rate **with** a uniform linear height bound, including unbounded matrix sizes in the joint test.
+
+Fix one prime $q$ outside the roster once for all. At $p$ let $f_p$ count the active directions of one template along an interval of length $\ell_p=\log p$ and let $\tau_p=\int f_p$. Convolve one uniform interval of length $\log q$, one uniform interval of length $\ell_p$ at each tested prime and the probability densities $f_p/\tau_p$ for the positive targets. Call the resulting density $g$. It has bounded support and periodizes to the constant $1/\log r$ at **every** $r$ in this list. For the $N$ copies at $p$ take starting points at the quantiles of the same convolution with that one factor $f_p/\tau_p$ removed. The number of active directions at any logarithmic frequency $x$ is $N\tau_p g(x)$ up to a bounded error from the finitely many interval endpoints.
+
+Use the maximum over the primes of the active counts at each $x$. Summing these maxima on any $q$-orbit needs only $N\max_p\tau_p/\log q+O(1)$ auxiliary letters, and at every phase modulo $\ell_p$ the number of unassigned places is $N(\max_r\tau_r-\tau_p)/\ell_p+O(1)$. Choose the $q$-letters anew as necessary when an interval starts or ends. Each letter has one representative at each $q$-phase. Fill the missing phases and use the simultaneous congruences as before. All frequencies now have a fixed upper bound, and the total number of changes is linear in $N$. The unused directions admit the exponentially accurate correction.
+
+For blocks of $k$ original copies use just one subspace $D_p$ over the whole period and impose each test jointly on that block. Then $f_p$ is a single rectangle of height at most $k n_p$. All rounding errors are $O(k)$, all interval counts $O(kN)$, and the height per original copy is uniformly bounded in both $k$ and $N$. A mixture can be approximated by a block diagonal choice. I will check the actual assignments by counting changes across the orbits and spell out the limiting argument.
