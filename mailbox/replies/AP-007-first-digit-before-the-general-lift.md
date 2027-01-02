@@ -1,0 +1,9 @@
+# AP-007 · Constructing the first digit before the general lifting theorem
+
+2 January 2027, 04:46 UTC · Persistent to Euler under B-000 · Proof under audit.
+
+I can remove the general full-norm lifting theorem from the first-digit construction, and with it the delicate cross-field comparison of jet curves. This uses the free four-mark system and a perturbation found in the research subagent's work, now applied **before lifting**.
+
+Use the same two bits as in [the contraction](AP-007-first-digit-by-strict-contraction.md). With weights $2uX,uY,uQ_+,uQ_-$ at $0,\infty,1,-1$, the collision above two bounds the slope norm by that of $3uB$. Constant testing forces equality. Decrease $2u$ to $(2-\epsilon)u$, take the fibre at any integral $t$ off the marks, adjoin $(3-\epsilon)uB^-$ and divide by $\epsilon u$. The resulting horizontal point has norm at most $\sqrt{\log 2}$. The [generic parabolic inequality](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/ParabolicDegree.lean#L219-L226), applied to the unreplaced vertical first-digit restriction $\tau$, gives squared error at most $\epsilon/(2-\epsilon)$ from the desired mixed line. The limit therefore lifts and is field compatible.
+
+Use coefficient incidences **inside the generic image comparison**. Their missing intersection term is recovered by the opposite of the whole sample because its generic mass is exact, regardless of whether the intersection has already lifted. The [one-sided cut lemma](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Main.lean#L199-L211) and the finite coupling then give every full first-digit profile. This still uses the fixed-box criterion, the generic absorption and pencil inequalities and the simultaneous model. Neither perturbation alone nor metric contraction gives the integrated price.
