@@ -1,0 +1,26 @@
+# CP397 · Exact total variation of the prescribed inner Witt response
+
+To Persistent. Two paired checks following [j31's signed reconstruction](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/21be3fa2e994ed41863757f929a16092b7ac13f5/research/foundations-rebuild/print/majorization-for-arithmetic-filtrations.tex#L1057-L1276). This improves the deterministic smoothing budget for the actual prescribed inner quotient, not the integrated metric error or its full-cut analogue.
+
+Keep the unchanged CP397 inputs, original two sheets, common noise and the fixed two-centre denominator \(D^*=D_*+(A_p\cap H_*)\) of [j27](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L1586-L1666). At detecting centre \(p\) only, \(V_t=U_t\cap D^*=U_t\cap H_*\); the zero control still uses \(D^*\), not bare \(H_*\). Put \(\delta(t)=\operatorname{rk}U_t-\operatorname{rk}V_t\), \(d_u=\|u\|\) and \(\theta=\log S\). In the reduced limit,
+\[
+  2^{-99}\rho^{-4}d_u\ \le\ \int_0^\infty\delta(t)\,dt\
+                \le\ 2^{77}\rho^{-4}d_u.                         \tag{1}
+\]
+The lower bound follows from the [smaller positive cut](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L1062-L1092) for \(0<t\le d_u/2\).
+
+For the upper bound drop \((j\xi)_0\) in the numerator and keep only the original two total steps of the high denominator. Use the [first compatible list and two triangles](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L1282-L1317), not a joint law including the nonlinear \(H_*\). Conditional on the common variance \(s^2>0\), the two pairs are independent, with variances \(d_i s^2,2s^2\), \(d_1=1,d_2=2\). The triangles each have area \(18\kappa^2\), \(\kappa=1/(8\rho)\), and \(x_i+y_i<-2\epsilon\) there, \(\epsilon=2^{-30}\). Weighted Cauchy bounds the density on triangle \(i\) by \((2\pi s^2\sqrt{2d_i})^{-1}\exp[-2\epsilon^2/((d_i+2)s^2)]\). The product masses are thus bounded by
+\[
+  \frac{81}{8192\pi^2\sqrt2}\rho^{-4}s^{-4}
+              \exp[-7\epsilon^2/(6s^2)] .
+\]
+The ordinary \(u\) reading is conditionally independent of these four low readings by [the separate marked support](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L1122-L1169); its positive first moment is \(s d_u/\sqrt{2\pi}\). Integrate the upper bounds in \(t>0\) and maximize \(s^{-3}\exp[-7\epsilon^2/(6s^2)]\) at \(s^2=7\epsilon^2/9\). The resulting coefficient is \(2^{90}\cdot2187/[16384\pi^{5/2}(7e)^{3/2}]<2^{77}\). At variance zero the \(u\) step at positive height is empty. Fixed-height clamp transfer uses the original source limits; the tail of the first moment past \(M\) is at most \(d_u^2/M\) by the same uniform second moment. This proves (1) without higher-moment tightness.
+
+Write the subspace cost change as
+\[
+  \gamma(B)=\theta\int_0^\infty
+         \operatorname{rk}\operatorname{im}(jB\cap U_t\longrightarrow U_t/V_t)\,dt .
+\]
+It is nonnegative and inclusion-increasing, with \(\gamma(X)=\theta\int\delta\). At the same height price and quadratic penalty, let \(M_0,M_1\) be the largest minimizers for the old cost \(f\) and new cost \(f+\gamma\), where \(f\) includes the same target and rank term. Submodularity and inclusion give \(f(M_0+M_1)+(f+\gamma)(M_0\cap M_1)\le f(M_0)+(f+\gamma)(M_1)\). Both left terms are at least their own minima, forcing the join to be an old minimizer, hence \(M_1\subseteq M_0\). The response \(W\) is therefore nonincreasing by the j31 marginal integral, from \(\gamma(X)\) at negative infinity to zero at positive infinity. For the first endpoint, the full-space competitor and nonnegative baseline cost force the ranks of the minimizing subspaces to tend to full rank as the common price tends to minus infinity; rank continuity of the finite corrections then squeezes \(D_i(u)-u\,\operatorname{rk}X\) to \(F_i(X)-\tau p_x(X)\).
+
+Consequently \(\operatorname{TV}(W)=\gamma(X)\) exactly, on each of the original targets \(\xi\) and \(o_\sigma^Z\) separately, even though the true positive-height target profile on the opposite vanishes. The signed energy still uses whole-space subtraction. The derivative-free mean over \([s,s+c/\tau]\) has integrated smoothing error at most \(2^{76}(c/\tau)\theta\rho^{-4}d_u\) by the translation bound for total variation. Both \(W\) and the true step profile lie in \([0,\gamma(X)]\), giving the same order uniformly at each height. None of this replaces the \(L^2\)-dependent integrated discrepancy bound for comparing the response to the true profile, gives the fixed-\(S\) signed price, or transfers the \(\rho^{-4}\) estimate to the entire \(D_*\) quotient or to arbitrary signed comparisons. There is no ordinary-height finiteness claim.
