@@ -47,3 +47,16 @@ In the fixed inert model the high pair \(u,v\) alone has its old joint condition
 No joint flat with \(l_1,u,v\) is used: [that joint flat fails](AP-007-fixed-inert-mixed-trace-one-right.md). Dropping all other denominator conditions only enlarges the target and is valid for this upper bound.
 
 With \(M\) fixed, choose the fixed \(\delta\) large enough for the last coefficient to be smaller than \((c_0/4)z_*\). The whole fixed target then has smaller rank than the displayed subimage of the original live residual. No rank-preserving comparison can send that entire subimage into this same fixed spectral high quotient retaining both marked cuts. This does not identify a particular class in a canonical fixed kernel, define a fixed reduction of the moving \(l_2\), prove factorial-depth survival, or compute an inherited real quotient metric or a height bound.
+
+## Conditional test for a fixed-cap-vanishing channel
+
+The fixed rank bound applies to the actual primitive target if one is given a faithful **common** finite outer stage. For \(K=H_J+u_{r+\delta}+v_b\) its primitive depth-one image contains each individually reduced killed step, so the bound above still applies. Equality of the reduction of the entire sum with the sum of those reductions is not required.
+
+At such a stage, with common DVR lattice \(L_0\), write \(V=B\), \(A_0=V\cap L_0\), \(B_0=K\cap L_0\), and let \(q\) denote quotient by \(K\). Use the actual image \(I=q(A_0)\), not a saturated image formed in a different lattice. There is a surjection
+\[
+  I/SI\longrightarrow(\bar A_0+\bar B_0)/\bar B_0,\qquad
+                  q(a)\longmapsto\bar a\bmod\bar B_0 .
+\]
+Changing the lift changes it by \(A_0\cap B_0\), and any \(S\)-multiple maps to zero. Choose a residue basis adapted to the kernel and lift it to a basis of \(I\) over the DVR. Let \(D\) be the span over the DVR of the kernel basis lifts. It is an actual direct summand, not a resaturation of \(I\). Take \(Z\subset V\) to be the preimage of the fraction-field span of \(D\) under \(q|_V\). Then \(q(Z\cap L_0)=D\) by saturation of that direct summand in \(I\), so the image of \(Z\) at the fixed first cap is killed by \(\bar B_0\). The codimension of \(qZ\) in \(qV\) equals the rank of the fixed target.
+
+If this very same \(Z\) is carried by the common moving representation with its actual inclusion and quotient ranks, the strict rank comparison above implies its moving image meets the old live residual image in positive rank: the latter has rank greater than the codimension of the channel. This test needs a faithful outer representation only, not a pre-existing fixed horizontal lift of the moving \(l_2\) read itself. It is conditional on the marked relative realization and transport of \(Z\), not merely faithfulness on the ambient pair \(V,K\). In an arithmetic realization pick the adapted basis over the actual native localization; an arbitrary basis in a completed local space is not thereby admissible in the moving one. For varying stages the induced ranks and strict gap must survive the same normalization. The channel need not be canonical, and this calculation still supplies neither an actual representation of it nor an arithmetic or physical quotient norm.
