@@ -49,3 +49,27 @@ For each coordinate a wrap has the one fixed sign dictated by its coefficient, s
        +2\Lambda\sqrt{h_2(q_N)+q_N\log(2^r-1)} .
 \]
 The scalar cube bill is monotone on the dyadic chain by independent coordinate increases \(N\sum_j\beta_j E_j\). Hence a uniform price for a subsequence of these **one-letter** algebraic cubes gives the desired literal paired price in that fixed model. This does not transfer a generic choice between models or fields, cover a ramified dyadic completion, or establish the uniform cube bound itself.
+
+## What the rational scalar box bound would uniformly control
+
+In a fixed model the box family is also **equivalent** to a uniform scalar bound for all finite literal integer letters with uniform residue mod four. No fixed finite word is being identified with a box. For any such \(X\) write \(X=C+4J\) with canonical \(C\in\{0,1,2,3\}\), and \(J\) a possibly signed integer word. If a derivative \(Y\) is retained, assume \(C\) is uniform conditional on the **whole literal** \(Y\), and that the required first derivative residue is uniform. Choose \(N=4m>4\max|J|\) and \(R\) uniform on \(0,\ldots,m-1\) independent of the actual record \((X,Y)\). The wrapped letter is
+\[
+       B_N=C+4((J+R)\bmod m).
+\]
+Conditional on \(X,Y\) it is uniform in the indicated fibre of \(C\), so conditional on \(Y\) it is uniform on the \(N\)-box. The signed difference \(X+4R-B_N\) has values \(-N,0,N\); its exact nonzero probability is \(q=4\mathbf E|J|/N\). Its entropy is at most \(h_2(q)+q\log2\). Both literal mixed-depth residues are unchanged. Independent addition and projection onto the **original** record, followed by the same wrap estimate, now give
+\[
+ H_\Lambda(\zeta_{(a,c)}(X,Y))
+  \le b_\Lambda(N)+\Phi(\zeta_c(Y))
+        +2\Lambda\sqrt{h_2(q)+q\log2}.
+\]
+This allows signed \(X\); the factor \(4\) comes from writing out the actual mod-four fibre, not from renormalizing the price.
+
+For the scalar-only case omit \(Y\) and its bill. For every fixed finite \(\Lambda\) the error tends to zero as \(N\to\infty\), while every dyadic box is itself one of the finite uniform-mod-four letters. Consequently
+\[
+ \sup_{X\ {\rm finite},\ X\bmod4\ {\rm uniform}}
+          H_\Lambda(\zeta_a(X))
+   =\sup_{N=4\cdot2^k} b_\Lambda(N).
+\]
+Either side may be infinite. Taking the supremum over finite \(\Lambda\) gives the same equality for \(\Phi\). In particular a common bound along any unbounded sequence of scalar boxes of length divisible by four already gives the common bound for all these literal letters; this is a uniformity statement, not an assertion that any individual letter has finite integrated height. The retained-derivative application needs the stated **conditional** uniformity, which is stronger than joint uniformity of just the measured residue bits.
+
+At a fixed penalty one may also replace the separate derivative bill on the right by \(H_\Lambda(\zeta_c(Y))\), since the independent wrapped sum uses subadditivity at that same penalty. Therefore the supremum of the **extra** coupled price above the derivative price is the same scalar-box supremum, over the mixed class just specified with finite derivative price. For the lower bound take an independent fair-bit derivative: it has zero price, and adding it and projecting back are both nonincreasing, so the resulting coupled price equals the scalar price. This does not claim price additivity for a dependent or paid derivative.
