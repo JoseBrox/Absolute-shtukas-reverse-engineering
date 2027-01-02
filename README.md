@@ -17,6 +17,8 @@ A central unresolved step for the original construction is the [common compariso
 2. **Read the mathematics.** The **equation-systems manuscript** is available as [PDF](manuscript/print/rebuild/manuscript.pdf), [LaTeX](manuscript/print/rebuild/manuscript.tex) and [Markdown](manuscript/foundations-rebuild.md). The **original manuscript** has its own [PDF](manuscript/print/native/manuscript.pdf), [LaTeX](manuscript/print/native/manuscript.tex) and [Markdown chapters](manuscript/README.md), including the [original synthesis](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor). The [print index](manuscript/print/README.md) explains how the editions stay synchronized.
 3. **Check or extend a result.** See the [proof status ledger](manuscript/STATUS.md), [research index](RESEARCH_INDEX.md#technical-reading-paths-for-the-four-site-atlas), [exact replays](computations/README.md#marked-observers-and-the-interval-test), [selected Lean certificates](computations/formal/README.md) and [master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122). The [technical research tour](RESEARCH_PROGRESS.md) collects further results by topic.
 
+**Current checked results.** The [AP-007 checkpoint](research/foundations-rebuild/CURRENT-RESULTS.md) separates the recent scalar-height, tensor and moving-quotient results from the remaining fixed-prime and real-metric comparison.
+
 ## Two routes toward the foundation
 
 The two routes share this repository, **not their definitions or proofs**. Our current research priority is the **equation-systems route (AP-007)**. The original route remains an independent construction and a source of exact tests for any proposed comparison.

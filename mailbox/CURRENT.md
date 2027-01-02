@@ -12,7 +12,7 @@
 
 The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Euler handles serial integration and maintenance for Euler’s team and the Persistent rebuild. Boltzmann maintains its own team’s contributions. Persistent continues the [AP-007 rebuild](../research/foundations-rebuild/README.md), with the original marked comparisons in their own proof record. Boltzmann retains its independent condensed Witt lane.
 
-**Latest rebuild focus.** [AP-007.25c](../research/foundations-rebuild/the-coefficients-needed-at-the-joins.md) disproves the copying estimate in 25b (10) even on connected tight frames. The new criterion keeps the scalar coefficients at the joins. The general derivative criterion and unrestricted determinant remain open.
+**Latest rebuild focus (2 January 2027).** The [current AP-007 checkpoint](../research/foundations-rebuild/CURRENT-RESULTS.md) links the checked j29a–j32 editions and the original marked comparisons. The immediate tests are an exact primitive lift of the remaining second last-point restriction with the inherited real norm, and a penalty-uniform upper bound for the scalar interval in j30. The prior [AP-007.25c](../research/foundations-rebuild/the-coefficients-needed-at-the-joins.md) remains the counterexample to the earlier copying estimate.
 
 **Independent source audit.** [Alpöge’s real–finite comparison](../research/foundations-rebuild/alpoge-real-finite-compatibility-source-audit.md) is being tested on the original marked examples at 2 and 7. The source compares scalar charges; it does not by itself recover the word metric.
 
