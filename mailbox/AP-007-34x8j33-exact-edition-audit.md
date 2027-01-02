@@ -15,3 +15,17 @@ A useful consequence for candidate directions: for the same input and varied mar
 Indeed the theorem uses one \(S\) of norm \(R\); add its two pairing lower bounds and use superadditivity in that argument followed by Cauchy–Schwarz. This applies when the same split approximation hypothesis covers both rays. For two orthogonal candidates at least one deficit is at least \((1-1/\sqrt2)R^2\), and exact attainment selects at most one direction. Thus orthogonal candidates cannot both be nearly maximizing on an unchanged marked system. This is a diagnostic for attainment, not a construction of it.
 
 The remaining first-digit gate is the actual same-sample geometry identifying a direction of the prescribed norm and saturated first variation, together with the stated integrated bound for the input heights. j33 now supplies the determinant mechanism under its explicit hypotheses; it does not supply those additional inputs or price the higher digits.
+
+
+### An exact split-axis check for the original scalar direction
+
+There is one useful partial application to the actual j30 direction. Let \(U=U_{4n}\) be the literal uniform finite ordered tuple and \(D=\zeta_a(U)\). It is centered and depends on \(U\), so the [opposite information splitting theorem](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/Family/OppositeInfo.lean#L153-L171) supplies the simultaneous split-axis hypothesis at \(x=t\mathcal I(U)\) for its nonnegative ray, using the same actual tuple in its coefficient frame. In this specific free-axis case the splitting hypothesis is **not** the unverified gate. This does not allow choosing \(x=D\) as a priced varied mark: the common block hypothesis itself forces \(\Phi(x)=0\). For each finite scalar block approximation, each step is an actual sum of some of the blocks; the integral addition map gives step cost at most the sum of their costs plus \(\frac12\log(\#\text{blocks})\). Divide by the factorial scale, apply height recovery for the finite step flag, and use lower semicontinuity under approximation. The converse, that every zero-height tight flag has the required simultaneous blocks, is not asserted.
+
+The free-axis system with every other mark zero does not saturate. Choose \(t=\|D\|/\|\mathcal I(U)\|\), so its generic norm already matches \(\|D\|\). Use a \(4n\)-period minimal mask on \(U\) whose support covers the support of \(a\), for example by repeating each of the bands \((\alpha,5\alpha]\), \((2\alpha,10\alpha]\) \(n\) times and adding \(2n\) periods. Its point is \(\mathcal I(U)\) by the actual j30 period identity. The same-input profile product and Cauchy–Schwarz give
+\[
+  \langle D,\mathcal I(U)\rangle=\int a
+  \ \le\ \sqrt{n\log 5}\,\|D\|,
+  \qquad
+  \|\mathcal I(U)\|^2=4n\log5.
+\]
+The support measure in the integral is that of \(w_n\) (counting digit coordinates and using \(d\mu/\mu\)). A one-mark generic flag has exactly the marked height law, so its derivative in the tested ray is \(\langle t\mathcal I(U),D\rangle\le\|D\|^2/2\). Thus a genuinely mixed marked system with other finite-height inputs is still required; checking the axis splitting and matching the norm alone does not provide the needed variation.
