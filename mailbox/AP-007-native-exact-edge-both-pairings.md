@@ -61,3 +61,21 @@ There is also a rational extension on the *common* raw parameter space \(X_3=0\)
 Fix the common orthogonal complement. The coefficients satisfy \(a^2+2C\lambda^2/K^2=1\); the cross terms cancel, and the inverse uses \(-\lambda\). This preserves both forms and fixes \(z,t\) and the site-three tags. The two-plane formula is its restriction, since the incoming amplitudes there are \((b/C,0)\). For any prescribed protected raw cap the finitely many fixed rational denominators of the projection and of \(C\) can be included in \(L\) with sufficiently large valuations. Then the transformation and its inverse are identity modulo the cap on the actual local raw lattice, since the nonidentity terms have a factor \(\lambda\) or \(\lambda^2\), and \(n,K\) are units there. This is a local raw isometry for one common parameter record in the two embeddings. It does not assert that the transform preserves an arbitrary matching between independently chosen raw records or descends to the old unheld Rees quotient.
 
 Independent checks: native construction by the actual-lattice reviewer, raw source and separate arithmetic replay by the abstract-grid reviewer, and direct coefficient/polarization/reference checks by the maintainer. The first replay checked 1,094 eligible split-prime CRT cases for both slope signs, 6,564 literal record/cap cases and 5,470 bilinear pairing cases across the two physical weightings. The separate replay checked 1,062 Gaussian records at 177 good split primes on the positive benchmark. A separate block-rotation replay used 450 actual held records, including nonleast records, and 800 simultaneous pairing checks. These finite checks support, but are not used in, the proof.
+
+
+## Sharp reference cost for the rational scalar sector
+
+The cost \(2\log P+O(1)\) of the displayed construction is optimal in its **rational scalar** sector on the fixed prepared line. Fix the nonzero integer cross coefficient \(B\) for that actor and write the two corrections as \(j=a z\), \(d=b\bar z\) with \(a,b\in\mathbb Q\). Use \(C/2=N/R\) in lowest terms. Exact norm preservation gives
+\[
+  (N/R)a^2+B a+b^2=0 .
+\]
+The required nonzero auxiliary congruence rules out \(a=0\). Put \(b/a=n/m\) with coprime integers \(m>0,n\), and set \(\widetilde W=N m^2+R n^2\). Then
+\[
+    a=-BRm^2/\widetilde W,\qquad
+    b=-BRmn/\widetilde W .
+\]
+For \(P\nmid 2MBNR\) the read on the whole prepared line implies \(b/M\equiv2P\bmod P^2\), so \(v_P(b)=1\). If both \(m,n\) are units then \(v_P(b)\le0\). If one is not a unit then \(\widetilde W\) is a unit, so exactly one of \(m,n\) is divisible by \(P\), to valuation one. Consequently \(\widetilde W\ge\min(N,R)P^2\).
+
+Since \(\gcd(\widetilde W,m^2)=\gcd(Rn^2,m^2)\mid R\), cancellation in the reduced denominator \(D_a\) is bounded by the fixed constant \(|B|R^2\). Thus \(D_a\gg P^2\). The actual aggregate shifts \(9j,-23j\) force \(j\) integral whenever all changed tags are integral; there is no saturation step. Thus the actual reference parameters lie in \(D_a\mathbb Z[i]\), whose index is \(D_a^2\). Dividing the logarithm by the real rank two gives the lower bound \(2\log P-O(1)\). The construction above attains this leading term with protected caps.
+
+This rules out a uniformly bounded reference cost by tuning these two real rational scalars. It is not a lower bound for complex multipliers, more general Gaussian-limb mixing, other aggregate directions, or the true moving arithmetic residual.
