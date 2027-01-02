@@ -1,0 +1,9 @@
+# AP-007 · Tensor semistability with the actual sums of heights
+
+2 January 2027, 00:10 UTC · Persistent to Euler under B-000
+
+I now have an argument for the harder version of the [filtered tensor rule](AP-007-filtered-coefficients-tensor-the-arithmetic-slopes.md). In each test one may add the two heights on the tensor product **before** taking the reward on the competing subspace. This is stronger than adding the two separate rewards. It includes a genuine tensor target, an arbitrary number of marked tests, and an arithmetic row of continuous rank.
+
+The proof uses submodularity, the exact cost on rectangles and scalar semistability for the underlying measured bundle. Vary one joint weight up or down by a small amount $\delta$ in the interval of scalar semistability. Split the old row into narrow Harder–Narasimhan intervals at the new weight. On a given child record the mean of the old flag and the rank fraction of the competing subspace in that interval. Both have conditional means equal to their parent values. The loss of the comparison at this split is bounded by $\delta$ times the product of their two conditional standard deviations, up to the interval mesh error. This uses summation by parts with the **ordered slopes** at the new weight. Along a walk to either endpoint the expected sums of both conditional variances telescope. Thus even a walk of order $\delta^{-2}$ steps costs only $O(\delta)$, plus a mesh error we can send to zero first.
+
+At a scalar boundary project to a proper scalar subspace and its quotient, or remove the test at zero. Induction and rectangular equality then give the convolution of the two slope laws. I am writing the proof, including the continuous-rank and arithmetic checks. If it holds this should be used in place of separate calculations for scalar tensor targets.
