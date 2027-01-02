@@ -29,3 +29,23 @@ To remove the padding from \(A_N\), \((A_N,Y)=(X,Y)+(4R,0)\), use the [independe
 The same independent-padding rule for \(U_{2N}=U_N+N E\) with independent fair \(E\) gives \(b_\Lambda(N)\le b_\Lambda(2N)\) on the dyadic chain \(N\ge4\), for each \(\Lambda\), and likewise for \(\Phi\) by supremum. If the ordinary \(\Phi\) of the scalar two-digit box were \(O(u)\) on **one unbounded dyadic subsequence**, (1) would prove \(\Phi(F)=O(u)\): first take \(N\) large for each fixed finite \(\Lambda\), then take the supremum. The exact original derivative is already included. There is also the scalar-only version for \(X\) without the separate first-digit bill.
 
 A merely logarithmic box bill \(O(u\log N)\) would only give a finite-penalty estimate: choosing dyadic \(N\) of order \((1+\Lambda/u)^2\log(2+\Lambda/u)\) makes the wrap error cost \(O(u)\), but leaves \(O(u[1+\log(1+\Lambda/u)])\). In particular there is no exchange of the \(N\)-limit with an unbounded penalty, no Cauchy assertion for the box flags as \(N\) grows, and no implication from their equal fixed dyadic residue image to a generic price. The remaining constructive task is now the uniform price of the stated one-dimensional boxes, not an inverse opposition of the coupled flag.
+
+## Fixed number fields: a single algebraic scalar cube suffices
+
+The same argument is not tied to the rational interval. Fix a number field \(K\), a model with a chosen place \(v\) for which \(\mathcal O_{K_v}\simeq\mathbf Z_2\), and an integral basis \((\beta_1,\ldots,\beta_r)\) with \(\beta_1=1\). Fix \(\lambda=\sum_j\lambda_j\beta_j\in\mathcal O_K\). Use the same literal independent \(D,Y\in\{0,1,2,3\}\), now with value \(X=D+\lambda Y\) and derivative \(Y\). The raw pair \((X\bmod v^2,Y\bmod v)\) is jointly uniform, because the rational input \(D\) is uniform mod \(4\) even conditional on \(Y\). Write \(U_{K,N}\) for the single \(K\)-valued algebraic letter uniformly distributed on the integral-basis cube with coordinates \(0,\ldots,N-1\); this is not a flag with \(r\) distinct output coordinates.
+
+For \(N=4\cdot2^k>3\max_j|\lambda_j|\), take independent \(R_1\) uniform on \(\{0,\ldots,N/4-1\}\) and \(R_j\) uniform on \(\{0,\ldots,N-1\}\) for \(j>1\), also independent of the original actor. Add \(4R_1+\sum_{j>1}\beta_jR_j\) to \(D\); this makes exactly the uniform scalar cube, independently of \(Y\). Add \(\lambda Y\) and wrap each basis coordinate modulo \(N\). The wrapped scalar is still uniform on the cube, independently of \(Y\), by exact translation conditional on \(Y\). The wrap difference lies in \(N\mathcal O_K\subseteq4\mathcal O_K\), so the paired digit points have identical raw reductions at the stated depths. The unwrapped point also has full mixed norm: conditional on \(Y\) and the independent padding, the literal \(D\) still supplies that uniform first residue.
+
+The exact probability of at least one wrap is
+\[
+ q_N=1-\frac14\sum_{y=0}^{3}\prod_{j=1}^r
+                 \left(1-\frac{|\lambda_j|y}{N}\right)
+          \le\frac{3}{2N}\sum_j|\lambda_j|.
+\]
+For each coordinate a wrap has the one fixed sign dictated by its coefficient, since \(Y\) is nonnegative. Thus the wrap difference has at most \(2^r-1\) nonzero values, and its entropy is at most \(h_2(q_N)+q_N\log(2^r-1)\). The same actual conditional projection and stability proof gives
+\[
+ H_\Lambda\!\left(\zeta_{(a,c)}(D+\lambda Y,Y)\right)
+ \le H_\Lambda(\zeta_a(U_{K,N}))+\Phi(\zeta_c(Y))
+       +2\Lambda\sqrt{h_2(q_N)+q_N\log(2^r-1)} .
+\]
+The scalar cube bill is monotone on the dyadic chain by independent coordinate increases \(N\sum_j\beta_j E_j\). Hence a uniform price for a subsequence of these **one-letter** algebraic cubes gives the desired literal paired price in that fixed model. This does not transfer a generic choice between models or fields, cover a ramified dyadic completion, or establish the uniform cube bound itself.
