@@ -1,0 +1,1589 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.096}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Lifting on finite samples}
+\hypersetup{pdftitle={Lifting digit filtrations on arbitrary finite samples},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jrleft}[2]{\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jdeg}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jfull}[2]{\swat{Lift/FullNorm/Rules}{#1}{#2}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\jone}[2]{\href{\pbase/1599e94bdd4fec023801a81ed3ce333fa64af533/research/foundations-rebuild/print/the-arithmetic-height-of-a-first-digit-over-a-number-field.tex\#L#1}{\textup{#2}}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\jinfo}[2]{\href{\pbase/259d06bb069fa20320c71cd06e302ef465504c06/research/foundations-rebuild/print/which-digit-filtrations-have-arithmetic-height-zero.tex\#L#1}{\textup{#2}}}
+\newcommand{\jgauss}[2]{\href{\pbase/2887c10ce2db6461eed92b604f81fb097510668a/research/foundations-rebuild/print/arithmetic-height-from-a-single-gaussian-family.tex\#L#1}{\textup{#2}}}
+\newcommand{\bigco}{\mathop{\dot{+}}\displaylimits}
+\newcommand{\jvec}[2]{\href{\pbase/455480abe0d7dd17ede4c300491749671fbb82c8/research/foundations-rebuild/print/a-gaussian-comparison-for-correlated-integer-vectors.tex\#L#1}{\textup{#2}}}
+\newcommand{\FLc}{\mathscr F_{\Theta}}
+\newcommand{\XX}{\mathscr X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\horiz}{\mathcal H}
+\newcommand{\jflags}[2]{\href{\pbase/a01d79431d7c1bf8f18b582f8094a95f33f68977/research/foundations-rebuild/print/flags-of-linear-forms-at-every-digit.tex\#L#1}{\textup{#2}}}
+\newcommand{\jcond}[2]{\swat{Model/Gaussian/Model/ConditionalProjection}{#1}{#2}}
+\newcommand{\jdfl}[2]{\swat{Lift/DigitPoint/DigitFiltration}{#1}{#2}}
+\newcommand{\jext}[2]{\swat{ModP/NearlyUniform/Extension}{#1}{#2}}
+\newcommand{\ZZ}{\mathscr Z}
+\newcommand{\sbt}{\mathbin{\unlhd}}
+
+\begin{document}
+\firstpage{AP-007.34x8j37a}{Lifting digit filtrations on arbitrary finite samples}{
+Generic restriction may shorten a digit filtration.
+We prove that even then it lies in the image of
+the simultaneous arithmetic model. We construct
+its lift from the full readings on an independent
+integer box and its translate, using one conditional
+projection. The result extends to the nested flags
+of linear forms of j37. It absorbs every subordinate
+translation. For linear observations of a full vector,
+taking images of the step subspaces computes the
+entire answer, even for singular matrices.
+The proof keeps all the original observations
+on one sample.}
+
+\paragraph{One letter read twice.}
+Suppose $U$ is uniform on the integers from $0$
+to $q-1$, where $q$ is a prime. On the first
+digit with frequency in $(1,q]$, read the vector
+$(U,U)$ with weights $3,2$. On two independent
+letters this would have squared norm $13\log q$.
+On the stated vector the answer is
+\[
+                        3I(U),
+\]
+of squared norm $9\log q$. Here $I(U)$ is the
+centered information filtration of $U$. The
+arithmetic point has exactly the norm of the
+generic restriction. The loss of $4\log q$
+occurs before asking for a lift.
+
+\paragraph{The distinction.}
+An arbitrary finite law need not come from
+linear observations of a full vector. We construct
+its point without choosing such a presentation.
+On the enlarged sample two flags vanish separately
+under projection, while their sum can have a
+nonzero projection. This is the operation that has
+to survive comparison. Our argument also works
+for a finite expression in several translations,
+with a common auxiliary variable and a prescribed
+order of addition.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{One conditional projection}\label{sec:theorem}
+
+Let $K$ be a number field with ring of integers
+$\cO_K$. A letter is an observation on a finite
+uniform sample. A tuple may have any law with
+finite support and rational probabilities.
+We work in the
+\jdeg{251-L371}{simultaneous arithmetic model of j21}
+over $K$. Write $\horiz$ for its cone of centered
+filtrations, with metric $d$, origin $0$ and
+addition $x\co y$ given by twice the midpoint.
+For a finite observation $T$ let $\horiz_T$
+consist of the centered filtrations fixed by all
+permutations of finitely many sites preserving
+$T$. We say such filtrations depend on $T$.
+Let $\pi_T$ be nearest projection onto this cone.
+
+\paragraph{The weights.}
+Let $L_m=(K^m)^*$ be the space of linear forms.
+A nonnegative filtration $P$ of $L_m$ assigns
+decreasing subspaces $P_s$ to real $s$, equal
+to $L_m$ for $s\le0$, zero for sufficiently
+large $s$, and satisfying $P_s=\bigcap_{u<s}P_u$.
+A basis adapted to it assigns each basis vector
+a height, so $P_s$ is the span of those of
+height at least $s$.
+
+At frequencies $\mu>0$ use measure $d\nu=d\mu/\mu$.
+Fix a bounded measurable integer $h(\mu)\ge0$
+with compact support in $(0,\infty)$. Write
+$\Theta(\mu,j)=\one_{\{0\le j<h(\mu)\}}$ on
+digits $j=0,1,\ldots$. Denote by $\FLc(L_m)$
+the fields $F=(F_{\mu j})$ of nonnegative
+filtrations with heights zero off $\Theta$ and
+\begin{equation}\label{eq:nested}
+              (F_{\mu,j+1})_s\subseteq (F_{\mu j})_s
+                                       \qquad(s>0).
+\end{equation}
+We also use $\Theta$ for the scalar field of
+filtrations with these indicator heights.
+
+Use measurable fields of finite squared norm up
+to almost everywhere equality. It is enough to
+ask that step subspaces at positive rational
+thresholds be measurable in the countable set
+of $K$-subspaces. Write $G\sbt F$ for inclusion
+of all positive steps, position by position.
+
+Two filtrations have a common adapted basis. At
+each position let $f_i,g_i$ be the corresponding
+heights of $F,G$. Put
+\[
+  \|F\|^2=\sum_{i,j}\int f_i^2\,d\nu,\qquad
+  d(F,G)^2=\sum_{i,j}\int (f_i-g_i)^2\,d\nu .
+\]
+One adds by taking heights $f_i+g_i$ in that basis.
+Equivalently, suppressing the position,
+\begin{equation}\label{eq:add}
+             (F\co G)_s=\sum_{u+v\ge s} F_u\cap G_v .
+\end{equation}
+These rules are independent of choices, and
+addition preserves \eqref{eq:nested}. In a fixed
+basis, the corresponding heights are just
+\emph{profiles}, nonnegative functions decreasing
+weakly in the digit index.
+
+\paragraph{The input on full samples.}
+Write $j_{\rm gen}$ for the isometric generic
+map from the arithmetic cone. For bounded
+coordinate profiles $g$ on a vector $V$ of
+algebraic integer letters let $\tau_g(V)$ be
+their generic restriction, defined precisely
+in Section~\ref{sec:gen}. The usual digit point
+$P_V(g)$ is obtained by projecting this restriction
+onto the centered arithmetic image and pulling
+back. Call a vector \emph{full on $\Theta$} if
+the generic restriction at the $m$ common
+indicator profiles has norm $\|\Theta\|$.
+For any such vector $A$ the
+\jflags{115-L251}{realization theorem of j37}
+gives an additive homogeneous isometry
+\[
+                   \XX_A:\FLc(L_m)\longrightarrow\horiz_A
+\]
+agreeing with the usual points on bounded
+profiles in any fixed basis, after clearing
+denominators on its linear forms.
+
+\begin{theorem}\label{th:lift}
+Let $V$ take values in $\cO_K^m$ on any finite
+sample. Choose $A$ independent of $V$ and full
+on $\Theta$. For $F\in\FLc(L_m)$ set
+\begin{equation}\label{eq:def}
+     \boxed{\quad \ZZ_V(F)=
+       \pi_V\big(\XX_A(F)\co\XX_{A+V}(F)\big).\quad}
+\end{equation}
+This is well defined, independent of the choice
+of $A$, and unchanged by enlarging $\Theta$ and
+continuing the heights by zero. The map is
+positively homogeneous and satisfies
+\[
+  \|\ZZ_V(F)\|\le\|F\|,\qquad
+  d(\ZZ_V(F),\ZZ_V(G))\le2d(F,G).
+\]
+For every $G\sbt F$,
+\begin{equation}\label{eq:absorb}
+      \XX_A(G)\co\ZZ_V(F)=\XX_{A+V}(G)\co\ZZ_V(F).
+\end{equation}
+If $V$ is full on $\Theta$, then $\ZZ_V=\XX_V$.
+For any bounded list of coordinate profiles $g$
+giving $F$, irrespective of fullness,
+\begin{equation}\label{eq:lift}
+               j_{\rm gen}\ZZ_V(F)=\tau_g(V),
+                    \qquad \ZZ_V(F)=P_V(g).
+\end{equation}
+\end{theorem}
+
+One may always use independent rational integer
+coordinates of $A$ uniform in $[0,M!)\cap\Z$
+for all sufficiently large $M$. Indeed choose
+a prime $q$ such that an interval $(a,qa]$ covers
+the support, and an integer $H\ge\sup h$.
+Uniform residues modulo $q^H$ suffice by the
+\jfull{388-L428}{integer full norm rule}, using
+$H$ identical periods. This argument proves
+existence. No prime is selected in \eqref{eq:def}.
+The construction uses the full realizations of
+j37 and their arithmetic model as input.
+
+\paragraph{What can be lost.}
+Let $R\subseteq K^m$ be the span of the differences
+of values of $V$ of positive probability. Write
+$r=\dim R$ and $N_R=R^\perp\subseteq L_m$ for its
+annihilator. For every $F$ let $\bar F$ be the
+filtration of $R^*$ whose positive steps are the
+images of those of $F$ under restriction. Also
+write $F^0$ for the filtration of $L_m$ with positive
+steps $F_s\cap N_R$. These are nested fields and,
+in a basis adapted at a position to $F$ and $N_R$,
+\begin{equation}\label{eq:mass}
+               \|F\|^2=\|F^0\|^2+\|\bar F\|^2 .
+\end{equation}
+
+\begin{theorem}\label{th:detect}
+For $r=0$ the point $\ZZ_V(F)$ vanishes. For
+$r>0$ there is an explicit $\eta>0$ depending
+only on the law, the field and the common support
+such that for every $F\in\FLc(L_m)$,
+\begin{equation}\label{eq:bound}
+        \boxed{\quad \eta\|\bar F\|^2\le
+                   \|\ZZ_V(F)\|^2\le\|\bar F\|^2 .\quad}
+\end{equation}
+One may take
+\begin{equation}\label{eq:eta}
+       \eta=\min_{D\subsetneq G}
+          \frac{\ent(Y\bmod D)}{\log|G/D|},
+             \qquad G=(\Z/q^H\Z)^r .
+\end{equation}
+Use a degree-one unramified place over $q$
+and $H\ge1$ covering the support as above.
+Here $Y$ is the residue of $V$ in coordinates
+of its affine span normalized at that place
+as in Section~\ref{sec:entropy}. The minimum
+is over proper additive subgroups and $\ent$
+is Shannon entropy with natural logarithms.
+
+If $V=b+C U$ for a constant $b$, a linear map
+$C$ over $K$ and $U$ full on $\Theta$, one has
+\begin{equation}\label{eq:image}
+                \ZZ_V(F)=\XX_U(C^*F).
+\end{equation}
+The positive steps on the right are the images
+$C^*(F_s)$ under composition with $C$.
+The upper bound in \eqref{eq:bound} is an equality
+in this case.
+\end{theorem}
+
+In particular the point vanishes exactly when
+almost every positive step consists of forms
+constant on the sample. This holds even when
+the heights are supported on arbitrarily small
+subsets of a fixed frequency interval. In the
+example on page 1 the two coordinate forms have
+the same image on the diagonal. Their positive
+steps give that line up to height three.
+Equation~\eqref{eq:image} and the
+\jfull{402-L420}{box information identity}
+give the stated $3I(U)$. In particular
+\eqref{eq:def} need not preserve addition.
+The two separate single-coordinate readings of
+weight one each give $I(U)$, whereas the joint
+reading still gives $I(U)$.
+
+\Needspace{8\baselineskip}
+\ntitle{Metric facts and independent observations}
+\label{sec:rules}
+
+Use the polarization
+$\pair xy=(\|x\|^2+\|y\|^2-d(x,y)^2)/2$.
+The cones in use are complete CAT(0) cones.
+Each pair spans a Euclidean sector. In particular
+$(1-t)x\co t y$ denotes the point at fraction $t$
+on the geodesic, and
+\begin{align}
+  d((1-t)x\co t y,z)^2
+    &\le(1-t)d(x,z)^2+t d(y,z)^2
+                    -t(1-t)d(x,y)^2 ,\label{eq:cat}\\
+  d(x\co z,y\co z)&\le d(x,y),\qquad
+       \pair{x\co y}z\ge\pair xz+\pair yz .\label{eq:super}
+\end{align}
+Pairing with $z$ is $\|z\|$-Lipschitz. When
+equality holds in the pairing inequality we say
+$x,y$ split $z$. One may rotate the three arguments.
+In particular
+\begin{equation}\label{eq:split}
+    (x\co a z)\co(y\co b z)=(x\co y)\co(a+b)z
+                                      \qquad(a,b\ge0).
+\end{equation}
+See \jflags{303-L342}{the cone and splitting rules}.
+
+We shall use the CAT(0) quadrilateral inequality
+in the following form,
+\begin{equation}\label{eq:quad}
+ \left| \pair ax-\pair ay-\pair bx+\pair by\right|
+                                  \le d(a,b)d(x,y).
+\end{equation}
+For completeness, write the left side as the
+absolute value of the alternating sum of four
+squared distances divided by two. With the sign
+giving a nonnegative difference, the sum of
+the two diagonal squares is bounded by the sum
+of the four side squares, by applying
+\eqref{eq:cat} to the midpoint of one diagonal
+and using the triangle inequality for the other.
+This proves the bound
+$\tfrac12(d(a,b)^2+d(x,y)^2)$. Replace $a,b$
+by $t a,t b$ and $x,y$ by $x/t,y/t$ and optimize
+in $t>0$ to obtain \eqref{eq:quad}.
+
+\paragraph{Projection.}
+Nearest projection onto a closed convex cone
+$D$ is nonexpanding. If $p=\pi_D x$, then for
+$u\in D$,
+\begin{equation}\label{eq:proj}
+      d(x,u)^2\ge d(x,p)^2+d(p,u)^2,\qquad
+                  \pair xp=\|p\|^2 .
+\end{equation}
+Use \eqref{eq:cat} near $p$ and minimize on
+the ray through $p$. Thus the projection is zero
+if $x$ is orthogonal to the entire cone.
+
+We use the centered cones throughout. Conditional
+projection of a centered flag is centered. It can
+equivalently be taken in the full cone of fixed
+flags. Indeed the centered flags form a closed
+convex cone invariant under the permutations,
+so projecting a fixed flag there gives a fixed
+centered flag at least as near the given input.
+We use the same convention in the generic cones.
+
+\paragraph{Finite samples.}
+The following are properties of the specified
+model. They hold also in the entropy cones at
+the individual generic stages when no full
+arithmetic reading is involved.
+\begin{enumerate}
+\item Arbitrarily many independent copies are
+available. Observations of the same finite joint
+law can be matched by local permutations after
+taking a common refinement, by matching the
+fibres in a finite uniform product. On independent
+observations the centered flags are orthogonal,
+their sum projects to the respective terms,
+and products with a test on one of the observations
+see just its term. For disjoint copies sums of
+centered arithmetic flags have squared norm the
+sum of squared norms. See
+\swat{\swfam/EntropyCone}{164-L295}{centered
+conditional projections and products} and
+\jinfo{449-L508}{the copy rule}.
+\item If $A$ is independent of $S$, $T$ a function
+of $S$ and $z$ depends on $(T,A)$, then
+$\pi_S z=\pi_T z$. If instead $z$ depends on $S$,
+then $\pi_{T,A}z=\pi_T z$. These two
+\jcond{320-L364}{conditional projection rules}
+allow one to omit an unused observation in
+different positions.
+\item On the arithmetic side, independent full
+vectors are jointly full on their common support.
+For $A$ full there, independent of $T$, and
+$W=W(T)$ an integral vector of the same size,
+$A+W$ is full there and
+\begin{equation}\label{eq:perp}
+       \XX_{A+W}(F)\ \perp\ \horiz_T.
+\end{equation}
+For two full readings $B,B'$ on a common sample
+and $F$ of heights bounded by $c$,
+\begin{equation}\label{eq:perturb}
+       d(\XX_B(F),\XX_{B'}(F))
+                      \le2c\sqrt{\ent(B-B')}.
+\end{equation}
+Use the \jgauss{457-L494}{joint criterion} and
+\jflags{837-L921}{independent translation lemma}
+with approximation for unbounded $F$ in
+\eqref{eq:perp}. In particular a constant shift
+does not change $\XX_B$.
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\ntitle{Why the auxiliary observation disappears}
+\label{sec:exchange}
+
+We recall the \jdeg{1284-L1366}{exchange argument
+of j21}. Let $X,Y$ be closed convex subcones and
+let $b$ project to zero in both. For $x\in X$,
+$y\in Y$ suppose, at some $c>0$,
+\begin{equation}\label{eq:exchange}
+        c b\co x=c b\co y,\qquad
+                   \pair bx=\pair by=0.
+\end{equation}
+Then $\pi_X(c b\co y)=x$ and $\pi_Y(c b\co x)=y$.
+For example pairing the sum with $b$ proves
+that every point of $X$ is at distance at least
+$c\|b\|$ from it, and $x$ attains this distance.
+One may increase $c$ by working in each sector.
+Thus for any finite list of such pairs one can
+use a common $c$. The displayed maps are contractions,
+so the correspondence is isometric.
+
+It extends to the closed cones generated under
+nonnegative scaling and $\co$ by the respective
+lists. For scaling, scale $c$ as well. For two
+pairs, both contractions at a common $c$ must
+preserve the midpoints since the endpoint distance
+is preserved. The midpoints again satisfy
+\eqref{eq:exchange} by the
+\jdeg{1313-L1356}{converse in j21}.
+Finally take limits. In particular any common
+closed convex subcone orthogonal to $b$ can be
+included, paired with itself. Projections onto
+it agree for corresponding points, by equality
+of distances to every element of the subcone.
+This uses no cancellation in the cone.
+
+\begin{lemma}\label{lem:system}
+Let $W$ range over any finite list of functions
+of $T$ taking values in $\cO_K^m$. Take two
+full auxiliary vectors $A,B$ independent of
+one another and of $T$, jointly. The correspondence
+\[
+           \XX_{A+W}(F)\ \longleftrightarrow\
+                   \XX_{B+W}(F)
+\]
+for all these $W$ and $F\in\FLc(L_m)$ extends to
+an isometry as above fixing $\horiz_T$.
+\end{lemma}
+
+\begin{proof}
+Use $X=\horiz_{T,A}$, $Y=\horiz_{T,B}$, with
+\[
+                        b=\XX_{A-B}(\Theta).
+\]
+It is orthogonal to both cones by \eqref{eq:perp},
+first translating $-B$ by $A$, then $A$ by $-B$.
+For each $W$ the pair $(A+W,B+W)$ is jointly full
+by the same translation rule on the pair $(A,B)$.
+In this realization $b$ is the scalar field
+$\Theta$ on the subspace
+\[
+                D=\{(\ell,-\ell):\ell\in L_m\}.
+\]
+Indeed one can complete the differences to a
+basis and use the prescription on full samples.
+More generally, on any full vector one can read
+a field on independent linear forms by embedding
+its positive steps into the whole space of forms.
+This follows first on basis profiles by completing
+a basis and then on all fields by the
+\jflags{576-L790}{construction by layers}.
+
+For heights of $F$ at most $c$ the sums of
+filtrations in \eqref{eq:exchange} have, at an
+occupied position and $0<s\le c$, the steps
+\[
+                  D+(F_s,0)=D+(0,F_s).
+\]
+At higher levels both are zero, since $D$ meets
+each factor in zero. This proves the equal sums
+by \eqref{eq:add} and j37, with no change to $W$.
+Use closure for unbounded fields.
+\end{proof}
+
+Taking $T=V$, $W=0,V$ proves independence of
+the auxiliary in \eqref{eq:def}. For two choices
+not initially independent one may compare both
+to a fresh third choice. The same argument works
+on enlarging $\Theta$, using a vector full on
+the larger support. It also shows independence
+for \emph{any} expression in the indicated
+translated flags and centered flags on $T$,
+with nonnegative dilations and specified binary
+additions, followed by projection to a
+closed convex subcone of $\horiz_T$.
+
+One can also add the same $J=J(T)$ to every
+$W$ without changing projected expressions.
+In the comparison between $(A+J+W)$ and $(B+W)$
+use $b=\XX_{A+J-B}(\Theta)$. Both orthogonalities
+and the computation with $D$ are unchanged.
+The new common summand depends on the prescribed
+shift, and all differences of the $W$ are retained.
+
+Homogeneity in Theorem~\ref{th:lift} follows from
+homogeneity of projection. Since $\pi_V\XX_A(F)=0$,
+contraction gives
+\[
+  \|\ZZ_V(F)\|\le d(\XX_A(F)\co\XX_{A+V}(F),\XX_A(F))
+                      =\|F\|.
+\]
+Contraction in each argument gives the stated
+factor two for changes of the field. For $V,V'$
+on a common finite sample $T$ we may use the same
+$A$ independent of $T$, and replace both projections
+by $\pi_T$ by the conditional projection rule.
+Thus \eqref{eq:perturb} also gives
+\begin{equation}\label{eq:lip}
+ d(\ZZ_V(F),\ZZ_{V'}(F))
+          \le 2c\sqrt{\ent(V-V')}\qquad(F\sbt c\Theta).
+\end{equation}
+
+\paragraph{Change of coordinates.}
+If $C:K^m\to K^l$ is surjective, initially with
+integral entries, then $CA$ is full on the same
+support. Use it as auxiliary for $CV$, and project
+to $V$ instead of $CV$ by the conditional rule.
+Reading the independent rows of $C$ in the two
+full realizations proves
+\begin{equation}\label{eq:surj}
+                   \ZZ_{CV}(G)=\ZZ_V(C^*G).
+\end{equation}
+For $C$ a nonzero scalar the right side is
+unchanged. This allows clearing denominators
+in the general surjective case when $CV$ is
+integral, or defining the same construction
+for finite letters over $K$ itself.
+
+\Needspace{8\baselineskip}
+\ntitle{Images of linear maps}\label{sec:image}
+
+First suppose $V=b+C U$ as in
+Theorem~\ref{th:detect}. By \eqref{eq:lip}
+and \eqref{eq:surj} we can omit the constant
+and clear denominators. Use $A$ independent of
+$U$. In the full chart on $(A,U)$ the positive
+steps of the two flags being added are
+\[
+  \{(\ell,0):\ell\in F_s\},\qquad
+  \{(\ell,C^*\ell):\ell\in F_s\}.
+\]
+For the second, the rows on $(A,U)$ are independent
+whatever the rank of $C$. At a positive threshold
+$s$ the contributions to \eqref{eq:add} using just
+one positive threshold span $F_s\oplus C^*F_s$.
+Those using two positive thresholds have zero
+second coordinate and together give
+$F_{s/2}\cap\ker C^*$ on the first. Indeed at least
+one of the two thresholds is at least $s/2$ and
+the equal split attains the whole intersection.
+Consequently the sum is exactly
+\begin{equation}\label{eq:kern}
+     \XX_A(F\co F^{\ker C^*})\co\XX_U(C^*F),
+               \qquad (F^{\ker C^*})_t=F_t\cap\ker C^*
+                      \quad(t>0).
+\end{equation}
+This time the summands are on independent factors.
+Project to $U$, equivalently to $V$ for the
+original expression by the conditional rule.
+This proves \eqref{eq:image}, including the
+claim for $V$ full in Theorem~\ref{th:lift}.
+
+For arbitrary $V$ put $a=\XX_A(F)$,
+$c=\XX_{A+V}(F)$ and $k=\XX_A(F^0)$.
+Every form in $N_R$ is constant on $V$.
+Hence $k=\XX_{A+V}(F^0)$ by reading the field
+on a basis of $N_R$ and using invariance under
+constant shifts.
+
+As $a\co k$ depends only on $A$, it projects
+to zero on $V$. Thus
+\begin{equation}\label{eq:upper}
+   \|\ZZ_V(F)\|\le d(a\co c,a\co k)
+                         \le d(c,k)=\|\bar F\|.
+\end{equation}
+This proves the upper bound, including vanishing
+for $r=0$. In the preceding linear case,
+$R\subseteq\im C$ and therefore
+$\|\bar F\|\le\|C^*F\|$ by the step ranks.
+The isometry in \eqref{eq:image} forces equality.
+
+\Needspace{8\baselineskip}
+\ntitle{A uniform bound for conditional averaging}
+\label{sec:means}
+
+The projection in \eqref{eq:def} has an approximation
+by a finite number of additions. Its error does not
+depend on the sizes of the alphabets.
+
+\begin{lemma}\label{lem:mean}
+Let $A_1,A_2,\ldots$ be independent copies of one
+auxiliary, jointly independent of $T$. Let $z_i$
+be centered flags on $(T,A_i)$ carried into one
+another by the corresponding permutations fixing
+$T$. Put $p=\pi_T z_i$, the same for all $i$, and
+\[
+ m_1=z_1,\qquad
+ m_{k+1}=\frac{k}{k+1}m_k\co\frac1{k+1}z_{k+1}.
+\]
+In each of the arithmetic and generic cones,
+\begin{equation}\label{eq:mean}
+             d(m_N,p)^2\le\frac{d(z_1,p)^2}{N}
+                            \le\frac{\|z_1\|^2}{N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The conditional projection of $z_{k+1}$ to
+$(T,A_1,\ldots,A_k)$ is $p$ by independence.
+This is the cone containing $m_k$.
+By \eqref{eq:proj},
+\[
+       d(m_k,z_{k+1})^2\ge d(m_k,p)^2+d(z_{k+1},p)^2 .
+\]
+
+Use this bound for the subtracted term in
+\eqref{eq:cat} to obtain
+\[
+       (k+1)^2 d(m_{k+1},p)^2
+                   \le k^2 d(m_k,p)^2+d(z_1,p)^2 .
+\]
+Sum the recurrence and use $0$ as a competitor.
+\end{proof}
+
+For $z_i=\XX_{A_i}(F)\co\XX_{A_i+V}(F)$ and
+$T=V$ the resulting error in distance is at most
+$2\|F\|/\sqrt N$. The $A_i$ are copied, and
+\emph{the same $V$} occurs at every step.
+There is no assertion about regrouping the
+recursive sums.
+
+\begin{lemma}\label{lem:projection}
+Let $z$ be a centered arithmetic flag on $(T,A)$
+with $T,A$ finite and independent. Suppose
+$j_{\rm gen}z$ has representatives $z_\lambda$
+which are centered at the generic stages and
+depend on the same pair there. Then
+\begin{equation}\label{eq:project}
+             j_{\rm gen}(\pi_T z)=[\pi_T z_\lambda].
+\end{equation}
+Brackets mean the iterated metric limit. The
+right side is nearest projection of $j_{\rm gen}z$
+onto the iterated limit of the stagewise centered
+cones on $T$.
+\end{lemma}
+\begin{proof}
+For fixed $N$ carry the representatives by the
+same local permutations as the arithmetic copies.
+The embedding is equivariant and preserves
+geodesics since it is an isometry. Thus the
+image of the mean of the copies is represented
+by their stagewise means. By \eqref{eq:mean} the
+latter lie, in the limit, within $\|z\|/\sqrt N$
+of the right side of \eqref{eq:project}. On the
+arithmetic side the means converge to $\pi_T z$.
+Take $N\to\infty$ last. The projection property
+follows by passing \eqref{eq:proj} to the limit
+against bounded representatives.
+\end{proof}
+
+The same conclusion holds for representatives
+depending on a fixed finite $S$ and projection
+to any fixed $T$. To see this take a common
+multiple $M$ of the denominators of the
+conditional probabilities of $S$ given $T$.
+Divide $M$ labels according to these probabilities
+over each $T$ value. After a uniform refinement,
+assign each outcome with given $(T,S)$ its label
+uniformly among the corresponding labels. Then
+the label $A$ is uniform independent of $T$, and
+$S$ is a function of $(T,A)$. Apply the lemma.
+The hypothesis on representatives matters.
+Invariance in a limit by itself was not used
+to infer exact invariance at the stages.
+
+\Needspace{8\baselineskip}
+\ntitle{Absorbing smaller translations}\label{sec:absorb}
+
+We prove \eqref{eq:absorb}. Use a further full
+vector $A_0$, independent of $V$ and all
+$A_i$, which we can take of the desired law
+for the auxiliary in that equation. Write
+\[
+  \begin{aligned}
+  a_0&=\XX_{A_0}(G),& c_0&=\XX_{A_0+V}(G),\\
+  a_i&=\XX_{A_i}(F),& c_i&=\XX_{A_i+V}(F),&
+  b_i&=\XX_{A_0-A_i}(G)\quad(i\ge1).
+  \end{aligned}
+\]
+In each of the full pairs $(A_0,A_i)$ and
+$(A_0+V,A_i+V)$ we have
+\begin{equation}\label{eq:abpair}
+       a_0\co a_i=b_i\co a_i,\qquad
+       c_0\co c_i=b_i\co c_i .
+\end{equation}
+Indeed, for every positive threshold the first
+equality reads
+\[
+      (G_s,0)+(0,F_s)=
+               \{(\ell,-\ell):\ell\in G_s\}+(0,F_s).
+\]
+The two subspaces in each sum meet in zero
+and $G_s\subseteq F_s$. The second equality is
+the very same calculation on the translated pair.
+
+Each of $a_0,c_0,b_i$ is orthogonal to the
+entire centered cone on $(V,A_1,\ldots,A_N)$
+by \eqref{eq:perp}. Thus \eqref{eq:split} allows
+the regroupings
+\begin{align*}
+          a_0\co(a_i\co c_i)
+      &=(a_0\co a_i)\co c_i=(b_i\co a_i)\co c_i\\
+      &=b_i\co(a_i\co c_i)\\
+      &=a_i\co(b_i\co c_i)=c_0\co(a_i\co c_i).
+\end{align*}
+The same splitting rule says that adding $a_0$
+or $c_0$ to this cone preserves each geodesic
+combination. Therefore $a_0\co m_N=c_0\co m_N$
+for the means based on $z_i=a_i\co c_i$.
+Equation~\eqref{eq:mean} proves \eqref{eq:absorb}.
+
+\paragraph{A distance on translations.}
+For a fixed field $F$, and joint observations
+$V,W$ independent of a common full $A$, put
+\[
+          d_F(V,W)=d(\XX_{A+V}(F),\XX_{A+W}(F)).
+\]
+By Section~\ref{sec:exchange} it is independent of
+$A$ and equals $d_F(V-W,0)$. Applying $\pi_V$ to
+the sum in \eqref{eq:def} and to $2\XX_A(F)$
+gives the first of the bounds
+\begin{equation}\label{eq:dshift}
+              \|\ZZ_V(F)\|\le d_F(V,0)
+                                      \le 2\|\ZZ_V(F)\| .
+\end{equation}
+For the second, the two full readings are each
+at distance $\|\ZZ_V(F)\|$ from their common sum
+with $\ZZ_V(F)$ by \eqref{eq:absorb}.
+The triangle inequality holds on a joint sample.
+After the proof of Theorem~\ref{th:detect} this
+gives a metric modulo differences on which all
+the positive steps are constant almost everywhere.
+
+\Needspace{8\baselineskip}
+\ntitle{Comparison with the generic restriction}
+\label{sec:gen}
+
+Here we use the main arithmetic input, namely
+exact lifting for full readings. The comparison
+is necessary to identify \eqref{eq:def} with the
+original digit construction. We have not taken
+commutation with conditional projection as part
+of that input.
+
+\paragraph{The stages.}
+At a factorial stage $n$ and a degree-one prime
+over the generic prime $p$, let
+\[
+           G_{n,p}=(\Z/p^n\Z)^m,\qquad
+                    \bar U=U\bmod p^n
+\]
+using the specified degree-one map on algebraic
+integers. For coordinate profiles $g$ use the
+\jdfl{116-L141}{spectral digit family} $u_g$ at
+this stage. It assigns a centered flag $u_g(B)$
+to each uniform $G_{n,p}$-valued $B$, compatibly
+with local permutations. It weights digit $j$
+of coordinate $i$ by $g_{ij}(\mu)$ in the
+window $(1/n!,p/n!]$, $0\le j<n$, and adds the
+coordinate readings. For common compact support
+the prescribed positions eventually lie in the
+window, and $\|u_g(B)\|=\|g\|$ eventually by the
+\jdfl{394-L405}{uniform norm rule}.
+
+Given $U$ on a finite sample take $B$ uniform
+independent of the entire sample. Define
+\begin{equation}\label{eq:rest}
+     R_U u=\pi_U\big(u(B)\co u(B+\bar U)\big),
+                     \qquad \tau_g(U)=[R_U u_g] .
+\end{equation}
+This is the actual
+\jdfl{227-L263}{limit digit filtration}. Indeed
+\jext{82-L105}{restriction on a uniform pattern}
+agrees with projection to $\bar U$, equivalently
+to $U$ by the conditional rule. Take the generic
+limit at each $n$, then the factorial limit.
+The auxiliary $A$ used in \eqref{eq:def} stays
+fixed throughout.
+
+\paragraph{A common summand in the generic cones.}
+We specify the part of the
+\jdeg{1733-L1834}{uniform comparison of j21}
+that we use. Write $u\le v$ for the following
+order of centered families on the same group.
+For independent uniform $B_1,B_2$,
+\[
+           u(B_1+B_2)\co v(B_2)=u(B_1)\co v(B_2).
+\]
+A family $u$ is self-absorbing when $u\le u$.
+Let $v=u_\Theta$ with $\Theta$ on every coordinate.
+For $U$ full on $\Theta$ put $S_U=B+\bar U$.
+Then for any self-absorbing $u\le c v$ at the
+stages with a fixed $c>0$, the limiting pair
+\[
+                       [R_Uu],\qquad [u(S_U)]
+\]
+satisfies \eqref{eq:exchange} with $b=[v(B)]$.
+Moreover the norm of the projection of $v(B)$
+to $S_U$ is bounded at the stage by
+\begin{equation}\label{eq:loss}
+       \big(\|v(B)\|^2-\|R_Uv\|^2\big)^{1/2}.
+\end{equation}
+This tends to zero precisely by fullness.
+These assertions follow from the
+\jext{163-L211}{restriction loss inequalities}.
+They concern sums with the same $B$, including
+when several $U$ are used.
+
+For $g\le c\Theta$ coordinatewise, $u_g$ is
+self-absorbing and below $c v$. This is the
+\jdfl{167-L180}{linear translation rule} with
+the identity matrix. It also applies on changing
+to an integral matrix $M$ of nonzero determinant
+and using $u(B)=u_g(MB)$. Indeed $M$ is invertible
+on the residue group eventually. Self-absorption
+then follows by replacing both uniform arguments
+by their images, and the bound by $c v$ uses
+the same rule with $M$ on the translating
+argument.
+
+For $U$ full on $\Theta$ we have
+\begin{equation}\label{eq:basis}
+      j_{\rm gen}\XX_U(F)=[R_Uu],\qquad u(B)=u_g(MB),
+\end{equation}
+when $F$ uses these profiles in the basis of rows
+of $M$. Indeed $R_Uu=R_{MU}u_g$ at the good
+stages by \eqref{eq:rest}, since $M$ is invertible
+over $K$ and $MB$ is uniform. Use
+\jinfo{518-L678}{j35, exact lifting at full norm},
+which uses the
+\swat{Lift/FullNorm/Main}{369-L480}{full norm
+lifting argument of the source}.
+
+\paragraph{One comparison for the list.}
+As in Lemma~\ref{lem:system}, take $A$ full
+independent of $T$, and functions $W$ of $T$.
+At the stages put
+\[
+           S=B+\bar A,\qquad b=[u_\Theta(B)] .
+\]
+Let $X$ and $Y$ be the iterated limits of the
+centered fixed cones on $(T,A)$ and $(T,S)$,
+respectively. These include the common limiting
+cone on $T$. We have
+\begin{equation}\label{eq:orth}
+                     \pi_X b=\pi_Y b=0 .
+\end{equation}
+For $X$ this is independence. For $Y$, project
+at each stage. The observation $T$ is independent
+of $(A,B)$, and $S$ is a function of $(A,B)$.
+Thus $\pi_{T,S}u_\Theta(B)=\pi_Su_\Theta(B)$.
+Now use \eqref{eq:loss} for $A$ and pass to
+the limit in \eqref{eq:proj}. Every point on
+$T$ in the common limiting cone is orthogonal
+to $b$ by stagewise independence.
+
+Apply \eqref{eq:basis} and the preceding
+comparison to $U=A+W$. This vector is full
+by independent translation. It gives simultaneous
+pairs in $X,Y$,
+
+\begin{equation}\label{eq:pairs}
+             j_{\rm gen}\XX_{A+W}(F)\
+                      \longleftrightarrow\
+                         [u_g(M(S+\bar W))].
+\end{equation}
+The same $b$ works for every $W$ and every
+basis in this formula. Equations
+\eqref{eq:orth} and \eqref{eq:exchange} give an
+isometry fixing the whole limiting cone on $T$.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:lift}]
+In \eqref{eq:pairs} take $M=1$, $T=V$ and
+$W=0,V$. Add the two pairs. The projections of
+the two sums to the limiting cone on $V$ agree.
+On the left, the representatives in
+\eqref{eq:basis} depend on $(V,A)$, so the
+projection is $j_{\rm gen}\ZZ_V(F)$ by
+Lemma~\ref{lem:projection}. On the right
+$S$ is uniform independent of $V$ at every
+stage. Thus the stagewise projections give
+$\tau_g(V)$ exactly by \eqref{eq:rest}. Its
+distance to the centered arithmetic image is
+zero and its unique lift is the digit point.
+This proves \eqref{eq:lift}.
+\end{proof}
+
+\paragraph{Finite systems of mixed flags.}
+For a field of finite data, decompose it into
+its layers, the successive subspaces at positive
+thresholds weighted by the lengths of the threshold
+intervals. Each layer has a single chain along
+the digits at each frequency. On finitely many
+measurable frequency pieces take adapted bases
+for the chains and extend the profiles by zero
+outside their pieces. By
+\jflags{392-L474}{j37, the basis prescription}
+and \jflags{576-L665}{the layer construction},
+adding these terms recovers the full realization.
+Apply the same expression on the right of
+\eqref{eq:pairs} to define the corresponding
+uniform values in the limit. The isometry makes
+them independent of the choices.
+
+Approximate general fields by finite data
+in the field metric, as in j37. Thus the same
+comparison holds for finite expressions of
+nonnegative dilations and binary sums on arbitrary
+fields with the same list of shifts, followed by
+projection to the original sample $T$. For the
+finite approximants Lemma~\ref{lem:projection}
+applies using sums of the representatives from
+\eqref{eq:basis}. For limits use contraction and
+the two isometries. These are assertions about
+the resulting projections. Sums inside them
+cannot in general be replaced by sums of the
+individual projections.
+
+\Needspace{8\baselineskip}
+\ntitle{Uniform residues from independent copies}
+\label{sec:entropy}
+
+Here we prepare a test of the lower bound in
+Theorem~\ref{th:detect}. The definition of
+$\ZZ$ will not be changed.
+
+\paragraph{Choice of coordinates.}
+Take an unramified degree-one place $\mathfrak q$
+of $K$ over a prime $q$ such that a period
+$(a,qa]$ covers the frequency support. Such
+places exist for arbitrarily large $q$, for
+instance by the prime ideal theorem. One can
+also use any such place and $H$ periods of ratio
+$q$ whose multiplicity covers $h(\mu)$. The
+\swat{Lift/FullNorm/Criterion}{97-L111}{residue
+criterion} gives fullness on $\Theta$ for any
+finite vector of algebraic integers with jointly
+uniform residues modulo $\mathfrak q^H$. Here
+$\cO_K/\mathfrak q^H\simeq\Z/q^H\Z$.
+
+For $r>0$ choose $r$ differences making a basis
+of $R$ with minimal $\mathfrak q$-valuation of
+their determinant in one fixed basis of $R$.
+Let $J:K^r\to K^m$ have these columns. By Cramer's
+rule the coordinates in this basis of every
+difference lie in the local ring at $\mathfrak q$.
+Fix a value $v_0$ of $V$ and multiply by a common
+$d\in\cO_K\setminus\mathfrak q$ clearing
+denominators there. We obtain
+
+\begin{equation}\label{eq:lattice}
+      d(V-v_0)=J U,\qquad U\in\cO_K^r,\qquad
+                  Y=U\bmod\mathfrak q^H\in G .
+\end{equation}
+The differences of values of $Y$ include the
+standard coordinate vectors multiplied by a unit.
+Thus they generate $G$ additively. Formula
+\eqref{eq:eta} gives $0<\eta\le1$. Other minimizing
+bases are related by invertible local matrices
+since they span the same local module of differences.
+The corresponding changes of $Y$ are translations
+and automorphisms of $G$. They leave the minimum
+unchanged.
+
+\begin{lemma}\label{lem:compress}
+Let $G$ be a nontrivial finite abelian group
+and $Y$ a random variable in it whose differences
+of values generate $G$. Define $\eta$ by
+\eqref{eq:eta} with this $G,Y$. For independent
+copies $Y_1,\ldots,Y_n$ and any $0<\alpha<\eta$
+there are integer matrices $M_n$ with
+$k=\lfloor\alpha n\rfloor$ rows and $n$ columns
+such that the total variation distance from the
+law of $M_n(Y_i)_i$ to the uniform law on $G^k$
+tends to zero.
+Conversely, any such sequence of matrices
+satisfies $\limsup k/n\le\eta$.
+\end{lemma}
+\begin{proof}
+For each proper subgroup $D$ write $H_D=\ent(Y\bmod D)$.
+Fix $\epsilon>0$ with
+$H_D-\epsilon>\alpha\log|G/D|$ for every $D$.
+On $G^n$ keep just the words whose image
+in each $(G/D)^n$ has probability at most
+$\exp(-n(H_D-\epsilon))$ under the original
+product law. Write $p$ for the resulting
+subprobability and $m$ for its mass. The weak
+law for the negative log probabilities, applied
+to the finite list of quotients, gives $m\to1$.
+
+Choose matrix entries independently and uniformly
+modulo the exponent of $G$. For two input words
+$x,y$, let $D$ be the subgroup generated by
+$x_i-y_i$ over all $i$. One row applied to the
+difference is uniform on $D$, since the map
+from the row of coefficients is a surjective
+homomorphism to $D$. The probability of equal
+outputs is $|D|^{-k}$. Write $p_M$ for the image
+of $p$. Pairs generating $G$ contribute at most
+$m^2|G|^{-k}$ to $\E\sum_z p_M(z)^2$. For a
+proper $D$ bound the weight of the pairs by
+that of all pairs equal in $(G/D)^n$. The latter
+is at most $m\exp(-n(H_D-\epsilon))$. Therefore
+\[
+  \E\, |G|^k\sum_{z\in G^k}
+           \big(p_M(z)-m|G|^{-k}\big)^2
+    \le \sum_{D\subsetneq G}|G/D|^k
+                            e^{-n(H_D-\epsilon)}=o(1).
+\]
+Cauchy--Schwarz and restoration of the omitted
+mass prove existence of a deterministic choice.
+
+For the converse apply the same matrix after
+passing to any quotient $G/D$. The input has
+entropy $nH_D$. The output is within total
+variation $\delta_n\to0$ of a uniform variable
+on $(G/D)^k$, so its entropy is at least
+\[
+            (1-\delta_n)k\log|G/D|-\log 2 .
+\]
+Indeed couple to the uniform variable with
+mistake probability at most $\delta_n$ and
+first specify whether a mistake occurred.
+Entropy cannot increase under the deterministic
+matrix. Dividing by $n$ and taking the minimum
+proves the upper bound.
+\end{proof}
+
+Use Lemma~\ref{lem:compress} for the residues
+in \eqref{eq:lattice}. On the same sample as
+$n$ copies of $U$, allowing a uniform refinement,
+take a correction $\Delta$ in $(\cO_K^r)^k$
+so that
+\begin{equation}\label{eq:corr}
+        U'=M_n(U_i)_i+\Delta
+\end{equation}
+has uniform residues modulo $\mathfrak q^H$.
+Use a coupling realizing the total variation
+distance, and fixed representatives of the
+residue differences with zero representing zero.
+All laws and the coupling have rational masses.
+Then
+\[
+           \ent(\Delta)\le\log 2+o(1) k\log |G|=o(n).
+\]
+Thus $U'$ is full on the common support. The
+rate in \eqref{eq:eta} is sharp for this matrix
+construction at the stated place and depth.
+We do not claim it gives the largest possible
+lower bound on the arithmetic norm.
+
+\Needspace{8\baselineskip}
+\ntitle{A translation by a matrix of observations}
+\label{sec:matrix}
+
+Write $F^{[k]}$ for the direct sum of $k$ identical
+fields in the $k$ blocks of linear forms. Rows
+of an integer $k$ by $n$ matrix $M$ act on a
+tuple $(V_1,\ldots,V_n)$ of vectors in $K^m$ by
+using the same coefficients on all coordinates.
+Take independent copies $V_i$ of a finite letter
+vector $V$, and a jointly full $k$-block vector
+$A$ independent of these copies. Put
+\[
+            W_i=\ZZ_{V_i}(F),\qquad W=\bigco_i W_i.
+\]
+We may use disjoint sites for the copies and
+the auxiliary. Thus $\|W\|^2=n\|\ZZ_V(F)\|^2$.
+
+\begin{lemma}\label{lem:matrix}
+For every such $M$,
+\begin{equation}\label{eq:many}
+    \XX_{A+M(V_i)_i}(F^{[k]})\co W
+                        =\XX_A(F^{[k]})\co W .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Remove one column at a time, omitting zero
+columns. For the column $i$, denote by $B$ the
+auxiliary plus all other shifts still present.
+It is jointly full by independent translation,
+and independent of $V_i$. An invertible change
+of the $k$ blocks brings column $i$ to the first
+coordinate vector. It preserves the repeated
+field since it preserves the direct sum of
+copies of every step. Denominators can be
+cleared by \eqref{eq:surj}, or the first
+coordinate of the column can be left multiplied
+by a nonzero scalar.
+
+In the new coordinates the two full readings
+differ only on block one, by a shift by $V_i$.
+Each reading is the sum of its first term
+and the term on the remaining blocks by j37.
+Each of these terms and their sum are orthogonal
+to $W_i$, by \eqref{eq:perp} or independence.
+So they split $W_i$. Apply \eqref{eq:absorb}
+to the first block and regroup by \eqref{eq:split}.
+The two readings now give the same result
+after adding $W_i$.
+
+Finally each whole reading is orthogonal to
+all centered flags on the original tuple by
+\eqref{eq:perp} applied to the original auxiliary.
+It therefore splits the decomposition of $W$
+into $W_i$ and the remaining flags. This gives
+the same equality after adding $W$, as required.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:detect}]
+First take $F$ of bounded heights. By
+\eqref{eq:lip} and \eqref{eq:surj}, replace
+$V$ by $d(V-v_0)=J U$ from \eqref{eq:lattice}
+without changing its point. Fix $0<\alpha<\eta$
+and use \eqref{eq:corr}, taking $A$ independent of
+the entire enlarged sample. Write
+\[
+  \begin{aligned}
+   x&=\XX_A(F^{[k]}),&
+   c&=\XX_{A+J M_n(U_i)_i}(F^{[k]}),\\
+   y&=\XX_{A+J U'}(F^{[k]}),&
+   b&=\XX_A((F^0)^{[k]}).
+  \end{aligned}
+\]
+
+Here $J$ acts in each block. By \eqref{eq:perturb},
+$d(c,y)=o(\sqrt n)$ since $J\Delta$ has entropy
+$o(n)$. On the full chart $(A,U')$ one has
+\begin{equation}\label{eq:bprod}
+     \pair xy=\pair by=\|b\|^2=k\|F^0\|^2,
+                    \qquad d(y,b)=\sqrt k\,\|\bar F\|.
+\end{equation}
+Indeed, on a block the intersection of the
+steps of $x$ and $y$ at positive thresholds
+$s,t$ consists of
+$(\ell,0)$ for $\ell\in F_{\max(s,t)}\cap N_R$.
+The same is true with $x$ replaced by $b$.
+These are exactly the dimensions computing
+the product of the kernel filtration with
+itself. Equation~\eqref{eq:mass} gives the distance.
+
+Set $p=x\co W=c\co W$ by Lemma~\ref{lem:matrix}.
+As $y$ is orthogonal to $W$ by \eqref{eq:perp},
+\[
+      \pair py\ge\pair cy+\pair Wy
+                     \ge k\|F\|^2-o(n).
+\]
+On the other hand $\pair pb=\pair xb$ by
+independence. Thus \eqref{eq:quad} gives
+\[
+ \begin{aligned}
+   k\|\bar F\|^2-o(n)
+        &\le \pair py-\pair xy-\pair pb+\pair xb\\
+        &\le d(p,x)d(y,b)
+                   = \sqrt{nk}\,\|\ZZ_V(F)\|\,\|\bar F\|.
+ \end{aligned}
+\]
+If $\|\bar F\|>0$, divide by $n$, take the limit
+and then let $\alpha\uparrow\eta$. The case of
+zero norm follows from \eqref{eq:upper}.
+For unbounded fields truncate the heights at a
+common level. The quotient fields are truncated
+in exactly the same way, so the bounds pass
+to the limit by continuity.
+\end{proof}
+
+\begin{example}
+Let $V$ take values $0,1$ with probabilities
+$1-p,p$, $0<p<1$ rational, in $K=\Q$.
+For profiles on one digit in one period of ratio
+$q$ the only proper subgroup in \eqref{eq:eta}
+is zero. Thus
+\[
+  \frac{-p\log p-(1-p)\log(1-p)}{\log q}\|F\|^2
+             \le\|\ZZ_V(F)\|^2\le\|F\|^2 .
+\]
+This test includes indicators of arbitrary
+measurable subsets of the period. For $p=1/2$
+and $q=2$ both bounds agree.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Arithmetic height of the lift}\label{sec:price}
+
+In the same model write $\Phi$ for the integrated
+arithmetic height with the original unit metric.
+On each step use the infimum of limiting negative
+degrees of representatives of that rank class,
+with the primitive lattices, normalized rank
+and division by the factorial scale. Integrate
+over the step parameter, using the lower
+semicontinuous convention of
+\jdeg{2768-L2889}{j21}. Put
+\[
+          H_\Lambda(x)=\inf_y\{\Phi(y)+\Lambda d(x,y)\}
+                         \qquad(0\le\Lambda<\infty).
+\]
+Write $\HH$ for $\Phi$ or for $H_\Lambda$ at
+one fixed penalty. These heights are nonnegative,
+positively homogeneous, subadditive under $\co$,
+invariant under local permutations and
+nonincreasing under conditional projection.
+See \jflags{792-L856}{the height and sample rules}.
+Therefore
+\begin{equation}\label{eq:fee}
+ \HH(\ZZ_V(F))\le
+           \HH(\XX_A(F))+\HH(\XX_{A+V}(F)).
+\end{equation}
+Alternatively, the recursive means of
+Section~\ref{sec:means} have the same upper bound.
+Use lower semicontinuity. In particular any
+isometric comparison preserving the two full
+readings on all the copies also preserves the
+resulting point, without asking it to preserve
+arbitrary conditional projections.
+
+\paragraph{Every units digit.}
+On a vector $V$ of $m$ letters put bounded
+nonnegative profiles $g_i$ of bounded variation
+on digit zero, supported on $[a,b]\subset(0,\infty)$.
+Let $M_i$ be the house of $V_i$, namely the maximum
+of $2$ and the absolute values over all embeddings
+and sample values. Then
+\begin{equation}\label{eq:first}
+      \Phi(P_V(g))
+       \le C_K\sum_i \big(\log M_i+\log(b/a)\big)
+                            \int t\,(Dg_i)^-(dt).
+\end{equation}
+Here $(Dg_i)^-$ is the negative variation measure,
+including the drop to zero. Take $A$ uniform on
+a product of integer intervals $[0,2^l)$ with
+$2^l>b/a$ minimal among positive powers of two.
+The $l$ adjacent periods cover the prescribed
+interval on digit zero, so both readings on the
+right of \eqref{eq:fee} are full. They are the
+sums of their single-coordinate readings by
+j37. Each house is at most $M_i+2^l$, and
+\eqref{eq:first} follows by the
+\jone{243-L303}{first-digit theorem of j34}.
+This does not require $P_V(g)$ itself to be
+a sum of coordinate readings.
+
+\paragraph{Several digits under a joint Gaussian bound.}
+Use the \jvec{387-L466}{hypotheses and normalization
+of j36a, Theorem 3}. In particular a product
+of orders of total rank $e$ has fixed integer
+bases and a full list of maps into $\cO_K$,
+called sheets. Their reductions are distinct
+at the required places. Denote the factors by
+$i$ and the eligible rational prime by $Q$.
+For this application suppose the support lies
+in one period $(t/Q,t]$ on the first $h$ digits,
+with heights at most $A_0$. Write $D_i$ for the
+sum of the integrals of the profiles against
+$d\mu$ on factor $i$, and $D=\sum_i D_i$.
+
+Assume the joint Gaussian estimate
+\[
+  H_{L_\sigma}(P_{F_\sigma}(g))\le D\log\sigma+B+o(1),
+               \qquad L_\sigma/(\log\sigma)^{3/2}\to\infty
+\]
+on the same profiles, along a sequence of powers
+of $Q$ tending to infinity. Here $F_\sigma$ has
+the finite rational approximations of j36a to
+the independent lattice Gaussians of width $\sigma$.
+Take $c_i\ge1$ with
+$\sum_i |v_i-w_i|^2/c_i^2\le1$ for any two values
+$v,w$ of $V$ in the given bases. Then, without
+fullness of $V$,
+\begin{equation}\label{eq:transfer}
+ \Phi(P_V(g))\le\sum_i D_i\log c_i+4B+D\log e
+                         +O_Q(e A_0 t h^2).
+\end{equation}
+
+Indeed take $A$ uniform on a product of the
+coefficient boxes $[0,Q^h)$ and use all sheets.
+Both readings on the right in \eqref{eq:fee}
+are full, by the \jfull{388-L428}{uniform box
+rule}. Apply j36a to both with power exponent
+one and amplitude $Q A_0$. The box has Euclidean
+diameter at most $R_0=\sqrt e\, Q^h$. For $A$ use
+all scales $R_0$, and for $A+V$ use $(1+R_0)c_i$
+by the triangle inequality. The extra logarithmic
+term is at most $D\log(R_0(1+R_0))$. Since
+$D\le e A_0 t h$, this proves \eqref{eq:transfer}.
+In particular the coefficient of the logarithm
+of the original diameter is unchanged. This costs
+a second application of the joint estimate and
+does not assert that the Gaussian hypothesis holds.
+
+\Needspace{8\baselineskip}
+\ntitle{A priced right operand}\label{sec:paid}
+
+We give an application of the lower estimate.
+A nonzero change of a letter can be arbitrarily
+rare. We shall still detect it at a penalty
+of logarithmic size in the multiplier.
+
+We use the ordered lattice comparison of
+\jgauss{495-L621}{j36}. At a place $v$ write
+$\beta_v(x,u)$ for the ordered gain of the
+steps of $x$ in the Rees lattice of $u$.
+It is computed by changing the primitive
+lattice lengths on the steps, subtracting the
+whole-row change at nonpositive levels and
+integrating in the prescribed units. We use
+the actual images in the ambient caps. Physical
+depth tends to infinity before the factorial
+limit. No coefficient depth below is used as
+a physical depth.
+
+For a finite set of places with weights
+$w_v=\log\Norm v/[K:\Q]$, take a fixed right
+operand $u$ and put
+\[
+         w=\sum_v w_v,\quad L=w\|u\|,\quad
+                 \cT(x)=\sum_v w_v\beta_v(x,u).
+\]
+Here $\Norm v$ is the residue field size. We
+recall the required arithmetic inputs,
+\begin{gather}
+      \pair xu\le\beta_v(x,u)\le\|x\|\,\|u\|,\qquad
+                  |\cT(x)-\cT(y)|\le Ld(x,y),\label{eq:sand}\\
+             \Phi-\cT\quad\text{is subadditive under }\co .
+                                                       \label{eq:sub}
+\end{gather}
+The latter is the
+\jrleft{958-L1043}{changed determinant inequality
+of j26}. The gain is positively homogeneous
+in the \emph{left} variable. We do not scale
+it as a linear function of the right variable.
+
+\begin{proposition}\label{pr:paid}
+Suppose $\|x\|=\|y\|$, take $u=R_0 y$ with
+$R_0>0$ and let
+\[
+    \epsilon=w R_0\|y\|^2-\cT(x),\qquad C=H_{2L}(y).
+\]
+
+Then $\epsilon\ge0$ and
+\begin{equation}\label{eq:paid}
+ H_{2L}(x)\ \ge\
+    \left(\sqrt{w R_0/2}\,d(x,y)-\sqrt C\right)_+^2
+                                                     -\epsilon .
+\end{equation}
+One may replace $C$ by any upper bound for it.
+\end{proposition}
+\begin{proof}
+Use
+\[
+      J(a)=\inf_z\{\Phi(z)-\cT(z)+L d(a,z)\}.
+\]
+It is homogeneous and subadditive by \eqref{eq:sub}
+and contraction of addition. By \eqref{eq:sand}
+one has $-\cT(a)\le J(a)\le H_{2L}(a)-\cT(a)$.
+Apply the lower bound to $x\co s y$ and the
+upper bound separately to $x$ and $s y$.
+Since $\cT(y)=w R_0\|y\|^2$ by \eqref{eq:sand},
+for every $s\ge0$ we obtain
+\[
+ \begin{aligned}
+   H_{2L}(x)+\epsilon+s C
+     &\ge w R_0(1+s)\|y\|^2-\cT(x\co s y)\\
+     &\ge w R_0\|y\|\big((1+s)\|y\|-\|x\co s y\|\big)\\
+     &\ge \frac{wR_0\,d(x,y)^2}{2}\frac{s}{1+s}.
+ \end{aligned}
+\]
+Indeed $\|x\co s y\|^2=(1+s)^2\|y\|^2-s d(x,y)^2$.
+The case $y=0$ is immediate. The supremum of
+$D s/(1+s)-s C$ over $s\ge0$ for $C,D\ge0$ is
+$(\sqrt D-\sqrt C)_+^2$ by differentiation, or
+a limit when $C=0$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Logarithmic growth with no residue condition on the shift}
+\label{sec:application}
+
+Use the rank-$e$ ring and sheets of
+Section~\ref{sec:price} and the ordered comparison
+of j36 at the places over $Q$. We no longer assume
+any Gaussian height bound. Take $h\ge1$, $b>0$
+and a uniform box $A$ of the least integer
+representatives in $[0,Q^h)$ on each coefficient.
+Let $V$ be any independent nonconstant finite
+letter in the ring. Read $A,V$ on the $e$ sheets,
+with the same profiles on each. Set
+\[
+  \Theta(\mu,j)=\one_{(b/Q,b]}(\mu)\one_{j<h},\qquad
+  f(\mu,j)=\frac{\mu}{b}\one_{(b/Q,b]}(\mu)\one_{j=0}.
+\]
+Thus $\|f\|^2=e(1-Q^{-2})/2$ in the repeated
+field. For $n\ge1$ put
+\[
+    x_g=P_{A+Q^n V}(g),\qquad y=P_A(f),\qquad
+       C=\Phi(y),\qquad \delta=\tfrac12 d(x_f,y)^2 .
+\]
+
+\begin{theorem}\label{th:shift}
+The number $C$ is finite and $\delta$ is independent
+of $n$. With $r$ the dimension of the span of
+differences of the sheet vector of $V$ and $\eta$
+from \eqref{eq:eta} for the support of $f$, we have
+\begin{equation}\label{eq:delta}
+               \delta\ \ge\ \frac{\eta r}4(1-Q^{-2})>0 .
+\end{equation}
+At $\Lambda_n=2 n b(\log Q)\|f\|$,
+\begin{align}
+ H_{\Lambda_n}(x_f)&\ge
+             \left(\sqrt{nb(\log Q)\delta}-\sqrt C\right)_+^2 ,
+                                                 \label{eq:lowerf}\\
+ H_{\Lambda_n}(x_\Theta)&\ge
+             \left(\sqrt{nb(\log Q)\delta}-\sqrt C\right)_+^2-C .
+                                                 \label{eq:lowert}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The box is full and $P_A(\Theta)=I(A)$ by the
+\jfull{394-L421}{box identity}. All translated
+readings are full on this support. The sheets
+jointly distinguish elements since their matrix
+in the fixed basis is nonsingular, so $r>0$.
+We have $C<\infty$ by \eqref{eq:first}. Also
+$d_f(Q^n V,0)=d_f(V,0)$. Indeed one may
+replace the independent auxiliary by $Q^n A$
+by Lemma~\ref{lem:system}, then remove the
+nonzero scalar from both readings by j37.
+Equations \eqref{eq:dshift} and \eqref{eq:bound}
+give \eqref{eq:delta}, since the image field
+has rank $r$ on its support and scalar height
+$\mu/b$.
+
+\paragraph{The right change.}
+At every $v\mid Q$, take $u=nb\,y$. For the
+length-one list at $v$ the profile $A_{n,1}$
+of \jgauss{833-L920}{j36} is exactly $nb f$.
+Both $A$ and $A+Q^n V$ are uniform modulo $Q$
+and the letters are congruent modulo $Q^n$.
+By \jgauss{921-L1034}{j36, Lemma 7, second identity}
+the right operands $nb\,y$ and $nb\,x_f$ give
+the same Rees point there. This uses the
+arbitrary-lift statement, with the original
+Frobenius phases. No independence or uniformity
+of residues of the quotient of the difference
+by $Q^n$ is required. Hence
+\[
+           \beta_v(x_f,u)=\beta_v(x_f,nb\,x_f)
+                                      =nb\|f\|^2
+\]
+by \eqref{eq:sand}. The weights at these places
+sum to $\log Q$ since $Q$ is unramified.
+Proposition~\ref{pr:paid} with $\epsilon=0$ proves
+\eqref{eq:lowerf}.
+
+\paragraph{Returning to all digits.}
+Choose a finite uniform pattern $T$ determining
+$V$ and independent of $A$. Put $I=I(T)$ and
+$B=I(A,T)=I(A)\co I$. By the
+\jflags{856-L921}{independent translation rule}
+\[
+               x_\Theta\co I=B,\qquad
+                  x_f\co I=y\co I .
+\]
+The three flags $x_\Theta,x_f,x_\Theta\co x_f$
+are all orthogonal to $I$, by \eqref{eq:perp}
+on the common full chart. Thus the splitting
+rule gives
+\[
+           x_\Theta\co(y\co I)
+           = x_\Theta\co(x_f\co I)=B\co x_f .
+\]
+For the chosen uniform presentation take the
+opposite information flag $B^-$ with the negative
+information weights. Both $I$ and $B^-$ have
+zero height. By the
+\swat{ModP/Family/OppositeInfo}{98-L171}{opposite
+information identity}, $(B\co x_f)\co B^-=x_f$
+since $x_f$ is centered on that presentation.
+Consequently $H_{\Lambda_n}(x_f)\le
+H_{\Lambda_n}(x_\Theta)+C$, as required.
+This cancellation did not use a complement
+$\Theta-f$ as a digit profile.
+\end{proof}
+
+For instance $V$ can be one rational integer
+bit, with an arbitrarily small fixed rational
+probability of one. The lower coefficient is
+positive for every such law and may tend to zero
+with that probability. In the scalar case
+over $\Q$ one can take the same prime $Q$ in
+\eqref{eq:eta} with just one digit for $f$.
+Then $\eta=\ent(V)/\log Q$. In particular
+\[
+     \liminf_{n\to\infty}
+           \frac{H_{\Lambda_n}(x_\Theta)}{nb}
+                   \ge \tfrac14(1-Q^{-2})\ent(V).
+\]
+
+\Needspace{8\baselineskip}
+\ntitle{Scope and checks}\label{sec:scope}
+
+The new lifting statement uses full-norm lifting on
+auxiliary samples, the isometric generic reduction
+and the conditional projection and independence
+laws of the simultaneous arithmetic model. It
+does not construct that model from the original
+sixteen symbols. It does not show that a fixed
+physical reduction commutes with conditioning.
+In Theorem~\ref{th:shift} the comparison at
+a fixed place instead uses the explicit
+length-one change of the right Rees point.
+The logarithmic lower bound concerns the
+positive operand. It makes no assertion about
+cancellation against a prescribed opposite.
+The operation with $B^-$ is a specified free
+identity on a uniform auxiliary presentation.
+
+The accompanying Python file checks the subspace
+calculations for changes of full auxiliary and
+singular linear observations, the conditional
+mean estimate on exact finite examples, the
+quotient probabilities in the proof of
+Lemma~\ref{lem:compress}, and the scalar
+inequality for the charged test. These are finite
+checks. The metric limit and arithmetic arguments
+are mathematical proofs using the stated inputs.
+No new Lean verification is claimed.
+
+\paragraph{Origin of the argument.}
+The intrinsic-height collaborator proposed the
+conditional means for lifting incomplete profiles,
+and the use of translation distance to test very
+sparse directions. The single common summand,
+the treatment of systems of mixed flags, the
+quotient entropy estimate and the optimized
+priced comparison above develop those arguments.
+
+\end{document}
