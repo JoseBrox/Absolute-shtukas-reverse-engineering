@@ -46,3 +46,22 @@ Here \(M\) is large enough that the strip is below the conditional mean. The bou
 Central restrictions here can also be approximated by rational steps in the interval argument, as in j27. The measured moving relabeling fixes \(P_2,H_{\rm fix},(l_2)_\ell\), so the conclusion transfers to \(W^+\) in the same moving diagram. The common-noise comparison has the same scope as in the existing measured trim.
 
 **What this forces and does not force.** The residual cannot be discarded as rank zero after the horizontal quotient. It lives inside an actually marked precursor with the old \(u\) step retained, and a faithful primitive representative preserving that step would have to account for its positive fixed-\(S\) enlargement under the literal old Rees inclusion. The lower bound is for an intersection of *projected* subspaces. It proves neither equality nor inequality with the image of the raw intersection, and neither a fixed-\(S\) lattice representation on the two old restrictions nor the inherited real infimum comparison. In particular no nonzero surviving raw conjugate read is inferred solely from this positive rank.
+
+
+## The surviving kernel requires a mixed relation between two named steps
+
+Enlarge the same \(M\), if needed, so that \(M\ge2J\) where \(J=\Omega-b=c+6\kappa-t\). In the same projected \(D=q_f(P_2)\), mark
+\[
+ A_0=q_f(P_2\cap(x_{0,2})_J),\qquad B_0=q_f(P_2\cap(l_2)_J).
+\]
+On the common \((x_{0,2},l_2,T_2,C_2^*)\) flat, \(C_2^*=x_{0,2}+l_2\). Thus the original \(P_2\) is the sum of those two unprojected steps: every joint value in it has \(x_{0,2}\ge J\) or \(l_2\ge J\). It follows that \(D=A_0+B_0\).
+
+Let \(R=E\cap L\) be the positive residual just proved. It lies in \(q_f((y_2)_b)\). In the separate \((x_{0,2},y_2,T_2,C_2^*)\) and \((l_2,y_2,T_2,C_2^*)\) flats, the corresponding \(J\)-step and the \(b\)-step meet only at \(T_2\ge J+b=\Omega\). Those meets stay zero after projection: each of the two flat calculations separately includes \(H_{\rm fix}\), whose second-block term is a \(T_2\) step and whose first-block terms are on the disjoint first \((l_1,T_1)\) frame. This does not assume compatibility of the mixed \(R\) with that kernel. Hence \(R\cap A_0=R\cap B_0=0\).
+
+Put \(C_0=A_0\cap B_0\). In the canonical direct sum \(D/C_0=(A_0/C_0)\oplus(B_0/C_0)\), \(R\) embeds and projects injectively onto each of two positive-rank pieces. It is the graph of the resulting isomorphism between them. Equivalently, for the quotient \(p:D\to D/R\) by this **tested** residual, both \(p|_{A_0}\) and \(p|_{B_0}\) are injective but
+\[
+          (p(A_0)\cap p(B_0))/p(C_0)\ \simeq\ R .
+\]
+For \(r=a-b\), the map sends \(r\) to \(p(a)\) modulo \(p(C_0)\); changing the decomposition changes \(a\) only by an element of \(C_0\). This is an overlap of the two named images with the same positive lower bound as the residual, despite zero intersections with either named step alone.
+
+Therefore a fixed-place comparison cannot assemble this residual from separate intersections with these two named components. If a candidate finite primitive comparison represents the graph by an isomorphism \(T:U_A\to U_B\), the projected graph on old lattice level \(i\) is \((U_A\cap A_i)\cap T^{-1}(B_i)\) on the first piece, and its actual \(T\)-image on the second, for the literal projected old lattices \(A_i,B_i\). Equating these with the two whole independently computed sections requires \(T(U_A\cap A_i)=U_B\cap B_i\) at **both** levels; a match of separate ranks is insufficient. Here \(p\) is not the unrestricted full-moving quotient, and no such fixed-place \(T\), raw numeric read, or preservation of the old real norm has been established.
