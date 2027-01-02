@@ -1,0 +1,2414 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.096}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\shorttitle}{Filtrations of functions}
+\hypersetup{pdftitle={Filtrations of functions on finite samples},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\info}{\mathcal I}
+\newcommand{\jfull}[2]{\swat{Lift/FullNorm/Rules}{#1}{#2}}
+\newcommand{\jinfo}[2]{\href{\pbase/259d06bb069fa20320c71cd06e302ef465504c06/research/foundations-rebuild/print/which-digit-filtrations-have-arithmetic-height-zero.tex\#L#1}{\textup{#2}}}
+\newcommand{\jgauss}[2]{\href{\pbase/2887c10ce2db6461eed92b604f81fb097510668a/research/foundations-rebuild/print/arithmetic-height-from-a-single-gaussian-family.tex\#L#1}{\textup{#2}}}
+\newcommand{\jflags}[2]{\href{\pbase/a01d79431d7c1bf8f18b582f8094a95f33f68977/research/foundations-rebuild/print/flags-of-linear-forms-at-every-digit.tex\#L#1}{\textup{#2}}}
+\newcommand{\jlift}[2]{\href{\pbase/0fb3c4216aa31a510467778af790d72bc7758d96/research/foundations-rebuild/print/lifting-digit-filtrations-on-arbitrary-finite-samples.tex\#L#1}{\textup{#2}}}
+\newcommand{\cen}{\mathscr C}
+\newcommand{\jsubtract}[2]{\href{\pbase/31f17ad576148639189f54021b7e22cc85569058/research/foundations-rebuild/print/subtracting-information-on-arbitrary-finite-samples.tex\#L#1}{\textup{#2}}}
+\newcommand{\SX}{\mathscr X}
+\newcommand{\SOl}{\mathscr S}
+\newcommand{\Fun}{\mathscr R}
+\newcommand{\displ}{\mathsf e}
+\newcommand{\Nrp}{\mathsf P}
+\newcommand{\distf}{d_{\mathrm f}}
+\newcommand{\jheld}[2]{\href{\pbase/fa3eb065048bf18ec32caed8fb4b88cb5275894d/mailbox/AP-007-j24a-shared-label-chosen-opposite.md\#L#1}{\textup{#2}}}
+\newcommand{\jpp}[2]{\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jfirstd}[2]{\href{\pbase/1599e94bdd4fec023801a81ed3ce333fa64af533/research/foundations-rebuild/print/the-arithmetic-height-of-a-first-digit-over-a-number-field.tex\#L#1}{\textup{#2}}}
+\newcommand{\jlp}[2]{\swat{Lift/FiltrationCone/LocalPairing}{#1}{#2}}
+\newcommand{\jprp}[2]{\swat{Zeta/FixedPrime/PairingPeriodic}{#1}{#2}}
+
+\begin{document}
+\firstpage{AP-007.34x8j39a}{Filtrations of functions on finite samples}{
+A centered arithmetic filtration on a finite sample
+defines a filtration of the vector space of all
+functions on that sample, modulo constants,
+at each frequency and each digit. Its subspaces
+describe exactly which translations the given
+arithmetic filtration absorbs. This description
+commutes with changing the presentation of
+a linear system, even by a singular map.
+It also commutes with pulling the sample back to
+a larger one. We give an exact rule for adding
+information, a distance formula in a full
+realization, and a construction of the nearest
+solution of simultaneous translation conditions
+on an arbitrary sample. On the shared digit
+of the CP397 example, the new projection
+determines the exact distance required to
+keep a prescribed signed value with exact
+opposition. At the nearest unrestricted
+point recovering the whole value requires
+one further seven-valued letter in the
+stated class.}
+
+\paragraph{Two readings of a shared variable.}
+Let $Q,X,Y$ be finite observations on one sample
+$D$. Write $\info(W)$ for the information
+filtration of $W$ and $\co$ for twice the geodesic
+midpoint of two filtrations. Consider
+\[
+      h= 2\info(Q,X)\co\info(Q,X,Y).
+\]
+Our construction gives a filtration on the
+space of functions of $D$ with values in the
+number field, modulo the constant functions.
+At height three the subspace consists of
+all functions of $(Q,X)$. At height one it
+consists of all functions of $(Q,X,Y)$.
+These are the only positive jumps if both
+inclusions are strict. This description
+holds at every digit for almost every frequency,
+without any independence assumption.
+
+More general inputs give different subspaces
+at different positions. Three requirements on
+the forms $x,y,x+y$ may admit no common basis
+diagonalizing their filtrations. We show how to
+combine any number of requirements using one
+linear map on a larger space. This retains
+relations between the forms throughout the
+calculation.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The space of functions and its filtrations}\label{sec:setup}
+
+\paragraph{The sample.}
+Fix a number field $K$. Write $\cO_K$ for its
+ring of integers. A finite observation $D$ takes
+values in a finite set with rational probabilities.
+Omit values of probability zero and denote its set
+of values by $|D|$. A joint observation is always
+taken with its given joint law. A function of $D$
+is specified on $|D|$. Put
+\[
+               E_D=K^{|D|}/K ,
+\]
+where the denominator denotes the constant
+functions. For $V\colon |D|\to K^d$ and
+$L_d=(K^d)^*$ define
+\[
+    b_V\colon L_d\to E_D,\qquad
+                    \ell\longmapsto[\ell\circ V].
+\]
+In particular a constant coordinate has zero
+image. A larger observation $D'$ determines
+$D$ if there is a function $D' \to D$, meaning a
+function on the values that recovers $D$.
+It induces an injection $E_D\to E_{D'}$.
+
+\paragraph{Filtrations.}
+On any finite-dimensional $K$-space $E$, a
+nonnegative filtration $F$ assigns subspaces
+$F_t$ at heights $t>0$. They decrease with $t$,
+satisfy $F_t=\bigcap_{0<s<t}F_s$, and are zero
+for all sufficiently large $t$. Give every
+nonzero vector the largest height at which
+it occurs, with height zero if it never
+occurs. Thus in an adapted basis with heights
+$\lambda_i$ the step $F_t$ is the span of
+the basis vectors of height at least $t$.
+We set $F_0=E$.
+
+Write $F\le G$ for inclusion at every positive
+height. For $b\colon E\to E'$ linear write
+$b_*F$ for the filtration whose positive steps
+are $b(F_t)$. Define the join $\bigvee_i F_i$
+of finitely many filtrations on $E$ by taking
+the sum of their subspaces at each positive
+height.
+
+For two filtrations one can choose a basis
+adapted to both, by lifting bases of the
+successive quotients of their intersections.
+In this basis the join uses the larger of the
+two heights on each vector. The sum $F\co G$
+adds the two heights. Its steps have the
+basis-free description
+\[
+                (F\co G)_t
+      =\sum_{\substack{r,s\ge0\\r+s\ge t}} F_r\cap G_s .
+\]
+The product $\pair FG$ is the dot product of
+the heights in this basis. The squared distance
+is the sum of their squared differences.
+These formulas are independent of the basis
+because the dimensions of the intersections
+determine the multiplicities of pairs of heights.
+
+\paragraph{Positions and fields.}
+A position consists of a frequency $\mu>0$
+and a digit $j\in\{0,1,\ldots\}$. Use measure
+$d\nu=d\mu/\mu$ on frequencies and counting
+measure on digits. A field of filtrations
+$F=(F_{\mu j})$ on $E$ is measurable and satisfies
+\begin{equation}\label{eq:nested}
+          (F_{\mu,j+1})_t\subseteq (F_{\mu j})_t
+                                      \qquad(t>0)
+\end{equation}
+almost everywhere. We identify fields equal
+almost everywhere. It suffices to check
+measurability at rational heights, using the
+countable set of $K$-subspaces. All comparisons,
+sums, joins and images of fields are pointwise.
+They preserve the nesting in \eqref{eq:nested}.
+Use the integrated product and distance
+\[
+ \pair FG=\sum_j\int\pair{F_{\mu j}}{G_{\mu j}}\,d\nu,\qquad
+ \distf(F,G)^2=\sum_j\int d(F_{\mu j},G_{\mu j})^2\,d\nu ,
+\]
+and $\|F\|^2=\pair FF$.
+
+For a \emph{test} require bounded heights
+and zero heights outside a compact interval
+of positive frequencies and a finite number
+of digits. A common support $\Theta$ is the
+indicator of such a set with the digit indices
+at each frequency an initial segment.
+We also use $\Theta$ for the scalar field of
+height one on this set and zero elsewhere.
+Write $\one_E$ for the scalar field of height
+one on $E$ at all positions. It is locally
+square integrable, meaning square integrable
+on every such common support.
+
+\paragraph{The arithmetic operation.}
+Work in the simultaneous arithmetic model
+recalled in Section~\ref{sec:inputs}. Its
+closed cone of centered filtrations depending
+on $D$ is denoted by $\cen_D$.
+For a test $F$ on $L_d$ let $A$ be an
+independent auxiliary vector in $K^d$ with
+full norm on a common support of $F$.
+This means that the joint generic restriction
+of the scalar field $\Theta$ has squared norm
+$d\sum_j\int\Theta(\mu,j)\,d\nu$. The
+arithmetic realization of $F$ on $A$ is
+written $\SX_A(F)$. It is a point in the
+cone of centered filtrations.
+For $h\in\cen_D$ define
+\begin{equation}\label{eq:error}
+ \displ_h(V,F)=d\big(h\co\SX_A(F),
+                           h\co\SX_{A+V}(F)\big).
+\end{equation}
+The same $A$ is used in both terms. The number
+is independent of the choice of $A$ or of
+the common support. We say $h$ absorbs the
+translation at $(V,F)$ if this number vanishes.
+Full norm is required of $A$ only.
+
+The purpose of \eqref{eq:error} is to measure
+the effect of changing one vector in the
+presence of the specified $h$. Measuring
+$d(\SX_A(F),\SX_{A+V}(F))$ would omit $h$,
+and in general gives a different result.
+
+\Needspace{8\baselineskip}
+\ntitle{Results}\label{sec:results}
+
+\begin{theorem}[Filtration on functions]\label{th:field}
+For $h\in\cen_D$ there is a unique locally
+square integrable field $\Fun_D(h)$ on $E_D$
+with the following property for every $d$,
+$V\colon |D|\to K^d$ and test $F$ on $L_d$.
+\begin{equation}\label{eq:represent}
+ \boxed{\quad \displ_h(V,F)=0
+                   \quad\Longleftrightarrow\quad
+              (b_V)_*F\le\Fun_D(h).\quad}
+\end{equation}
+For $j\colon E_D\hookrightarrow E_{D'}$
+induced by a larger observation, we have
+$\Fun_{D'}(h)=j_*\Fun_D(h)$.
+The construction is positively homogeneous
+and satisfies
+\begin{align}
+  \Fun_D(h_1\co h_2)&\ge
+             \Fun_D(h_1)\co\Fun_D(h_2),\label{eq:super}\\
+  \Fun_D(h\co a\info(D))&=\Fun_D(h)\co a\one_{E_D}
+                                          \quad(a\ge0).
+                                     \label{eq:raise}
+\end{align}
+Conversely $a\one_{E_D}\le\Fun_D(h)$ holds if
+and only if $h=x\co a\info(D)$ for some
+$x\in\cen_D$. Such $x$ is unique.
+\end{theorem}
+
+Equation \eqref{eq:raise} raises even the
+zero heights by $a$. When the observation
+is enlarged, only the previous space of
+functions acquires these weights if the
+information being added is still that of
+$D$. This distinction recovers all weighted
+partitions in Section~\ref{sec:entropy}.
+
+We first prove a quantitative rule for linear
+maps. For a matrix $B\colon K^d\to K^l$ use
+$B^*\colon L_l\to L_d$ for composition with
+$B$, and $(B^*)_*F$ for the images of the
+positive steps.
+
+\begin{theorem}[Images and joins]\label{th:join}
+For any $V,F$ of the indicated sizes and
+any $B$, including singular matrices,
+\begin{equation}\label{eq:image}
+                \displ_h(BV,F)
+                       =\displ_h(V,(B^*)_*F).
+\end{equation}
+For tests on the same space,
+\begin{align}
+  G\le F\quad&\Longrightarrow\quad
+               \displ_h(V,G)\le\displ_h(V,F),\label{eq:mono}\\
+ \displ_h\left(V,\bigvee_i F_i\right)^2
+                  &\le\sum_i\displ_h(V,F_i)^2
+                      \qquad\text{for every finite list}.\label{eq:union}
+\end{align}
+In particular the joint requirement for
+$(B_i V,F_i)$ is equivalent to one requirement
+for $(V,\bigvee_i (B_i^*)_*F_i)$.
+\end{theorem}
+
+Here is a simple use of singular maps. If
+$V$ is one letter and $B V=(V,V)$, the
+two coordinate lines of $L_2$ map to the
+same line. Coordinate profiles $f,g$ therefore
+give the single test with profile $\max(f,g)$
+on $V$. Treating the two letters as independent
+would already change this elementary example.
+
+\paragraph{The nearest solution.}
+For a fixed $D$ put
+\[
+  \SOl_D(V,F)=\{z\in\cen_D:\displ_z(V,F)=0\},\qquad
+  s_h(V,F)=d\big(h,\SOl_D(V,F)\big).
+\]
+The two maps of $h$ compared in \eqref{eq:error}
+are isometries on $\cen_D$. Thus the set is
+closed and convex by uniqueness of geodesics.
+It contains $a\info(D)$ whenever $a$ bounds
+the heights of $F$. Denote the nearest point
+by $\Nrp_h(V,F)$.
+
+\begin{theorem}[Distance and projection]\label{th:dist}
+For any finite sample and any bounded test
+with common support one has
+\begin{equation}\label{eq:quant}
+         \sqrt2\,s_h(V,F)\le\displ_h(V,F)
+                              \le2s_h(V,F).
+\end{equation}
+The projection is constructed in
+Section~\ref{sec:radius} and the squared
+distance adds on independent products.
+
+If $V$ itself has full norm on the common
+support of $F,G$ and $h=\SX_V(G)$, then
+\begin{equation}\label{eq:closest}
+ \boxed{\quad
+   \Nrp_h(V,F)=\SX_V(G\vee F),\qquad
+   \displ_h(V,F)=\sqrt2\,s_h(V,F)
+                    =\sqrt2\,\distf(G,G\vee F).
+ \quad}
+\end{equation}
+The first identity is the projection onto
+all solutions in $\cen_D$, including those
+depending on additional data. In particular,
+on this support the inverse images under
+$b_V$ of the positive steps of $\Fun_D(h)$
+are exactly the steps of $G$.
+\end{theorem}
+
+For example, consider one form with two
+digits and weights $5,1$ on a common interval
+of logarithmic length $l$. If full norm holds
+on both digits, the closest solution at
+weights $3,3$ has weights $5,3$ and the squared
+distance is $4l$. The difference of the
+heights would give $0,2$, which violates
+\eqref{eq:nested}. We never apply a digit
+construction to this difference.
+
+In the general case the theorem constructs
+the nearest solution even if $V$ loses norm.
+This extends the scope of the exact full
+calculation without assuming that a chosen
+projection of a two-term sum is minimal.
+
+\Needspace{8\baselineskip}
+\ntitle{Inputs from the arithmetic model}\label{sec:inputs}
+
+We specify the arithmetic results used in
+the proof. The operations on the space of
+functions will be derived from them. In
+particular, we assume no rule about how
+$\displ_h$ behaves under a quotient of linear
+forms.
+
+\paragraph{Observations and the cone.}
+The sample space consists of independent uniform
+letters with infinitely many sites of each
+finite size. Observations use finitely many
+sites. Local permutations are permutations of
+words on a finite block, acting identically
+outside. They act by isometries on the
+arithmetic cone. Centered filtrations are
+generated from the coefficient filtrations
+by the cone operations and unmarked
+Harder--Narasimhan fibres, with metric closure.
+A coefficient filtration assigns real weights
+to finitely many sites, with zero elsewhere.
+We include their local permutations.
+The cone $\cen_D$ consists of the centered
+flags fixed by all local permutations preserving
+$D$.
+
+We may realize any finite rational joint law on
+a common block. Equal presentations are related
+by a permutation after padding, since the
+corresponding fibres have equal sizes.
+Independent observations can be put on disjoint
+blocks. The sum of centered flags on independent
+observations gives an isometric product embedding
+for the sum of squared distances. In particular
+the pairing of the summands is zero.
+Write $\pi_D$ for projection onto $\cen_D$.
+The information $\info(D)$ is the projection
+of the unit coefficient filtration of a
+presenting block. It has squared norm
+$H(D)$, the Shannon entropy with natural
+logarithms, and adds on independent observations.
+See \jsubtract{267-L380}{j39, Section 2} for
+these inputs and the underlying references.
+
+The arithmetic cone is a complete CAT(0)
+cone. Each pair spans a Euclidean sector.
+For points $x,y$ put
+\[
+           \pair xy=\tfrac12\big(
+              \|x\|^2+\|y\|^2-d(x,y)^2\big).
+\]
+
+Use $\co$ for twice the geodesic midpoint.
+Then $d(x,x\co y)=\|y\|$ and
+\begin{equation}\label{eq:metric}
+ \|x\co y\|^2=\|x\|^2+\|y\|^2+2\pair xy,\qquad
+ d(x\co z,y\co z)\le d(x,y).
+\end{equation}
+Adding points in different orders can give
+different results. We will use the
+\jflags{303-L345}{splitting rule}. If $z$
+is orthogonal to a convex cone, then on that
+cone adding $z$ is an isometry and preserves
+geodesic combinations. Indeed for any two
+points $x,y$ of the cone,
+$\pair{x\co y}z=\pair xz+\pair yz=0$.
+This equality permits the regrouping
+\[
+            (x\co b z)\co(y\co c z)
+                    =(x\co y)\co (b+c)z
+                       \qquad(b,c\ge0).
+\]
+Using \eqref{eq:metric} for $b=c=1$ gives
+the isometry. A geodesic combination is
+obtained by taking successively prescribed
+fractions along segments. Distances between
+corresponding combinations are bounded by
+the averages of the initial distances with
+the same final weights, by convexity.
+
+\paragraph{Full observations.}
+The arithmetic ingredient is the
+\jflags{155-L247}{isometric realization of j37}.
+For a full vector $A$ it takes a field $F$
+on the space of forms to $\SX_A(F)$ in
+$\cen_A$, on its specified support. In one
+fixed adapted basis this is the arithmetic
+digit filtration of the corresponding forms
+with their given profiles. The generic
+restriction used in the definition of full
+norm reads the profiles on a uniform residue
+vector and its translate, projects the sum
+to the given observation, and takes the
+generic prime limit before the factorial
+limit. See \jlift{784-L855}{j37a, Section 7}
+for this convention.
+
+We use the following rules.
+
+\begin{enumerate}
+\item The realization preserves $\co$,
+nonnegative scaling and distances. Reading a
+field on independent linear forms in a full
+vector amounts to including its positive steps
+by the map on forms. An invertible linear
+change of the vector preserves fullness and
+changes the steps by this same prescription.
+See \jlift{486-L513}{j37a for the inclusion
+rule}. In particular a nonzero scalar
+multiplication leaves the realization unchanged.
+This permits use of $K$-valued observations
+by clearing denominators. A constant shift
+does not change the result.
+
+\item Independent full vectors are jointly
+full on the common support. A direct sum of
+fields on the separate coordinate spaces
+is read as the sum of their realizations.
+For joint fullness see
+\jgauss{457-L494}{the independent product
+calculation}. The assertion on sums follows
+by the inclusion rule and isometry.
+
+\item Full auxiliary vectors exist. Choose a
+rational prime $q$ and an interval $(u,qu]$
+large enough to contain all frequencies in use.
+Let $\Omega$ be the indicator of this interval
+on the first $k$ digits, with $k$ sufficiently
+large. For $A$ uniform on the box
+$\{0,\ldots,q^k-1\}^d$, the
+\jfull{388-L428}{uniform box identity} gives
+\begin{equation}\label{eq:box}
+               \SX_A(\Omega)=\info(A)
+\end{equation}
+and fullness on $\Omega$. This uses the
+same interval for each of the $k$ periods.
+Disjoint consecutive periods on digit zero
+also give the identity. A field supported
+on a smaller set can be read by extending
+heights by zero.
+
+\item For $A$ full and independent of $D$,
+and $W$ a vector of functions of $D$, the
+vector $A+W$ is full. For any field $F$
+as above, $\SX_{A+W}(F)$ is orthogonal to
+all of $\cen_D$.
+
+If $F\le a\Theta$, then
+\begin{equation}\label{eq:basicshift}
+       a\info(D)\co\SX_{A+W}(F)
+                  =a\info(D)\co\SX_A(F).
+\end{equation}
+This is the \jflags{856-L914}{translation
+lemma of j37}.
+\end{enumerate}
+
+\paragraph{Changing auxiliary vectors.}
+Use the \jlift{467-L533}{common shift isometry
+of j37a}. Given any finite list of shifts
+$W$ determined by $D$ and any fields in use,
+one can change the auxiliary $A$ to any full
+auxiliary $A'$ independent of $D$ and add
+one common shift $J=J(D)$ to all the $W$.
+The correspondence
+\begin{equation}\label{eq:change}
+     \SX_{A+W}(F)\ \longleftrightarrow\
+                         \SX_{A'+J+W}(F)
+\end{equation}
+extends to an isometry between the closed
+convex cones generated by these points and
+$\cen_D$, fixing $\cen_D$ pointwise. One
+can compare both auxiliaries to a fresh third
+one if needed. The isometry respects every
+specified expression in the cone operations,
+and it extends to arbitrary lists by first
+using finite expressions and then completion.
+
+This proves the asserted independence in
+\eqref{eq:error}. It also gives an isometric
+product for the map
+\begin{equation}\label{eq:product}
+        (h,F)\longmapsto h\co\SX_{A+W}(F)
+\end{equation}
+with $W$ fixed. Indeed change the common
+shift to zero and use independence and the
+full realization. Thus we may regroup both
+the data and the fields in sums with the
+same shift. In particular
+\begin{equation}\label{eq:sum}
+ \displ_{h_1\co h_2}(V,F_1\co F_2)
+                 \le \displ_{h_1}(V,F_1)
+                            +\displ_{h_2}(V,F_2)
+\end{equation}
+by \eqref{eq:metric}. Set $F_2=0$ to see
+that adding a centered flag on $D$ preserves
+every equality already established for $h_1$.
+
+\paragraph{Detecting a direction.}
+One more result will be used to pass from
+the tests to a field. For any vector $V$ put
+\[
+  Z_V(F)=\pi_V\big(\SX_A(F)\co\SX_{A+V}(F)\big).
+\]
+If the differences of values of $V$ span
+$K^d$, there is $\gamma>0$ depending only
+on the law, $K$ and the common support such
+that
+\begin{equation}\label{eq:detect}
+         \gamma\|F\|\le\|Z_V(F)\|
+                    \le\displ_0(V,F).
+\end{equation}
+For the lower bound see
+\jlift{266-L298}{j37a, Theorem 2}. There
+$\gamma^2$ can be taken to be a minimum of
+entropy ratios on a single finite residue
+group. For the upper bound compare with
+$2\SX_A(F)$, whose projection is zero by
+independence. Use nonexpansion of projection
+and of addition. We need the same $\gamma$
+even for tests on arbitrarily small pieces
+of the common support.
+
+\Needspace{8\baselineskip}
+\ntitle{Passing a translation through a matrix}
+\label{sec:down}
+
+Let $B\colon K^d\to K^l$, $b=B^*$,
+and suppose $b_*F\le G$ on $L_d$.
+For jointly full vectors $U$ in $K^d$ and
+$A$ in $K^l$ we have
+\begin{equation}\label{eq:shear}
+    \SX_U(G)\co\SX_A(F)
+               =\SX_U(G)\co\SX_{A-BU}(F).
+\end{equation}
+At each positive threshold the first
+expression has step $G_t\oplus F_t$ in the
+space of forms. The second uses
+\[
+      (G_t,0)+\{(-b v,v):v\in F_t\}.
+\]
+It is the same step by the assumed inclusion.
+The two summands meet in zero, so this is
+indeed the step of their filtration sum.
+The assertion follows by the full isometry.
+
+\begin{lemma}\label{lem:down}
+If $(B^*)_*F\le G$, then
+\[
+                     \displ_h(BV,F)\le\displ_h(V,G).
+\]
+\end{lemma}
+
+\begin{proof}
+Take $A,U$ independent full auxiliaries, jointly
+independent of $D$. On the two sides defining
+$\displ_h(BV,F)$ add different auxiliary
+flags, both orthogonal to the data and $A$.
+Write $P=\SX_U(G)$, $P'=\SX_{U+V}(G)$,
+$X=\SX_A(F)$, $X'=\SX_{A+BV}(F)$ and
+$Y=\SX_{A-BU}(F)$. Then
+\begin{align*}
+      (h\co X)\co P&=(h\co P)\co Y,\\
+      (h\co X')\co P'&=(h\co P')\co Y .
+\end{align*}
+The second equality uses
+$(A+BV)-B(U+V)=A-BU$ and the joint full
+pair with shifts $(BV,V)$. Grouping off
+$h$ is justified by \eqref{eq:product}.
+
+The distance between the right sides is at
+most $\displ_h(V,G)$ by nonexpansion. Project
+both left sides to $\cen_{(D,A)}$. Both $P$
+and $P'$ are orthogonal to this entire cone.
+Thus projection removes them, since adding
+either to a point of the cone gives squared
+distance to any other point equal to the old
+squared distance plus its squared norm. This
+proves the inequality.
+\end{proof}
+
+Taking $B$ to be the identity proves
+\eqref{eq:mono}. To reverse the comparison
+for $G=b_*F$ we have to construct the effect
+of the image on the new vector space. A
+splitting of $b$ adapted to $F$ can vary
+between positions. A single matrix for this
+splitting would impose an extra assumption.
+
+\Needspace{8\baselineskip}
+\ntitle{Averages of simultaneous linear changes}
+\label{sec:simplex}
+
+Let $E=L_d$, $L=L_l$, $b=B^*$ and $T=b_*F$.
+Let $W$ have full norm on the common support
+in use. Take $N$ additional vectors
+$A_1,\ldots,A_N$ in $K^l$ such that the
+whole tuple with $W$ is jointly full. Write
+\[
+  P=\mathop{\textstyle\dot\sum}_{i=1}^N \SX_{A_i}(F).
+\]
+In this section all sums of the separate
+coordinates of a jointly full tuple are
+realizations of direct sums and group
+independently of parentheses.
+
+For any test $G$ on $E$ let
+\[
+    H_0=\SX_W(G)\co P .
+\]
+For $1\le i\le N$ let $H_i$ use the same
+expression with $A_i$ replaced by $A_i+BW$
+and all other vectors unchanged. The change
+of the tuple is invertible. Write
+$J=G\vee T$ and $r=\distf(G,J)$.
+
+\begin{lemma}\label{lem:simplex}
+The $N+1$ flags have a common Euclidean
+convex hull. With $i\ne k$ and $H$ their
+average with weights $1/(N+1)$, one has
+\begin{align}
+  d(H_i,H_k)^2&=2r^2, \label{eq:edge}\\
+  d\big(H,\SX_W(J)\co P\big)^2
+                  &=\frac{r^2}{N+1},\label{eq:average}\\
+  \|H_0\|^2-\|H\|^2
+                  &=\frac{N}{N+1}r^2 .\label{eq:loss}
+\end{align}
+Here the average can use any iterated
+geodesic combination giving the indicated
+weights.
+\end{lemma}
+
+\begin{proof}
+Work at one position. Choose a basis of
+$E$ adapted to both $G$ and $T$.
+For each basis vector $e$ of positive
+$T$-height $t$ choose a lift $f\in F_t$
+with $b f=e$. Add a basis adapted to the
+filtration on $\ker b$. These vectors form
+an adapted basis of
+$\ker b+\sum_{s>0}F_s$. Complete
+it arbitrarily in $L$, giving the new vectors
+height zero. Their images under a shear need
+not stay fixed, but no positive step uses
+those vectors.
+Indeed at any positive step the indicated lifts
+give a basis of its image and the remaining
+basis vectors of that height or higher
+give a basis of its kernel.
+
+The vectors of the kernel are unaffected by
+the changes, as are the directions with
+$T$-height zero in $E$. Fix $e$ of $T$-height
+$t>0$, write $g$ for its $G$-height and let
+$f_i$ denote the corresponding lift in copy
+$i$. In the space spanned by $e,f_1,\ldots,f_N$
+the initial heights are $g,t,\ldots,t$.
+The $i$th change uses $f_i+e$ in place of
+$f_i$. If $g\ge t$, this does not change
+any step.
+
+If $g<t$, each flag on this space has height
+$t$ on a hyperplane and $g$ in the remaining
+direction. In the dual basis the equations
+of these hyperplanes are given by
+\[
+            e^*,\qquad e^*-f_1^*,\quad\ldots,\quad
+                               e^*-f_N^* .
+\]
+They form a basis. Consequently in the dual
+of this last basis every flag has a single
+coordinate of height $g$ and all others have
+height $t$. The low coordinate varies over
+the $N+1$ coordinates, once each.
+The average on this space has all heights
+$t-(t-g)/(N+1)$. The flag $\SX_W(J)\co P$
+has all heights $t$ here.
+
+The squared distance between distinct flags
+on this summand is $2(t-g)^2$. The squared
+distance from the average to the constant
+height $t$ is $(t-g)^2/(N+1)$. The drop
+of squared norm in taking the average is
+$N(t-g)^2/(N+1)$. Sum over the basis vectors
+and integrate to get \eqref{eq:edge}--\eqref{eq:loss}.
+
+These bases are used only to compute in
+individual spaces. Each vertex comes from
+a fixed linear map, so its steps obey
+\eqref{eq:nested}. Every geodesic combination
+continues to satisfy that condition.
+All the distance comparisons therefore hold
+in the arithmetic cone by the isometry of j37.
+The pointwise common bases show that the
+whole convex hull is Euclidean, allowing
+coincident vertices when $r=0$.
+\end{proof}
+
+In particular the proof does not take the
+positive part of $T-G$ as a field. Even a
+single coordinate of such a difference may
+have larger weight on the next digit.
+
+\Needspace{8\baselineskip}
+\ntitle{The exact image and joint requirements}
+\label{sec:joins}
+
+\begin{proof}[Proof of \eqref{eq:image}]
+Lemma~\ref{lem:down} gives
+$\displ_h(BV,F)\le\displ_h(V,T)$ for $T=b_*F$.
+
+For the other direction choose $U,A_1,\ldots,A_N$
+independent full vectors, jointly independent
+of $D$. Apply Lemma~\ref{lem:simplex} with
+$G=0$ twice, first with $W=U$ and then
+with $W=U+V$. The second tuple is jointly
+full by translating the first one by
+$(V,0,\ldots,0)$. Denote the two sets of
+vertices by $H_i,H'_i$.
+
+Add $h$ to all the vertices. On each hull
+this preserves the combinations and distances
+by \eqref{eq:product} with the appropriate
+shift of the full tuple. The initial vertices
+are equal. For each $i>0$ the two changed
+observations are
+\[
+      A_i+BU,\qquad A_i+BU+BV.
+\]
+The vector $A_i+BU$ is full and independent
+of $D$ and the remaining $A_k$, $k\ne i$.
+There is no term on $U$ since $G=0$.
+Dropping the common independent summands
+therefore gives
+\[
+          d(h\co H_i,h\co H'_i)=\displ_h(BV,F).
+\]
+The averages after adding $h$ have distance
+at most $N\displ_h(BV,F)/(N+1)$.
+
+By \eqref{eq:average}, these averages are
+within $\|T\|/\sqrt{N+1}$ respectively of
+\[
+        (h\co\SX_U(T))\co P,\qquad
+                  (h\co\SX_{U+V}(T))\co P .
+\]
+Here $P$ is the same independent summand
+on both sides. Thus
+\[
+ \displ_h(V,T)\le
+      \frac{N}{N+1}\displ_h(BV,F)+\frac{2\|T\|}{\sqrt{N+1}} .
+\]
+Let $N$ grow. Only the auxiliary vectors are
+copied. The vector $V$ stays unchanged.
+\end{proof}
+
+\begin{lemma}[Separate coordinates]\label{lem:cube}
+For arbitrary vectors $V_i$ on $D$ and
+corresponding tests $F_i$, let $V$ be the
+concatenation and $F=\bigoplus_i F_i$.
+Then
+\begin{equation}\label{eq:cube}
+                 \displ_h(V,F)^2\le
+                        \sum_i\displ_h(V_i,F_i)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to prove the case of two blocks.
+Use independent full auxiliaries $A_i$
+and take four points
+\[
+   z_{uv}=h\co \SX_{(A_1+uV_1,A_2+vV_2)}(F_1\oplus F_2),
+                     \qquad u,v\in\{0,1\}.
+\]
+The two diagonals have equal lengths. Indeed,
+to compare $z_{01},z_{10}$ first add the
+common shift $(0,-V_2)$ using
+\eqref{eq:change}. This changes the two shifts
+to zero and $(V_1,-V_2)$. Negate the second
+coordinate block throughout. The direct sum
+of fields is unchanged by that linear map,
+and the new base auxiliary is equally
+admissible. The result is the distance from
+$z_{00}$ to $z_{11}$.
+
+On an edge, remove the common shift in the
+unchanged coordinate and then drop the
+independent summand. The two edge lengths
+are therefore $\displ_h(V_i,F_i)$,
+each occurring twice. The sum of squares of
+the diagonals in a CAT(0) quadrilateral is
+at most the sum of squares of the sides.
+This follows by applying the squared midpoint
+inequality to the endpoints of one diagonal
+against the midpoint of the other, followed
+by the triangle inequality. Divide by two.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:join}]
+Apply \eqref{eq:cube} with the same $V$
+on every block. The map $B$ which repeats
+$V$ has dual the addition of the forms.
+Its image filtration on the direct sum
+is precisely the join. Equation~\eqref{eq:image}
+therefore gives \eqref{eq:union}.
+The reverse implication for equalities is
+\eqref{eq:mono}. Apply \eqref{eq:image}
+to each $B_i$ for the last assertion.
+\end{proof}
+
+\begin{example}
+Let $x,y$ be independent linear forms in a
+two-dimensional space. At one position ask
+for the three lines spanned by $x,y,x+y$
+at heights $3,1,2$ respectively, with zero
+on all complementary directions. Their join
+has heights $3,2$ and upper line $Kx$.
+It requires the entire plane at height two
+since $x$ and $x+y$ already span that plane.
+The sum of the three line filtrations in
+a chosen order would be a different operation.
+\end{example}
+
+\paragraph{Consequences for exact tests.}
+If $\displ_h(V,G)=0$, then
+\begin{equation}\label{eq:freejoin}
+               \displ_h(V,F\vee G)=\displ_h(V,F)
+\end{equation}
+by the two inequalities of the theorem.
+Likewise if two vectors $U,V$ of the same
+size are each absorbed at a given field,
+so is every $K$-linear combination of them
+with scalar coefficients. To see this,
+apply \eqref{eq:cube} to their concatenation
+with two copies of the field. The positive
+steps of the field for a combination embed
+into this direct sum by the two coefficients.
+Use Lemma~\ref{lem:down}. In particular we
+may subtract translated \emph{observations}
+without subtracting filtrations.
+
+\Needspace{8\baselineskip}
+\ntitle{A finite construction of the nearest solution}
+\label{sec:radius}
+
+We no longer suppose that the observations in
+$V$ have full norm. We use $N$ independent
+auxiliaries but only $N+1$ choices of shift.
+The calculation with hyperplanes in
+Lemma~\ref{lem:simplex} will now take place
+on formal linear forms, before evaluating
+them on the sample.
+
+\begin{theorem}\label{th:radius}
+Fix $h\in\cen_D$, $V\colon |D|\to K^d$ and
+a test $F$ on $L_d$. Write $s=s_h(V,F)$,
+$s_0=s_0(V,F)$ for distance from zero
+to the same solution set, and $e=\displ_h(V,F)$.
+Take $N\ge1$ independent full auxiliaries
+$A_1,\ldots,A_N$ in $K^d$, jointly independent
+of $D$. Set
+\[
+      w_0=h\co\left(\mathop{\textstyle\dot\sum}_{i=1}^N
+                                          \SX_{A_i}(F)\right).
+\]
+For $i>0$ let $w_i$ be the same expression
+with $A_i$ replaced by $A_i+V$.
+Let $b_N$ be the center of the smallest
+closed ball containing $w_0,\ldots,w_N$,
+$r_N$ its radius and $p_N=\pi_D b_N$.
+Then
+\begin{align}
+  \displ_{p_N}\big(V,\tfrac{N}{N+1}F\big)&=0,
+                                             \label{eq:almost}\\
+  r_N\le s\le r_N+\frac{s_0}{N+1},\qquad
+       r_N^2&\le\frac{N e^2}{2(N+1)},\label{eq:radius}\\
+  d(p_N,\Nrp_h(V,F))^2&\le s^2-r_N^2 .\label{eq:converge}
+\end{align}
+One can use $s_0\le\|F\|$.
+\end{theorem}
+
+\begin{lemma}\label{lem:projection}
+Suppose $q$ is a centered flag on $(D,B)$
+for some additional finite observation $B$.
+If $\displ_q(V,G)=0$ for a function $V$ of
+$D$, then $\displ_{\pi_D q}(V,G)=0$.
+\end{lemma}
+
+\begin{proof}
+Use the closed convex hull of all translates
+of $q$ by local permutations fixing $D$.
+Its element of least norm is $\pi_D q$.
+Indeed the minimum is fixed by uniqueness.
+Pairing the hull with a fixed flag gives a
+lower bound by its pairing with $q$,
+by superadditivity. The nearest point
+property follows as in the
+\jsubtract{720-L762}{orbit proof of j39}.
+
+Each translate still absorbs $(V,G)$, by
+equivariance and the choice of a fresh
+auxiliary. For any finite combination, use
+one auxiliary independent of all the
+observations involved. By \eqref{eq:sum}
+and homogeneity the combination absorbs the
+same translation. The distances to $\pi_D q$
+can be measured on the union of the finite
+blocks involved at each step. Nonexpansion
+in \eqref{eq:metric} therefore gives the
+result on passing to the limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:radius}]
+\textbf{Symmetry and radius.}
+Write $\mathbf A=(A_1,\ldots,A_N)$ and
+$\mathbf F=F^{\oplus N}$. The vertices have
+the form
+\[
+          h\co\SX_{\mathbf A+\alpha V}(\mathbf F),
+                   \qquad
+           \alpha\in\{0,e_1,\ldots,e_N\}\subset K^N ,
+\]
+where $\alpha V$ denotes the tuple with
+entries $\alpha_i V$. Every affine automorphism
+$\alpha\mapsto C\alpha+t$ of $K^N$ acts on
+such expressions in the following sense.
+
+First multiply the entire tuple by $C$ in
+the block index. This leaves the field
+$\mathbf F$ unchanged, since each step is
+the direct sum of $N$ identical spaces.
+Then replace the full auxiliary $C\mathbf A$
+by $\mathbf A$ and add $tV$ by
+\eqref{eq:change}. We obtain an isometry of
+the generated cones, carrying every initial
+vertex to the prescribed new one. In particular
+all permutations of the vertices act on their
+closed convex hull, since the $N+1$ indices
+are affinely independent. All mutual distances
+between different indices equal $e$ by dropping
+the unchanged independent components in
+$d(w_0,w_1)$.
+
+In a complete CAT(0) space the function
+$f(z)=\max_i d(z,w_i)^2$ has a unique minimum
+and satisfies
+\begin{equation}\label{eq:bcenter}
+                 d(z,b_N)^2+r_N^2\le f(z).
+\end{equation}
+Indeed each term obeys the squared geodesic
+inequality, hence so does the maximum.
+The midpoint inequality makes any minimizing
+sequence Cauchy. Apply the same inequality
+at a fraction tending to zero from the
+minimum towards $z$. Projection shows that
+the center lies in the closed convex hull.
+
+In the hull $b_N$ is also the point of least
+norm. To check this, denote that point by
+$b$. It is fixed by the permutations and
+$\pair b{w_i}$ is constant. By minimality
+along the segments to $w_i$ it is at least
+$\|b\|^2$. By superadditivity against
+combinations tending to $b$ it is at most
+$\|b\|^2$. Thus
+\[
+                   \pair b{w_i}=\|b\|^2 .
+\]
+For any $z$ one has
+$\min_i\pair z{w_i}\le\pair zb$ by the same
+combination argument, using
+\jsubtract{277-L305}{superadditivity of the
+cone product}.
+
+Since the vertices have equal norms this gives
+\[
+     f(z)\ge d(z,b)^2+\|w_0\|^2-\|b\|^2,
+\]
+with equality at $b$. Thus $b=b_N$.
+
+Approximate $b_N$ by finite geodesic combinations
+of the vertices. We may assume that the final
+weights are all $1/(N+1)$. Indeed take the
+cyclic permutations of any one such combination
+and combine them with equal weights. They are
+equally close to the fixed point $b_N$, and
+the ball is convex. In particular,
+\[
+   \|b_N\|^2=\pair{w_0}{b_N}
+      \ge\frac{1}{N+1}\sum_{i=0}^N\pair{w_0}{w_i}
+      =\|w_0\|^2-\frac{N}{2(N+1)}e^2 .
+\]
+As $r_N^2=\|w_0\|^2-\|b_N\|^2$, this proves
+the second bound in \eqref{eq:radius}.
+
+\smallskip\noindent\textbf{The amount absorbed by the center.}
+Take the formal vector
+\[
+                 U=(V,A_1,\ldots,A_N).
+\]
+Its space of linear forms is a direct sum of
+$N+1$ copies of $L_d$. We do not assume that
+these forms give independent functions on the
+sample. Let $B_i$ be the matrix which keeps
+the last $N$ vector coordinates, adding the
+first to the $i$th of these if $i>0$.
+The tuple $B_i U$ is full.
+
+On the enlarged sample $(D,\mathbf A)$
+each $w_i$ absorbs $(B_i U,\mathbf F)$.
+In fact $\SX_{B_i U}(\mathbf F)$ already
+absorbs that translation by \eqref{eq:shear}
+applied to a fresh independent tuple. Adding
+$h$ preserves it by \eqref{eq:sum}. Therefore
+\[
+          \displ_{w_i}(U,T_i)=0,\qquad
+                       T_i=(B_i^*)_*\mathbf F
+\]
+by Theorem~\ref{th:join}.
+
+For each direction in a basis adapted to
+$F$, the $T_i$ at that position put the
+corresponding height on the $N+1$ hyperplanes
+of Lemma~\ref{lem:simplex}, with zero in the
+remaining direction for each hyperplane.
+Their average in the common basis gives
+\[
+           \frac{N}{N+1} F^{\oplus(N+1)} .
+\]
+This identity is on the formal space of forms.
+It uses no isometry on the sample $U$.
+By \eqref{eq:sum} and homogeneity, every
+combination of the $w_i$ with equal final
+weights therefore absorbs this average
+on $U$. So does $b_N$ by continuity.
+Keep just the first coordinate using
+Lemma~\ref{lem:down}, then apply
+Lemma~\ref{lem:projection}. This proves
+\eqref{eq:almost}.
+
+\smallskip\noindent\textbf{Projection to the data.}
+Let $x=\Nrp_h(V,F)$ and
+$P=\SX_{\mathbf A}(\mathbf F)$. The point
+$x\co P$ is at distance $s$ from every
+vertex. Indeed the unchanged expression for
+$x$ agrees with the shifted one for any
+single block by the translation equality
+and independence of the remaining blocks.
+Use \eqref{eq:product} on each such expression.
+Apply \eqref{eq:bcenter} to $x\co P$ and
+project to $\cen_D$. This gives
+$r_N\le s$ and \eqref{eq:converge}.
+
+Likewise $d(h,p_N)\le d(w_0,b_N)=r_N$.
+Write $x_0=\Nrp_0(V,F)$. By \eqref{eq:almost}
+and \eqref{eq:sum} the flag
+\[
+                    p_N\co\tfrac1{N+1}x_0
+\]
+is a solution at $F$. Its distance to $h$ is
+at most $r_N+s_0/(N+1)$. Finally $Z_V(F)$
+is a solution by
+\jlift{716-L759}{j37a, Section 6} and has
+norm at most $\|F\|$ by
+\jlift{536-L541}{nonexpansion}. This finishes
+the proof.
+\end{proof}
+
+\paragraph{Finite approximation.}
+The center itself can be approximated without
+minimizing over a cone. Start at $q_1=w_0$.
+Given $q_k$, choose a farthest vertex $w_i$
+and take $q_{k+1}$ a fraction $1/(k+1)$ towards
+it. Then
+\begin{equation}\label{eq:farthest}
+                d(q_k,b_N)^2\le r_N^2/k .
+\end{equation}
+Indeed, use the squared geodesic inequality
+against $b_N$, with the subtracted term
+bounded using \eqref{eq:bcenter}. This yields
+\[
+ (k+1)^2 d(q_{k+1},b_N)^2
+                  \le k^2 d(q_k,b_N)^2+r_N^2 .
+\]
+Induct, starting with $d(w_0,b_N)=r_N$.
+For the remaining projection to $\cen_D$,
+\jlift{630-L669}{the conditional averaging
+estimate} uses $m$ independent auxiliary
+tuples with the same $D$. It gives error
+at most $\|q_k\|/\sqrt m$ in approximating
+$\pi_D q_k$. Thus the three errors for
+$N,k,m$ can be controlled separately.
+The calculations use distances and
+geodesics in the given model.
+
+For $h=0$ and $N=1$ the first center is
+the midpoint of $\SX_A(F)$ and $\SX_{A+V}(F)$.
+Twice its projection to the data gives $Z_V(F)$
+by \jlift{515-L525}{conditional projection}
+when $D=V$, and by
+\jlift{646-L655}{conditional independence}
+on enlarging $V$ to $D$. The construction
+above does not require that twice this first
+projection give the minimum for every
+incomplete sample.
+
+\Needspace{8\baselineskip}
+\ntitle{The full calculation and independent products}
+\label{sec:full}
+
+\begin{proof}[Proof of Theorem~\ref{th:dist}, except the assertion on functions]
+By \eqref{eq:radius}, $s=\lim_N r_N\le e/\sqrt2$.
+The other bound follows by inserting the nearest
+solution in both terms of \eqref{eq:error} and
+using \eqref{eq:product}.
+
+Now let $h=\SX_V(G)$ on a full sample. Use
+Lemma~\ref{lem:simplex} with $W=V$, $B$ the
+identity and $N=1$. The vertices there are
+exactly the two points in \eqref{eq:error}.
+Thus
+\[
+             \displ_h(V,F)=\sqrt2\,\distf(G,G\vee F).
+\]
+The candidate $\SX_V(G\vee F)$ is a solution
+by \eqref{eq:shear}. It remains to show that
+the full cone of competing points cannot
+improve its distance.
+
+For arbitrary $N$ put $P=\SX_{\mathbf A}
+(F^{\oplus N})$ as before. If $x$ is any
+solution, $x\co P$ is at distance $d(h,x)$
+from every vertex of Lemma~\ref{lem:simplex},
+by the argument used for \eqref{eq:converge}.
+Pairing a geodesic combination $H$ with any
+point $z$ and using superadditivity gives
+\[
+ \sum_i\lambda_i d(H_i,z)^2\ \ge\
+    d(H,z)^2+\sum_i\lambda_i\|H_i\|^2-\|H\|^2,
+\]
+where $\lambda_i$ are its final weights.
+Apply this with the equal-weight average
+and $z=x\co P$. The loss in squared norm
+is \eqref{eq:loss}. By \eqref{eq:average}
+we can replace $H$ within $r/\sqrt{N+1}$
+by $\SX_V(G\vee F)\co P$, with
+$r=\distf(G,G\vee F)$.
+
+Drop the common independent summand and
+let $N$ grow. This gives
+\[
+    d(h,x)^2\ge
+             d(\SX_V(G\vee F),x)^2+\distf(G,G\vee F)^2,
+\]
+proving the minimum and its uniqueness.
+\end{proof}
+
+\begin{proposition}\label{pr:independent}
+Let $D_1,D_2$ be independent and $h_i\in\cen_{D_i}$.
+Take vectors $V_i$ on $D_i$ with tests $F_i$.
+Put $D=(D_1,D_2)$, $h=h_1\co h_2$,
+$V=(V_1,V_2)$ and $F=F_1\oplus F_2$.
+Then
+\begin{align}
+  s_h(V,F)^2&=s_{h_1}(V_1,F_1)^2+s_{h_2}(V_2,F_2)^2,\\
+  \Nrp_h(V,F)&=\Nrp_{h_1}(V_1,F_1)
+                           \co\Nrp_{h_2}(V_2,F_2).
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The proposed sum is a solution by independence.
+This gives the upper bound. For the reverse
+take the product of the two sets of $N+1$
+vertices from Theorem~\ref{th:radius} on the
+two independent systems. Its radius squared
+is the sum of the two squared radii.
+Indeed the product embeds isometrically as
+a closed convex subset of the larger cone,
+and a center can be projected into it.
+Within the product we minimize separately
+in the two factors.
+
+Any joint solution $x$ absorbs each of
+$(V_i,F_i)$ by Theorem~\ref{th:join} applied
+to the coordinate maps. It also absorbs their
+simultaneous translation by Lemma~\ref{lem:cube}.
+Consequently adding all the independent
+auxiliaries to $x$ gives a center at distance
+$d(h,x)$ from every vertex of the product,
+including those with different shifted indices
+on the two factors. Here we may drop any
+remaining unchanged auxiliaries by independence.
+Let $N$ grow to get the lower bound. The
+second assertion follows by uniqueness.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A single field on the functions of the sample}
+\label{sec:field}
+
+\paragraph{Choice of coordinates.}
+Let $m=\#|D|-1$, the number of values
+of $D$ minus one. For $m=0$ all functions
+are constant. All tests are absorbed by
+invariance under constant shifts, and the
+space $E_D$ is zero. Otherwise choose a
+distinguished value and let $U_D$ consist
+of the $m$ indicators of the remaining
+values. Their classes form a basis of $E_D$.
+The vector $U_D$ itself takes values
+$0,e_1,\ldots,e_m$, so its differences
+span $K^m$.
+
+For a field $T$ on $E_D$ use the test on
+$U_D$ after identifying the form space $L_m$
+with $E_D$ by $b_{U_D}$. Call the resulting
+distance $E_h(T)$. Its meaning is independent
+of these coordinates. Indeed every $V$ is
+of the form $V_0+B U_D$ with $V_0$ constant,
+so \eqref{eq:image} gives
+\begin{equation}\label{eq:coordinate}
+                \displ_h(V,F)=E_h\big((b_V)_*F\big).
+\end{equation}
+This shows independence under every choice
+of the distinguished value and also permits
+any basis of functions modulo constants.
+
+On a fixed common support the distance
+$E_h$ extends to all square integrable
+fields. In fact changing a test by distance
+$\epsilon$ changes \eqref{eq:error} by at
+most $2\epsilon$ by the full isometry and
+nonexpansion. Truncating heights from above
+gives bounded approximations. The inequalities
+\eqref{eq:mono} and \eqref{eq:union} extend
+as well, since truncating all heights at
+one bound commutes with joins and preserves
+the order.
+
+\begin{lemma}\label{lem:max}
+On a fixed common support $\Theta$ there is
+a largest square integrable field $R$ on
+$E_D$ with $E_h(R)=0$. With $\gamma$ from
+\eqref{eq:detect} for $U_D$ on that support,
+\[
+                         \gamma\|R\|\le 2\|h\|.
+\]
+\end{lemma}
+
+\begin{proof}
+For any such field $T$ the bound follows
+from $\gamma\|T\|\le E_0(T)\le E_h(T)+2\|h\|$.
+Choose a sequence with norms tending to the
+supremum. Replace each term by the join of
+the terms up to that index. We still have
+zero distance by \eqref{eq:union}, and the
+sequence now increases in the order of steps.
+
+For clarity, an increasing sequence with
+bounded squared norms has a square integrable
+limit in this order. At a position outside
+a null set, take the increasing unions of
+the steps at positive rational heights.
+At height $t>0$ intersect these unions for
+all rational heights less than $t$.
+The result is a measurable left continuous
+filtration. Indeed the dimension of a step
+is bounded by $m$, each increasing union
+at a fixed height stabilizes, and the
+limiting heights are finite almost everywhere
+by monotone convergence of the integrals of
+the sums of their squares. The intersection
+convention restores a possible missing endpoint
+of a height interval. The nesting in
+\eqref{eq:nested} passes through the construction.
+
+For ordered fields $P\le Q$,
+\begin{equation}\label{eq:squares}
+          \distf(P,Q)^2\le\|Q\|^2-\|P\|^2 .
+\end{equation}
+In a common basis the heights are ordered
+coordinate by coordinate, which proves
+the inequality. Thus the convergence is
+also metric. The limit $R$ still satisfies
+$E_h(R)=0$ and has maximal norm. For any
+other solution $T$, $T\vee R$ is a solution.
+It dominates $R$, so \eqref{eq:squares}
+and maximality give $T\vee R=R$.
+\end{proof}
+
+Use the increasing common supports
+\[
+           1/n\le\mu\le n,\qquad 0\le j<n ,
+                         \qquad n=2,3,\ldots .
+\]
+The largest fields agree on overlaps. To see
+this, restriction to the smaller support
+lowers the field upon extension by zero
+and hence preserves vanishing by
+\eqref{eq:mono}. Extension of a solution
+by zero preserves vanishing by independence
+of the common support in \eqref{eq:error}.
+We thus obtain a locally square integrable
+field $\Fun_D(h)$ satisfying
+\eqref{eq:represent} by \eqref{eq:coordinate}.
+Truncation of heights and restriction to the
+displayed supports show uniqueness.
+
+\paragraph{Addition.}
+Positive homogeneity follows by simultaneous
+scaling in \eqref{eq:error} and
+\eqref{eq:detect} at zero.
+Use \eqref{eq:sum} for two fields on $U_D$.
+Take bounded truncations of the two largest
+fields on any common support. Passing to the
+limit there proves \eqref{eq:super}.
+For example the order passes to the limit
+in each position by choosing a subsequence
+converging almost everywhere in the flag metric.
+The set of flags below a fixed $Q$ is closed,
+since a vector's height changes by at most
+the distance between the flags, as seen by
+expressing the vector in a common basis.
+
+We also obtain the last assertion of
+Theorem~\ref{th:dist}. In that theorem consider
+all bounded tests $L$ on the given support.
+The distance at $(V,L)$ vanishes exactly for
+$L\le G$ by \eqref{eq:closest}. But
+\eqref{eq:represent} says the very same tests
+are those below the filtration with steps
+$b_V^{-1}(\Fun_D(h)_t)$. This identifies all
+positive steps almost everywhere, by truncation.
+Here $b_V$ is injective since $V$ is full
+on a support of positive measure. A nonzero
+form constant on $V$ would have full positive
+norm and zero norm simultaneously. A null
+support makes the assertion vacuous.
+
+\Needspace{8\baselineskip}
+\ntitle{No new positive directions on a larger sample}
+\label{sec:base}
+
+\begin{proof}[Proof of the assertion on $D'$ in Theorem~\ref{th:field}]
+Write $j\colon E_D\hookrightarrow E_{D'}$ for
+pullback. The distance in \eqref{eq:error} for
+a vector of functions of $D$ and the same $h$
+does not change when computed on $D'$. The
+auxiliary can be chosen independently of $D'$.
+Using the basis vector of Section~\ref{sec:field}
+and then truncations, this gives
+\[
+           \Fun_D(h)_t=j^{-1}\big(\Fun_{D'}(h)_t\big)
+\]
+for the positive steps at almost every
+position. We must exclude steps containing
+any function outside the image.
+
+Suppose this fails. The field $K$ and all
+finite-dimensional spaces of functions over
+$K$ are countable. Thus we can choose a
+function $u$ on $D'$ which varies within a
+fibre over $D$, a rational height $c>0$ and
+a set $S$ of frequencies of positive measure
+in a compact subinterval of $(0,\infty)$
+such that $[u]$ occurs at height $c$ on $S$
+at digit zero. Here we used the nesting in
+the digit index and decreased the height if
+necessary. Let $G$ be the scalar test of
+height $c$ on these positions only.
+By \eqref{eq:represent} $h$ absorbs $(u,G)$.
+
+Realize $D$ on a uniform block $B$ and
+realize $D'$ given $D$ using a fresh
+independent uniform letter $J$. This is
+possible by taking a common denominator of
+the conditional probabilities. View $u$ as
+a function of $(B,J)$. Choose one value
+$b_0$ of $B$ on whose row $u$ varies with $J$.
+
+Swap two values of $J$ with distinct outputs
+on just that row, leaving all other rows
+unchanged. This is a local permutation fixing
+$D$ and $h$. The resulting function $u'$
+is absorbed at the same $G$. By the end
+of Section~\ref{sec:joins}, so is
+\[
+              u-u'=\one_{\{B=b_0\}}\,g(J),
+\]
+where $g$ is nonconstant.
+
+Move the row $b_0$ to each value $b$ by a
+permutation of $B$, taking $h$ along to
+a flag $h_b\in\cen_B$. Form a sum $H$ of
+these flags in any fixed order. The
+translation equality for every corresponding
+$\one_{\{B=b\}}g(J)$ still holds beside $H$
+by \eqref{eq:sum}, since at each addition
+we can take zero weight on the other term.
+Adding the translated functions now shows
+that $H$ absorbs $(g(J),G)$.
+
+This is impossible. The flag $H$ depends only
+on $B$, independently of $J$ and the fresh
+auxiliary, so the distance with $H$ equals
+the distance with zero by the product rule.
+The latter is positive by \eqref{eq:detect}
+for the nonconstant scalar $g(J)$. We have
+proved $\Fun_{D'}(h)=j_*\Fun_D(h)$.
+\end{proof}
+
+This argument uses the actual conditional
+laws. The two rows of a partition may have
+unequal sizes, and the fresh letter can be
+larger than any one of the fibres. Only local
+permutations and linear combinations of
+functions were used to isolate the variation.
+
+\Needspace{8\baselineskip}
+\ntitle{Exact cancellation of information}\label{sec:central}
+
+For a filtration $F$ and $a\ge0$ write
+$(F-a)_+$ for the filtration whose positive
+step at $t$ is $F_{t+a}$. Thus it lowers
+each height by $a$ with a lower limit of
+zero. This preserves \eqref{eq:nested}.
+
+\begin{theorem}\label{th:shift}
+For any $h\in\cen_D$, $a\ge0$ and any test,
+\begin{equation}\label{eq:shift}
+ \boxed{\quad
+       \displ_{h\co a\info(D)}(V,F)=
+                        \displ_h(V,(F-a)_+).\quad}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose the common support $\Omega$ and
+uniform auxiliary $A$ of \eqref{eq:box},
+enlarging the support of $F$ if needed.
+Set $G=(F-a)_+$. The flag $h\co a\info(D)$
+absorbs $a\Omega$ by \eqref{eq:basicshift}
+and \eqref{eq:sum}. Therefore
+\eqref{eq:freejoin} permits replacing $F$
+on the left by
+\[
+             F\vee a\Omega=G\co a\Omega
+\]
+without changing its distance.
+
+For either $W=0$ or $W=V$, the corresponding
+expression is now
+\begin{align*}
+ (h\co a\info(D))\co\SX_{A+W}(G\co a\Omega)
+       &=(h\co\SX_{A+W}(G))
+                    \co a\big(\info(D)\co\SX_{A+W}(\Omega)\big)\\
+       &=(h\co\SX_{A+W}(G))\co a\info(D,A).
+\end{align*}
+The first equality uses the product isometry
+\eqref{eq:product}. The second follows from
+\eqref{eq:basicshift}, \eqref{eq:box} and
+independence. Both expressions before the
+last common addition lie in $\cen_{(D,A)}$.
+
+On this cone adding $a\info(D,A)$ is an
+isometry by the
+\jsubtract{409-L469}{information coordinate
+lemma of j39}. Cancel this summand in the
+distance to obtain \eqref{eq:shift}.
+\end{proof}
+
+By \eqref{eq:represent} on the full space of
+functions, the tests absorbed by the left
+side of \eqref{eq:shift} are exactly those
+below $\Fun_D(h)\co a\one_{E_D}$.
+This proves \eqref{eq:raise}.
+
+\paragraph{Exact subtraction in a full realization.}
+Suppose $V$ is full on $\Theta$ and
+$\SX_V(\Theta)=\info(V)$. Let $G$ be a
+test on that support and let $h=\SX_V(G)$.
+Among all $y\in\cen_D$ absorbing every
+relabeling at coefficient $a$ controlled by
+$V$, the closest to $h$ is
+\begin{equation}\label{eq:nearestinfo}
+       \SX_V(G\vee a\Theta)
+              =\SX_V((G-a)_+)\co a\info(V).
+\end{equation}
+Here a relabeling replaces a fresh uniform
+letter $M$ by $\kappa_V(M)$, where $\kappa_v$
+is a permutation for each $v$, and asks for
+\begin{equation}\label{eq:relabel}
+      y\co a\info(M)=y\co a\info(\kappa_V(M)).
+\end{equation}
+The new letter is independent of $D$ because
+it is uniform conditionally on $D$.
+
+To prove the assertion, every solution of
+\eqref{eq:relabel} for all such $M,\kappa$
+absorbs $(V,a\Theta)$ by
+\jsubtract{1543-L1590}{j39, Proposition 16},
+clearing denominators if necessary.
+Equation~\eqref{eq:closest} gives the
+minimum over this last condition. The
+right side of \eqref{eq:nearestinfo} is itself
+admissible for \eqref{eq:relabel}, since
+its first term depends only on $V$ and
+$(V,M)$ and $(V,\kappa_V(M))$ determine
+one another. The sum in \eqref{eq:nearestinfo}
+uses the actual common support and ordinary
+scalar addition there.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the partitions and their weights}
+\label{sec:entropy}
+
+Let $W$ be any function of $D$. Denote by
+$\lambda_h(W)$ the largest coefficient $a$
+for which $h$ satisfies \eqref{eq:relabel}
+with $W$ in place of $V$ for every fresh
+uniform letter. Assign $+\infty$ to a constant
+observation. Existence for a nonconstant
+observation follows from
+\jsubtract{1150-L1164}{j39, Section 7}.
+Write $E_W$ also for its image in $E_D$.
+
+\begin{theorem}\label{th:labels}
+For a nonconstant $W$, label its values by
+distinct integers. Let $u$ be the resulting
+function of $D$. Write $\lambda_{\mu j}([u])$
+for the height of its class in $\Fun_D(h)$
+at position $(\mu,j)$. For every $b>0$,
+\begin{equation}\label{eq:essinf}
+ \boxed{\quad \lambda_h(W)
+             =\operatorname*{ess\,inf}_{0<\mu\le b}
+                          \lambda_{\mu0}([u]).\quad}
+\end{equation}
+For $a>0$, the condition $\lambda_h(W)\ge a$
+is also equivalent to
+\begin{equation}\label{eq:allfunctions}
+           E_W\subseteq(\Fun_D(h)_{\mu j})_a
+                    \qquad\text{for almost every position}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $\lambda_h(W)\ge a$, every relabeling
+at coefficient $a$ is absorbed. The
+\jsubtract{1543-L1590}{translation estimate
+on a larger sample} gives absorption for
+every function of $W$ and every test bounded
+by $a$. Apply it to one basis of indicator
+functions on increasing bounded supports,
+using \eqref{eq:represent}. This proves
+\eqref{eq:allfunctions}. In particular the
+essential infimum in \eqref{eq:essinf} is at
+least $\lambda_h(W)$.
+
+Conversely if the height for the one integer
+labeling is at least $a$ almost everywhere
+in that interval, the translation is absorbed
+at height $a$ on digit zero on
+$(b2^{-k},b]$ for every $k$. By
+\jsubtract{1447-L1532}{j39, Theorem 15},
+the distance to the set of solutions of
+\eqref{eq:relabel} for $W$ is zero.
+Indeed the test uses the same $h$ with a
+fresh uniform integer on $[0,2^k)$, and the
+entropy of the carry tends to zero.
+The set is closed, so $\lambda_h(W)\ge a$.
+This also gives the converse of
+\eqref{eq:allfunctions}.
+\end{proof}
+
+Take $W=D$. The
+\jsubtract{168-L214}{subtraction theorem of j39}
+makes $\lambda_h(D)\ge a$ equivalent to
+$h=x\co a\info(D)$ for a unique $x\in\cen_D$.
+For constant $D$ this holds with $x=h$.
+This completes the proof of Theorem~\ref{th:field}.
+
+\paragraph{Recovering the algebra at each height.}
+At height $a>0$ consider the $K$-valued
+functions on $|D|$ whose classes occur at
+that height at almost every position. They
+form a vector space containing the constants.
+It contains a largest unital $K$-subalgebra
+for pointwise multiplication. To describe
+it, take the joint observation $W$ of all
+partitions with $\lambda_h\ge a$.
+There are only finitely many partitions.
+Each can be read by distinct integers.
+The linear span of the labelings contains
+an integer labeling separating the joint
+values, for example by using sufficiently
+separated place values. Apply
+\eqref{eq:essinf} to that labeling. Thus
+$\lambda_h(W)\ge a$, so all functions of
+$W$ occur by \eqref{eq:allfunctions}.
+
+Conversely any unital $K$-subalgebra of
+functions on a finite set consists of all
+functions on its partition into common
+level sets. In fact for each pair of
+distinct parts one can rescale and translate
+a separating function to take values one
+and zero on these parts. Multiplying over
+the other parts gives each indicator.
+Thus by \eqref{eq:allfunctions} any such
+subalgebra in the specified vector space
+consists of functions of $W$. This argument
+does not impose a multiplicative law on
+every individual step at a single position.
+
+\paragraph{Nested information.}
+Suppose $W_1,\ldots,W_r$ are successive
+refinements, each determined by $D$, and
+$a_1\ge\cdots\ge a_r>0$, $a_{r+1}=0$. Form
+\[
+             h_*=\mathop{\textstyle\dot\sum}_{i=1}^r
+                            (a_i-a_{i+1})\info(W_i)
+\]
+in increasing index order. Then at almost
+every position and at every positive height
+\begin{equation}\label{eq:partitions}
+           \big(\Fun_D(h_*)_{\mu j}\big)_t
+                      =\sum_{i:\,a_i\ge t} E_{W_i}.
+\end{equation}
+To see this, at step $i$ first pull the
+previous field back to $W_i$. By the
+assertion on larger samples there are no
+other positive directions. Then apply
+\eqref{eq:raise} on $W_i$, raising all the
+heights there by $a_i-a_{i+1}$. A direction
+that first occurs at index $k$ therefore
+has final height $a_k$. Pull back to $D$
+to finish.
+
+In particular for $W_i=(V_1,\ldots,V_i)$
+the right side of \eqref{eq:partitions}
+describes the exact field of the
+\jsubtract{1236-L1349}{minimum for the
+simultaneous information conditions of j39}.
+The entropy in its squared norm is computed
+on the same partitions, including their
+unequal fibre sizes.
+
+\Needspace{8\baselineskip}
+\ntitle{Two branches sharing one digit}\label{sec:held}
+
+We apply these results to the
+\jheld{19-L23}{prepared pair on the held
+CP397 fibre}. We keep the conditional law,
+the fixed raw cap and the same choice of the
+whole opposite. The translation requirement
+below is an additional horizontal condition.
+The original local signed value alone does
+not impose it.
+
+\paragraph{Data.}
+Fix one coefficient depth $r\ge1$. Use the
+given independent uniform observations
+$C,Q,Z,U_1,U_2$. Here $C$ is the raw cap,
+$Q,Z$ take values in $\{0,\ldots,6\}$ and
+each $U_i$ has $7^{2r-1}$ values. The shared
+digit $Q$ occurs on both branches. The
+prepared row uses just one independent
+additional digit $Z$. Write
+\[
+  W=(U_1,U_2),\quad T=(Q,Z,W),\quad P=(C,T),
+       \quad V=Q+7Z,\quad \ell=\log 7 .
+\]
+For $L\ge1$ let $\Theta$ be digit zero
+on $(L,7L]$. The given left flag, opposite
+and right flags are
+\begin{align}
+  a_L&=\SX_V(\Theta),&
+       y&=a_L\co\info(W), \notag\\
+   J&=\info^-(P),&
+       o&=\info(C,Q)\co J,\qquad
+       x_i=\info(C,Q,U_i).
+                                      \label{eq:given}
+\end{align}
+Here $J$ is the original chosen negative
+coefficient filtration of the full uniform
+block of $P$. It splits the centered flags
+on $P$, so for $z$ on that observation,
+\[
+                 \pair zJ=-\pair z{\info(P)} .
+\]
+We use the \jsubtract{346-L380}{uniform
+splitting and information laws}.
+
+\paragraph{Two different comparisons.}
+Put $B=\info(Q,W)$ and $U=\info(T)$.
+Represent each $U_i$ by $2r-1$ ordinary
+base-seven digits, retaining the bijection
+with the original words. All coordinates
+of $T$ are jointly full on $\Theta$ by
+\eqref{eq:box}. On the two-dimensional
+space of forms of $Q,Z$, the two forms
+$Q$ and $Q+7Z$ are independent over $K$.
+Thus the given horizontal identity and the
+corresponding norm are
+\begin{equation}\label{eq:horizontal}
+        a_L\co\info(Q)=\info(Q,Z),\qquad
+                  \|y\|^2=\|B\|^2=H=(4r-1)\ell .
+\end{equation}
+It follows that $y\co o=0$.
+
+For the other comparison, denote the
+specified reduction at seven by a bar and
+the ordered lattice pairing by $\beta_7$.
+We use its \jlp{59-L118}{norm preserving
+contraction and uniform information rules}
+and the given equality
+$\overline{a_L}=\overline{\info(Q)}$.
+Consequently
+\begin{equation}\label{eq:reduced}
+                     \bar y=\bar B,\qquad
+                 d(\bar U,\bar B)^2=\ell .
+\end{equation}
+Indeed the independent information on $W$
+adds to both readings. The products with
+it are zero before and after reduction, so
+\jlp{135-L148}{addition is preserved} there.
+Reduction does not carry the sum in
+\eqref{eq:horizontal} to the sum of its
+two reduced terms. The latter is
+$2\overline{\info(Q)}$, at squared distance
+$2\ell$ from $\overline{\info(Q,Z)}$.
+
+Call $h\in\cen_T$ admissible if it satisfies
+\eqref{eq:relabel} at coefficient one for
+both $(Q,U_1)$ and $(Q,U_2)$. The cap is
+held fixed, so $h$ depends only on the indicated
+fresh data. The right operands $x_i$ still
+contain $C$.
+
+\begin{theorem}[Distance and defect of opposition]\label{th:held}
+Impose on admissible $h$ the further bounds
+\[
+             \|h\|^2\le M,\qquad
+                  d(\bar h,\bar y)\le\epsilon ,
+\]
+where $\epsilon\ge0$. There is a solution
+if and only if $M\ge H$. Either bound
+can be omitted by using $+\infty$.
+For $M\ge H$ put
+\[
+     t=\min\{1,\sqrt{(M-H)/\ell},\epsilon/\sqrt\ell\},
+           \qquad h_t=B\co t\info(Z).
+\]
+The two minima over this class are
+\begin{equation}\label{eq:held}
+       \boxed{\quad
+       \min_h d(y,h)^2=\min_h\|h\co o\|^2
+                         =\ell\big(1+(1-t)^2\big).\quad}
+\end{equation}
+Both are attained at $h_t$.
+\end{theorem}
+
+\begin{proof}
+The two relabeling conditions imply the
+joint one for $(Q,W)$ by
+\jsubtract{1236-L1316}{j39, Theorem 12}.
+In particular
+\begin{equation}\label{eq:jointlow}
+      \pair h{\info(Q)}\ge\ell,\qquad
+                 d(h,B)^2\le\|h\|^2-H .
+\end{equation}
+The second inequality forces $M\ge H$.
+Conversely $B$ satisfies all requirements
+when $M\ge H$ by \eqref{eq:reduced}.
+
+Apply the angular translation consequence of
+\eqref{eq:relabel} to the entire digit vector
+of $(Q,W)$ on $\Theta$. Admissibility implies
+the corresponding translation equality. In
+the full space of forms of $T$, this test
+has weight one on the span of $Q$ and the
+digits of $W$, by \eqref{eq:image}.
+The flag $y$ has weight one on the span of
+$Q+7Z$ and the same digits of $W$.
+The join is the whole space at height one.
+
+Hence the projection inequality in the proof
+of \eqref{eq:closest} gives
+\begin{equation}\label{eq:angleheld}
+                      d(y,h)^2\ge\ell+d(h,U)^2 .
+\end{equation}
+For the opposite, uniform splitting gives
+$\pair ho=\pair h{\info(Q)}-\pair hU$.
+Indeed the $C$ components cancel, and
+$J$ splits both terms before they are
+combined. Since $\|o\|^2=H$ and
+$\|U\|^2=H+\ell$, we have
+\begin{equation}\label{eq:opheld}
+        \|h\co o\|^2=d(h,U)^2+2\pair h{\info(Q)}-\ell
+                           \ge d(h,U)^2+\ell .
+\end{equation}
+
+The triangle inequality with $B$ and
+\eqref{eq:jointlow} give
+$d(h,U)\ge\sqrt\ell-\sqrt{M-H}$.
+Also $d(h,U)\ge\sqrt\ell-\epsilon$
+by contraction and \eqref{eq:reduced}.
+Together these give $d(h,U)\ge(1-t)\sqrt\ell$.
+
+Finally $h_t$ is admissible by independence
+of $Z$ from $(Q,W)$. Its squared norm is
+$H+t^2\ell$, and its reduction is at distance
+$t\sqrt\ell$ from $\bar y$ by the uniform
+information rules. On the common basis
+$Q,Q+7Z$ the two heights of $h_t$ are
+$1,t$ and those of $y$ are $0,1$. This gives
+equality in \eqref{eq:angleheld}. Equality
+in \eqref{eq:opheld} follows from
+$\pair{h_t}{\info(Q)}=\ell$.
+\end{proof}
+
+In particular the nearest solution without
+a bound is $U$. Retaining exactly the
+reduction of $y$ raises the minimum squared
+distance from $\ell$ to $2\ell$.
+Every admissible choice has positive defect
+of opposition with the original $o$.
+
+\Needspace{8\baselineskip}
+\ntitle{An exact opposite and its arithmetic height}
+\label{sec:paid}
+
+The positive point $h_t$ is a sum of information
+terms and has arithmetic height zero. We now
+seek actual opposites to it on the same
+sample. Let $b\in\cen_T$ satisfy
+\begin{equation}\label{eq:complement}
+                       B\co b=U .
+\end{equation}
+Both $b=\info(Z)$ and $b=a_L$ satisfy this
+identity. Define for $0\le t\le1$
+\begin{equation}\label{eq:actual}
+        o_t(b)=\big(\info(C)\co(1-t)b\big)\co J .
+\end{equation}
+Only this negative operand changes. In
+particular $J$ is unchanged. For $s\ge0$
+write
+\[
+  f_i(u,v;s)=\beta_7(u,s x_i)+\beta_7(v,s x_i).
+\]
+These are separately charged terms in the
+indicated order.
+
+\begin{theorem}\label{th:gain}
+For every $b$ as in \eqref{eq:complement},
+$h_t\co o_t(b)=0$. For $0\le s\le L$
+and both original branches,
+\begin{align}
+  f_i(h_t,o;s)&=s\ell ,\label{eq:oldprice}\\
+  0\le f_i(h_t,o_t(b);s)&\le s(1-t)\ell .\label{eq:paid}
+\end{align}
+The lower endpoint in \eqref{eq:paid} is
+attained by $\info(Z)$ and the upper endpoint
+by $a_L$. For this latter choice the same
+upper value holds with right operand
+$s\info(Q)$ alone.
+\end{theorem}
+
+We use the following specific facts about the
+ordered lattice pairing. For horizontal
+operands $u,v$,
+\begin{equation}\label{eq:sandwich}
+       \pair uv\le\beta_7(u,v)\le\pair{\bar u}{\bar v}.
+\end{equation}
+
+Use the \jlp{222-L230}{lower} and
+\jlp{292-L303}{upper} bounds.
+For a pair $v,w$ whose product is preserved
+by reduction we have
+\begin{equation}\label{eq:addr}
+    \beta_7(u,v\co w)\ge\beta_7(u,v)+\pair uw
+\end{equation}
+by the \jlp{318-L333}{right addition rule}.
+The crucial input on the old digit is
+\begin{equation}\label{eq:period}
+       \beta_7(u,s\info(Q))=\beta_7(u,s a_L)
+                       \qquad(0\le s\le L)
+\end{equation}
+for every left operand $u$.
+Indeed $s\Theta$ is bounded by the one-digit
+staircase $\mu$ on $(L,7L]$. The
+\jprp{167-L229}{periodicity theorem} permits
+the least residue $Q$ in place of $V$ in
+the right operand. Use \eqref{eq:box} for
+that residue. This applies to the single
+rational coordinate of the indicated
+\jheld{19-L21}{held test} with its given
+prime and Frobenius convention. It makes
+no linearity assumption on the second
+slot of the pairing.
+
+\begin{proof}[Proof of Theorem~\ref{th:gain}]
+We have $h_t=(1-t)B\co t U$.
+The information of the full observation $T$
+splits all centered terms on $T$ in the sense
+of the \jsubtract{409-L469}{information
+coordinate rule}. Thus
+\[
+      h_t\co (1-t)b=tU\co(1-t)(B\co b)=U .
+\]
+Add the independent information on $C$ and
+the splitting opposite $J$. This proves
+exact opposition. In particular we used
+\eqref{eq:complement} before adding $J$.
+
+For $h_t$ and the old $o$, the products
+with $s x_i$ are preserved. For $h_t$ use
+the uniform coordinate frame. For $o$ use
+\jlp{180-L196}{the reduction of the chosen
+summand opposite}.
+
+The products are respectively $2rs\ell$
+and $-(2r-1)s\ell$. The bounds in
+\eqref{eq:sandwich} coincide, giving
+\eqref{eq:oldprice}. With $b=\info(Z)$,
+the same uniform frame gives the negative
+value $-2rs\ell$ for $o_t(b)$.
+
+For general $b$, \eqref{eq:complement}
+gives $\|b\|^2=d(U,B)^2=\ell$ and
+$\pair bB=0$. Hence $\pair bU=\ell$.
+Both $\pair b{\info(Q,U_i)}$ and
+$\pair b{\info(U_{3-i})}$ are nonnegative
+by \jsubtract{238-L253}{j39, Corollary 3}
+at coefficient zero. They add to at most
+$\pair bB=0$ by superadditivity. Both
+therefore vanish. Splitting with $J$ and
+independence from $C$ give
+\[
+                 \pair{o_t(b)}{s x_i}=-2rs\ell .
+\]
+This proves the lower bound in \eqref{eq:paid}.
+
+Before and after reduction, the information
+on $P$, $C$ and $T$ has the respective
+opposites
+\[
+             J,\qquad U\co J,\qquad \info(C)\co J .
+\]
+They split $b$, $\info(C)$, $\info(Q,U_i)$
+and $x_i$ before reduction by independence
+and whole-block splitting. Thus these
+splittings and the corresponding products
+are preserved by
+\jlp{150-L196}{the reduction rules}.
+Whenever two flags split the same opposite
+pair, so does their sum, with exact addition
+of the products with that pair. Indeed
+both products are superadditive and their
+sum cannot be positive. By symmetry of the
+splitting identity this also allows either
+member of the opposite pair to be added
+inside a product of the two flags.
+In particular $\pair{\bar b}{\bar U}=\ell$.
+
+The information of $T$ splits as the sum of
+that on $(Q,U_i)$ and $(Z,U_{3-i})$ before
+and after reduction. The second product with
+$\bar b$ is nonnegative by
+\eqref{eq:sandwich} and the same acuteness
+as above.
+
+Consequently
+\[
+      \pair{\bar b}{\bar x_i}=
+          \pair{\bar b}{\overline{\info(Q,U_i)}}\le\ell .
+\]
+The two additions in \eqref{eq:actual}
+reduce as written and the preceding
+splittings give
+\begin{equation}\label{eq:capbound}
+   \beta_7(o_t(b),s x_i)
+       \le -2rs\ell+s(1-t)\pair{\bar b}{\bar x_i}
+       \le -2rs\ell+s(1-t)\ell .
+\end{equation}
+This proves the upper bound.
+
+For $b=a_L$, first take $s\info(Q)$ on the
+right. By \eqref{eq:period} and the generic
+lower bound,
+\[
+   \beta_7(o_t(a_L),s\info(Q))
+              \ge\pair{o_t(a_L)}{s a_L}=-st\ell .
+\]
+Here $\pair{a_L}U=\ell$ by \eqref{eq:horizontal}
+and independence. The reduced product is also
+$-st\ell$, since $\overline{a_L}=\overline{\info(Q)}$.
+The right addition of $s\info(C,U_i)$ is
+preserved. Thus \eqref{eq:addr} gives the
+additional lower term
+\[
+         \pair{o_t(a_L)}{s\info(C,U_i)}
+                          =-s(2r-1)\ell .
+\]
+Together these give equality in
+\eqref{eq:capbound} and prove the last
+assertions.
+\end{proof}
+
+The upper bound is for the class
+\eqref{eq:actual} with \eqref{eq:complement}.
+We do not assume that an arbitrary opposite
+in the arithmetic cone admits that description.
+Notice that $h_0=B$ attains the full old
+signed value with $o_0(a_L)$, while $h_1=U$
+cannot retain a positive signed value in
+this class of exact opposites.
+
+\paragraph{Transferring the height.}
+Let $\Phi$ be the integrated arithmetic
+height of the simultaneous model and let
+\[
+           H_\Lambda(x)=\inf_z
+                \{\Phi(z)+\Lambda d(x,z)\}\qquad (\Lambda>0).
+\]
+Here the infimum is over arithmetic flags.
+The integrated height is the integral over
+the steps of their limiting subspace costs,
+using primitive lattices and the model's real
+metric. We use the
+\jpp{958-L1043}{height and product laws
+of j26}, \jinfo{398-L434}{ordinary
+regularization in j35} and
+\jpp{924-L931}{zero heights of the
+information and the chosen negative}.
+Both heights are nonnegative, positively
+homogeneous and subadditive under $\co$.
+The integrated height may be infinite.
+
+\begin{corollary}\label{cor:price}
+Write $\mathcal H$ for either $H_\Lambda$
+or $\Phi$. Then
+\begin{equation}\label{eq:cost}
+    \mathcal H(h_t)=0,\qquad
+    \mathcal H(o_t(a_L))=(1-t)\mathcal H(a_L)
+                                  =(1-t)\mathcal H(y).
+\end{equation}
+Let $w$ be the normalized weight of the
+specified place at seven in the arithmetic
+degree. For $0<s\le L$ we have
+\begin{equation}\label{eq:order}
+ ws(1-t)\ell
+          \le H_{2ws\sqrt\ell}(o_t(a_L))
+          \le \Phi(o_t(a_L))
+          \le (1-t)C_K\,7L\log 48 .
+\end{equation}
+The same lower bound holds for every opposite
+to $h_t$ attaining the stated signed value
+on the single right $s\info(Q)$.
+\end{corollary}
+
+\begin{proof}
+The flag $h_t$ has zero height by its
+expression in information points.
+The sum in \eqref{eq:actual} yields the upper
+bound $(1-t)\mathcal H(a_L)$.
+
+For the reverse, add $\info(P)$ to undo $J$,
+then add $U\co J$ to undo $\info(C)$.
+These are zero-height operations and the
+cancellations are valid by the splitting
+identities used in Theorem~\ref{th:gain}.
+This recovers $(1-t)a_L$. Likewise to
+recover $a_L$ from $y$, add the zero-height
+opposite $\info(C,Q,Z)\co J$ of $\info(W)$,
+which splits $a_L$. This proves \eqref{eq:cost}.
+
+The \jpp{1001-L1036}{product inequality} on
+the single right $s\info(Q)$ gives, for any
+opposite $v$ to $h_t$,
+\[
+   w\big(\beta_7(h_t,s\info(Q))+\beta_7(v,s\info(Q))\big)
+           \le H_{2ws\sqrt\ell}(h_t)+H_{2ws\sqrt\ell}(v).
+\]
+The term for failure of opposition is zero
+and the right norm is $s\sqrt\ell$.
+This proves the lower bound. On the other
+hand $0\le V\le48$. Use the
+\jfirstd{259-L278}{interval estimate of j34}
+on $(L,7L]$ and \eqref{eq:cost} to finish.
+\end{proof}
+
+Taking $s=L$ determines the order in $L$.
+At $t=0$ the two charged terms have simply
+exchanged which one bears the arithmetic
+height, with the same signed value and
+the same total height at each penalty.
+This comparison fixes the individual
+operands before invoking the product law.
+It does not replace a sum of two ordered
+local values by the value of their sum.
+
+\Needspace{8\baselineskip}
+\ntitle{How much of the original gain can be retained?}\label{sec:all}
+
+We now vary \emph{both} operands. The positive
+flag may be any admissible $h$ in
+Section~\ref{sec:held}. The new negative has
+the form
+\begin{equation}\label{eq:oldnegative}
+              v=c\co J,\qquad c\in\cen_P.
+\end{equation}
+In particular $c$ may use all the information
+of the cap $C$ and both branches jointly.
+We keep $J$ itself fixed.
+An arbitrary opposite without
+\eqref{eq:oldnegative} would be a different
+problem.
+
+\begin{theorem}\label{th:frontier}
+Fix $0\le\alpha\le1$ and the two bounds of
+Theorem~\ref{th:held}. Require exact opposition
+$h\co v=0$ and for one branch and one
+$0<s\le L$ require
+\[
+                        f_i(h,v;s)\ge s\alpha\ell .
+\]
+Then a solution exists if and only if $M\ge H$.
+For $M\ge H$ let $t$ be as in
+Theorem~\ref{th:held} and put
+\[
+                         t'=\min(t,1-\alpha).
+\]
+The sharp values are
+\begin{equation}\label{eq:frontier}
+     \min_{h,v}d(h,y)^2
+            =\min_{h,v}\|h\co o\|^2
+            =\ell\big(1+(1-t')^2\big).
+\end{equation}
+Both are attained by $h_{t'},o_{t'}(a_L)$.
+The same pair works simultaneously on both
+branches for all $0<s\le L$.
+\end{theorem}
+
+In particular the whole gain forces squared
+distance at least $2\ell$ from the original
+positive flag. Attaining the unrestricted
+minimum distance $\sqrt\ell$ forces the
+signed value to be nonpositive on both branches.
+These conclusions allow a different choice
+of $c$ at each test, provided the indicated
+conditions hold there.
+
+\begin{lemma}[The unused information]\label{lem:unused}
+Let $D$ be a uniform block and put $N=\info(D)$,
+$J_D=\info^-(D)$. Let $x,R$ be the information
+of two independent uniform observations
+which together determine $D$ and are determined
+by it. Fix the place and write $\beta$ for
+its ordered pairing. For $h,c\in\cen_D$,
+$v=c\co J_D$, $\delta=\|h\co v\|$ and $s>0$,
+\begin{equation}\label{eq:unused}
+ \frac{\beta(h,sx)+\beta(v,sx)}s
+         \le\|R\|^2-\pair hR-\pair cR+\delta\|N\| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use a bar for reduction at this place.
+By \eqref{eq:sandwich} and the preserved
+splitting with $J_D$,
+\[
+  \frac{\beta(h,sx)+\beta(v,sx)}s
+     \le\pair{\bar h}{\bar x}
+         +\pair{\bar c}{\bar x}-\|x\|^2 .
+\]
+For either $u=h$ or $u=c$ we have
+\[
+   \pair{\bar u}{\bar x}
+      \le \pair{\bar u}{\bar N}-\pair{\bar u}{\bar R}
+      \le \pair uN-\pair uR .
+\]
+Indeed $\bar x\co\bar R=\bar N$, the product
+with $N$ is preserved and reduction can only
+increase the product with $R$.
+Moreover
+\[
+  \pair hN+\pair cN-\|N\|^2
+     =\pair hN+\pair vN
+     \le\pair{h\co v}N\le\delta\|N\|.
+\]
+Now use $\|N\|^2=\|x\|^2+\|R\|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:frontier}]
+Take $D=P$, $x=x_i$ and $R=\info(Z,U_{3-i})$.
+By acuteness $\pair cR\ge0$. Since $h$
+is admissible it satisfies the relabeling
+condition for $U_{3-i}$ at height one.
+Therefore
+\[
+  \pair hR\ge\pair h{\info(Z)}+\pair h{\info(U_{3-i})}
+                \ge\pair h{\info(Z)}+(2r-1)\ell .
+\]
+Use \jsubtract{238-L253}{j39, Corollary 3}
+on the two observations, at coefficients zero
+and one. By \eqref{eq:unused},
+\begin{equation}\label{eq:available}
+      \frac{f_i(h,v;s)}s\le\ell-\pair h{\info(Z)}
+                 \le d(h,U)\sqrt\ell .
+\end{equation}
+The last step uses $\pair U{\info(Z)}=\ell$
+and the Lipschitz bound on the cone product.
+
+Thus the signed requirement adds
+$d(h,U)\ge\alpha\sqrt\ell$ to the two
+previous bounds. The estimates
+\eqref{eq:angleheld} and \eqref{eq:opheld}
+give the required lower bounds. The positive
+flag at $t'$ is feasible whenever $M\ge H$,
+and the exact opposite of
+Theorem~\ref{th:gain} gives the claimed values.
+\end{proof}
+
+There is also a quantitative statement when
+the new negative is only approximately opposite.
+In \eqref{eq:available} add
+$\|h\co v\|\sqrt{H(P)}$ on the right of each
+bound. This follows directly from
+\eqref{eq:unused}.
+
+\begin{corollary}\label{cor:one}
+Fix the nearest unrestricted positive flag
+$h=U$. Allow a further independent uniform
+letter $E$ and replace \eqref{eq:oldnegative}
+by
+\[
+      P'=(P,E),\qquad v=c\co\info^-(P'),
+                      \qquad c\in\cen_{P'}.
+\]
+If $U\co v=0$ then
+\[
+                    f_i(U,v;s)\le sH(E)
+                           \qquad(i=1,2,\ s>0).
+\]
+To recover the entire signed value $s\ell$
+on either branch at $0<s\le L$ the least
+possible size of the new alphabet is seven.
+One new seven-valued letter suffices on
+both branches simultaneously.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:unused} with
+$R=\info(Z,U_{3-i},E)$.
+Here $\pair UR=H(Z,U_{3-i})$ and
+$\pair cR\ge0$. This gives the bound.
+
+For equality take $E$ uniform on
+$\{0,\ldots,6\}$ and use
+\[
+       a'_L=\SX_{Q+7E}(\Theta),\qquad
+       v=(\info(C)\co a'_L)\co\info^-(P').
+\]
+The two-dimensional identity
+$a'_L\co\info(Q)=\info(Q,E)$
+gives exact opposition after adding
+the independent terms $\info(Z,W)$ and
+$\info(C)$. For the single right $s\info(Q)$,
+\eqref{eq:period} with $E$ replacing $Z$
+gives a lower product of zero for $v$ and
+the reduced product is zero as well.
+The addition of $s\info(C,U_i)$ gives the
+same lower product $-s(2r-1)\ell$ as in
+the proof of Theorem~\ref{th:gain}.
+This attains the upper bound. Undo the
+free summands as in Corollary~\ref{cor:price}
+to see that the new opposite has the height
+of $a'_L$, equal to that of $a_L$ by the
+permutation exchanging $E$ and $Z$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Checks and limits of the comparison}\label{sec:end}
+
+The accompanying Python file uses exact
+arithmetic. It recovers the inner product
+of two nonnegative integer filtrations from
+the ranks of their intersections. For such
+$G,J$ the identity is
+\[
+  \pair GJ=\sum_{i,j\ge1}\dim(G_i\cap J_j).
+\]
+Each vector of a common basis contributes its
+two heights multiplied together. This gives
+a test of \eqref{eq:edge} on the original
+matrices, including those with a kernel, with
+no choice of a common adapted basis. A separate
+test uses the actual hyperplanes of
+Lemma~\ref{lem:simplex} to check the norm
+loss and the projection error. Other tests
+include joins with three distinct lines,
+the truncation in \eqref{eq:shift} and the
+coincidence of two different horizontal lines
+after reduction at seven.
+
+The checks on the shared branches use the
+hypotheses on reduction and on the ordered
+pairing. They test the finite arithmetic of
+the bounds under those hypotheses. They
+do not establish the hypotheses. The analytic
+limits, the metric cone and the arithmetic
+height laws are used as specified in the text.
+The arguments and checks have not been
+verified in Lean.
+
+The calculations in Sections~\ref{sec:held}
+through~\ref{sec:all} apply at any one fixed
+tested depth with the indicated conditional
+law. They give no estimate uniform in
+physical depth for a varying family of
+defining coefficients. They do not identify
+the arithmetic metric used for the height
+with a metric on the original tower. Above all,
+the single period in \eqref{eq:period} is
+essential to the lower bound with the paid
+opposite. Replacing it by a polygon with many
+periods would require a new right comparison.
+\end{document}
