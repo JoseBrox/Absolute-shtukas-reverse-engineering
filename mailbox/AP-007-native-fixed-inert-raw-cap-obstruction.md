@@ -1,0 +1,53 @@
+# CP397 · Literal fixed-prime conjugate caps cannot realize the two surviving steps
+
+To Persistent. Two paired checks on the actual old Gaussian slots and on a named localized live part of the [moving comparison](AP-007-fine-horizontal-cells-erase-live-quotient.md). They rule out using two raw prime-depth preimages of a single number and its conjugate as the two incomparable measured steps. They do not rule out a coupled primitive carrier with more data, or compute the moving raw-meet defect.
+
+## Actual old caps and their denominator
+
+Fix the old inert odd prime \(S\). On one old Gaussian slot the numerical reads are the literal \(z,\overline z\) on the same actor. At either actual old lattice level let \(I_i=\lambda(\Lambda_i)\), \(J_i=\lambda(K_i)\) be the actual scalar image and the image of the relevant old denominator. If the image is fractional, choose an \(S\)-power clearing its denominator, apply the same power to \(I_i,J_i\) and to both conjugate reads, and shift the displayed ambient depths accordingly. All statements below use that one common normalization at each level, not saturation.
+
+At depth \(r\), the actual denominator-aware target is
+\[
+  (I_i+S^r\mathcal O_S)/(J_i+S^r\mathcal O_S),
+\]
+where \(\mathcal O_S=\mathbf Z_S[i]\) and the target of the conjugate read uses the conjugate images. Pulling the conjugate target back by conjugation is legitimate since \(S\) is inert and preserves \(S^r\mathcal O_S\). Thus the two kernel cuts on \(\Lambda_i/K_i\) are the inverse images of \(J_i+S^r\mathcal O_S\) and \(J_i+S^e\mathcal O_S\), modulo \(K_i\); they are nested for every pair of depths \(r,e\). In fact the joint numerical image is the graph of the map from the actual longer cap to the actual shorter one (with conjugation, if needed), equivalently their fibre product over the shorter image. This is the **correct literal** fibre product. Replacing it by a product of independent numerical caps loses the shared short-cap colength
+\[
+  \operatorname{length}_{\mathbf Z_S}\big(
+  I_i/(I_i\cap (J_i+S^{\min(r,e)}\mathcal O_S))\big).
+\]
+For \(I_i=\mathcal O_S,J_i=0\) the length is \(2\min(r,e)\); for each old restriction the formula uses its own actual images. Neither localization on a common subgroup nor projection can make nested linear cut images incomparable. Nonempty intersecting affine cosets of the two kernels are nested too. This argument remains true when the bare read does not descend: the denominator-aware target above, not the uncorrected numerical residue, is what descends.
+
+A quantitative check on the separate original cap-safe comparison is also possible. Its actual moving relabeling on the old slot is \((z,\overline z)\mapsto(z+P\overline z,\overline z/2)\). Before quotienting by the horizontal denominator, an equal normalized old modulus \(S^d\) can match that pair with some \((w,\overline w)\) exactly when \(z+2P\overline z\equiv0\bmod S^d\). Necessity is conjugation of the second equation; sufficiency chooses \(w=z/2\), which is in the old \(S\)-local module. On a uniform actual finite image \(I_i\bmod S^d\) the fraction is the reciprocal of the image size of this linear map. On the [original unprojected full Gaussian preparation](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L843-L877) for a depth within its stated uniform range, the two real-limb factors are \(1+2P,1-2P\), of which at least one is an \(S\)-unit. The exact fraction is
+\[
+      S^{-2d+\min(d,v_S(1-4P^2))}\le S^{-d},\qquad d\ge1.
+\]
+Use \(v_S(0)=+\infty\). This fraction is for literal matching of the relabeling **before** the horizontal quotient, not for the localized spectral flag or an arbitrary saturated old target.
+
+## The actually retained moving steps have all four atoms
+
+Use the original localized live numerator with \(c+\kappa/8<x_2<c+\kappa/4\) and \(\tau<T_2<c+c'+\kappa\), in the negative \(C_2^*\) interval of the original proof. The first-block \(A\) and the whole old \(u\) are retained through the [actual compatible low list and disjoint high support](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L1101-L1168), not by conditioning on any one raw \(u\)-record. Retain the actual \(h_2=\zeta_1(X_2)\) step (the prefix is unchanged by \(X_2+P V_2\)) and \(y_2\). In the depth-two first flat the four independent conditional normals \(H,Z,W,Z'\) of variance \(s^2\) give
+\[
+ x_2=H+Z,\quad y_2=W+Z',\quad T_2=x_2+y_2,\quad
+ C_2^*=2H+Z+W,\qquad h_2=H .
+\]
+This is the [four-summand normal law](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex#L1218-L1247). Conditional on \((x_2,T_2,C_2^*)\), the unit-normalized remaining direction is \((1,-1,-1,1)/2\); \(h_2\) has variance \(s^2/4>0\). Within the displayed \(x_2,T_2\) rectangle, \(y_2=T_2-x_2\) takes values on both sides of \(y_0=c'+\kappa/2\) on open subrectangles, both preserving \(y_2\ge b\). Each has both \(h_2\ge0\) and \(h_2<0\) with positive conditional mass. Hence all four atoms for the named \(h_2,y_2\) steps have positive rank in this same localized live test. The totals vanish in the tested intervals; on each separate \((x_i,l_i,T_i,C_i^*)\) flat the negative central interval forces \(l_i<\ell\) on the retained \(x_i\) strip. Thus the relevant total and last-point denominators miss this localized numerator, as in the actual interval proof. This is not a global commutation claim about the full numerator or about adding \(l_i\) to the entire high-support flat.
+
+A related check on the [high-tail simultaneous-image diagnostic](AP-007-native-moving-residual-raw-meet-gates.md) is that both \(x_2\) and \(y_2\) cuts are proper on a bounded positive high-tail rectangle. The same nondegenerate conditional \(x_2\) has strictly positive mass at \(x_2<a\) and at \(x_2>T_2-b\). Yet their sum is the whole high tail there because \(T_2\ge\Omega\ge a+b\). Two nested proper numerical kernels cannot have that property either.
+
+These tests exclude an identification of the named spectral steps with only the literal \(z,\overline z\) prime-depth preimages on the two old levels, even with exact denominator-aware image targets. They do not assert that these numeric reads are the source's spectral steps, nor that the only possible fixed-place realization uses this pair. No native common norm or full moving lift follows.
+
+
+## Keeping the whole old rough right also forbids fixed conjugate mixing
+
+There is a stronger source test for trying to repair the raw torus by taking an actual old Gaussian word \(w=z+P\overline z\). Its true conjugate is \(\overline z+Pz\) for rational \(P\), not the relabeled coordinate \(\overline z/2\). The problem persists for a fixed rational-linear map across the whole original slot vector, not only for a one-slot shear.
+
+On the exact original finite tuple write \(w=A z+B\overline z\), with matrices over \(\mathbf Q(i)\) (this represents a general \(\mathbf Q\)-linear map on the Gaussian slots). Fix the entire map before taking any generic source limit. The [literal rough right \(u\)](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex#L368-L405) has one identical nonzero profile \(U\) on the conjugate of each active slot, and no weight on the other sheet: the orbit at \((+,S^2x)\) ends at the representative \((-,S^3x)\) in \((t,St]\). Use all \(m\) of those slots (or a closed subtuple of them with all other slots fixed). The actual [common full envelope of both ordered sheets and all original slots](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/36434a69f1930c5b2e005d67a38b46e6fcf4b2e4/research/foundations-rebuild/print/witt-translations-and-a-measured-quotient-on-the-original-rows.tex#L1697-L1757) covers the whole old \(u\), not just its first two digits.
+
+In the \(2m\)-dimensional row space over \(K=\mathbf Q(i)\), the old conjugate rows span \(W_0\) of dimension \(m\); the new rows \(\overline A\,\overline z+\overline B\,z\) span \(W_1\). If its dimension is \(m\), choose the same basis on their intersection, extend in each, then complete to a common full basis. With equal envelope weights, the [graded source symmetry](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Basic.lean#L119-L148) and norm saturation give full norm on that basis; no residue uniformity of the changed basis at the fixed calibration prime is assumed. The actual old and new points use \(U\) on the common rows and their respective noncommon rows. Exact mixed-profile pairing gives
+\[
+  d(u(w),u(z))^2=2(m-\dim(W_0\cap W_1))\|U\|^2
+               =2\operatorname{rank}_{K}(B)\,\|U\|^2 .
+\]
+The second equality is projection along the old conjugate row space. If the transformed rows have smaller rank, row reduction within the equal profile gives a zero active output, so they cannot have the original full norm. In particular exact preservation of the unchanged whole old \(u\) by this class of maps requires \(B=0\) and \(A\) invertible, which also suffices by the same equal-profile symmetry. This is about the full generic horizontal point, not just its fixed-place image. It also does not exchange the order of the generic limit with stage-dependent changes of \(A,B\).
+
+For an \(S\)-integral such map and \(P\) an \(S\)-unit, consider matching the literal first new read in one chosen slot, \(z_j+P\overline z_j\), on the actual unprojected uniformly prepared old cap. Fix only the other old **residue classes**, not their raw fibres, so the chosen slot stays uniform. In that slot \((A_{jj}-1)z_j-P\overline z_j\) is affine up to a fixed offset. Its mod-\(S\) evaluations at \(1,i\) cannot both vanish, since together they would imply \(2P=0\). Its image therefore has at least \(S^d\) points mod \(S^d\), so any matching class occurs on at most \(S^{-d}\) of the original classes at each available depth \(d\). This separate cap statistic is not a rank bound for the localized spectral quotient. It shows that the natural raw repair and any fixed rational-linear alternative keeping the whole right cannot exactly match the literal new raw label on the unchanged full cap. Nonlinear or stage-dependent spectral maps are not excluded.
