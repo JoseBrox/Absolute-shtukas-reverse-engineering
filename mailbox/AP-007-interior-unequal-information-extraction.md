@@ -1,6 +1,6 @@
 # Guaranteed information subtraction for the literal unequal four-mark array
 
-**AP-007, 2 January 2027.** Checked on the fixed original uniform \(25\times25\) observer \(T=(E,F)\), retaining all four literal records and optional centered additions on this same observer. The lower coefficient is for subtraction, not a sharp coefficient for the full variation or an unrestricted height upper.
+**AP-007, 2 January 2027.** The partial coefficient and fixed-cell results below are superseded for the whole information shift by the [arbitrary odd-wall theorem](AP-007-odd-wall-full-unequal-information-subtraction.md). Checked on the fixed original uniform \(25\times25\) observer \(T=(E,F)\), retaining all four literal records and optional centered additions on this same observer. The lower coefficient is for subtraction, not a sharp coefficient for the full variation or an unrestricted height upper.
 
 Let \(B=I(T)\) and let \(h_{a,b}\) be the actual harmonic fibre with coefficient \(a\ge0\) on the two coordinate information points, \(b\ge0\) on the two separately named signed information points, and prescribed centered additions \(g_i\) at the four marks. Use the original four points with the source evaluator over a field containing \(i\), as in the [same-observer equal-weight theorem](AP-007-signed-endpoint-and-tiny-mask-error-control.md). Put
 \[
@@ -75,4 +75,4 @@ At each mark the translated auxiliary line uses the corresponding **literal** ol
 \]
 on the same original angular data.
 
-The absorbed amplitude here is \((a+b)\mu/(a-b)\) at \(\mu\in J\), not the uniform \(a+b\) sought on the tiny-frequency mask. It reaches \(a+b\) at the top frequency \(\mu=a-b\) and tends to zero as \(\mu\) tends to zero for fixed unequal weights. Thus this exact fixed-cell statement does not combine with the odd-pullback pairing estimates to prove constant-amplitude angular absorption on all cells. Each cell profile is fixed before the large auxiliary limit. No uniform price for the resulting whole cut is asserted.
+The absorbed amplitude on the fixed interval is \((2q+1)\mu\), not the uniform \(a+b\) sought on the tiny-frequency mask. Optimizing at the cell's top frequency gives \(\min(2b+t,2a-t)\), which reaches \(a+b\) at \(t=a-b\) but tends only to \(2b\) as \(t\) tends to zero for fixed unequal weights; at fixed \(q\) the amplitude tends to zero. Thus this exact fixed-cell statement does not combine with the odd-pullback pairing estimates to prove constant-amplitude angular absorption on all cells. Each cell profile is fixed before the large auxiliary limit. No uniform price for the resulting whole cut is asserted.
