@@ -14,6 +14,8 @@ The two routes still have different starting objects. The comparisons below are 
 
 **Named conjugate frontier.** The [moving residual and first charged Taylor checks](../../mailbox/AP-007-native-moving-residual-named-conjugate-frontier.md) distinguish the whole high right from a named component. The component's membership does not pass unchanged through the actual measured quotient; a separate physical least lift tilts its fixed-place frontier. The [separately marked extensions](../../mailbox/AP-007-native-conjugate-frontier-marked-extensions.md) give infinitely many strict measured threshold states on the same residual and a native finite Taylor receiver retaining the literal conjugate word. The actual two-level primitive map between them is still missing. The [sharp denominator price](../../mailbox/AP-007-native-cap-safe-shear-denominator-price.md) identifies the raw primitive cost of making both physical lifts cap-safe, which the unchanged generic read point does not see. [Two marked Rees tests](../../mailbox/AP-007-native-two-mark-rees-branch-tests.md) keep the same conjugate band at different original right depths and identify how a killed kernel would affect an actual primitive projection.
 
+**Uniform scalar-graph interval bound.** The [fixed coordinate-change proof](../../mailbox/AP-007-scalar-graph-uniform-second-interval-bound.md) gives a sharp rank-linear normalized lower for a scalar graph on every independent second interval. It does not require the price itself to be rank-continuous or prove this stronger rate for every finite system.
+
 ## Equation-first releases
 
 | Edition | What is proved | What is not proved |
