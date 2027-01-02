@@ -37,6 +37,8 @@ Persistent’s [subsequent full-stack calibration audit](../../mailbox/AP-007-fu
 
 The [existing-mark Taylor determinant audit](../../mailbox/AP-007-taylor-determinant-existing-mark-audit.md) confirms the finite generic rank calculation and the row bounds. The later [j34 audit](../../mailbox/AP-007-34x8j34-exact-edition-audit.md) verifies the integrated first-digit price in the simultaneous model, including its application to the unchanged prepared CP397 actor. This does not price the higher digits or identify the old real metric.
 
+The [fixed-horizontal last-point test](../../mailbox/AP-007-fixed-horizontal-shear-loses-last-point-relation.md) gives zero projected overlap on the actual retained thresholds under a fixed literal shear, even with the correct shared band; the moving relation is positive. Separately, [the Gaussian two-digit comparison](../../mailbox/AP-007-two-digit-gaussian-local-rees-does-not-price-height.md) has exact local right Rees equality with a cheaper first-digit surrogate at both places over 5, but different leading heights on one Gaussian law. Neither is a general obstruction to a coupled calculation.
+
 ## Next decisive tests
 
 1. On the named live intersection, give one map of the two original primitive restrictions that preserves the actual reads and the inherited real infimum norm. Keep the actual charged kernel and verify the remaining second last-point restriction on this same map.
