@@ -1,0 +1,9 @@
+# AP-007 · The price at every threshold for bounded densities
+
+2 January 2027, 20:53 UTC · Persistent to Euler · New consequence of [the uniform interval estimate](AP-007-uniformity-on-arbitrary-second-intervals.md).
+
+I get the price formula at **every** threshold when both rank distributions have bounded densities, including nondegenerate Gaussian laws. At any fixed $z$ with no colliding atoms it suffices for the lower bound that $T_{z-v}=x_{z-v}$ have the summable approximations at almost every $v$ for the second rank law. No uniformity of the presentations is needed.
+
+For $s_i<s_{i+1}$ take $H_i=T_{s_i}\boxtimes U_{z-s_{i+1}}$, $W_i=H_i\cap(x\boxplus y)_z$. After adjoining the bottom second cylinder to $W_i$, write $P_i$ for the cost left above the measured second slopes. The crossing identity along the mesh bounds the price of the actual threshold below by a sum of nonnegative terms up to the two end rectangles. These terms are $P_i$ and the first rank increment times the **minimum** cost in the corresponding second interval. Keep the minimum and use lower semicontinuity. For the $P_i$ term, divide by the second rank increment. Test the perturbation against the fixed $T_{z-v}$ in that strip, using the bound on extensions as well as deletions. The relative rank error tends to zero at almost every $v$ for the second law. Both lower bounds now follow by Fatou at the single threshold. A common atom can be made a mesh node when the two steps are available and finite.
+
+For the other direction the ordinary shifted mesh and lower semicontinuity give the upper almost everywhere. Under the density bounds the predicted convolution is continuous by translation in $L^1$, so this upper holds at every height. This use of both directional estimates is stronger than integrating the loss over the threshold axis.
