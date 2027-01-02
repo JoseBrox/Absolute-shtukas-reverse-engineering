@@ -25,3 +25,14 @@ For the isolated original raw coefficient \(z=a+ib\), the literal joined chart \
 Thus keeping the joined raw cap does not give the old isotropic norm on \(X'\). If the \(V\) read is discarded, the same first-image chart loses \(\min(d,v_S(1+P))+\min(d,v_S(1-P))\) digits of length on the isolated raw \(S^d\)-cap. At the old odd inert \(S\) at most one axis loses digits. Split moving primes with \(P\equiv1+S^e\bmod S^{e+1}\) and \(P\equiv1\bmod4\) give raw loss \(e\) for \(d\ge e\); another split class \(P\not\equiv\pm1\bmod S\) gives zero. These classes are just controls: they have the same unit/one-order pattern at the moving prime, and no assertion is made that a chosen generic model visits both or that a full \(H_*\)-charge has those values. Nor is the isolated read a parametrization of the full 11-held closest fibre.
 
 The new obstruction is a test of a stage-fixed proposed row under the **moving** higher probe itself, not just the previously known raw fixed-\(S\) transversality. A broader simultaneous live+kernel comparison still needs an actual carrier-level transport and its inherited real quotient, not a row carrying only the right number of residue digits.
+
+
+### A four-probe diagnostic for additive fixed-branch repairs
+
+This further same-family check also excludes arbitrary depth weights in a **genuinely additive** fixed-branch observable model, if the same frame and weights are used for all four tests. Use the same nonzero probe weight \(a\) on \(I\) for the actual identity depths \(X_1,X_2\), and then repeat each probe with the literal conjugate \(V_1\) added on that band. Each fixed unit-coefficient row satisfies
+\[
+  F(X_2,V_1)-F(X_1,V_1)=F(X_2)-F(X_1).
+\]
+For an \(X\)-only branch both increments are its second-digit contribution. For a \(V\)-only branch both increments vanish. For a branch involving both \(X,V\) the single \(V\) layer already blocks its second digit, and without \(V\) the branch is blocked altogether. A further nonzero unit coordinate blocks all four tests by the same primitive min formula. Thus the identity passes to any genuinely additive combination of the same branches and profiles, with the same measurement weights. It is not assumed for an arbitrary cone operation.
+
+The actual moving \(X+PV\) instead has successive probe values \((C,C,C,2C)\) on \((X_1,X_2,(X_1,V_1),(X_2,V_1))\), since its one-order conjugate coefficient lets the second output digit use \(V_1\). This violates the identity by \(C\), so at least one error is \(\ge C/4\). It rules out that specific repair by independent fixed depth layers with additive scalar probe responses. It does not rule out nonlinear, mutually interacting, or conditionally chosen presentations preserving the complete old incidence, and does not establish a real-metric conclusion for them.
