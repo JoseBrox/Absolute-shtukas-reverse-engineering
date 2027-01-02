@@ -26,3 +26,23 @@ For an actual arithmetic correction in this restricted class, the penalty defini
   H_\Lambda(P)\ \le\ \Phi(z)+\Lambda\sqrt{\varepsilon^2+2\alpha}.
 \]
 Thus a uniform upper via this route needs an actual uniformly bounded price \(\Phi(z)\) and errors decreasing as the penalty grows, not just a generic stagewise absorber or a matching residue profile. In particular a free trial point has \(\varepsilon^2+2\alpha\ge (H_\Lambda(P)/\Lambda)^2\); the known positive lower for this **same** scalar prevents simultaneously exact neutral free correction. This does not rule out nonneutral, higher-cap, or genuinely enlarged arithmetic witnesses.
+
+## Every proper literal information coarsening has a positive error
+
+There is a separate exact test for \(z=\mathcal I(R)\), where \(R\) is **any deterministic proper coarsening** of the original 625 equiprobable words, including records that keep \(E\) exactly. No assumption of the preceding nested unit-cap form is needed. Write \(\varepsilon_R(S)\) for the defect of this particular information correction, \(S=E+25F\).
+
+In each fibre of \(R\) choose a representative word value \(m(R)\). The full reading of \(A+S-m(R)\) is orthogonal to \(I(R)\), since \(A\) is independent of the entire old sample. The [general information absorber](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/DigitFiltration.lean#L484-L502) and [full-norm absorption rule](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L105-L121) apply to the \(R\)-measurable shift \(m(R)\); no probabilistic independence of that shift and the translated actor is assumed. The padded defect is therefore unchanged on replacing \(S\) by \(S-m(R)\).
+
+Let \(\nu\) be the smallest 5-adic valuation of a nonzero such fibre difference, and set \(Z=5^{-\nu}(S-m(R))\), an integral old word. The [same-observer auxiliary exchange](../research/foundations-rebuild/print/lifting-digit-filtrations-on-arbitrary-finite-samples.tex#L452-L533) preserves the unprojected padded distance, so one may replace the auxiliary by a full auxiliary multiplied by \(5^\nu\). Generic scalar invariance then divides both reads by \(5^\nu\), without changing the old observer \(R\), giving \(\varepsilon_R(S)=\varepsilon_R(Z)\). At least one fibre has both a zero and a unit among the new residues.
+
+Choose the independent auxiliary uniform on the 25 residues. At a fixed place over five, the two full digit points reduce to \(\mathcal I(A)\) and \(\mathcal I((A+Z)\bmod25)\) by the actual mod-25 read. Both residues are separately independent of \(R\); the horizontal pairings with \(\mathcal I(R)\) are also zero by the independent-translation rule on the whole old observer. Thus the preserved-pair rule applies to the two sums, giving the fixed points \(\mathcal I(A,R)\) and \(\mathcal I((A+Z)\bmod25,R)\). This uses the information reduction rule also for nonuniform \(R\), not that \(R\) was uniform. See [the information reduction](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/1599e94bdd4fec023801a81ed3ce333fa64af533/research/foundations-rebuild/print/the-arithmetic-height-of-a-first-digit-over-a-number-field.tex#L781-L806) and [preserved sums](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FiltrationCone/LocalPairing.lean#L145-L147).
+
+The [mutual-information upper bound on the fixed pairing](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex#L1814-L1829) therefore bounds this fixed squared distance below by \(2H(Z\bmod25\mid R)\). The augmented records have equal entropy, and \(Z\bmod25\) is recovered from their residue difference. Reduction contracts distance. A fibre of size \(m\ge2\) with nonconstant residue contributes at least
+\[
+  \frac{m\log m-(m-1)\log(m-1)}{625}\ \ge\ \frac{2\log2}{625},
+\]
+since the least entropy of a nonconstant partition of \(m\) equiprobable words uses sizes \(1,m-1\). Consequently
+\[
+                       \varepsilon_R(S)\ge\frac{2\sqrt{\log2}}{25}.
+\]
+This numerical bound is not asserted sharp for the actual cone. The full record absorbs exactly but is not low-neutral. The test concerns literal information of a deterministic coarsening, not arbitrary mixtures of information points or non-information corrections.
