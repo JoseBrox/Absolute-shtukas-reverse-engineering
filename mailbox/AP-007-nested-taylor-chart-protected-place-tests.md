@@ -47,3 +47,21 @@ Choose a good split \(P\) with \(2P\equiv1+S\bmod S^2\), possible in a reduced p
 A faithful original bridge must match both actual projected reference and modified lattices, not only produce a common generic adapted basis or preserve separate scalar prefix partitions. Neither finite control identifies that missing coupled lift.
 
 Independent exact checks used both ordered sheets and the genuine mixed-depth residue records. Numerical replays of the Taylor inverse, crossed depths and semilinear cores confirm the formulas; the proof and its scope do not depend on these replays.
+
+
+## Exact loss of literal digits beyond the contact threshold
+
+On the same actual jointly full Gaussian word compare
+\[
+  A=(z_0\bmod S^a,z_1\bmod S^b),\qquad
+  B=(z_0\bmod S^a,z_1+c z_0\bmod S^b)
+\]
+for \(0\le a\le b\) within the stated full joint law, with the Taylor \(c=32n/i\). Put \(k=\min(b,a+v_S(n))\) and \(q=S^2\). Given \(A\), the unread higher part of \(z_0\) is uniform and multiplying it by \(c\) fills exactly the ideal \(S^k/S^b\) with equal fibres. Thus \(B\) has exactly \(q^{b-k}\) equiprobable literal completions conditional on \(A\); the reverse statement follows by the same unimodular shear with \(-c\). In either direction the conditional entropy and best exact reconstruction probability are
+\[
+                       (b-k)\log q,\qquad q^{-(b-k)} .
+\]
+Randomization independent of the hidden word cannot increase that probability.
+
+Their maximal common deterministic word is \((z_0\bmod S^a,z_1\bmod S^k)\), reading the second component from \(B\) by subtracting the known \(c\) times the first residue. Indeed conditional on this word the two lists of completions have full Cartesian support: \(z_1\) supplies one uniform tail and the unread \(z_0\) supplies the independent uniform translation of that tail. Any function read exactly from either record is therefore constant on these shared fibres.
+
+At \(b=a+v_S(n)\) recovery is exact; at the very next digit depth the probability of recovering the entire other named record is exactly \(1/S^2\). This is an original occupied-cap obstruction across a variable depth threshold at an odd protected prime. It does not identify or price either ordered Rees right, and does not resolve the actual coupled residual.
