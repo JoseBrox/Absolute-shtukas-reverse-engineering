@@ -23,7 +23,7 @@ For the upper bound test \(F\mathbin{\dot+}I_B=B_4\) against \(J\); the nested p
 \[
                   d(F\mathbin{\dot+}J,B_4)^2=2\kappa-L .
 \]
-This is also seen from the reverse shift by \((-A-2B,-B)\). It factors through the actual \(J\) record, and the shifted digit filtration on \((2U+4V,2V)\) has squared norm \(2L\): its strong read alone determines the two bits \(U,V\), and the full profile is dominated by that record's unit information filtration. The elementary absorption distance bound before imposing an obtuse pairing gives the same lower bound \(2\kappa\ge L\). For the fixed product, the full actual dyadic read of \(F\) is \((S\bmod4,Y\bmod2)\), equivalent to the triple \((A,U,B)\), so it contains the two actual bits of \(J\).
+For the fixed product, the full actual dyadic read of \(F\) is \((S\bmod4,Y\bmod2)\), equivalent to the triple \((A,U,B)\), so it contains the two actual bits of \(J\).
 
 Thus simultaneous \(J\) is not generically orthogonal even though each bit is. Its fixed product exceeds its generic product by at least \(L\); for example exact same-pair preservation would force distance at least \(\sqrt{L/8}\) from \(F\) by contraction of reduction and the inner-product Lipschitz bound in both cones. This last assertion is about that named pair, not all height witnesses. Also the fixed sum \(\bar F\mathbin{\dot+}\bar J\) has squared norm \(9L\), whereas the reduction of the generic sum has squared norm at most \(7L\); reducing separately overstates the norm by at least \((3-\sqrt7)\sqrt L\).
 
@@ -49,3 +49,16 @@ A direct attempt using only the free original-plus-padding closure runs in the w
 Indeed delete the shift \((W_i+2^{e+1}B,B)\) beside \(J_i\); the remaining generically normalized vector \((D+4V,V)\) is exactly the free \(I(D,V)\). The grouped charge has the same value \(s k L^2+rL^2\) on that free closure and on \(J_i\), by the generic/fixed pairing squeeze on the indicated information factors. Both points have ordinary zero height, so charged subadditivity implies **\(H_\lambda(q_i;T_i)\ge0\)** at each admissible penalty, not an upper bound. Legal original dependence repairs the typing of the charge but has not supplied a uniform priced witness.
 
 References: [abc-lean 6b1a33c](https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16): Lift/FullNorm/Rules.lean L90–112 and L238–255 (full information, absorption and acuteness), Lift/FullNorm/Main.lean L155–175 (absorption distance), Lift/DigitPoint/Basic.lean L257–289 (products with information and its opposite), Lift/FullNorm/Criterion.lean L52–111 (fixed reads), Lift/Height/Limit.lean L213–222 (one right point per place), Lift/Height/Lipschitz.lean L94–185 and L442–474 (finite charged witness). The independent-right erasure and mixed pairing estimate are pinned in the previous charged-copy proof. Paired work: AP-007 random-walk and source-switch reviews.
+
+## An exact control for removing the actual derivative bit
+
+Write \(F_{\rm high}=\zeta_{(w_2,w_1)}(S,V)\), with \(V\) the *existing* upper bit of \(Y\). It is also the generic point of \((S,2V)\) by applying the integral diagonal map \((x,y)\mapsto(x,2y)\) to \((S,V)\) at the generic stages, before any dyadic reduction. This is not a claim that the literal residue of \(2V\) mod 2 is uniform. The original \(S\) has not changed.
+
+The triple \((S\bmod4,Y\bmod2,V)=(S\bmod4,B,V)\) is jointly uniform: conditional on the literal \(Y=B+2V\), the actual \(D\bmod4\) makes \(S\bmod4\) uniform. Apply the full norm criterion to the triple at \((w_2,w_1,w_1)\). The full-norm mixed product rule gives inner product \(2L\) between its two weighted subprofiles \((w_2,w_1,0)\) and \((w_2,0,w_1)\); both have squared norm \(3L\). Consequently
+\[
+                        d(F,F_{\rm high})^2=2L.
+\]
+At the fixed place their respective actual images are \(I(S\bmod4,B)\) and \(I(S\bmod4,V)\), with the same two-digit value record and two different derivative bits. Also \(F_{\rm high}\mathbin{\dot+}I(B)=F\mathbin{\dot+}I(B)=B_4\): the exact translation \((0,-B)\) is absorbed beside \(I(B)\), which pairs to zero with \(F\) generically. Thus the same free closure cannot certify even closeness of the two flags with the derivative retained.
+
+Source: [full norm and literal reduction](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Criterion.lean#L52-L111) and [inner product of two subprofiles](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L69-L74), along with the absorption rule cited above. This is a fixed exact control on the original recoding route, not a bound for unrestricted height.
+
