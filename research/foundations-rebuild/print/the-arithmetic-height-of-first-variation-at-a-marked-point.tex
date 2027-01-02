@@ -1,0 +1,1329 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.109}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\shorttitle}{Variation at a marked point}
+\hypersetup{pdftitle={The arithmetic height of first variation at a marked point},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swpar}{ModP/ParabolicBundle}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jlaw}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jdeg}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\avi}{\operatorname{av}}
+\newcommand{\rk}{\varrho}
+\newcommand{\prc}{\operatorname{pr}}
+\newcommand{\sym}{\widehat H}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\htg}{\mathsf h}
+
+\begin{document}
+\firstpage{AP-007.34x8j33}{The arithmetic height of first variation\\ at a marked point}{
+Consider a system of filtrations at finitely many
+points of the projective line. Change one of the
+filtrations, keeping its point fixed. We construct
+a filtration which controls the change of the
+entire Harder--Narasimhan slope distribution.
+When the varied filtration has a suitable
+decomposition of height zero, the new filtration
+has an arithmetic height bound with coefficient
+one on every other input height. Its construction
+uses the first permitted Taylor coefficients at
+the old point. We retain the local indices of the
+integral equations giving those coefficients.
+A direction attaining the maximal first variation
+is itself the constructed filtration and inherits
+the height bound.}
+
+\paragraph{Which coefficients?}
+Suppose a plane has two coordinate lines, with
+heights three and one at the point $T=0$.
+In a section problem with order $c$ there, the
+two coordinates must vanish through orders $c-4$
+and $c-2$, respectively. The coefficients we want
+are
+\[
+             \big([T^{c-3}]f_1,\ [T^{c-1}]f_2\big).
+\]
+Their joint image under all the other conditions
+may be a line projecting onto both coordinates.
+Charging both projections in full would count
+that line twice. We first impose zero in the
+second coordinate and then read the surviving
+first coordinate. This gives successive images
+of total rank one.
+
+\paragraph{Why first variation?}
+Raise the order $c$ one step at a time.
+The successive images just described form a
+filtration. A second section problem, with a
+changed weight at zero, can be filtered by the
+old orders. This gives a quadratic upper bound
+for its energy. If a geometric construction
+attains the corresponding linear term in a
+direction of full norm, it identifies that
+direction with the filtration of successive
+images. The determinant estimate is made on the
+original equations throughout.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Statement in the arithmetic cone}\label{sec:main}
+
+\paragraph{Filtrations and slopes.}
+Use the simultaneous arithmetic model over a
+number field $K$ from
+\jdeg{251-L371}{\emph{Arithmetic degree and the Witt action
+on marked filtrations} (j21)}. A row $W$ has rank
+$\rk W=1$. The argument uses ranks of subspaces,
+additivity on exact sequences and operations by
+finite scalar matrices. An ordinary vector space of
+dimension $d$ with ranks divided by $d$ illustrates
+the finite calculations.
+
+A filtration $x$ is a decreasing family of subspaces
+$x_t$ indexed by real heights. On a finite flag its
+step at $t$ retains the jumps of height at least $t$.
+The \emph{law} of the heights has upper tail $\rk x_t$.
+For two flags use the joint law with upper quadrant
+masses $\rk(x_s\cap y_t)$. With these conventions
+\[
+  \pair{x}{y}=\E[xy],\qquad \|x\|^2=\E[x^2],\qquad
+  d(x,y)^2=\E[(x-y)^2].
+\]
+Here and below the same letters in an expectation
+denote the corresponding random heights. On the
+two-chain grid the flag $x\co y$ adds their heights.
+It equals twice the metric midpoint. These formulas
+extend by completion. We use only specified pairs
+in such expectations. See the
+\jlaw{191-L287}{rank and metric conventions of j20}.
+
+Fix $n\ge2$ distinct points $s_i$ in
+$\cO_K\cup\{\infty\}$, indexed by $1\le i\le n$.
+Write $z=(z_i)_i$ for the filtrations at them.
+A mark is the point together with its filtration.
+Let $H(z)$ denote the Harder--Narasimhan filtration
+of this system at an unmarked point. Its law,
+called the generic slope law, is independent of
+that choice. For integral jumps it is characterized
+by section ranks in \eqref{eq:sections} below.
+In the arithmetic cone take limits with height
+unit $h=m!$. We write
+\[
+                  \Vs(z)=\tfrac12\|H(z)\|^2 .
+\]
+This is the energy of the marked system. In the
+limiting construction the unit matters. One forms
+the section problems at the given scales before
+passing to the limit.
+
+\paragraph{Height.}
+For a definable subspace $A$ let $f_0(A)$ be
+minus its arithmetic degree for the original
+primitive lattices and unit metric. For a limiting
+subspace $A$ use
+\[
+   \phi(A)=\inf_{[A_m]=A}\lim_m f_0(A_m)/h,\qquad
+   \Phi(x)=\int_{\R}\phi(x_t)\dd t .
+\]
+The brackets use rank distance
+$\rk(A+B)-\rk(A\cap B)$ in the fixed ultraproduct.
+Use the intrinsic limiting steps, obtained by
+approaching each threshold from below. At a
+continuity point of the law one can take the
+literal steps of representatives.
+The integral is used on \emph{tight} flags, those
+approximated in distance by clamping their heights
+to bounded intervals. Set $\Phi=+\infty$ otherwise.
+This is the relaxed height of
+\jdeg{2439-L2488}{j21},
+\jdeg{2768-L2889}{including its approximation theorem}.
+Section~\ref{sec:limit} states the precise facts
+about this cone that enter the proof.
+
+\paragraph{The point to be varied.}
+Fix an index $v$, and write $x=z_v$.
+A filtration $y$ is \emph{split} by a direct
+decomposition $W=\bigoplus_{b=1}^a B_b$ if each step
+is the direct sum of its intersections with the
+$B_b$. A flag is \emph{scalar on the blocks} if it
+assigns one constant height to each $B_b$.
+
+Use a separable set $\cD$ of tight directions $y$,
+where separability refers to the distance above.
+We impose the following approximation hypothesis.
+For every finite list in $\cD$ and every $\epsilon>0$
+there is a finite direct decomposition in the rank
+ultraproduct with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The blocks have definable representatives
+$B_{b,m}$ giving direct decompositions of $W$
+with $\lim_m \sum_b f_0(B_{b,m})/h=0$.
+\item A flag scalar on the blocks approximates $x$
+to within $\epsilon$. Every direction in the list
+is within $\epsilon$ of a split finite flag on these
+same blocks.
+\end{enumerate}
+We may enlarge the set of directions to include
+all their nonnegative multiples by approximating
+the original directions more accurately. We assume
+$x$ tight. A principal
+example is a one-site information flag with
+directions split by its two opposite coefficient
+profiles. We verify this in Section~\ref{sec:axis}.
+
+\paragraph{Constants.}
+Choose positive numbers $r_{i,\sigma}\le1$ as in
+Section~\ref{sec:integral}, where $\sigma$ runs
+over the embeddings of $K$ into $\C$, including
+both members of each complex pair. Write
+\[
+  L_i=\avi_\sigma \log(1/r_{i,\sigma}),\qquad
+  C(z,v)=\sum_{i\ne v}
+       \left(\Phi(z_i)+\tfrac12 L_i\|z_i\|^2\right).
+\]
+The radii depend only on the locations of the
+marks and the chosen integral coordinates. They
+always exist.
+
+\begin{theorem}\label{th:main}
+Suppose $z_i$ for $i\ne v$ have finite height
+and the approximation hypothesis holds at $v$.
+Let $z[y]$ denote the list obtained by replacing
+$x$ by $x\co y$. There is a tight filtration $S$
+on the original row, with the generic slope law
+of $z$, satisfying
+\begin{equation}\label{eq:phi}
+     \boxed{\quad\Phi(S)\le C(z,v)+\tfrac12 L_v d(S,x)^2.\quad}
+\end{equation}
+Simultaneously for all $y\in\cD$ and $t\in\R$,
+\begin{align}
+  \E[(H(z[y])-t)_+]&\le \E[(S+y-t)_+],\label{eq:stop}\\
+  \Vs(z[y])&\le\Vs(z)+\pair S y+\tfrac12\|y\|^2 .
+                                                \label{eq:energy}
+\end{align}
+In \eqref{eq:stop} the right side uses the joint law
+of $S,y$. The two compared heights have the same
+mean. A nonnegative sum of actual local indices can
+be retained on the left of \eqref{eq:phi} as in
+\eqref{eq:kept} below.
+\end{theorem}
+
+The construction chooses orders on the blocks.
+The theorem does not assert uniqueness of $S$.
+The inequalities involve the same $S$ even when
+the directions do not admit a common basis with
+one another.
+
+\begin{corollary}\label{cor:saturation}
+Let $R=\|H(z)\|$. Let $D$ have norm $R$ and suppose
+its nonnegative ray satisfies the approximation
+hypothesis. If
+\begin{equation}\label{eq:sat}
+   \limsup_{\eta\downarrow0}
+   \frac{\Vs(z[\eta D])-\Vs(z)}{\eta}\ \ge\ R^2-\delta,
+              \qquad \delta\ge0 ,
+\end{equation}
+one can take $d(S,D)\le\sqrt{2\delta}$. In particular
+at $\delta=0$, $D$ has the generic slope law and
+\[
+             \Phi(D)\le C(z,v)+\tfrac12 L_v d(D,x)^2 .
+\]
+At a positive error the ordinary penalized height
+$H_\Lambda(D)=\inf_Y(\Phi(Y)+\Lambda d(D,Y))$ satisfies
+\[
+ H_\Lambda(D)\le C(z,v)+
+      \tfrac12 L_v\big(d(D,x)+\sqrt{2\delta}\big)^2
+                  +\Lambda\sqrt{2\delta}
+            \qquad(\Lambda\ge0).
+\]
+\end{corollary}
+\begin{proof}
+By \eqref{eq:energy} the upper derivative is at most
+$\pair S D$. Since both norms are $R$, polarization
+gives the distance bound. Test the infimum at $S$.
+\end{proof}
+
+Thus one can find the direction by a lower bound
+alone. In applications the lower bound may come
+from a family of sections having high contact at
+several of the points. There is no need to identify
+the derivative by choosing lifts of its individual
+steps.
+
+\Needspace{8\baselineskip}
+\ntitle{The first permitted Taylor coefficients}\label{sec:symbol}
+
+Here is the calculation before taking a limit.
+Every flag is finite with integer jumps. Choose
+integers $R_i\ge0$ bounding their absolute values,
+an integer $D_0>\sum_i R_i+2$ and an integer
+$c>2D_0$. Write $\ell_i=X-s_iY$, $m_i=Y$ at a
+finite point in homogeneous coordinates $[X:Y]$.
+At infinity use $\ell_i=Y$, $m_i=X$. The parameter
+is $T_i=\ell_i/m_i$. Write $[T_i^k]f$ in the chart
+$m_i=1$. Taylor coefficients in this article are
+coefficients of powers, without any factorial
+multipliers.
+
+For $-D_0\le l\le D_0$ let $\mathscr S_l$ be the space of
+$W$-valued homogeneous forms of degree $nc-1$ with
+\begin{equation}\label{eq:jets}
+   [T_i^k]f\ \in\ (z_i)_{c+\one_{i=v}l-k}
+                  \quad(0\le k<nc).
+\end{equation}
+Here a step above the jump range is zero and one
+at or below its minimum is the whole row. The
+section formula gives
+\begin{equation}\label{eq:sections}
+              \rk \mathscr S_l=\E[(H(z)-l)_+] .
+\end{equation}
+All ranks in the section space use the original
+row as unit.
+
+To see \eqref{eq:sections}, divide out the forced
+factors $\ell_i^{c+\one_{i=v}l-R_i}$. The remaining
+degree is $\sum_i R_i-l-1$. At each point the other
+factors are units and multiply coefficients by a
+triangular matrix with scalar diagonal. This respects
+the conditions because the permitted spaces increase
+with the order. The
+\swat{Foundations/Sections/HarderNarasimhan}{279-L342}{section
+formula}, also recalled in
+\jlaw{492-L517}{j20}, identifies evaluation away
+from the points at degree $d$ with the step at
+$\sum_i R_i-d$ of $H(z)$. Its kernel consists of
+multiples of the evaluation factor with degree
+reduced by one. Summation gives \eqref{eq:sections},
+including the case of negative remaining degree.
+The jumps of $H(z)$ lie in
+$[-\sum R_i,\sum R_i]$. Its mean is the sum of
+the input means. One can also read the mean from
+\eqref{eq:sections} at $-D_0$ by ordinary polynomial
+interpolation, as used in Section~\ref{sec:price}.
+
+Suppose $x=z_v$ has heights $j_b$ on direct blocks
+$B_b$, with projections $\prc_b$ along the other
+blocks. The map we need is
+\begin{equation}\label{eq:symbol}
+  \mathscr S_l\longrightarrow\bigoplus_b B_b,\qquad
+   f\longmapsto
+     \left(\prc_b[T_v^{c+l-j_b}]f\right)_b .
+\end{equation}
+We call this tuple the \emph{symbol} at order $l$.
+Its image is $P_l$. Each component is the first
+coefficient allowed in that block. The map is a
+linear equation with auxiliary variables in the
+blocks. In particular we need no integral matrices
+for the individual projections $\prc_b$.
+
+\begin{lemma}\label{lem:sym}
+The $P_l$ decrease and are the steps at height
+$l+1$ of a filtration $\sym$ with the same law
+as $H(z)$.
+\end{lemma}
+\begin{proof}
+The kernel in \eqref{eq:symbol} is $\mathscr S_{l+1}$.
+Every member of $\mathscr S_{l+1}$ is divisible by $\ell_v$
+in the range used here. Multiply by $m_v/\ell_v$
+to move it to $\mathscr S_l$. This preserves the indicated
+coefficients and preserves membership at the
+other points, since the multiplier is regular
+there. Thus $P_{l+1}\subseteq P_l$. Rank-nullity
+and \eqref{eq:sections} give
+\[
+  \rk P_l=\E[(H(z)-l)_+-(H(z)-l-1)_+]
+         =\Pr(H(z)\ge l+1).
+\]
+In particular the first step is full and the last
+is zero. We extend constantly at both ends.
+\end{proof}
+
+Order the blocks in any way. Put
+$A_b=\bigoplus_{a'\le b}B_{a'}$ and $A_0=0$.
+Define the associated graded of the symbol flag
+with this order, identified with a flag $S$ on
+the given decomposition, by
+\begin{equation}\label{eq:graded}
+   F_l^b=\prc_b(P_l\cap A_b),\qquad
+   S_{l+1}=\bigoplus_b F_l^b .
+\end{equation}
+In terms of quotients $F_l^b$ is the image of
+$P_l\cap A_b$ in $A_b/A_{b-1}\simeq B_b$.
+It decreases with $l$. Passing to these quotients
+preserves the law by rank-nullity and is a
+contraction on filtrations by
+\jlaw{471-L490}{the subspace and quotient inequality}.
+Indeed the associated graded of an intersection
+maps into the intersection of the associated
+gradeds. The two marginal laws stay fixed and the
+joint upper tails can only increase. In particular
+the pairing with any split flag can only increase,
+since such flags stay fixed.
+
+\begin{proposition}\label{pr:major}
+For any integral filtration $y$ split by the blocks,
+the finite flags satisfy \eqref{eq:stop} and
+\eqref{eq:energy} with $S$ given by \eqref{eq:graded}.
+They satisfy the two inequalities also with $\sym$
+in place of $S$.
+\end{proposition}
+\begin{proof}
+The spaces $P_k$ in any fixed range of orders are
+unchanged on increasing $c$. Indeed the sections
+for $c+1$ are obtained by multiplication by
+$\prod_i\ell_i$, and at $v$ this multiplies the
+symbols by a common nonzero scalar. The identically
+zero and full ends give the extension in the lemma.
+We may therefore take $D_0,c$ as large as necessary
+in this proof. Include all jumps of both problems,
+their sums with jumps of $y$, and an extra margin
+larger than the absolute jumps of $y$.
+
+At the changed mark the heights of $x\co y$ on
+$B_b$ are $j_b$ plus the heights of $y$ there.
+Write $\mathscr S_l(y)$ for the changed section space in
+\eqref{eq:jets}. For fixed integral $l$ in the
+jump range filter $\mathscr S_l(y)$ by its intersections
+with the old spaces $\mathscr S_k$. At the $k$th quotient
+the old symbol map is injective, with image in
+\[
+                        P_k\cap y_{l-k}.
+\]
+In fact the coefficient of order $c+k-j_b$
+in block $b$ must now belong to the step of $y$
+at $c+l-(c+k-j_b)-j_b=l-k$.
+The filtration of $\mathscr S_l(y)$ starts with the whole
+space and ends at zero by the chosen margin.
+Thus, using the joint law of $\sym,y$,
+\begin{align*}
+ \E[(H(z[y])-l)_+]
+       &=\rk \mathscr S_l(y)\\
+       &\le\sum_k \rk(P_k\cap y_{l-k})
+         =\E[(\sym+y-l)_+].
+\end{align*}
+For jumps $s,t$ the number of integers $k$ with
+$k+1\le s$ and $l-k\le t$ is $(s+t-l)_+$.
+The associated graded only enlarges the
+intersections in this formula. Outside the jump
+range use equality of means or vanishing, and
+interpolate linearly between integer thresholds.
+This proves \eqref{eq:stop}. Integrating on
+$[-M,M]$ with $M$ containing all jumps gives the
+second moment comparison, since
+$2\int_{-M}^M(u-t)_+\dd t=(u+M)^2$ for $|u|\le M$.
+Expansion proves \eqref{eq:energy}.
+\end{proof}
+
+\begin{example}\label{ex:order}
+In a plane take $x=0$ at zero and the only other
+weight at infinity equal to height one on
+$K(e_1+e_2)$ and zero on the quotient.
+The symbol flag at zero has top line $K(e_1+e_2)$,
+by evaluation. For the two coordinate blocks,
+\eqref{eq:graded} gives the second line $Ke_2$
+in the order $1,2$ and the first line $Ke_1$ in
+the order $2,1$. Either choice gives the correct
+upper bound on the coordinate tests. Two separate
+projections would have given height one on the
+entire plane. In general the symbol itself can
+have much more expensive subspaces than a specified
+associated graded.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{An integral basis and the sizes of its rows}\label{sec:integral}
+
+Here we use a basis over $K$ with integral
+coefficients. We keep its actual image lattice.
+We make no assertion of unimodularity.
+For $i\ne w$ write in the chart $m_w=1$
+\[
+       \ell_i=a_{wi}+b_{wi}T_w,\qquad
+       m_i=d_{wi}+e_{wi}T_w.
+\]
+These are integral expressions and $a_{wi}\ne0$.
+Choose nonzero $\gamma_i\in\cO_K$ so that
+$a_{wi}$ divides both $\gamma_w$ and $\gamma_i$
+for each pair. The product at each point of the
+nonzero determinants with the other points works,
+since $a_{wi}$ and $a_{iw}$ agree up to sign.
+
+At each embedding $\sigma$ require that the discs
+\begin{equation}\label{eq:radii}
+        \big|T_i\big|\le |\sigma\gamma_i|\,r_{i,\sigma},
+                  \quad 0<r_{i,\sigma}\le1
+\end{equation}
+on the complex projective line have disjoint
+interiors. Take conjugate choices at conjugate
+embeddings. We write the coordinates after applying
+$\sigma$ without changing their names. The
+condition permits touching boundaries and holds
+for sufficiently small radii. For every $i\ne w$
+on disc $w$, $\ell_i$ has no zero, and
+\begin{equation}\label{eq:cauchy}
+          \left|\gamma_i m_i/\ell_i\right|
+                               \le r_{i,\sigma}^{-1}.
+\end{equation}
+Take $b_*\ge0$ so that $|\gamma_w/\ell_i|\le e^{b_*}$
+in the same chart on all those discs at every
+embedding. Put $L_{i,\sigma}=-\log r_{i,\sigma}$,
+so $L_i=\avi_\sigma L_{i,\sigma}$.
+
+\begin{lemma}\label{lem:rows}
+Put $N=nc$ and $U_i=\prod_{k\ne i}\ell_k$. The $N$
+forms
+\begin{equation}\label{eq:basis}
+      U_i^c\ell_i^{c-1-j}(\gamma_i m_i)^j,
+           \qquad 1\le i\le n,\quad 0\le j<c
+\end{equation}
+are a basis of forms of degree $N-1$. There are
+integral rows $A_{w,k}$ in these coordinates,
+$0\le k<N$, obtained by an invertible lower
+triangular transformation over $K$ of the Taylor
+coefficients at $w$.
+Equip coefficient $(i,j)$ at $\sigma$ with
+logarithmic radius
+\begin{equation}\label{eq:column}
+     -(j+\tfrac12)L_{i,\sigma}-\log N-b_* .
+\end{equation}
+Each row has log operator norm to the unit metric
+bounded by
+\begin{equation}\label{eq:q}
+              q_{w,k,\sigma}=(k-c+\tfrac12)L_{w,\sigma}.
+\end{equation}
+A log radius $r$ means the squared norm of a
+coefficient $u$ is $e^{-2r}|u|^2$.
+\end{lemma}
+
+\begin{proof}
+Divide the section by $U_w^c$ in the chart at $w$.
+In this expansion the columns with $i=w$ become
+$\gamma_w^j T_w^{c-1-j}$. The other columns become
+\[
+           T_w^c \frac{(\gamma_i m_i)^j}{\ell_i^{j+1}} .
+\]
+Thus coefficients below order $c$ read all the
+unknowns at $w$, one by one, up to nonzero scalars.
+This proves the basis assertion. Normalize each
+of these rows to the corresponding coordinate
+projection. The estimate \eqref{eq:q} follows at
+once from \eqref{eq:column}.
+
+At order $k=c+l$, $l\ge0$, multiply the coefficient
+by $\gamma_w^{l+1}$. The entry in a column
+$i\ne w$ is
+\begin{equation}\label{eq:foreign}
+ [Z^l]\ \frac{\gamma_w}{a_{wi}+b_{wi}\gamma_w Z}
+  \left(\frac{\gamma_i(d_{wi}+e_{wi}\gamma_w Z)}
+                   {a_{wi}+b_{wi}\gamma_w Z}\right)^j .
+\end{equation}
+It is integral by the divisibilities of the
+$\gamma$'s, using the power series inverse with
+constant term one after extracting $a_{wi}$.
+For $i=w$ the entry is zero. At each embedding
+Cauchy's estimate on $|Z|=r_{w,\sigma}$ bounds
+\eqref{eq:foreign} by
+\[
+           e^{b_*}r_{i,\sigma}^{-j}r_{w,\sigma}^{-l}.
+\]
+Multiply by the radius in \eqref{eq:column} and
+sum over columns. This bounds the operator norm
+by $r_{w,\sigma}^{-l}$, which suffices for
+\eqref{eq:q}. Division by $U_w^c$ was division by
+a unit in the local power series ring over $K$,
+and all row scalars were nonzero. This proves
+triangularity.
+\end{proof}
+
+There are two distinct uses of this calculation.
+Triangularity over the field identifies the
+successive Taylor images. Integrality controls the
+indices of the particular rows just constructed.
+Replacing a row by a field multiple can preserve
+the first assertion and change the second.
+
+\Needspace{8\baselineskip}
+\ntitle{Charging the successive images}\label{sec:price}
+
+For a bounded integer flag $z$ with definable
+steps in $W$ put $\htg(z)=\sum_{k\in\Z} f_0(z_k)$.
+The zero and full subspaces have cost zero.
+We recall precisely the determinant bound we use.
+Write $f(M,G)$ for the cost of a definable subspace
+$M$ in a presentation with covariance $G$ at
+infinity, i.e.\ squared norm from $G^{-1}$. It
+adds on external direct sums. Multiplying all radii
+on a row by $e^{q_\sigma}$ decreases its cost by
+$(\avi_\sigma q_\sigma)\rk M$.
+For an integral one-row map $A$, kernel $K_A$ on
+$M$ and image $V_A$, the
+\jdeg{358-L370}{determinant inequality} is
+\begin{equation}\label{eq:det}
+   f(K_A,G)+f(V_A,J)+I(A,M)
+      \le f(M,G)+\avi_\sigma\log^+\|A\|_{G\to J,\sigma}.
+\end{equation}
+Here $J$ is the output covariance, and
+$\log^+ u=\log\max(1,u)$.
+
+The nonnegative term $I(A,M)$ is a sum over finite
+places $\mathfrak p$. With the normalization in
+\jdeg{260-L288}{j21} its contribution there is
+\begin{equation}\label{eq:index}
+  w_{\mathfrak p}\sup_{d\ge1}
+    \left(d\rk V_A-
+         \operatorname{length}_{\mathfrak p}
+                             (A M_{\mathfrak p}(d))\right).
+\end{equation}
+The weight $w_{\mathfrak p}$ is the log residue
+cardinality divided by $[K:\Q]$.
+Here $M_{\mathfrak p}(d)$ is the primitive term of
+$M$ in the ambient module modulo the $d$th power
+of the maximal ideal. In \eqref{eq:index} one takes
+the image of that term in the ambient output
+quotient. The intrinsic term of $V_A$ has length
+$d\rk V_A$. The two terms need not coincide. One
+can retain any finite sublist of places with finite
+depths, obtaining a weaker estimate.
+
+\begin{theorem}\label{th:finite}
+With the finite data of Section~\ref{sec:symbol}
+suppose all the marked flags and the $a$ blocks
+are definable. For the filtration $S$ of
+\eqref{eq:graded} one has
+\begin{align}
+  \htg(S)+\cJ
+   &\le \sum_{i\ne v}\left(\htg(z_i)
+             +\tfrac12 L_i\|z_i\|^2\right)
+              +\tfrac12 L_v d(S,x)^2 + E_c ,\label{eq:fincost}\\
+  E_c&=N\left(\log N+b_*+\sum_b f_0(B_b)
+                      +\tfrac12\log(1+a)+\tfrac12\log 2\right)
+        +D_0\log a .\label{eq:error}
+\end{align}
+Here $\cJ$ is the sum of \eqref{eq:index} for the
+integral maps in the four operations of the proof,
+with their specified sources. It includes the
+indices for addition of the block images.
+\end{theorem}
+
+\begin{proof}
+Use the coefficient presentation \eqref{eq:basis}
+with the radii \eqref{eq:column}. The initial cost
+on all $N$ rows is
+\begin{equation}\label{eq:start}
+           \tfrac12 c^2\sum_i L_i+N(\log N+b_*).
+\end{equation}
+Write $q_{i,k}=\avi_\sigma q_{i,k,\sigma}$.
+Each operation uses \eqref{eq:det} and leaves
+the kernel with its inherited presentation.
+We keep all previously introduced variables in
+the presentation. When a new variable is uniquely
+determined, the ranks can still be computed on
+the original coefficient space. That observation
+will never be used to replace a cost by the cost
+of a projected space.
+
+\paragraph{1. Record the coefficients at $v$.}
+For each $0\le k<N$ introduce one variable
+$u_{k,b}$ in each $B_b$ and impose
+\[
+                        A_{v,k}f-\sum_b u_{k,b}=0 .
+\]
+Here $f$ in the row expression denotes the vector
+of coefficients in \eqref{eq:basis}. The source
+is the current subspace times the external direct
+sum of the new blocks. The expression of the row
+in the blocks is unique. Use log radius
+$q_{v,k,\sigma}$ on both the new variables and the
+output. The output before imposing zero is all of
+$W$. Its cost is $-q_{v,k}$, and the total cost
+of the newly introduced blocks is
+$\sum_b f_0(B_b)-q_{v,k}$. The squared row norm is
+at most $1+a$. Thus the increase of cost plus
+index is at most
+\[
+                \sum_b f_0(B_b)+\tfrac12\log(1+a)
+\]
+per coefficient. This single recording permits
+all further operations at $v$ by coordinate
+projections. In particular no integral splitting
+of the ambient lattice by the $B_b$ has been used.
+
+\paragraph{2. Impose $\mathscr S_{-D_0}$.}
+At each $i\ne v$ take the rows of orders
+$0\le k<c+R_i$ in increasing order and constrain
+their values to $U=(z_i)_{c-k}$. Use a new variable
+$u\in U$ and the map $A_{i,k}f-u$, with the same
+log radius $q_{i,k,\sigma}$ on $u$ and the output.
+At $v$ kill the recorded variables for
+$k<c-D_0-j_b$ in each block. All these conditions
+give exactly \eqref{eq:jets} by triangularity.
+
+The jets in this initial operation are jointly
+surjective before the conditions, since
+\[
+       \sum_{i\ne v}(c+R_i)+(c-D_0+R_v)\le N .
+\]
+Indeed the kernel of the scalar map to consecutive
+jets from order zero consists of forms divisible
+by the corresponding product of linear factors.
+This proves surjectivity by dimensions, hence also
+on the row by tensoring the right inverse. The
+triangular changes preserve it. Previously imposed
+conditions on other coordinates therefore leave
+the current image full. At $v$ use directness
+also for projections in the same coefficient.
+
+Consequently at $i\ne v$ the cost increase plus
+index is at most
+\[
+              f_0(U)+q_{i,k}(1-\rk U)+\tfrac12\log 2 .
+\]
+The term $\tfrac12\log 2$ is the row norm bound for
+the difference. At $v$ the map is projection to
+the recorded variable with the matching output
+metric, a contraction with image $B_b$. Its bound
+is $q_{v,k}\rk B_b-f_0(B_b)$. We may drop the
+nonpositive last term. The ordinary $f_0(U)$
+charges at $i\ne v$ sum to $\htg(z_i)$.
+
+\paragraph{3. Raise the order at $v$.}
+For $l=-D_0,\ldots,D_0-1$ pass from $\mathscr S_l$ to
+$\mathscr S_{l+1}$. Kill the recorded variables
+\[
+                   u_{c+l-j_b,b}
+\]
+in the order $b=a,a-1,\ldots,1$. On $\mathscr S_l$ the
+transformed coefficient in each block equals a
+nonzero scalar times its component in
+\eqref{eq:symbol}, since all its lower coefficients
+in that block vanish. The diagonal scalars can
+differ between blocks. They preserve the conditions
+that later blocks vanish and preserve the image
+subspace of the next component. Thus the image
+when killing block $b$ is \emph{exactly} $F_l^b$.
+The cost increase plus index is at most
+\begin{equation}\label{eq:revenue}
+          q_{v,c+l-j_b}\rk F_l^b-f_0(F_l^b).
+\end{equation}
+This time keep the negative term. The final space
+is zero by \eqref{eq:sections}, including all
+auxiliary variables by uniqueness.
+
+\paragraph{4. Return to the original row.}
+At each $l$ use the addition map on the external
+direct sum of the $F_l^b$ with unit metrics.
+The image is the step $S_{l+1}$ in \eqref{eq:graded}.
+The kernel is zero and the operator norm is at
+most $\sqrt a$. Thus
+\[
+ \sum_l f_0\!\left(\bigoplus_b F_l^b\right)
+       +\sum_l I\left(\text{addition},
+                  \mathop{\textstyle\prod}_b F_l^b\right)
+       \le \sum_{l,b} f_0(F_l^b)+ D_0\log a .
+\]
+The ranges have length $2D_0$. The first sum is
+$\htg(S)$. This uses the given metric on the
+output row and charges for the map to it.
+
+\paragraph{Summation of the radii.}
+For a jump $j$ at $i\ne v$ the ordinary rows contribute per unit of rank
+\[
+    \sum_{k=0}^{c-j-1}q_{i,k}
+               =\tfrac12 L_i\big(j^2-c^2\big).
+\]
+In block $b$ at $v$ a jump $s$ of the output has
+initial rows $k<c-D_0-j_b$. It is then counted
+in \eqref{eq:revenue} for $-D_0\le l<s$.
+Together these are precisely $0\le k<c+s-j_b$.
+Their sum is
+\[
+            \tfrac12 L_v\big((s-j_b)^2-c^2\big).
+\]
+Both $S$ and $x$ split over the blocks, with $x$
+scalar on them. Integrating $(s-j_b)^2$ gives
+$d(S,x)^2$ with its actual joint law.
+The terms involving $c^2$ cancel \eqref{eq:start}.
+Collect the remaining constants and indices.
+This proves \eqref{eq:fincost}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One flag for all the tested directions}\label{sec:limit}
+
+We give the limiting argument since a bound for one
+chosen discretization, or a flag chosen afresh
+for every perturbation, would be weaker. No
+compactness of a height ball in the metric of
+filtrations is assumed.
+
+\paragraph{Limit conventions.}
+Use the full characteristic-zero cone of the
+model, with scaling $h=m!$ and its fixed
+nonprincipal ultrafilter. Here are the inputs.
+\begin{enumerate}
+\item By the
+\jdeg{2796-L2888}{height approximation theorem},
+a tight flag $u$ of finite height is a metric
+limit of flags $[u_m/h]$ with definable integral
+steps, jumps bounded by $C h$ in absolute value
+and
+\[
+                \lim_m\htg(u_m)/h^2\le\Phi(u)+\epsilon .
+\]
+The bound $C$ may depend on the requested
+accuracy. The converse bound for such a
+representative is $\Phi([u_m/h])\le
+\lim_m\htg(u_m)/h^2$. Height is lower semicontinuous.
+\item The generic slope law at a fixed list of
+points is obtained from the finite lists at these
+scales. For fixed bounds $C$ this follows from
+\swat{\swpar/HNFiltration/Basic}{75-L84}{integral approximation}.
+The unmarked fibre is 1-Lipschitz in the sum of
+the input distances, by the
+\swat{\swpar/HNFiltration/Basic}{189-L208}{fibre estimate}.
+These two facts permit passage to tight inputs.
+Indeed finite bounded inputs give bounded outputs,
+and tightness is closed. For bounded input
+approximations one may always use integral jumps
+at scale $h$ by rounding.
+\item Tight flags have the ordinary laws on
+the limiting subspaces, including their second
+moments. For any pair the law of the sum of the
+two heights is the law of their cone sum.
+The function $\E[(w-t)_+]$ is 1-Lipschitz in
+$w$, by the joint law of two flags. Passage to
+these expectations in a metric ultraproduct can
+also be seen by truncation, since bounded second
+moments control tails in first moment.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Choose a countable dense list of directions,
+including rational multiples as needed. At
+accuracy $1/j$ use the approximation hypothesis
+for the first $j$ directions, keeping that
+decomposition fixed as $m$ varies. For $x$ use
+the approximating block heights, rounded after
+multiplication by $h$. For each of the $j$ split
+approximations take definable representatives of
+its finite chains inside the blocks. To do so,
+intersect representatives with their own block
+and restore nesting by successive intersections.
+This keeps the limiting ranks and steps. The
+density of definable representatives here is the
+one in \jdeg{2473-L2488}{j21}. There is no height
+requirement on any perturbation.
+
+At the other marks take the approximations of
+item 1, each with error at most $1/j$ in
+distance and in the upper bound on the height.
+Choose the same $D_0,c=O_j(h)$ for the original
+system and for these finitely many variations,
+enlarging them as in Proposition~\ref{pr:major}.
+Apply Theorem~\ref{th:finite} to the original
+system. Its error divided by $h^2$ tends to zero
+for this fixed $j$, including the cost of the
+recorded blocks. The law of $S/h$ at this stage
+is the generic law of the approximating problem
+in the limit.
+
+We describe the diagonal choice precisely.
+Denote by $S_{j,m}^{\rm out}$ the integral output,
+by $\cJ_{j,m}$ its sum of indices and by $z_{j,m}$
+the integral inputs. Fix representatives of all
+the original inputs and listed directions in the
+metric ultraproduct. For each $j$ the following
+hold on a set of $m$ in the ultrafilter.
+\begin{itemize}
+\item All the approximations just made to those
+representatives have distance at most $2/j$
+in normalized units. The input height bounds
+hold with slack $2/j$ and $E_c/h^2\le 1/j$.
+\item The generic flag of the unperturbed system,
+divided by $h$, has norm, expectations
+$\E[(w-t)_+]$ at the first $j$ rational thresholds,
+and distances to its clamps at $1,\ldots,j$ within
+$1/j$ of their limiting values for this fixed
+approximation. Impose the corresponding norm and
+expectation requirements for the first $j$ changed
+systems as well.
+\end{itemize}
+The limiting values in the second item tend to
+those of the desired problems as $j$ increases,
+for each fixed threshold, clamp and direction.
+This follows from the fibre estimate and continuity
+of the midpoint operation. The estimates here
+require only finite lists for each $j$.
+
+Intersect the first $j$ such sets and $\{m\ge j\}$.
+Take $j(m)$ maximal with $m$ in this intersection,
+using default zero data if there is none. Then
+$j(m)$ tends to infinity along the ultrafilter.
+Put
+\[
+       S=[S_{j(m),m}^{\rm out}/h],\qquad
+       J_*=\lim_m\cJ_{j(m),m}/h^2.
+\]
+Representatives can be bounded in norm by changing
+them on an exceptional set. The equality of jump
+laws at every stage and the clamp tests show that
+$S$ is tight and has the generic law. The normalized
+finite inequality bounds $J_*$ as well. For any
+fixed integer clamp radius, clamping the output
+to that radius in normalized units can only
+remove nonnegative step costs. Apply item 1 to
+the clamped output, then let the radius increase.
+Lower semicontinuity gives
+\begin{equation}\label{eq:kept}
+          \Phi(S)+J_*\le C(z,v)+\tfrac12 L_v d(S,x)^2 .
+\end{equation}
+The number $J_*$ belongs to these presentations.
+We make no independence claim for it under a change
+of representatives.
+
+Now pass to the limit in both finite inequalities
+of Proposition~\ref{pr:major} using the same
+$j(m)$ for each fixed member of the dense list.
+The right side of the positive-part inequality
+is read on the sum flag by item 3.
+Continuity in the direction and threshold finishes
+the proof. The equality of means follows from the
+generic mean formula and the mean of a two-flag
+sum.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Free coefficient flags and ordinary evaluation}\label{sec:axis}
+
+\paragraph{One site.}
+In the Gaussian model let $X$ be the information
+point of one uniform letter on a single site.
+In its coefficient frame take $X^-$ given by
+the opposite coefficient. These two flags have
+sum zero. On the common grid their heights are
+negatives of one another. Each has a continuous
+Gaussian law at a nontrivial site. They are fixed
+profile flags, with definable coefficient cuts
+at fixed admissible thresholds and zero limiting
+height. For the frame and the choice of opposite
+see \jlaw{320-L358}{j20},
+\jlaw{430-L456}{its information convention} and
+\swat{Lift/Height/Lipschitz}{589-L628}{the profile
+height rule}. In the arithmetic construction these
+constant flags use the original cuts of the row,
+with heights subsequently multiplied by $h$ at
+scale $h$.
+
+\begin{lemma}\label{lem:axis}
+Take $x=tX$ with $t\ge0$. Every separable list of
+tight flags $y$ satisfying
+\begin{equation}\label{eq:splitting}
+                \pair X y+\pair{X^-} y=0
+\end{equation}
+satisfies the approximation hypothesis at $x$.
+This also holds for a fixed finite set of sites
+treated as a single uniform tuple in its coefficient
+frame.
+\end{lemma}
+
+\begin{proof}
+For a finite grid of heights of $X$ take the
+blocks
+\[
+           B_{[l,r)}=X_l\cap (X^-)_{-r},
+\]
+omitting a condition at an infinite endpoint.
+Boundaries have rank zero. These intersections
+give a direct decomposition, since $X_l$ and
+$(X^-)_{-l}$ are complementary at each finite
+endpoint. Choose endpoints among fixed definable
+profile cuts, as finely as necessary in a large
+bounded range. Their intersections are definable
+and fixed, with finite $f_0$, so their summed
+cost divided by $h$ tends to zero. Scalar
+approximations on this grid approach $x$ by
+its second moment.
+
+It remains to check the directions. For any
+subspace $A$ in the limiting rank system set
+\[
+ e(A)=\pair{X}{\one_A}+\pair{X^-}{\one_A},\qquad
+ \one_A=\text{the flag of height one on $A$ and zero on $W/A$}.
+\]
+It is nonpositive by superadditivity of the
+pairing and $X\co X^-=0$. Equivalently,
+\[
+ -e(A)=\int_{\R}\big(\rk A-\rk(A\cap X_l)
+                        -\rk(A\cap (X^-)_{-l})\big)\dd l .
+\]
+This follows by integrating the two restricted
+tails with opposite signs for negative heights.
+The integrand is nonnegative by directness and
+continuous by the marginal laws.
+
+Integrating $e(y_s)$ in $s$ gives the left side
+of \eqref{eq:splitting}. First integrate on
+$[-M,M]$, which gives the formula for the clamp
+of $y$ since the means of the two opposite flags
+sum to zero. Then pass to the limit by tightness.
+Consequently $e(y_s)=0$ for almost every $s$, and
+by rank continuity at every continuity point of
+the law of $y$. For such $s$ the integrand in the
+last display vanishes at every $l$. Thus $y_s$
+splits across both sides of each endpoint of the
+grid. These projections commute by nesting and
+the opposite order of the complements. Iterating
+them gives the splitting over all the blocks.
+Finite flags made from continuity steps of $y$
+approximate it in distance. This proves the claim.
+\end{proof}
+
+\paragraph{Evaluation off the marks.}
+Take an unmarked point $s_v$ and insert it with
+$x=0$ and one block $W$. Write $U$ for the
+Harder--Narasimhan fibre of the other marks at
+this point. For integral data, division by the
+forced factors used in \eqref{eq:sections} makes
+\eqref{eq:symbol} ordinary evaluation at $s_v$
+up to a nonzero scalar. The remaining degree is
+$\sum_{i\ne v}R_i-l-1$, so $P_l$ is exactly the
+step of $U$ at $l+1$. Thus there is no choice of
+order in this case. The integral approximation
+of this fibre identifies the limiting $S$ with
+$U$. It follows that
+\begin{equation}\label{eq:eval}
+   \Phi(U)\le
+     \sum_{i\ne v}\left(\Phi(z_i)+\tfrac12 L_i\|z_i\|^2\right)
+                                +\tfrac12 L_v\|U\|^2.
+\end{equation}
+This recovers the form of the
+\swat{Lift/Height/Lipschitz}{311-L398}{unmarked height
+estimate} for the radii \eqref{eq:radii}, by
+a calculation which applies also to a change
+at an existing mark.
+
+\begin{corollary}\label{cor:penalty}
+For every $\Lambda\ge0$ and arbitrary tight input
+flags one has, with $R_0=\sum_{i\ne v}\|z_i\|$,
+\begin{equation}\label{eq:evalH}
+ H_\Lambda(U)\le
+      \sum_{i\ne v}\left(H_\Lambda(z_i)+
+                          \tfrac12 L_i\|z_i\|^2\right)
+                         +\tfrac12 L_v R_0^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+For each input use a near minimizer $u_i$ in the
+infimum defining $H_\Lambda(z_i)$. If necessary
+scale it back along its ray to norm $\|z_i\|$.
+Neither term in the infimum increases. Indeed
+$\Phi$ is positively homogeneous, and radial projection
+onto the ball about zero does not increase distance
+to $z_i$ by the two-flag formula. The new fibre
+$U'$ has norm at most $R_0$ and distance to $U$
+at most $\sum_{i\ne v}d(u_i,z_i)$.
+Use \eqref{eq:eval} on $U'$ and take the infimum.
+\end{proof}
+
+\paragraph{Costs over the field of definition.}
+The results above apply also to the following
+descent. Keep $v$ rational over the base field.
+Allow extra marks at the distinct roots of a
+separable monic polynomial over the base, all
+with the same base-field flag and with the full
+set of roots included. Require the same hypotheses
+as above on the integral coordinates over a
+splitting field. Use the same factorial limit
+throughout. Several disjoint sets of this form
+are allowed.
+
+At finite level let $A_k$ be the common permitted
+space at Taylor order $k$ at such a set of points.
+The $A_k$ increase with $k$. If the polynomial is
+$P$, the simultaneous conditions through order
+$k$ imply that the remainder modulo $P^{k+1}$
+has all coefficients in $A_k$. Indeed modulo
+$A_k$ the section vanishes to order at least
+$k+1$ at every root. The converse follows by
+taking this condition for every $k$ and reading
+the coefficient of order $k$ at each root.
+These equations are over the base. The maps of
+symbols at $v$ and \eqref{eq:graded} are also
+over the base for base blocks. Thus the outputs
+descend.
+
+Use the coefficient proof over the splitting field
+on the extensions of the actual base-field
+representatives. All the base ranks, metric
+pairings and finite costs are unchanged by this
+extension, by the
+\jdeg{290-L299}{simultaneous determinant rule}.
+The descended outputs therefore have the same
+estimate in terms of their base representatives,
+with the row indices from the splitting field.
+The approximation and diagonal arguments use
+identical base approximations at equal marks.
+In \eqref{eq:evalH} take the same near minimizer
+for every occurrence. This proves the claimed
+bounds over the base without assuming that arbitrary
+minimizers over the extension descend.
+
+\paragraph{Sizes for a moving evaluation.}
+With $n$ and the field fixed, let all the finite
+integral points in the calculation have house
+at most $M\ge1$. The house of an algebraic integer
+is the maximum of its absolute values under the
+complex embeddings. In degree $d$ the physical
+distance between distinct finite points at each
+embedding is at least $(2M)^{1-d}$ by the norm of
+their difference. Use the products of determinants
+for the $\gamma_i$. Take
+\[
+  r_{i,\sigma}=\min\left(1,
+          \frac{(2M)^{1-d}}{4|\sigma\gamma_i|}\right)
+          \quad(s_i\ne\infty),\qquad
+  r_{\infty,\sigma}=(2M)^{-1}
+\]
+when infinity occurs, with $\gamma_\infty=1$.
+These satisfy \eqref{eq:radii}, and
+$\max_i L_i=O_{n,d}(\log(2M))$. The limit in
+\eqref{eq:evalH} is taken for each such list
+before varying the points.
+
+\begin{example}\label{ex:disc}
+For $0,\infty,1,-1,\omega,\omega^2$, with $\omega$
+a primitive cube root of unity, take
+\[
+      (\gamma_i)_i=(1,1,2(1-\omega),2,1-\omega,1-\omega).
+\]
+The three differences between $1,\omega,\omega^2$
+are associates of $1-\omega$. The differences
+of the two roots from $-1$ are units. Hence these
+choices satisfy the divisibilities. At all six
+points take radius $1/2$ in $T_i$, including the
+reciprocal chart at infinity. The discs have
+disjoint interiors. The coefficients in the theorem
+are then
+\[
+  (L_i)_i=
+    \big(\log2,\log2,\log(4\sqrt3),\log4,
+                       \log(2\sqrt3),\log(2\sqrt3)\big).
+\]
+They apply to variation at either axis $0,\infty$.
+For evaluation at another point include that point
+as well when choosing the radii.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{An equality with distinct costs at two and seven}\label{sec:sharp}
+
+We show why it is useful to display the indices.
+The coefficient of the last squared distance in
+\eqref{eq:kept} is sharp when they are retained.
+The example also distinguishes the indices of
+the prescribed equations from an invariant of
+the two flags alone.
+
+Take two points $0,\infty$ with $v=0$, $x=0$
+on the single block $W$ and $z$ arbitrary at
+infinity. Let $D$ be a positive rational integer,
+$\gamma_0=D$, $\gamma_\infty=1$. Take both
+physical radii equal to one, so
+$L_0=\log D$ and $L_\infty=0$.
+Here $S=z$. We compute the entire index in
+Theorem~\ref{th:finite} for this presentation.
+
+\begin{proposition}\label{pr:sharp}
+For a finite integral input $z$ at infinity, the
+sum of all the local colengths at $\mathfrak p$
+before multiplication by $w_{\mathfrak p}$ is
+\begin{equation}\label{eq:sharp}
+       \tfrac12\operatorname{ord}_{\mathfrak p}(D)
+                         \big(\|z\|^2+\E[z]\big).
+\end{equation}
+For a tight input $z$ of finite height in the
+limit, the normalized index contribution is
+$\tfrac12(\log D)\|z\|^2$. Thus both sides of
+\eqref{eq:kept} equal
+$\Phi(z)+\tfrac12(\log D)\|z\|^2$.
+\end{proposition}
+
+\begin{proof}
+Denote the input coefficient of \eqref{eq:basis}
+at zero by $u_j$ and at infinity by $w_j$. The
+rows at the two points are
+\[
+\begin{array}{c|cc}
+     \text{order} &0&\infty\\ \hline
+     c-1-j&u_j&w_j\\
+     c+j&D^{j+1}w_j&D^j u_j
+\end{array}
+             \qquad(0\le j<c).
+\]
+The graph made in operation 1 has zero index
+for each recording equation because the new
+variable is unrestricted. It is the graph of
+integral maps, with integral inverse projection
+on its image. Hence on every later restriction
+the primitive terms of the graph are the graphs
+of the primitive terms in the coefficient space.
+This follows by applying the two integral maps
+to the respective primitive terms. The same
+observation applies to each new variable equated
+to a row in operation 2.
+
+The conditions at infinity first restrict
+$w_j$ to $z_{j+1}$ with zero index. The row on
+$u_j$ imposes $D^j u_j\in z_{-j}$. Its field
+condition is $u_j\in z_{-j}$. Before imposing
+the condition, the primitive image of the
+difference row is the sum of the $D^j$-multiple
+of the full lattice and the primitive term of
+$z_{-j}$. With $a=\operatorname{ord}_{\mathfrak p}(D)$
+its colength at depth $d$ is
+\[
+           \min(d,ja)\big(1-\rk z_{-j}\big).
+\]
+Indeed one can first quotient by the ball of
+depth $ja$, then use the primitive rank law there.
+The formula also gives zero when the condition
+is automatic. Impose the initial conditions at
+zero after those at infinity. Projection to
+$u_j$ has no index in its field image.
+
+The remaining rows at zero on $w_j$ have field
+images $z_{j+1}$, but at depth $d$ the loss is
+\[
+               \min(d,(j+1)a)\,\rk z_{j+1}.
+\]
+The blocks here are single, so addition has zero
+index. All the coordinates are separate. Let
+$d$ increase and sum the two contributions over
+$j$. At a height $s>0$ the sum in units of $a$
+is $1+\cdots+s$. At $s<0$ it is
+$0+\cdots+(-s-1)$. Both equal $s(s+1)/2$, also
+valid at zero. This proves \eqref{eq:sharp}.
+Sum over the primes using the product formula,
+divide by $h^2$, and use convergence of norms and
+the $O(h)$ bound on the means. This proves the
+limiting formula.
+\end{proof}
+
+For $K=\Q$ and $D=28$ the losses on the positive
+rows at the two primes are respectively
+$\min(d,2(j+1))$ and $\min(d,j+1)$ per unit of
+surviving rank. Saturating the images in the
+ambient quotients would erase both measurements.
+Setting $D=1$ instead keeps the field flags
+and removes those losses. In that case the
+radius charge also disappears. Thus the example
+gives sharpness with the prescribed presentation
+and radii. It supplies no intrinsic positive
+height for the flag merely from the choice $D=28$.
+
+\Needspace{8\baselineskip}
+\ntitle{Checks and scope}\label{sec:scope}
+
+From the directory \texttt{computations/support} run
+\begin{quote}\small\ttfamily
+python3 -B first\_variation\_at\_a\_marked\_point.py
+\end{quote}
+Leave assertions enabled.
+The program uses only the Python standard library.
+\begin{itemize}
+\item It forms rational section spaces with four
+marks $0,1,-1,\infty$ in dimensions two through
+four. It computes $906$ symbols, checks the
+successive ranks and nesting, and compares
+$288$ choices of systems and block orders at
+$4\,024$ thresholds. The first section inequality
+is strict $226$ times and passage to the associated
+graded strictly increases the bound $147$ times.
+Second moments are checked separately by the joint
+rank differences.
+\item It obtains the first $nc$ Taylor coefficients
+of the homogeneous basis by polynomial arithmetic
+and truncated power series division. It checks
+$13\,090$ entries against the integral formula for
+the transformed rows, including reciprocal charts.
+\item It checks $22\,960$ actual image sizes for
+the two primes in Section~\ref{sec:sharp} and
+compares their total losses with the polynomial
+in the jump after stabilization.
+\end{itemize}
+
+The arithmetic input is the supplied determinant
+and rank model. In particular this argument does
+not construct those data from bare equations.
+It proves a height bound for a filtration on the
+given row. Its use for a specified geometric
+direction requires a separate first-variation
+lower bound and the stated splitting. The output
+at an old mark is made from the first permitted
+coefficients. Ordinary evaluation of the section
+there may vanish, and the theorem does not
+identify these coefficients with the fibre of
+a saturated bundle at that mark.
+
+The joint symbol and the application to varying
+a mark arose in the project's work on the cost of
+a first digit. The estimate here uses the successive
+images directly. The use of principal parts is
+related to the
+\swat{Lift/FibreHeight/Poles}{90-L149}{pole construction}
+and \swat{Model/Adelic/Pencil/Capacity}{110-L146}{triangular
+coefficient argument} in the pinned source.
+The links specify the inputs and comparisons.
+No Lean verification of these new results is claimed.
+\end{document}
