@@ -21,3 +21,37 @@ There is no general differentiability at an activation. For \(\mu=1,r=3,g_0=3/2\
 For a **finite even truncation** with a final zero-\(g\) pair, a standalone slope \(-p\) survives at the end. Its norm contribution is \(p^2/2\) and its derivative is \(pp'\). Sending the index of that last entry to infinity is not convergence in the squared norm used here. For a second example take \(\mu=r=1,\ b=3/5,\ g=(1/2,0)\). The finite raw list is \((3/5,-2/5,3/5,-3/5)\), and its pooled slopes are \((3/5,1/10,1/10,-3/5)\). Its derivative is \(7/5\); the infinite or odd-ended formula gives \(4/5\). An actual legal terminal deletion, or an exact normalization accounting for it, is therefore a necessary part of any finite model using the latter derivative.
 
 The missing arithmetic direction is to prove that these *joint* odd and even contact values, including the unpaired slot and the terminal treatment, are sharp on the same allowed ordered filtration. Conditional lower tests alone do not identify their joint output with this minimal majorant. A next-digit variation without the preceding legal profile does not certify the derivative in the original cone. The calculations here separate those questions from the exact formal pooling.
+
+
+## Conditional source instantiation of the unpaired slot
+
+The obstacle is not the scalar clipping algebra. Suppose the actual diagonal condition on one same-full chart **is** the Taylor pair \(C=(b,q_j)\) in its value and derivative coordinates, with the constant \(b\) on the active prefix, \(q\) decreasing and \(0\le q_j\le b\). Fix the order \(f\) of the actual pullback, using the same prescribed test at both relevant marks. At the given \(\mu\), put
+\[
+ t=(b-f\mu)_+,\quad
+ D_0=\min(q_j,t),\quad D_1=t,\quad
+ C'_0=b-t,\quad C'_1=(q_j-t)_+ .
+\]
+On that prefix both components of each pair are legal across the digits. We have \(D_0\le D_1\), \(C=C'+D\circ{\rm rev}\), and the gap of \(C'\) is at most \(f\mu\). This is the legal reflected decomposition needed by the [small-gap and reflected-excess source rules](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/SpectralMeasure/OsculatingCurve.lean#L152-L175) at the actual pullback. In particular
+\[
+ C'_0+D_0=\min(b,f\mu+q_j),
+\]
+and the resulting local lower contribution against an actual interlaced value/derivative profile \((a_j,c_j)\) is
+\[
+                 c_j(b+q_j)+(a_j-c_j)\min(b,f\mu+q_j).
+\]
+This construction does not use a separately retained increasing digit sequence as a profile.
+
+There is also a way to include the residual \(g-q\), **conditional on the existing diagonal datum being given literally on the same transverse form**. Here \(q=(g-(r-b))_+\) and \(g-q=\min(g,r-b)\) are both antitone, and \(q\le b\). The actual full-profile addition splits off the weights \((b,q)\), whose weaker transverse part can be changed to the true Taylor derivative by the graded rule. It leaves \(g-q\) on the original transverse form. Each actual test fibre with value/derivative weights \(a\ge c\) absorbs that form at \(c\); thus the remaining product is bounded below by the product with \(g-q\) at **every** fibre, not just at its marked one. The constant bundle lower bound then gives the additional \(c_j(g_j-q_j)\). The resulting same-test lower is
+\[
+                 c_j(b+g_j)+(a_j-c_j)\min(b,f\mu+q_j).
+\]
+The important condition is identifying the given diagonal right flag with that full original Taylor/transverse datum, with the same marked actors and one ordered pullback. This is a lower contact under a stated identification, not proof of sharpness or of the proposed derivative. Also the pooling in the formal calculation raises some **even** middle ordinates. So interpreting those even data as exact values or upper bounds, instead of lower contacts, can make the majorant incompatible rather than certify it.
+
+
+For the specifically typed four marks with two axis data \((r,0)\) and two diagonal data \((b,g_j)\), the lower-bound calculation can drop the nonnegative \(g-q\) residual to get the weaker \((b,q)\) tests. Use the actual legal prefix pair \(a=\mathbf1_{\{0,\ldots,j\}}\), \(c=\mathbf1_{\{0,\ldots,j-1\}}\) on the band; the unpaired slot is not a stand-alone next digit. With the same odd orders \(e\ge f\) for the corresponding axis/diagonal pair and one test of degree \(e+f-1\), subtracting the indicated scalar \(r+b\) gives the prior even lower contribution \(2\sum_{\ell<j}q_\ell\) and unpaired lower
+\[
+             q_j+\mu-|r-e\mu|-|s_j-f\mu|.
+\]
+Choosing nearest ordered odd \(e,f\) gives the odd expression before the positive part. Turning a negative residual into zero needs a separate actual baseline or concavity argument. The pullback may switch the marked unpaired line, and both diagonal contacts must use that same pullback; independently optimizing each slot is not an allowed inference.
+
+An exact-value interpretation also needs the correct center. On the literal **untrimmed** axes and diagonals, the degree-zero constant two-row prefix test has lower contribution \(\sum_{\ell<j}(2r+2b+2g_\ell)\). Subtracting only \(r+b\) per tested direction leaves at least \(2\sum_{\ell<j}g_\ell\), strictly above \(2\sum_{\ell<j}q_\ell\) when the residual is nonzero. Dropping \(g-q\) therefore gives a weaker **lower** test, not the claimed centered equality. A different centering can be useful but needs an exact cancellation on the same actor. This diagnostic and the finite-tail calculation leave a matching upper or extremizer as an independent obligation.
