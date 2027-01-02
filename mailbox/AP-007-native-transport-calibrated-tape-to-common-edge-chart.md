@@ -50,3 +50,18 @@ Actual raw lifts can approach its simultaneous least value on a cap-safe auxilia
        -42840\operatorname{Re}(t\overline\ell).
 \]
 For \(t=a\ell\), nonzero integer \(a\), this is positive on every nonzero record in that branch. The actual scalar digit flag therefore survives this transport, but exact physical comparison on the original prepared data and the missing primitive moving quotient are still separate gates.
+
+## Common scalar leastness, and exact least caps with variable drift
+
+The charged literal read \(\ell=92\nu+9s\) is primitive on the receiving chart \(v=4\nu\). If keeping **only** that scalar as an exact read, its common inherited quotient in the receiving chart has squared form
+\[
+  \frac{620252}{313075663}|\ell|^2,\qquad
+  (\nu_*,s_*)=\frac{\ell}{313075663}(3301955,1032867).
+\]
+This is the Schur minimum of the stated \(Q_{\rm new}\). The numerators of both coordinates are coprime to the denominator \(313075663=9323\cdot33581\), and \(51(3301955)+5(1032867)=7178\cdot24180\). By the actual receiving-chart raw least conditions, the exact globally integral least image for this scalar alone is \(5\cdot313075663\,\mathbf Z[i]\), with no further receiver-image loss at the protected primes two and seven. A previously prescribed full raw congruence class is an additional condition. After the whole-tape integral scalar transport above, one can round in the true rank-sixty-three kernel of \(\ell\) to approximate this common scalar minimum with the same raw caps while keeping \(\ell\) exact. This no longer promises the minimum two-detector drift or equality of their exact old values. It is the inherited scalar form on the **receiving** source, not a physical metric identity with the earlier both-least plane.
+
+For exact common leastness with a specified retained edge pair after drift, write \(t=M T,\ j=M J\). Comparing the explicit old and new least tags gives mean changes \((9J,3T-23J,46J-261T)/5\) and upper contrast change proportional to \(5355T-3J\). The full old raw cap and global integrality therefore require exactly
+\[
+      5\mid T,J,\qquad J\equiv1785T\bmod28712
+\]
+on each limb. The congruences are solvable iff \(5\mid T\); choose the centered residue of \(1785T\) modulo \(143560\) to minimize the integral shared-cap detector drift. At \(J=0\) they recover the exact-two-original-value condition from above. In the actual semilocal ring at two and seven the same least-cap criterion becomes \(J\equiv T\bmod8\), since the other denominators are units there. With denominators away from two and seven one can make drift small without setting it exactly to zero, so the centered-integral optimum is not asserted in that semilocal case.
