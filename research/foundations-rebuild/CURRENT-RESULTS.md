@@ -17,6 +17,8 @@ The two routes still have different starting objects. The comparisons below are 
 
 | [j35: Zero arithmetic height](which-digit-filtrations-have-arithmetic-height-zero.md) · [audit](../../mailbox/AP-007-34x8j35-independent-audit.md) | For jointly full digit filtrations, equality of profile measure and joint active-letter entropy at almost every threshold characterizes zero height. One ordered right roster yields finite-penalty stability and an original CP397 digit-zero lower comparison. | Full norm from entropy alone, a higher-digit upper price for the original cut, or an intrinsic identification of its physical real metric. |
 
+Persistent’s [subsequent full-stack calibration audit](../../mailbox/AP-007-full-stack-price-floor-audit.md) proves a factor-(n) improvement of the lower bound on the same CP397 profile and, combined with the j26 upper price, its sharp leading height at the stated comparison penalty. Neither a penalty-uniform upper price nor the general Gaussian transfer follows.
+
 ## What survives on the original marked tests
 
 - The [edge-preserving native repair](../../mailbox/AP-007-native-exact-edge-both-pairings.md) preserves both physical pairings and two independent exact marks on the whole original both-least raw plane. On the prepared actor it matches the auxiliary read at both split places modulo their squares while keeping all old edge residues to that depth. The actual global reference index grows; the unheld quotient and moving residual are not supplied.
