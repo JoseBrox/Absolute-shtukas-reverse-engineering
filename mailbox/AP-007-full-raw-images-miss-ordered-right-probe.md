@@ -45,3 +45,20 @@ This is a global integral gap, not a local real minimax bound.
 For an exact raw benchmark take \(x=1,\ y_0=1,\ M=14\cdot67\), \(P=13,\ \alpha=5,\ k=1\). The first factor divided by \(938\) is \(5\bmod13\), and the second divided by 13 is \(-72\bmod938\). The nearest absolute values are respectively 5 and 72, simultaneously attained by \(y_X=1877,\ y_V=-2813\). The exact least mismatch is therefore \(4{,}389{,}840\,g_j\). This benchmark asserts feasibility on the original raw plane, not occupancy in a previously fixed uniform roster.
 
 There is an exact positive primitive transport if both frontiers and the metric convention are specified. At finite depth \(P^k\), take an integer \(c\equiv0\bmod P^k\) with \(2c\equiv2y_0\bmod M\). The single affine reflection \(x+iy\mapsto x+i(2c-y)\) preserves the old trace and protected cap, interchanges the two literal zero-prefix fibres at every level up to \(k\), and preserves the original **distances** and tangent norms. It changes absolute energy by \(4g_j c(c-y)\). On a self-conjugate fixed cap one can take \(c=0\), so literal conjugation then interchanges the branches preserving both absolute old forms. On a non-self-conjugate cap and nonzero split trace residue, the previous gap prevents that stronger conclusion on the integral plane. Independent extra physical coordinates on a wider carrier, different literal noise offsets, or the measured Rees flags are not covered by this calculation.
+
+## Arbitrary split depth on the same registered line
+
+Take \(N=P^d\), still odd and coprime to \(M\), and \(\alpha^2=-1\bmod N\) for the actual chosen branch. Put \(A=(y_X-y_V)/M\) and \(B=(y_X+y_V)/N\). For each parity \(e\in\{0,1\}\) the conditions separate into two independent congruences:
+\[
+ A\equiv e\pmod2,\qquad \alpha MA\equiv-2x\pmod N;\qquad
+ NB\equiv2y_0+Me\pmod{2M}.
+\]
+There is one \(A\)-class modulo \(2N\) and one \(B\)-class modulo \(2M\), since \(\alpha M\) is a unit modulo \(N\) and \(N\) is a unit modulo \(2M\). Conversely \(y_X=(NB+MA)/2,\ y_V=(NB-MA)/2\) lie in the same original integer cap and give the prescribed two named split zeros. The parity condition is exactly what makes both halves the correct residue modulo \(M\), including when \(M\) is even. Therefore the exact least gap is \(g_j MN\min_{e=0,1}(|A_e|\,|B_e|)\), using any least-absolute representatives within each respective parity class. An optimizer is common to both old forms. Independently minimizing the two factors without checking parity need not give an admissible pair.
+
+If \(x\ne0\) is fixed, \(2y_0\not\equiv0\bmod M\), and \(N>4x^2\), the difference congruence gives \(N\mid (y_X-y_V)^2+4x^2\). The right-hand dividend is positive, while \(y_X+y_V\) is a nonzero multiple of \(N\) by the protected cap. Hence every such actual pair has gap at least
+\[
+                        g_j N\sqrt{N-4x^2}.
+\]
+For fixed \(x\) this lower bound grows on the order of \(P^{3d/2}\). One can take its maximum with the earlier \(g_j MN\) bound where both apply.
+
+In the original \(M=938,\ x=y_0=1,\ P=13\) benchmark, the branch with root \(5\) at depth one lifts to \(\alpha=70\bmod169\). The even minimizing representatives are \(A=96,\ B=-222\); the odd ones are \(A=-73,\ B=716\). The exact least gap is \(3{,}378{,}420{,}864\,g_j\), attained at \(y_X=26{,}265,\ y_V=-63{,}783\). Checking the same two congruences at depth one gives \(A=5,B=-72\) in the winning parity and recovers \(4{,}389{,}840\,g_j\). This is an absolute energy mismatch on the original global integral **pre-noise** line, not a bound for real distances, occupancy in a prescribed roster, a wider carrier, or the moving measured residual.
