@@ -1,0 +1,2521 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.118}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\C}{\mathbf C}
+\newcommand{\shorttitle}{Tensor products and slopes}
+\hypersetup{pdftitle={Tensor products of arithmetic filtrations in continuous rank},pdfauthor={Absolute shtukas project}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HN}{\operatorname{HN}}
+\newcommand{\dd}{\,d}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jrproof}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/arithmetic-degree-and-the-witt-action-on-marked-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrat}[2]{\href{\pbase/0bd4a0f588df4d65dc4fff5d4062069bee924aed/research/foundations-rebuild/print/the-measured-witt-quotient-in-the-arithmetic-determinant.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrleft}[2]{\href{\pbase/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrjet}[2]{\href{\pbase/36434a69f1930c5b2e005d67a38b46e6fcf4b2e4/research/foundations-rebuild/print/witt-translations-and-a-measured-quotient-on-the-original-rows.tex\#L#1}{\textup{#2}}}
+\newcommand{\jsr}[2]{\href{\pbase/601a54be8e52a998725cc373471311877b2d590e/research/foundations-rebuild/print/line-tensors-and-the-profile-of-an-arithmetic-quotient.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrlines}[2]{\href{\pbase/f23bf78f541988e626829422b50dca285b45b153/research/foundations-rebuild/print/opposite-lines-on-an-arithmetic-filtration.tex\#L#1}{\textup{#2}}}
+\newcommand{\jrmaj}[2]{\href{\pbase/21be3fa2e994ed41863757f929a16092b7ac13f5/research/foundations-rebuild/print/majorization-for-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\rk}{\varrho}
+\newcommand{\dr}{d_{\mathrm{rk}}}
+\newcommand{\bt}{\boxtimes}
+\newcommand{\fsum}{\boxplus}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\horiz}{K^\circ}
+\newcommand{\Ec}{\mathcal E}
+
+\begin{document}
+\firstpage{AP-007.34x8j32}{Tensor products of arithmetic filtrations\\ in continuous rank}{
+Given a submodular cost on subspaces, one obtains
+a filtration by minimizing cost at each rank price.
+We prove a criterion under which the filtration of
+a tensor product is the tensor product of these
+filtrations after any finite number of paired tests.
+Each test adds the two heights before taking
+intersections. The tests need not admit a common
+basis. One application allows two factors of
+continuous rank. Another pairs a measured coefficient
+space with an arithmetic row carrying its fixed and
+moving integral conditions. The proof uses a
+one-dimensional random walk and two estimates on
+the change of the mean cost in subquotients.}
+
+\paragraph{What can be lost by separating two tests?}
+Take two planes with respective bases $e_1,e_2$
+and $v_1,v_2$. Give the first vector of each
+basis height one and the other height zero.
+The line spanned by
+\[
+           e_1\otimes v_2+e_2\otimes v_1
+\]
+has height one in the tensor filtration. Its
+intersection with the height-one part coming
+from either factor alone is zero. Thus a test
+by the sum of the heights can strictly exceed
+the sum of the two separate tests, even on a line.
+
+\paragraph{The conclusion.}
+We keep this larger test on every competing
+subspace. Nevertheless the optimizing filtration
+itself separates under the hypotheses below.
+In the arithmetic application this gives the
+whole optimizing filtration with its subspaces,
+and hence the optimized real degree and the signed
+responses to the finite conditions.
+
+\paragraph{An essential hypothesis.}
+The cost of a sum of rectangles is needed, even
+for two rectangles. In Section~\ref{sec:failure}
+a four-point example passes all individual
+rectangle identities and fails semistability.
+We verify the required identities in the
+arithmetic case using the actual restriction
+and quotient metrics and lattices.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The tensor rule}
+\label{sec:rules}
+
+We state the result first. Sections~\ref{sec:rank}
+and \ref{sec:grids} give the detailed hypotheses
+on the spaces and their subquotients.
+
+\paragraph{One factor.}
+Subspaces of $X$ have a real rank $\rk$ with total
+$r_X$, a sum and an intersection. Ranks of a sum
+and an intersection add up to the sum of the two
+ranks. A cost $f$ on subspaces takes values in
+$\R\cup\{+\infty\}$ and is submodular,
+\[
+              f(U+V)+f(U\cap V)\le f(U)+f(V).
+\]
+We use the sign of negative degree. At price $s$
+write
+\begin{equation}\label{eq:offer}
+ D_f(s)=\min_A\big(f(A)-s\rk A\big),\qquad
+ N_f(s)=\text{largest minimizing subspace}.
+\end{equation}
+The subspaces increase with $s$. We call the
+measure $\nu_f$ with
+$\nu_f((-\infty,s])=\rk N_f(s)$ the slope
+measure, with slopes in the sign convention
+of cost. Our Harder--Narasimhan filtration
+$\HN(f)$ has step $N_f(-t)$ at height $t$.
+Thus its heights are the negatives of the slopes.
+The whole space is semistable if
+$f(A)\ge f(X)\rk A/r_X$ for every $A$.
+
+A flag $x$ on $X$ has upper step $x_t$ at height
+$t$. Its reward on a subspace $A$ is the integral
+of its heights on $A$,
+\begin{equation}\label{eq:reward}
+         p_x(A)=\int_{\R}
+           \big(\rk(A\cap x_t)-\one_{t\le0}\rk A\big)\dd t .
+\end{equation}
+We use flags of finite second moment for rewards.
+The reward is supermodular, so $f-p_x$ is a cost.
+
+\paragraph{Two factors.}
+Write $Z=X\bt Y$ and $U\bt V$ for the subspace
+obtained by imposing $U$ on the first factor
+and $V$ on the second. Its rank is $\rk U\,\rk V$.
+Write $x\fsum y$ for the flag on $Z$ whose
+heights on the product of the two chains are
+the sums of their heights. For finite flags the
+step at $t$ is
+\begin{equation}\label{eq:tsum}
+          (x\fsum y)_t=\sum_{a+b\ge t} x_a\bt y_b .
+\end{equation}
+Use the closed threshold in passing to general
+flags, including atoms at $a+b=t$.
+
+Let $f,g,H$ be costs on $X,Y,Z$, respectively.
+We require the cost rule on grids of two chains
+in Section~\ref{sec:grids}. It includes
+\[
+           H(U\bt V)=\rk V f(U)+\rk U g(V).
+\]
+The product rule for slopes is the identity
+\begin{equation}\label{eq:conv}
+    D_H(s)=-\iint(s-u-v)_+\dd\nu_f(u)\dd\nu_g(v)
+                                  \qquad(s\in\R).
+\end{equation}
+It gives the stronger-looking identity
+$\HN(H)=\HN(f)\fsum\HN(g)$ by Lemma~\ref{lem:convolve}.
+We require \eqref{eq:conv} initially on every
+pair of subquotients with finite-cost endpoints.
+
+\begin{theorem}[Preservation of the tensor rule]\label{th:main}
+Use the hypotheses above, with the completeness,
+continuity and finiteness conditions of
+Sections~\ref{sec:rank} and \ref{sec:grids}.
+For finitely many pairs of flags $(x_i,y_i)$
+and nonnegative $t_i$, set
+\begin{equation}\label{eq:tested}
+\begin{aligned}
+       F&=f-\sum_i t_i p_{x_i},&
+       G&=g-\sum_i t_i p_{y_i},\\
+       \widehat H&=H-\sum_i t_i p_{x_i\fsum y_i}.
+\end{aligned}
+\end{equation}
+Suppose every $x_i$ and $y_i$ is a limit in
+second moment distance of finite flags with
+finite-cost steps in its own factor. Then
+\begin{equation}\label{eq:result}
+ \boxed{\quad \HN(\widehat H)=\HN(F)\fsum\HN(G),\qquad
+                      \nu_{\widehat H}=\nu_F*\nu_G .\quad}
+\end{equation}
+Here $*$ is convolution of measures. The rule
+also holds in every pair of subquotients with
+finite-cost endpoints and the induced tests.
+\end{theorem}
+
+\paragraph{Two applications.}
+For zero initial costs both factors can have
+continuous rank and the approximation hypothesis
+is automatic. In ordinary vector spaces this
+includes the semistability theorem for tensor
+products of filtered spaces. The argument works
+over an arbitrary field in this case.
+
+For an arithmetic row $X$ and a fixed-dimensional
+measured scalar space $Y$ the initial costs can
+be nontrivial. We prove a version in which only
+the scalar flags need finite-cost steps. On the
+old row we may even use a flag in a marked residue
+space, tested after a specified reduction. The
+scalar flag must then travel under the same
+reduction. This version, Theorem~\ref{th:arithmetic},
+includes an arbitrary number of marked scalar
+lines, each tested jointly with its own flag on
+the row. It uses no common diagonalization of
+those lines.
+
+\Needspace{8\baselineskip}
+\ntitle{Rank, slopes and subquotients}
+\label{sec:rank}
+
+Each of the three spaces has a modular lattice
+of subspaces, with bottom $0$, top the given
+space, and a strictly increasing modular rank
+as in Section~\ref{sec:rules}. Assume $\rk0=0$,
+$0<r_X<\infty$ and similarly for the other spaces.
+Use completeness in the rank distance
+\[
+             \dr(A,B)=\rk(A+B)-\rk(A\cap B).
+\]
+Thus every monotone sequence has a limit. Sum
+or intersection with a fixed subspace is
+nonexpanding by modularity. For $U\subseteq V$
+the subquotient $V/U$ is the interval $[U,V]$,
+with rank $\rk A-\rk U$ at $A$ in this interval.
+For a cost $f$ we require $f(0)=0$, $f(X)<\infty$,
+a finite lower bound, lower semicontinuity in
+rank distance and submodularity. On an interval
+with finite-cost endpoints the induced cost is
+$f(A)-f(U)$. Unless expressly stated we consider
+only such intervals and omit those of rank zero.
+
+The image of a subspace $A$ in $V/U$ in this
+paper means
+\[
+                   A|_{V/U}=(A\cap V)+U .
+\]
+This notation includes the restriction to $V$.
+For any finite chain $0=U_0\subsetneq\cdots
+\subsetneq U_l=X$ of finite-cost steps put
+$X_i=U_i/U_{i-1}$, and write $f_i$ for the
+induced cost and $A_i=A|_{X_i}$. Then
+\begin{equation}\label{eq:project}
+       \rk A=\sum_i \rk A_i,\qquad
+                   f(A)\ge\sum_i f_i(A_i).
+\end{equation}
+Indeed use the rank formula and submodularity
+on $A\cap U_i,U_{i-1}$ and telescope. Taking
+further subquotients in a fixed interval is
+transitive by modularity.
+
+\begin{lemma}\label{lem:polygon}
+The minimum and largest minimizer of
+\eqref{eq:offer} exist. The maps $N_f(s)$ are
+increasing and continuous from the right.
+The slope measure has mass $r_X$, finite
+first absolute moment and
+\begin{equation}\label{eq:tails}
+ D_f(s)=-\int (s-u)_+\dd\nu_f(u),\qquad
+                         \int u\dd\nu_f(u)=f(X).
+\end{equation}
+On the interval $N_f(b)/N_f(a)$, $a<b$, the
+slope measure is the restriction to $(a,b]$.
+Here $N_f(-\infty)=0$, $N_f(+\infty)=X$
+are allowed.
+\end{lemma}
+
+\begin{proof}
+Fix $s$. For the submodular function in
+\eqref{eq:offer} the error of a sum of two
+subspaces is at most the sum of their errors
+from the infimum. Take a minimizing sequence
+with summable errors. The sum of each tail,
+defined by increasing limits, has error at most
+the tail sum by lower semicontinuity. The
+decreasing limit of these sums minimizes.
+Taking successive sums of minimizers approaching
+the supremum of minimizing ranks gives a largest
+one by strict increase of rank.
+
+If $A$ minimizes at $s$ and $B$ at $t>s$, compare
+with $A\cap B$ at $s$ and $A+B$ at $t$.
+Submodularity gives $(t-s)(\rk A-\rk(A\cap B))
+\le0$, hence $A\subseteq B$. The right limit
+at $s$ minimizes at $s$ by lower semicontinuity,
+so it is the largest minimizer. The finite lower
+bound forces the ranks to tend to $0,r_X$ at
+the respective ends. Comparison with $0,X$
+and lower semicontinuity there give
+\[
+        D_f(-\infty)=0,\qquad
+                \lim_{s\to+\infty}(D_f(s)+sr_X)=f(X).
+\]
+The right derivative of $D_f$ is $-\rk N_f(s)$,
+by testing each of two minimizers at the other
+price. Integration gives \eqref{eq:tails}, first
+on the negative half and then on the positive
+half with the linear term removed. For the last
+assertion the unrestricted minimizers between
+$a$ and $b$ already lie in the stated interval.
+Its endpoints minimize there for prices below
+$a$ or above $b$, respectively.
+\end{proof}
+
+\paragraph{Almost constant slopes.}
+For a positive-rank space write $m_f=f(X)/r_X$.
+Call it $\eta$-semistable for $f$ when
+\begin{equation}\label{eq:sem}
+   f(A)-m_f\rk A\ge-\eta\min(\rk A,r_X-\rk A)
+                               \qquad(A\subseteq X).
+\end{equation}
+This is equivalent to support of $\nu_f$ in
+$[m_f-\eta,m_f+\eta]$. Compare with zero at the
+lower price and with the whole space at the
+upper price, taking limits from outside this
+interval in case of equality. In particular,
+cutting a bounded range of slopes into intervals
+of width at most $\eta$ gives $\eta$-semistable
+subquotients. Their means increase weakly and
+are the means of the corresponding pieces of the
+slope measure.
+
+\paragraph{Flags and the rank metric.}
+A flag is a decreasing family of subspaces indexed
+by real heights, continuous from the left with
+limits the full and zero subspaces at the two
+ends. Its distribution $\mu_x$ has upper tails
+$\rk x_s$. For two flags use the joint measure
+with upper tails $\rk(x_s\cap y_t)$. This is
+the two-chain rank measure. Indeed two finite
+chains generate a distributive lattice by the
+modular law. The rectangular masses are the
+nonnegative mixed differences of the upper ranks,
+as in \jrmaj{404-L448}{j31, Lemma 3}.
+One passes to arbitrary flags by left continuity.
+For flags in the same space define
+\[
+       \pair xy=\int uv\dd\mu_{x,y}(u,v),\qquad
+       d(x,y)^2=\int(u-v)^2\dd\mu_{x,y}(u,v).
+\]
+Use the usual second moment metric for finite
+second moments. The descriptions of optimizing
+steps in this paper also allow first moments
+only. We never take the squared norm of such
+a flag without a second moment hypothesis.
+
+For $x$ integrable, $p_x(A)$ is the first
+moment of the restriction of $x$ to $A$. For
+$U\subseteq A\subseteq V$ one has
+\begin{equation}\label{eq:rest}
+        p_x(A)-p_x(U)=p_{x|_{V/U}}(A),
+\end{equation}
+where the right side is computed in the interval.
+This follows by intersecting with each step and
+using modularity. Subtracting the whole-rank
+term in \eqref{eq:reward} is essential at
+negative heights. Applied along a finite chain,
+\eqref{eq:rest} says that the distributions of
+the induced flags add to the original distribution.
+The inequality
+\[
+  (A\cap x_s)+(B\cap x_s)\subseteq(A+B)\cap x_s
+\]
+gives supermodularity. If all heights of $x$
+are in $[-M,M]$, the increments of $p_x$ on
+inclusions are bounded in absolute value by
+$M$ times the rank increase. For general
+square-integrable flags,
+\begin{equation}\label{eq:uniform}
+       \sup_A |p_x(A)-p_y(A)|\le \sqrt{r_X}\,d(x,y).
+\end{equation}
+Indeed an intersection rank can change by at most
+the rank distance between the steps, whose integral
+is $\int |u-v|\dd\mu_{x,y}$. This also proves rank
+continuity of the reward by truncation. These
+facts justify all the single-factor changes in
+\eqref{eq:tested}.
+
+\Needspace{8\baselineskip}
+\ntitle{Grids in the product}
+\label{sec:grids}
+
+Assume embeddings of the subspace lattices of
+$X,Y$ into that of $Z$, preserving endpoints,
+sums and intersections. Denote the two images by
+$U\bt Y$ and $X\bt V$. Assume
+\[
+    U\bt V=(U\bt Y)\cap(X\bt V),\qquad
+               \rk(U\bt V)=\rk U\,\rk V .
+\]
+In particular $r_Z=r_Xr_Y$. We do not assume
+that every subspace of $Z$ is a sum of rectangles.
+Ordinary tensor products satisfy these hypotheses.
+They also hold for disjoint site systems with
+the rank product rule of
+\jrproof{330-L354}{j21, lines 330--354}.
+
+\begin{lemma}\label{lem:grid}
+For finite distributive sublattices in the two
+factors, including the endpoints, take sums of
+rectangles formed from these sublattices. Their
+ranks, intersections and sums are those of the
+corresponding unions on the product of the two
+finite rank grids.
+\end{lemma}
+
+\begin{proof}
+First, for $U\subseteq U'$,
+$(U'\bt V)/(U\bt V)$ has rank
+$(\rk U'-\rk U)\rk V$. For general $U,U'$,
+the sum of $U\bt V$ and $U'\bt V$ is
+$(U+U')\bt V$, by inclusion and the rank
+formula for their intersection. The same holds
+in the other factor.
+
+Recall the finite representation by downward
+closed sets of cells. The cells of a finite
+distributive lattice are its nonzero elements
+$B_i$ which cannot be written as a sum of two
+strictly smaller elements. Every element is
+the sum of those cells it contains. Distributivity
+implies that if $B_i$ lies in a sum then it lies
+in one summand. Thus sums and intersections act
+as union and intersection on the sets of cells.
+The mass of $i$ is the rank of $B_i$ minus the
+rank of the sum of its strict predecessors.
+Adding cells in any order respecting predecessors
+increases rank by these masses.
+
+On the first grid take the cells in such an
+order. For a downward closed subset of the
+product grid write $V_i$ for the subspace in
+the second factor assigned to $i$. The subspace
+in $Z$ is $\sum_i B_i\bt V_i$. If $C$ is the
+sum of the preceding $B_j$, the preceding sum
+in $Z$ lies in $C\bt Y$. Its intersection with
+$B_i\bt V_i$ is exactly $(C\cap B_i)\bt V_i$.
+Indeed $C\cap B_i$ is the sum of the strict
+predecessors and each carries at least $V_i$.
+This proves the product mass formula. Unions
+give sums. Intersections follow by inclusion
+and equality of ranks.
+\end{proof}
+
+We apply this lemma, in particular, to a pair
+of chains on each side. Thus the rule
+\eqref{eq:tsum} for finite flags defines a flag
+with distribution $\mu_x*\mu_y$. For general
+flags take successively finer bounded grids
+and then truncate less. In detail the rank
+of the change of a step is bounded by the mass
+on which the two rounded sums lie on opposite
+sides of its threshold. At a continuity level
+this tends to zero as the mesh and the tail
+ranks tend to zero. Use rank completeness and
+extend to all levels by taking limits from
+below. The distribution is still convolution.
+For square-integrable flags, changing just $x$
+to $x'$ gives distance $\sqrt{r_Y}\,d(x,x')$
+by the same lemma, applied to the two chains in
+$X$ and the single chain in $Y$.
+
+\paragraph{Product subquotients.}
+Take $I=V/U$ in $X$ and $J=D/C$ in $Y$. The
+corresponding interval in $Z$ is
+\begin{equation}\label{eq:subquot}
+        I\bt J=(V\bt D)\big/\big(U\bt D+V\bt C\big).
+\end{equation}
+The images of the intermediate rectangles in
+this quotient give the same grid rule on $I,J$.
+For example to check preservation of a sum or
+an intersection, use the lattice generated by
+the endpoints and the two intermediate subspaces
+in each factor. These lie in two chains there.
+Apply Lemma~\ref{lem:grid}, in which the interval
+merely keeps the indicated strip in each factor.
+The same reasoning shows that further rectangular
+subquotients identify with the directly formed
+intervals. More explicitly, on shrinking $V,D$
+to $V',D'$ and raising $U,C$ to $U',C'$, intersect
+with $V'\bt D'$ and then add $U\bt D+V\bt C$
+for the inverse identification. The two maps
+between the intervals are mutually inverse by
+modularity, since the intersection of the old
+denominator with the new top lies in the new
+denominator. Compatibility of the costs with
+this identification will follow below.
+
+For a tensor flag in \eqref{eq:tsum} we get
+\begin{equation}\label{eq:restrict}
+       (x\fsum y)|_{I\bt J}=x|_I\fsum y|_J .
+\end{equation}
+Indeed this holds on finite grids by
+Lemma~\ref{lem:grid} with the flag and the endpoints
+on each side. Pass to continuity levels and use
+left continuity. In particular
+\begin{equation}\label{eq:pgrid}
+ p_{x\fsum y}(U\bt V)=\rk V\,p_x(U)+\rk U\,p_y(V).
+\end{equation}
+
+\paragraph{The hypothesis on costs.}
+Take two finite chains of finite-cost steps
+\[
+      0=U_0\subsetneq\cdots\subsetneq U_l=X,\qquad
+      0=V_0\subsetneq\cdots\subsetneq V_k=Y .
+\]
+Write $r_i=\rk(U_i/U_{i-1})$, $s_j=\rk(V_j/V_{j-1})$
+and $\Delta_i f=f(U_i)-f(U_{i-1})$, with the
+analogous notation for $g$. For every downward
+closed subset $D$ of the resulting grid we require
+\begin{equation}\label{eq:gridcost}
+ H\left(\sum_{(i,j)\in D} U_i\bt V_j\right)
+           =\sum_{(i,j)\in D}\big(s_j\Delta_i f+r_i\Delta_j g\big).
+\end{equation}
+The identity includes all such chains, even if
+neither comes from an optimal filtration. It
+holds for the triple of rewards in
+\eqref{eq:tested}. Indeed insert the steps of
+the test flags into the calculation by
+Lemma~\ref{lem:grid}. On each grid cell the
+integral of the sum of the heights is exactly
+the corresponding summand by \eqref{eq:rest}.
+This proves the assertion first for simple
+heights, then by approximation.
+
+\paragraph{Induced costs.}
+For clarity we justify a point about
+\eqref{eq:subquot}. The submodular inequality
+can be strict on arbitrary pairs. For $B,D'$
+at finite cost with
+\[
+       H(B)+H(D')=H(B+D')+H(B\cap D')
+\]
+and $B\cap D'\subseteq A\subseteq B$,
+submodularity on $A,D'$ and then on $B,A+D'$
+gives
+\[
+              H(A+D')-H(D')=H(A)-H(B\cap D').
+\]
+Here finite or infinite values on the two sides
+agree. To compare a smaller product interval with
+the one induced by \eqref{eq:subquot}, apply
+this identity with $B$ the smaller top and $D'$
+the old denominator, replacing $D'$ by its sum
+with the smaller denominator. The pair satisfies
+the displayed equality by \eqref{eq:gridcost}
+applied to the chains of endpoints. Subtraction
+of bottom values now proves compatibility for
+\emph{all} subspaces of the smaller interval.
+Also \eqref{eq:gridcost} itself passes to these
+intervals, by adding the denominator and subtracting
+its cost on the same grid.
+
+Consequently, when both factors are divided into
+successive intervals, one may project $A\subseteq Z$
+first along the chain of the first factor and then
+along the chain of the second factor in each
+resulting interval. This gives subspaces $A_{ij}$
+of the product intervals, with
+\begin{equation}\label{eq:part}
+         \rk A=\sum_{i,j}\rk A_{ij},\qquad
+                 H(A)\ge\sum_{i,j}H_{ij}(A_{ij})
+\end{equation}
+by \eqref{eq:project}. Use this order throughout.
+No assertion of order independence of $A_{ij}$
+is needed.
+
+\begin{lemma}[From values to subspaces]\label{lem:convolve}
+Assume \eqref{eq:gridcost}. At every price
+\begin{equation}\label{eq:oneside}
+         D_H(s)\le -\iint(s-u-v)_+\dd\nu_f(u)\dd\nu_g(v).
+\end{equation}
+Equality for all prices holds exactly when
+$\HN(H)=\HN(f)\fsum\HN(g)$.
+\end{lemma}
+
+\begin{proof}
+Divide the two slope lines into finite consecutive
+intervals. Use intervals of width at most $\eta$
+in $(-M,M]$ and two tails, taking $M>0$. By
+Lemma~\ref{lem:polygon} the corresponding chains
+of minimizing subspaces give the exact mass and
+mean slope on every positive-mass piece. Use the
+cell whenever the sum of the two means is at most
+$s$. The selected set is downward closed. By
+\eqref{eq:gridcost} its cost minus price times
+rank equals the negative integral in
+\eqref{eq:oneside} with each slope replaced by
+its interval mean. These replacements converge
+in $L^1$ by integrability as $\eta\to0$, $M\to\infty$.
+This proves the inequality.
+
+Suppose equality holds at every price. At each
+continuity level of the convolution the subspaces
+just used converge in rank to
+$(\HN(f)\fsum\HN(g))_{-s}$ by Lemma~\ref{lem:grid}.
+This step therefore minimizes by lower
+semicontinuity. Its rank is that of the largest
+minimizer, by the right derivative of $D_H$.
+Thus the two steps agree. Take limits from
+larger prices for all remaining levels. The
+converse follows from the distribution of a
+tensor sum and \eqref{eq:tails}.
+\end{proof}
+
+We will call \eqref{eq:conv} on all pairs of
+intervals the initial product hypothesis.
+It concerns the untested costs, before adding
+\eqref{eq:tested}. In particular it holds for
+$f=g=H=0$ on any of these systems.
+
+\Needspace{8\baselineskip}
+\ntitle{Changing the weight of one pair}
+\label{sec:walk}
+
+We prove the preservation theorem by adding one
+test at a time. Use the notation $f,g,H$ for the
+costs before the last test. At weight $t\ge0$ use
+\begin{equation}\label{eq:path}
+     f_t=f-tP,\qquad g_t=g-tQ,\qquad H_t=H-tR .
+\end{equation}
+For Theorem~\ref{th:main} we start with finite
+flags $x,y$ of finite-cost steps and put
+\[
+            P=p_x,\qquad Q=p_y,\qquad R=p_{x\fsum y}.
+\]
+The three functions in \eqref{eq:path} are
+costs at every nonnegative $t$ and obey
+\eqref{eq:gridcost}. The increments of $P,Q,R$
+on nested subspaces are bounded in absolute
+value by $M$ times the rank increase for a
+finite $M$. Increase $M$ as needed for all
+three bounds. They pass unchanged to every
+induced interval. This section uses only these
+properties of the changes. Later we use the
+form of the flags for the estimate at large $t$.
+
+\paragraph{The quantity to bound.}
+Start in any pair of intervals and call them
+$X,Y$ for now. Assume both are $\eta$-semistable
+at the given weight $t_0>0$. For a finite-cost
+competitor $A$ in the product put
+\begin{align}
+  a&=\frac{\rk A}{r_Xr_Y},\qquad
+  q_X=\frac{P(X)}{r_X},\qquad q_Y=\frac{Q(Y)}{r_Y},
+                                                       \label{eq:aq}\\
+  L_t(A)&=\frac{H_t(A)}{r_Xr_Y}
+                 -a\left(\frac{f_t(X)}{r_X}+\frac{g_t(Y)}{r_Y}\right).
+                                                       \label{eq:deficit}
+\end{align}
+Here $a\in[0,1]$ and $|q_X|,|q_Y|\le M$.
+The aim is the following estimate, uniform in
+the intervals and in $A$,
+\begin{equation}\label{eq:near}
+                         L_{t_0}(A)\ge-6\eta .
+\end{equation}
+In particular two semistable factors give a
+semistable product. Equation~\eqref{eq:near} will
+also handle continuous slopes without having to
+cut them into exactly semistable subquotients.
+
+\paragraph{The change of one mean.}
+Suppose the current weight is $t$ and the factors
+are $\epsilon$-semistable there. Move to a
+neighbor $s=t\pm\delta\ge0$. Use the slope chain
+of $f_s$ to divide $X$ into consecutive intervals
+$X_i$ of slope width at most $\epsilon'>0$.
+This is a finite division. Indeed, relative
+to the mean, the change in the cost of a
+subspace is bounded in absolute value by
+$2M\delta$ times the lesser of rank and corank,
+using the increment bound on both sides.
+So $X$ is $(\epsilon+2M\delta)$-semistable at
+$s$. The same holds for $Y$.
+
+On choosing $X_i$ with probability $p_i=r_{X_i}/r_X$
+write $q_i$ for the new value of $q_X$ and
+\[
+             d_i=\frac{f_s(X_i)}{r_{X_i}}-\frac{f_s(X)}{r_X}.
+\]
+The notation for $f_s(X_i)$ means the cost
+increment across the interval. Thus
+$\sum p_i q_i=q_X$, $\sum p_i d_i=0$, and the
+$d_i$ increase weakly.
+
+\begin{lemma}[Change of mean cost]\label{lem:local}
+With expectation for this choice of interval,
+\begin{equation}\label{eq:local}
+            (\E d_i^2)^{1/2}
+                  \le\delta\,\sd(q_i)+\epsilon .
+\end{equation}
+Here $\sd$ is the standard deviation.
+\end{lemma}
+
+\begin{proof}
+Put $v_j=\sum_{i\le j}p_i$. Test
+\eqref{eq:sem} at $t$ on the first $j$ intervals
+of the chain chosen at $s$. This gives
+\[
+  \sum_{i\le j}p_i d_i\ge
+      -(s-t)\sum_{i\le j}p_i(q_i-q_X)
+              -\epsilon\min(v_j,1-v_j).
+\]
+Multiply by $d_{j+1}-d_j\ge0$ and sum over all
+proper prefixes. By summation by parts,
+\[
+  \E d_i^2\le
+    \delta(\E d_i^2)^{1/2}\sd(q_i)
+    +\epsilon\sum_j(d_{j+1}-d_j)\min(v_j,1-v_j).
+\]
+The last sum without $\epsilon$ is the mean
+absolute distance of $d_i$ from a median.
+Indeed each gap below the median is counted
+with the mass on its left, and each gap above
+with the mass on its right. A median minimizes
+this distance, so the sum is at most
+$\E|d_i|\le(\E d_i^2)^{1/2}$. This proves
+\eqref{eq:local}.
+\end{proof}
+
+Independently choose an interval $Y_j$ from the
+corresponding chain for $g_s$, again with
+probability proportional to rank. In this pair
+take the projected competitor $A_{ij}$ of
+\eqref{eq:part}. It has finite cost by that
+inequality. Use primes to indicate the new
+quantities of \eqref{eq:aq}, \eqref{eq:deficit}.
+For example $a'=\rk A_{ij}/(r_{X_i}r_{Y_j})$.
+Write $d_X,d_Y$ for the two changes of mean
+cost at $s$. Conditional on the current state
+and on $s$, we have
+\[
+    \E a'=a,\qquad \E q'_X=q_X,\qquad \E q'_Y=q_Y .
+\]
+By \eqref{eq:part},
+\begin{equation}\label{eq:children}
+ L_s(A)\ \ge\ \E L'_s(A_{ij})+\E\big[a'(d_X+d_Y)\big].
+\end{equation}
+Independence gives
+\[
+ \sd(d_X+d_Y)\le
+      \delta\sqrt{\Var(q'_X)+\Var(q'_Y)}+\sqrt2\,\epsilon
+\]
+by Lemma~\ref{lem:local}. The second term of
+\eqref{eq:children} is a covariance. Since
+$\sd(a')\le1$, we obtain
+\begin{equation}\label{eq:error}
+ L_s(A)\ge\E L'_s(A_{ij})
+    -\frac{\delta}2
+       \big(\Var(a')+\Var(q'_X)+\Var(q'_Y)\big)
+    -2\epsilon .
+\end{equation}
+The use of standard deviations here is what
+keeps the errors summable. Replacing the
+covariance by an absolute bound on the new
+slopes alone would not have this effect.
+
+\paragraph{The walk.}
+Take $\eta>0$, $m\ge1$ integral, $\delta=t_0/m$,
+and $T=N\delta$ with integer $N>m$. At each
+interior weight choose either neighbor with
+probability $1/2$. Then select the intervals and
+project as above. At step $k$, beginning with
+$k=0$, use
+\[
+          \epsilon_k=2^{-k}\eta,\qquad
+          \epsilon=\epsilon_k,\qquad
+          \epsilon'=\epsilon_{k+1}.
+\]
+Fix the rule for all the divisions independently
+of $N$, for example by using a regular mesh
+around each new mean. Stop when the weight is
+$0$ or $T$. The stopping time $\sigma$ is finite
+almost surely. From each interior state a
+sequence of $N$ downward choices ensures a stop.
+The probability of stopping at $T$ is $t_0/T$,
+by preservation of the mean of this bounded walk.
+
+The present $L_t(A)$ is affine in $t$ with the
+intervals and $A$ fixed. It is the average of
+$L_s(A)$ for the two neighbors. Moreover the
+three quantities $a,q_X,q_Y$ are bounded
+martingales, meaning that the conditional
+expectation of each next value is the present
+one. This holds even after the direction of
+the next step has been specified. The expected
+sum of the conditional variances in
+\eqref{eq:error} is thus at most $1+2M^2$.
+Indeed each expected conditional variance is
+the increase of the expected square. Summing
+\eqref{eq:error} gives
+\begin{equation}\label{eq:stop}
+       L_{t_0}(A)\ge \E L_{\rm exit}
+                    -\frac{\delta}2(1+2M^2)-4\eta .
+\end{equation}
+
+\paragraph{A lower bound for stopping.}
+Here and below the same letters $X,Y,A$ can
+refer to the current intervals and subspace.
+For a cost $b$ on a space of rank $r$ define
+\[
+       e(b)=-\frac1r\min_U
+             \left(b(U)-\frac{b(\text{whole})}r\rk U\right).
+\]
+It is the mean negative part of the slopes
+after subtracting their mean. By the initial
+product hypothesis in these intervals,
+\begin{equation}\label{eq:initial}
+                       L_0(A)\ge-e(f)-e(g)
+\end{equation}
+since $(u+v)_-\le u_-+v_-$, where $w_-=(-w)_+$.
+At any current weight we have
+$e(f),e(g)\le\eta+2MT$. Changing the normalized
+comparison $L$ costs at most $3MT$ by the
+increment bounds. Thus $L$ is bounded below
+by $-2\eta-7MT$ until the stop. One may first
+prove \eqref{eq:stop} for the walk stopped also
+at time $k$, then use Fatou's lemma as $k$ tends
+to infinity. At exit through zero,
+\eqref{eq:initial} gives the sharper $-2\eta$.
+We need the following improvement at the other
+endpoint, for fixed starting data, $\delta,\eta$,
+as $N$ tends to infinity,
+\begin{equation}\label{eq:exit}
+          \E(L_{\rm exit}\mid\text{exit at }T)
+                                      \ge -2\eta-o(T).
+\end{equation}
+Indeed, multiplying this error by $t_0/T$ gives
+a vanishing additional error in \eqref{eq:stop}.
+We can then let $m$ tend to infinity. This
+proves \eqref{eq:near} with no dependence of
+its constant on the starting intervals.
+
+\Needspace{8\baselineskip}
+\ntitle{The estimate at large weight}
+\label{sec:upper}
+
+A cost on a small subquotient can be very large
+per unit rank. We account for that possibility
+by conditioning the walk on reaching its upper
+endpoint. We first prove the estimate for one
+of the factors.
+
+\begin{lemma}\label{lem:mart}
+Let $b_k$ be the mean of the original cost $f$
+on the selected $X$ interval at time $k$. Then,
+for the exit at $T$,
+\begin{equation}\label{eq:mart}
+           \frac1{T^2}\E(b_\sigma^2\mid
+                            \text{exit at }T)\longrightarrow0 .
+\end{equation}
+The same holds for $g$ on the $Y$ intervals.
+\end{lemma}
+
+\begin{proof}
+At integer position $j=t/\delta>0$ the conditional
+probabilities of a rise and a fall are
+\[
+                    \frac{j+1}{2j},\qquad \frac{j-1}{2j}.
+\]
+This follows by dividing the hitting probabilities
+from the two neighbors by the one from $j$ and
+multiplying by $1/2$. The selection of intervals
+given a direction is unaffected, since the hitting
+probability depends only on the integer position.
+The displayed probabilities are independent of
+$N$. Hence \emph{one} process on the positive
+integers represents all the conditioned walks,
+by stopping it on first reaching $N$. It reaches
+each $N>m$ almost surely by the same finite
+stopping argument, now using upward moves.
+Write $\sigma_N$ for this time and take expectation
+in this process for the rest of the proof.
+
+Both $q_X$ and $b$ are martingales, by telescoping
+of the increments of $P$ and $f$ for each of the
+two possible interval divisions. At any finite
+time there are only finitely many possibilities.
+For the old means the identity
+\[
+                    b_{k+1}-b_k=d_X+s(q_{X,k+1}-q_{X,k})
+\]
+holds at a step to $s$. Conditional on the past
+and $s$, Lemma~\ref{lem:local} gives
+\[
+ \E\big((b_{k+1}-b_k)^2\mid\text{past},s\big)
+  \le 2(s+\delta)^2
+     \E\big((q_{X,k+1}-q_{X,k})^2\mid\text{past},s\big)
+       +2\epsilon_k^2 .
+\]
+Bound the second moment at $\sigma_N$ by the
+initial square plus the expected sum of squared
+increments up to this time. For a finite stopping
+horizon this is equality by the martingale
+property. For the upper bound pass to the limit
+by Fatou. After division by $T^2$ it remains to
+bound
+\[
+   2\E\sum_{k\ge0}\one_{k<\sigma_N}
+        \frac{(s_{k+1}+\delta)^2}{T^2}
+                      (q_{X,k+1}-q_{X,k})^2 ,
+\]
+where $s_{k+1}$ denotes the next weight. Before
+stopping the coefficient without the factor two
+is at most four. For each fixed $k$ it tends
+to zero. The sum of the expected squared
+increments of $q_X$ is at most $M^2$ on the
+infinite process. Dominated convergence therefore
+applies. The initial square and the summable
+squared mesh errors divided by $T^2$ tend to zero.
+\end{proof}
+
+\begin{lemma}[Concentration on the terminal intervals]
+\label{lem:osc}
+Suppose $P=p_x$ for a finite flag $x$ with
+finite-cost steps. On the current interval $I$
+of the $X$ factor put
+\[
+  \omega_X=\frac1{r_I}\int |u-q_X|\dd\mu_{x|_I}(u).
+\]
+Then $\E(\omega_X\mid\text{exit at }T)\to0$.
+This conclusion uses only the hypothesis on
+this factor. It holds likewise for $Q=p_y$.
+\end{lemma}
+
+\begin{proof}
+Let $B_1,\ldots,B_l$ be the steps of $x$ on
+the initial space, including its endpoints.
+In a selected interval $I$ each induced step
+is $B_j|_I$ for some $j$. For any such step $B$
+the number $P_I(B)-q_X\rk B$ is nonnegative,
+since it is the excess on an upper tail over
+that tail's mass times the mean. Its maximum
+is $r_I\omega_X/2$, attained at the mean
+threshold. At the upper endpoint near
+semistability for $f_I-TP_I$ gives
+\[
+  T(P_I(B)-q_X\rk B)
+          \le f_I(B)-b_\sigma\rk B+\eta r_I .
+\]
+Bound the maximum by summing these inequalities
+over the $l$ steps.
+
+Fix a path of the weights up to the upper
+endpoint. Given this path the successive
+subquotients are still chosen in proportion
+to rank. At each division the expectation of
+the normalized cost of the new images of a
+step is at most its current normalized cost,
+by \eqref{eq:project} and transitivity of these
+images. The finite-cost assumption guarantees
+that all these comparisons are finite. Thus
+\[
+ \frac T2\E(\omega_X\mid\text{exit at }T)\le
+   \sum_{j=1}^l\frac{f(B_j)}{r_X}
+         +l\big(\E(|b_\sigma|\mid\text{exit at }T)+\eta\big),
+\]
+where the displayed $f,r_X$ on the right refer
+to the starting interval. Lemma~\ref{lem:mart}
+and Cauchy--Schwarz give the conclusion.
+\end{proof}
+
+\paragraph{Finishing the upper endpoint.}
+Use $P=p_x$, $Q=p_y$, $R=p_{x\fsum y}$.
+On any selected pair of intervals the difference
+between $p_x$ and $q_X$ times rank is bounded
+in absolute value by $r_X\omega_X$, by
+\eqref{eq:rest}. Similarly for $y$. For the
+product reward the bound after subtracting
+$(q_X+q_Y)$ times rank is
+$r_Xr_Y(\omega_X+\omega_Y)$, by \eqref{eq:restrict}
+and the ordinary triangle inequality for the
+sum of the two centered heights. Hence
+\[
+       e(f)\le\eta+T\omega_X,\quad
+       e(g)\le\eta+T\omega_Y,\quad
+       L_T(A)\ge L_0(A)-T(\omega_X+\omega_Y).
+\]
+Apply \eqref{eq:initial} and Lemma~\ref{lem:osc}.
+This proves \eqref{eq:exit}, and therefore
+\eqref{eq:near}. If the two original spaces
+are semistable use arbitrary $\eta>0$ and let
+it decrease to zero.
+
+\paragraph{A version requiring concentration on just one side.}
+We record the exact variant for the arithmetic
+application. Suppose $Q=p_y$ for a finite flag with
+finite-cost steps and that \eqref{eq:path} has the cost,
+increment and grid properties used in
+Section~\ref{sec:walk}. Assume there is a second
+reward $R'$ on $Z$ such that
+\begin{equation}\label{eq:uni}
+           f-tP,\qquad g,\qquad H-tR'
+\end{equation}
+satisfy all grid identities and the product
+hypothesis on all pairs of intervals at every
+$t\ge0$. Require on each such pair
+\begin{equation}\label{eq:oneleg}
+  |R(A)-R'(A)-q_Y\rk A|\le r_Xr_Y\omega_Y .
+\end{equation}
+All rewards here use the induced changes with
+bottom values subtracted. One example is
+$R=p_{x\fsum y}$, $R'=p_{x\fsum0}$. On one
+grid the integrals of the absolute changes of
+height, after subtracting $q_Y$, are exactly
+$r_Xr_Y\omega_Y$. Intersecting with $A$ can
+change the difference of the two rewards by
+no more than this bound, by the rank-distance
+argument in \eqref{eq:uniform}.
+
+\begin{corollary}\label{cor:one}
+Under these assumptions \eqref{eq:near} holds
+without any approximation hypothesis on $P$.
+\end{corollary}
+
+\begin{proof}
+At exit through $T$ compare with \eqref{eq:uni}
+at $t=T$. In that comparison the first factor
+already has $e(f_T)\le\eta$. The second has
+$e(g)\le\eta+T\omega_Y$. Applying the initial
+bound \eqref{eq:initial} to this exact triple
+and using \eqref{eq:oneleg} therefore gives
+\[
+                  L_T(A)\ge-2\eta-2T\omega_Y .
+\]
+Use Lemma~\ref{lem:osc} for $Y$ alone. The rest
+of the walk is unchanged.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{From almost constant slopes to the full filtration}
+\label{sec:all}
+
+We now complete the proof for arbitrary spectra,
+including unbounded slopes. Work in any pair of
+intervals. For fixed $t=t_0$ divide the slope
+lines of $f_t,g_t$ into intervals of width at
+most $\eta$ on $(-B,B]$ and two tails. Use the
+chains and notation of \eqref{eq:part}. Write
+$u_i,v_j$ for the two lists of means and keep
+$r_i,s_j$ for the masses. At a fixed price $p$
+take any finite-cost $A$ in the product.
+
+On every pair of interior pieces the estimate
+\eqref{eq:near} gives
+\begin{align*}
+   (H_t)_{ij}(A_{ij})-p\rk A_{ij}
+     &\ge(u_i+v_j-p)\rk A_{ij}-6\eta r_i s_j\\
+     &\ge-r_i s_j(p-u_i-v_j)_+-6\eta r_i s_j .
+\end{align*}
+By Jensen's inequality the first term on the
+last line is at least the contribution of the
+actual cell to the negative integral in
+\eqref{eq:oneside}.
+
+For any cell the product hypothesis before the
+last change gives a lower bound for $H_{ij}(A_{ij})$
+by the negative integral of $(u+v)_-$ for its
+original slopes. The negative part is subadditive.
+On $X_i$ the total negative part of the slopes
+of $f_i$ is $-D_{f_i}(0)$ and is bounded by
+\[
+             \int_{\text{piece }i} u_-\dd\nu_{f_t}(u)
+                           +tMr_i .
+\]
+Indeed the two subspace costs differ by at most
+$tMr_i$ there and Lemma~\ref{lem:polygon} applies
+to $(f_t)_i$. Use the corresponding bound for
+$Y_j$. Including the change of product cost and
+the price therefore gives the lower bound
+\begin{align*}
+  -s_j\int_{\text{piece }i}\! u_-\dd\nu_{f_t}(u)
+  -r_i\int_{\text{piece }j}\! v_-\dd\nu_{g_t}(v)
+  -(3tM+|p|)r_i s_j .
+\end{align*}
+Its sum over pairs involving at least one tail
+tends to zero as $B\to\infty$ by integrability.
+Summing in \eqref{eq:part}, then letting $B$
+grow and $\eta$ decrease to zero, proves
+\[
+  H_t(A)-p\rk A
+       \ge-\iint(p-u-v)_+\dd\nu_{f_t}(u)\dd\nu_{g_t}(v).
+\]
+Lemma~\ref{lem:convolve} supplies equality of
+the minima and the tensor identity on all
+optimal steps. This proves the assertion for
+one pair of finite flags of finite-cost steps,
+and also the version in Corollary~\ref{cor:one}
+with bounded increments.
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+Iterate over the finite list. Every step of
+finite initial cost stays of finite cost and
+the grid identities persist. The proof at
+each weight applies on every pair of finite
+endpoint intervals. The induced test flags
+have finite-cost steps there by submodularity.
+This gives the induction hypothesis for the
+next pair.
+
+Finally approximate the original flags with
+the specified finite flags. By \eqref{eq:uniform}
+and the product grid their rewards converge
+uniformly on all subspaces. This remains true
+on any given interval by subtraction at its
+endpoints. Thus all three minimum functions
+converge uniformly. For each of the two factors,
+the slope measures converge weakly, since the
+derivatives of the concave minimum functions
+converge at differentiability points of the
+limit. They also converge in first absolute
+moment. For instance the integral of $(u-B)_+$
+equals
+\[
+           f(X)-B r_X-D_f(B)
+\]
+for the cost under consideration. The other
+tail is $-D_f(-B)$. Both estimates are uniform
+as $B$ tends to infinity by convergence of
+the total costs and uniform convergence of the
+minimum functions. Hence the integral in
+\eqref{eq:conv} converges. For the grid identity
+take the same finite chains in the three
+limits and use uniform convergence of the
+rewards. Apply Lemma~\ref{lem:convolve}.
+\end{proof}
+
+The same passage to the limit applies to a
+finite collection of changes as in
+Corollary~\ref{cor:one} whenever the bounded
+approximations satisfy its hypotheses and the
+cost changes converge uniformly.
+
+\Needspace{8\baselineskip}
+\ntitle{Why the cost of a sum matters}
+\label{sec:failure}
+
+Take a probability space of two equal atoms in
+each factor, the ordinary product of the two spaces,
+and all subsets as subspaces. Set rank equal to
+probability. In all three lattices give a subset
+of mass $p$ cost
+\[
+           b(p)=-p\log p,\qquad b(0)=0 .
+\]
+This is submodular by concavity. Every single
+rectangle has exactly the required cost because
+$b(uv)=u b(v)+v b(u)$. All three spaces are
+initially semistable of slope zero.
+
+In each factor take height $a=2\log 2$ on the first
+atom and zero on the second, and subtract its reward
+from the cost. The factors are still semistable,
+now of slope $-a/2$. Indeed the first singleton
+has cost $-a/4$, and the second has even higher
+cost. On the product the two heights are added.
+The whole space has slope $-a$. The union $D$
+of the two first-atom cylinders has mass $3/4$
+and contains the entire positive reward. Its
+cost after the change, minus $-a$ times its
+mass, is
+\[
+       \tfrac34\log(4/3)-a/4<0 .
+\]
+Thus the product is unstable. In particular
+one cannot replace the grid hypothesis by
+individual rectangle identities and semistability
+of the three initial spaces. On this union
+\eqref{eq:gridcost} would require a cost of
+$(\log 2)/2$ before the change.
+
+\paragraph{A useful opposite case.}
+For systems with the cylinder rank property and
+zero initial costs, Theorem~\ref{th:main} shows
+that if
+\[
+   \sum_i t_i p_{x_i}(A)\le c_X\rk A,\qquad
+   \sum_i t_i p_{y_i}(B)\le c_Y\rk B
+\]
+hold for all subspaces, with equality at the
+respective whole spaces, then
+\[
+        \sum_i t_i p_{x_i\fsum y_i}(D)
+                          \le(c_X+c_Y)\rk D
+\]
+on \emph{every} product subspace, even one
+which is not generated by rectangles. For
+example take three different lines of a plane,
+each given height one with zero on the rest.
+Each proper line has total reward at most one,
+whereas $c_X=3/2$. With three different lines
+in each plane, paired in any chosen order,
+the tensor estimate is $3\rk D$. The assertion
+persists for factors with no positive lower
+bound on the rank of a nonzero subspace.
+
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic coefficient space}
+\label{sec:coeff}
+
+We next establish the hypotheses for a product
+with an actual arithmetic row. This is a separate
+verification. In particular we need the costs
+on the entire grids and the untested product
+rule on subquotients.
+
+\paragraph{The old row.}
+Fix a number field $K$ of degree $d$ and the
+simultaneous arithmetic model of
+\jrproof{186-L369}{j21, Section 1}. Use
+\jsr{593-L705}{the rank and degree conventions of
+j29}. At a finite place $v$ give length one
+weight $w_v=\log N v/d$, with $N v$ the
+residue cardinality. Average log norms over
+all embeddings into $\C$, respecting conjugation.
+At stage $m$ put $h=m!$. Limits in $m$ below
+are the given ultralimits. Use a fixed finite
+number of positions on the same sample as $X$,
+one unit of rank per position. Allowed defining
+subspaces use the prescribed profile cuts, linear
+equations and projections, with the original
+indices of the sites and marks.
+
+For the ordinary cost take
+\[
+    \phi(A)=\min_{[A_m]=A}\lim_m f_0(A_m)/h ,
+\]
+where $f_0$ is negative degree with the unit
+metric and primitive lattices. Equality of
+representatives in this notation means agreement
+up to a rank distance tending to zero. Use its
+nonnegativity, lower semicontinuity,
+submodularity and direct sum rule from
+\jrproof{2439-L2536}{j21, lines 2439--2536}.
+Use a prescribed metric with norms between
+$e^{-Ch}$ and $e^{Ch}$ times the reference norms
+and a fixed finite set of full lattice changes
+as in \jsr{636-L688}{j29, lines 636--688},
+with bounded second moment norms of the scaled
+relative exponents. Write $f$ for the resulting
+cost. We can also include changes with summable
+bounds by uniform approximation. We use the
+modified submodularity, continuity of corrections
+and projection rules in
+\jsr{758-L911}{j29, Section 5}. At a fixed
+place actual primitive intersections precede
+the limit in physical depth, taken before the
+factorial limit. Images in an ambient cap keep
+their true length. If a pairing is used, take
+its radical again in the specified cap.
+Coefficient depth is independent of physical
+depth.
+
+\paragraph{A measured scalar family.}
+At stage $m$ let $E_m$ be an $n$-dimensional
+$K$-space with positive Euclidean or Hermitian
+metrics, respecting conjugation, and with full
+lattices at the finite places, standard almost
+everywhere in a chosen basis. Both $n$ and $K$
+are fixed. A scalar space has no sample variables.
+Take the determinant height $h_E$ with sign of
+log covolume. Thus use the mean log volume of
+the basis plus the total weighted signed
+colength of the given lattices relative to the
+basis lattices. Subspaces use primitive
+intersections and restricted metrics. Quotients
+use the projected lattices and the infimum
+norm. With these conventions height adds on
+a subspace and its quotient.
+
+Take coordinates in which the embedding norms
+are within factors $e^{\pm Ch}$ of the standard
+norms, and at finite places the scalar lattices
+lie between $\pi_v^{a_{v,m}}$ and $\pi_v^{-a_{v,m}}$
+times the coordinate lattices with
+$a_{v,m}\ge0$ integral and
+$\sum_v w_v a_{v,m}=O(h)$. For instance the
+successive minimum coordinates of
+\jsr{960-L1055}{j29, Lemma 7} work whenever
+the log successive minima are $O(h)$. We allow
+the indicated bounded total scalar changes at a
+varying set of places. A general varying roster
+of changes on $X$ would require separate control.
+
+Let $\horiz$ be the subfield of the ultraproduct
+of $K$ consisting of scalars with absolute log
+height $O(h)$ along the ultrafilter. Thus the
+height of $a\ne0$ uses
+\[
+        \av_\sigma \log^+|\sigma a|+
+                        \sum_v w_v(-\ord_v a)_+ .
+\]
+The usual bounds for addition, multiplication
+and inverse give the field property. Use
+$Y=(\horiz)^n$ with its full scalar subspace
+lattice. For such a subspace $V$ put
+\[
+          g(V)=\lim_m h_E(V_m)/h
+\]
+using a matrix basis for $V$ and representatives
+of its entries. A scalar identity or a rank
+condition on finitely many such matrices holds
+on a set of stages in the ultrafilter. In
+particular the subspace $V_m$ is independent
+of these choices there.
+
+\begin{lemma}\label{lem:scalar}
+The cost $g$ is finite, bounded below and
+submodular. In every positive-dimensional scalar
+interval, take a complete flag by the successive
+minima of its induced measured spaces. It is
+defined over $\horiz$ in the limit. The successive
+increments of $g$ on this flag are the slopes,
+listed in increasing order with multiplicities.
+\end{lemma}
+
+\begin{proof}
+A matrix over $\horiz$ can be put in scalar
+pivot form over that field by choosing a
+nonzero maximal minor. Fixed-size changes of
+basis and their inverses over this field have
+embedding norms at most $e^{O(h)}$, and total
+weighted maximum denominator order $O(h)$.
+These bounds use the fixed field degree and
+the finite number of entries. Completing a
+basis adapted to the endpoints of an interval
+shows that its induced space again satisfies
+the coordinate bounds, by intersection and
+projection. The lower bound for $g$ is uniform
+on subspaces of $Y$. Indeed in the standard
+metric and lattices the height is nonnegative,
+by the product formula applied to any nonzero
+minor, and the coordinate bounds change this
+by at most $O(h)$ independently of the subspace.
+The upper bound for each fixed $V$ follows
+using its adapted basis. Submodularity follows
+by passing to the limit in the usual inequality
+for two scalar subspaces. To see the sign, the
+map from either modulo the intersection to the
+sum modulo the other contracts at infinity and
+has integral image of possibly positive index.
+
+For the induced space of dimension $l$ let
+$\lambda_i$ be the successive minima for
+independence over $K$, using vectors integral
+at all finite places with size the maximum norm
+at the embeddings. They obey
+\begin{equation}\label{eq:mink}
+    0\le \sum_{i=1}^l\log\lambda_i-h_E(\text{whole})
+                                          \le C_{K,l}.
+\end{equation}
+This is the fixed-field estimate in
+\jsr{989-L1046}{j29, lines 989--1046}. The
+upper bound is Minkowski's second theorem on
+the underlying integer lattice, using
+$\lambda_i\le\mu_{d(i-1)+1}$ for its ordinary
+minima $\mu_j$. The lower bound comes from
+the finite index and the volume inequality
+for the chosen vectors.
+
+A nonzero integral vector has size at least
+$e^{-O(h)}$ by the product formula on a nonzero
+coordinate. The total log height is $O(h)$
+in these coordinates. Thus \eqref{eq:mink}
+bounds all $|\log\lambda_i|$ by $O(h)$.
+The minimizing integral vectors have entries
+of height $O(h)$ by the coordinate bounds.
+Put $b_i=\lim_m h^{-1}\log\lambda_i$.
+Every scalar subspace of dimension $j$ has
+limiting cost at least $\sum_{i\le j} b_i$.
+Indeed its successive minima are no smaller,
+and \eqref{eq:mink} applies in dimension $j$.
+The span of the first $j$ minimizing vectors
+attains that cost by the volume and index
+inequality. Hence the largest minimizer at a
+price $s$ is the span through the last
+$b_i\le s$. This proves the lemma.
+\end{proof}
+
+\paragraph{Tensoring the arithmetic data.}
+Use $n$ copies of the old positions on the
+\emph{same} sample. Allow all subspaces of these
+positions, including those defined by equations
+mixing them. Scalar matrices over $\horiz$ act
+on the positions. In particular $X\bt V$ is
+given by the scalar equations of $V$ and
+$U\bt Y$ is $U$ on every coordinate. In a
+scalar basis adapted to $V$ their intersection
+is exactly $\dim V$ copies of $U$. This gives
+the cylinder rank property.
+
+Use the product metric and, in a local lattice
+basis of $E_m$, one copy of the old lattice on
+each coordinate. This prescription is independent
+of the local basis by unimodularity. Use $H$ for
+the resulting normalized cost on the product.
+The cost exists on the same rank limit with the
+properties of Section~\ref{sec:rank}. Here are
+details concerning the scalar coordinate changes
+in this assertion.
+
+\begin{itemize}
+\item Begin in fixed coordinates with the old
+changes repeated on each position. The direct
+sum rule concerns the costs on direct sums.
+On arbitrary subspaces we use the submodular
+cost, with the estimates specified above. The
+product Gram satisfies the same exponential
+bounds. At the places of the old conditions
+a scalar lattice change of radius $a_{v,m}$
+costs at most $a_{v,m}$ per unit rank locally
+between nested subspaces. This follows by
+comparison with translates by $\pm a_{v,m}$
+of the repeated old lattice, or
+\jrmaj{944-L1036}{j31, the length calculation}.
+The same argument at every other place, with
+the old reference there, controls the sum
+of the scalar changes by the \emph{total}
+weighted radius. Take the ultralimit of this
+sum. No interchange with a sum of limits at
+individual primes is needed.
+\item Thus changes of the metric and lattices
+give rank-continuous corrections independent
+of the representatives. The approximate
+submodular inequality before normalization
+has the one bounded error for addition at
+infinity and retains every finite image
+index, as in \jsr{837-L885}{j29, lines 837--885}.
+It passes to the limit by choosing minimizing
+representatives for the two inputs. The sum
+and intersection of these representatives can
+only give upper bounds for the corresponding
+limiting costs.
+\item A change of scalar coordinates over
+$\horiz$ is allowed when all the structures
+are transported together. Indeed it preserves
+the rank classes bijectively and transports
+defining representatives in both directions.
+At each stage the change of negative degree
+under the transported metric is canceled by
+the change of signed colength, by
+\jrproof{320-L329}{j21, lines 320--329}.
+The bounded-height chart rule of
+\jrproof{2675-L2756}{j21, lines 2675--2756}
+and the preceding bounds justify taking the
+infima in either chart.
+\end{itemize}
+
+\begin{proposition}\label{pr:base}
+For these arithmetic costs the grid identities
+and the initial product hypothesis hold on
+every pair of finite endpoint intervals.
+\end{proposition}
+
+\begin{proof}
+Use a complete scalar flag $0=V_0\subsetneq
+V_1\subsetneq\cdots\subsetneq V_n=Y$.
+Write $b_i=g(V_i)-g(V_{i-1})$. In a basis adapted
+to this flag the cost on the interval with
+bottom $X\bt V_{i-1}$ and top $X\bt V_i$ is,
+on the copy of any $U\subseteq X$,
+\begin{equation}\label{eq:axis}
+                         f(U)+b_i\rk U .
+\end{equation}
+Indeed restrict to $X\bt V_i$ and take the
+quotient by the full preceding positions.
+The metric on the remaining position is the
+original metric multiplied in norm by the
+quotient line norm. This is the Schur complement
+rule of \jsr{804-L819}{j29, lines 804--819}.
+At a finite place take an integral basis of the
+scalar lattice adapted to its primitive
+intersection with the preceding scalar space.
+The induced lattice on the remaining position
+is the original lattice times the projected
+line lattice. The formula for costs above a
+whole kernel is exact by
+\jsr{887-L911}{j29, lines 887--911}. It uses
+the actual intersection and projected lattice
+in the translated intervals. A scalar line adds
+its log height times rank, by the scalar metric
+rule and translation of lengths at the finite
+places. This proves \eqref{eq:axis}. It applies
+also when $U$ has infinite cost.
+
+Every sum in \eqref{eq:gridcost} can be
+written as
+\[
+           S=\sum_{i=1}^n T_i\bt V_i,\qquad
+                        T_1\supseteq\cdots\supseteq T_n,
+\]
+by refining the scalar chain, allowing repetitions
+of $T_i$. Project $S$ along the scalar flag.
+The images are $T_i$ by Lemma~\ref{lem:grid}.
+This gives the lower bound by the sum of
+\eqref{eq:axis}. For the upper bound add the
+rectangles in order. The new rectangle meets
+the preceding sum in $T_i\bt V_{i-1}$. On an
+individual rectangle the cost is
+\begin{equation}\label{eq:rectangle}
+             H(T\bt V)=\dim(V)f(T)+g(V)\rk T .
+\end{equation}
+To verify this identity, take scalar coordinates
+in $V$ and use a representative of $T$ attaining
+the ordinary cost, repeated on these coordinates.
+It still attains the ordinary direct sum cost.
+The induced product Gram adds the determinant
+of the scalar norm in logarithmic units times
+$\rk T$. This follows by the scalar degree
+product with no sites on the scalar side,
+\jrproof{330-L354}{j21, lines 330--354}, or
+by scalar changes of coordinates at infinity
+and continuity. At a finite place diagonalize
+the scalar lattice relative to the coordinates
+there. A local integral change of scalar basis
+preserves the repeated term of $T$ and the
+repeated old modification. Each scalar exponent
+then adds its multiple of $\rk T$ to the signed
+colength. These computations use the attained
+representatives and the corrections just verified.
+This proves \eqref{eq:rectangle}. Submodularity
+now gives the desired upper bound by subtraction
+of the costs of the intersections. Thus the
+full grid identity holds.
+
+It remains to identify the minimum on every
+subquotient. Write $I,J$ for a pair of finite
+endpoint intervals in $X,Y$. For a scalar line
+$L=V_i/V_{i-1}$ the map
+\[
+  U\longmapsto U\bt V_i+X\bt V_{i-1}
+\]
+identifies \emph{all} subspaces of $X\bt L$
+with subspaces of $X$. Indeed in adapted
+coordinates every subspace containing all
+earlier positions is their direct sum with a
+subspace of the last available position. This
+uses only projection and the modular law.
+In particular $I\bt L$ identifies with $I$
+and has cost $f_I+b_i\rk$ on the entire
+interval. For this last assertion take the
+difference in \eqref{eq:axis} at the ends
+of the subinterval in the first factor and
+use the compatibility in Section~\ref{sec:grids}
+for subspaces of the intermediate ranks.
+The same reasoning applies to a scalar line
+inside $J$ by extending its endpoints to a
+complete flag in $Y$.
+
+Now take the complete scalar flag of
+Lemma~\ref{lem:scalar} for $J$. Its successive
+increments $b_i$ are exactly the list of
+slopes of $g_J$. On $I\bt J$ project an
+arbitrary subspace along this flag. By
+\eqref{eq:part}, the cost minus price times
+rank is bounded below by
+\[
+                  \sum_i D_{f_I}(s-b_i).
+\]
+This is the right side of \eqref{eq:conv}
+on $I,J$. The upper bound follows from
+Lemma~\ref{lem:convolve}. This proves the
+initial product hypothesis.
+\end{proof}
+
+A feature of this argument will be useful
+below. No diagonal basis for the metric and
+all the lattices was used. Nor did we need
+successive minimum vectors to give a basis
+of a primitive lattice. Their spans define a
+chain of scalar subspaces. Its induced quotients
+and their actual degrees are what enter the
+lower bound.
+
+\Needspace{8\baselineskip}
+\ntitle{Tests on the same marked positions}
+\label{sec:marked}
+
+Use two possible interpretations of $j$. For
+a test over the field itself take $j$ to be
+the identity. For a test after reduction use
+\jrproof{2023-L2093}{j21, lines 2023--2093}.
+For each fixed $m$ take the inner limit at
+degree-one places above increasing rational
+primes with the prescribed embeddings. Take
+the outer limit in $m$ afterwards. Reduce
+primitive terms at depth one. Write $X',Y',Z'$
+for the corresponding ambient spaces of the
+test, with $Y'$ the full scalar space over the
+residue field ultraproduct. Use $j$ on subspaces
+and on flags. It is an isometry preserving
+finite systems of equations, sums, intersections
+and projections. In particular
+\begin{equation}\label{eq:jgrid}
+                j(U\bt V)=jU\bt jV .
+\end{equation}
+This holds because the equations for these
+two cylinders are among those systems. The
+cylinder rank property also holds inside the
+residue spaces for arbitrary residue subspaces
+of $X'$ and arbitrary scalar subspaces of $Y'$,
+by scalar basis change. A prescribed fixed prime
+at which two distinct lines coincide on
+reduction need not satisfy this isometry. Its
+cost belongs in the original lattice calculation.
+
+Take a flag $u$ on $X'$ and a flag $y$ on $Y$.
+For subspaces $A,B,D$ of $X,Y,Z$, respectively,
+take the triple of rewards
+\begin{equation}\label{eq:rewards}
+ \begin{aligned}
+ P(A)&=p_u(jA),\qquad Q(B)=p_y(B),\\
+ R(D)&=p_{u\fsum jy}(jD).
+ \end{aligned}
+\end{equation}
+In particular the scalar flag is specified
+horizontally even for a test after reduction.
+The row flag $u$ need have no horizontal lift.
+
+\begin{theorem}[Measured coefficient spaces]\label{th:arithmetic}
+Take the arithmetic costs of Section~\ref{sec:coeff}
+and any finite list of tests \eqref{eq:rewards}
+of finite second moment. Each test has its
+specified map $j$ and weight $t_i\ge0$. Put
+\begin{equation}\label{eq:arithmetic}
+     F=f-\sum_i t_iP_i,\quad G=g-\sum_i t_iQ_i,\quad
+                    \widehat H=H-\sum_i t_i R_i.
+\end{equation}
+Then \eqref{eq:result} holds, including its
+assertion about subquotients.
+\end{theorem}
+
+\begin{proof}
+First take bounded row flags. By \eqref{eq:jgrid}
+the rank calculations for rewards, including
+the grid rule, apply after sending the two
+chains to the test space. For subquotients
+the induced test takes place on the corresponding
+residue interval by \eqref{eq:rest} and
+\eqref{eq:restrict}. These observations apply
+at each test separately. In particular the
+heights on a scalar interval are the ones
+before reduction with the same ranks.
+
+Call a test with $y=0$ a test on the row alone,
+and denote its product reward by $R'$. Add
+any number of such tests at any nonnegative
+weights. In a scalar line interval the restriction
+of $R'$ on a row subspace $A$ is exactly $P(A)$.
+This follows from \eqref{eq:jgrid} on the line
+and its denominator, or directly in coordinates
+adapted to the scalar flag. Thus the proof of
+Proposition~\ref{pr:base} still applies. The
+scalar cost and the scalar flag from successive
+minima remain unchanged. The cost on every
+line interval changes by the indicated row
+rewards.
+
+Induct on the number of remaining tests, keeping
+the assertion for arbitrary additional tests
+on the row alone. For the last pair, the
+induction hypothesis therefore gives
+\eqref{eq:uni} at every weight. It remains
+to check \eqref{eq:oneleg}. Work in any
+pair of intervals. Under the map to the
+test space compare the two product flags
+\[
+           u\fsum jy,\qquad
+           u\fsum \text{constant height }q_Y
+\]
+using the induced flags and the mean of the
+scalar heights on this interval. On their
+common grid the absolute height difference
+has integral $r_Xr_Y\omega_Y$. The second
+flag gives reward $R'(D)+q_Y\rk D$.
+As in \eqref{eq:uniform}, intersecting the
+steps with $jD$ gives the required bound
+for every $D$. This calculation extends from
+finite flags to bounded flags by approximation.
+The scalar flag has finite-cost steps by
+Lemma~\ref{lem:scalar}. Corollary~\ref{cor:one}
+and Section~\ref{sec:all} now give the induction
+step. For unbounded row flags clamp each to
+a bounded range and apply the uniform convergence
+argument at the end of Section~\ref{sec:all}.
+\end{proof}
+
+All these arguments also work for limits of
+finite lists if the changes converge uniformly
+on subspaces and the resulting costs have the
+stated finiteness properties. For example an
+integral of tests over a bounded range can
+be taken by step approximation when the
+corresponding flag functions are integrable
+in second moment distance. The assertion
+about minima only needs uniform convergence
+of the cost changes.
+
+\paragraph{Finite realizations of the moving terms.}
+At a single moving place, several distinct
+rewards on the same subspace are counted
+separately. When representing them by lattice
+changes we use the marked branch selection of
+\jrat{234-L508}{j27, Section 2}. For nonnegative
+finite heights the reward is a sum of the
+intersection ranks with the upper steps
+weighted by successive height differences.
+Each such rank uses the indicated primitive
+reduction. A branch of fraction $c$ contributes
+$c w_v/h$ per unit of intersection rank in
+the normalized cost, with the sign of a reward.
+For total coefficient $b$ use total fraction
+$bh/w_v$ for a depth-one expansion. Any fixed finite list is
+admissible as $w_v$ tends to infinity, provided
+the branch selection is available for that
+list and those marks. A constant shift of
+heights adds exactly that constant times rank.
+Thus signed heights can be treated by separating
+this known term. Each approximating list uses
+the inner limit first. This interpretation
+requires the actual simultaneous selection
+hypotheses of j27. The algebraic theorem on
+rewards does not supply them.
+
+\Needspace{8\baselineskip}
+\ntitle{Quadratic and linear distance penalties}
+\label{sec:energy}
+
+Use Theorem~\ref{th:arithmetic}. Put
+$r=r_X$, $n=\dim Y$. For a flag $z$ let
+$m_1(z)=\int u\dd\mu_z(u)$ and
+$\norm z^2=\int u^2\dd\mu_z(u)$.
+With a uniform cost, meaning the same
+subspace cost at every height, define
+\begin{align}
+  C_F(z)&=\int_\R \big(F(z_s)-\one_{s\le0}F(X)\big)\dd s ,
+                                                     \label{eq:cost}\\
+  \Ec_X(\tau,x)&=\min_z\big(C_F(z)+\tfrac{\tau}2d(z,x)^2\big)
+                                          \qquad(\tau>0).
+                                                     \label{eq:minimum}
+\end{align}
+Similarly use $G$ on $Y$ and $\widehat H$ on
+$Z$. The target on $Z$ is $x\fsum y$, for
+arbitrary horizontal $x,y$ of finite second
+moment. Write $z_X,z_Y,z_Z$ for these three
+minimizers.
+
+The integrated ordinary cost uses the unit
+metric with primitive lattices. It is
+nonnegative, vanishes on scalar translates
+of zero, and is lower semicontinuous by
+\jrproof{2768-L2905}{j21, lines 2768--2905}. All corrections to
+ordinary cost here have absolutely convergent
+integrals with the indicated subtraction
+and are Lipschitz on flags. For fixed real and
+finite changes use
+\jrmaj{718-L1056}{j31, the lists of log
+singular values and exponents}. For the
+varying scalar lattice changes the total scaled
+radius times the integral of the rank distance
+bounds the change on flags, by the inclusion
+estimate in Section~\ref{sec:coeff}.
+For a reward one has
+\[
+  \int_\R\big(P(z_s)-\one_{s\le0}P(X)\big)\dd s
+                               =\pair{jz}u .
+\]
+This follows on two chains by integration,
+and then by clamping. The Lipschitz constant
+is at most $\norm u$, by the angle inequality
+of \jrat{401-L415}{j27, lines 401--415}.
+The same argument applies to the product reward
+on its own test space.
+
+\begin{corollary}\label{cor:energy}
+For a common $\tau>0$ the three minimizers
+satisfy
+\begin{equation}\label{eq:opt}
+                           z_Z=z_X\fsum z_Y ,
+\end{equation}
+and the values satisfy
+\begin{align}
+  \Ec_Z(\tau,x\fsum y)
+    &=n\Ec_X(\tau,x)+r\Ec_Y(\tau,y)\notag\\
+    &\quad+\tau\big(m_1(x)m_1(y)-m_1(z_X)m_1(z_Y)\big).
+                                                  \label{eq:energy}
+\end{align}
+Here $m_1(z_X)=m_1(x)-F(X)/\tau$ and
+$m_1(z_Y)=m_1(y)-G(Y)/\tau$.
+\end{corollary}
+
+\begin{proof}
+For these costs we may use the step minimization
+of \jsr{252-L432}{j29, Section 2}, recalled at
+\jrmaj{283-L350}{j31, lines 283--350}. In
+particular the minimizer is unique and of finite
+second moment. On $X$ its step at $s$ is
+\[
+                   N_{F-\tau p_x}(-\tau s),
+\]
+and similarly in the other two spaces. Thus
+\eqref{eq:opt} follows by adding the pair
+$(x,y)$ at weight $\tau$ with $j$ the identity.
+First moments follow from \eqref{eq:tails}
+after negating slopes and dividing by $\tau$.
+The value in \eqref{eq:minimum} equals
+$\tau(\norm x^2-\norm{z_X}^2)/2$. Indeed vary
+the minimizing flag by multiplying its heights
+by a positive number. Differentiating at one
+gives
+\[
+      C_F(z_X)-\tau\pair{z_X}x=-\tau\norm{z_X}^2 .
+\]
+Finally
+\[
+     \norm{x\fsum y}^2
+       =n\norm x^2+r\norm y^2+2m_1(x)m_1(y)
+\]
+by the product distribution, and similarly
+for $z_X,z_Y$. This proves \eqref{eq:energy}.
+\end{proof}
+
+\paragraph{A common linear penalty.}
+For $\Lambda>0$ the infimum on $Z$ with
+$\Lambda d$ in place of $\tau d^2/2$ is
+\begin{equation}\label{eq:linear}
+  \inf_{\tau>0}\left\{\Ec_Z(\tau,x\fsum y)
+                               +\frac{\Lambda^2}{2\tau}\right\}.
+\end{equation}
+This follows by taking the infimum in $\tau$
+first at every competitor, including distance
+zero by a limit. Thus \eqref{eq:energy} uses
+one and the same $\tau$ in both factors
+\emph{before} this last optimization.
+
+\paragraph{Height intervals.}
+Suppose instead that on each of finitely many
+consecutive intervals one uses a triple of the
+form \eqref{eq:arithmetic}, with changes at a
+switch increasing on inclusions for the product
+cost. Assume the hypotheses on flag integrals
+and the ordinary part as in
+\jrmaj{254-L350}{j31, lines 254--350}.
+Use the whole-space subtraction of the current
+condition. Then at each height use \eqref{eq:opt}
+for the uniform triple of its own interval,
+taking left limits at the switches. This is
+again the minimizing filtration. Indeed the
+increasing difference at each switch ensures
+nesting of the minimizing steps, by comparing
+their sum and intersection as in
+Lemma~\ref{lem:polygon}. The step computation
+therefore gives the minimum upon integration.
+The scaling argument for \eqref{eq:energy}
+need not apply in this case. In particular
+one cannot shift a factor through a fixed cutoff
+and assume that the other factor still uses
+the same side of the cutoff.
+
+\Needspace{8\baselineskip}
+\ntitle{Signed responses on the product}
+\label{sec:responses}
+
+\paragraph{The price before optimization.}
+There is also a formula at any filtration of
+tensor form. For $z$ on $X$ and $w$ on $Y$,
+write $a_1\ge\cdots\ge a_n$ for the heights
+of $w$, using a complete scalar flag with
+increments $g_j$ of $G$. Then
+\begin{equation}\label{eq:cuts}
+ \widehat H((z\fsum w)_s)
+        =\sum_{j=1}^n\big(F(z_{s-a_j})
+                                +g_j\rk z_{s-a_j}\big).
+\end{equation}
+This holds by \eqref{eq:gridcost} for finite-cost
+steps. If one indicated step has infinite cost,
+projection along the scalar flag already gives
+infinite cost, by \eqref{eq:axis} for the original
+costs. The formula for tensor steps here is
+literal even for general $z$, by left continuity
+and the finite list of $a_j$. Integration gives
+\begin{align}
+  C_{\widehat H}(z\fsum w)
+   &=n C_F(z)+r C_G(w)\notag\\
+   &\quad +F(X)m_1(w)+G(Y)m_1(z).
+                                                   \label{eq:tprice}
+\end{align}
+Indeed shifting the subtraction threshold for
+each $F$ term adds $a_jF(X)$. The rank term
+integrates to $g_j(m_1(z)+ra_j)$ and
+$\sum_jg_j a_j=C_G(w)$.
+
+\paragraph{Two measurements.}
+Use two uniform comparisons on $X$ with the
+same underlying targets $x,y$. The scalar
+cost $G$ is unchanged. For example, change
+the old lattice and replace $u$ by $v$ in a
+test \eqref{eq:rewards}, keeping its scalar
+flag, weight and map. Write subscripts $0,1$
+on the two row and product costs. Assume
+the change $\gamma=F_1-F_0$ is defined as
+the difference of the finite corrections, also
+at subspaces of infinite ordinary cost.
+Let $z_{X,i},z_{Z,i}$ be the uniform minimizers
+at a common $\tau>0$. Write $\alpha_1,\dots,\alpha_n$
+for the heights of the common scalar minimizer
+$z_Y$. Define
+\begin{equation}\label{eq:W}
+ W_X(s)=\tau\int_s^\infty
+      \big(\rk (z_{X,0})_v-\rk (z_{X,1})_v\big)\dd v
+\end{equation}
+and $W_Z$ analogously. The integral is finite
+by the first moment bound.
+
+\begin{corollary}\label{cor:deconv}
+The product responses and changes of values obey
+\begin{align}
+     W_Z(s)&=\sum_{j=1}^n W_X(s-\alpha_j),           \label{eq:sumW}\\
+     \Delta\Ec_Z&=n\Delta\Ec_X+\gamma(X)m_1(z_Y).
+                                                    \label{eq:sumE}
+\end{align}
+Here $\Delta$ is value at $1$ minus value at $0$.
+The whole function $W_Z$ and the scalar heights
+determine $W_X$ uniquely. If a single height
+has multiplicity $k>n/2$, the recovery has
+uniform error at most $1/(2k-n)$ times the
+uniform error in $W_Z$.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:opt} and integrate the resulting
+sum of shifted ranks to obtain \eqref{eq:sumW}.
+Equation~\eqref{eq:sumE} follows from
+\eqref{eq:energy} and the first moment identity.
+
+For uniqueness, $W_X$ is continuous, vanishes
+at $+\infty$ and has integrable derivative.
+Indeed the difference of the rank tails is
+integrable also at $-\infty$ by comparison
+with the full rank there. Its Fourier transform
+after differentiation is multiplied by
+$\sum_j e^{-\mathrm i\alpha_j t}$ in
+\eqref{eq:sumW}. This factor is analytic and
+equals $n$ at zero, so its zero set contains
+no interval. Continuity and uniqueness of the
+Fourier transform on integrable functions give
+uniqueness of the derivative, hence of $W_X$.
+For the stability assertion translate the
+distinguished height to zero. On bounded
+functions the operator is then $k$ times the
+identity plus an operator of norm at most
+$n-k$. Invert by the geometric series.
+\end{proof}
+
+There is no uniform bound of this type for two
+distinct heights on all bounded integrable
+profiles of bounded variation. With shifts
+$0,d>0$ take
+\[
+          W(s)=\cos(\pi s/d)\,(1-|s|/M)_+ .
+\]
+Then $\norm W_\infty=1$, but
+$\norm{W(\cdot)+W(\cdot-d)}_\infty\le d/M$.
+The example concerns inversion on a function
+class. It makes no claim that every such
+profile has an arithmetic realization.
+
+\paragraph{The appropriate shift.}
+At the \emph{target} the change of product
+cost on the steps is
+\begin{equation}\label{eq:target}
+    \sum_j\gamma(x_{s-y_j}),
+\end{equation}
+where $y_j$ are the target scalar heights.
+For finite-cost steps this is \eqref{eq:cuts}
+with the two costs subtracted. For the changes
+of tests with a common scalar flag, it follows
+directly by the reward grid calculation on any
+steps. For changes of the real or finite row
+structure with common scalar data one can
+also use \eqref{eq:cuts} on any steps by
+computing the finite corrections on a nested
+system of representatives and taking limits,
+as detailed below. In general $\alpha_j$ and
+$y_j$ differ. Using one list for the other
+would introduce a shift even with exact
+measurements.
+
+To see the last assertion of \eqref{eq:target}
+in detail, take nested representatives of the
+finitely many $x_{s-y_j}$, by taking successive
+intersections. At each finite stage the two
+proofs of the grid bounds in Proposition~\ref{pr:base}
+apply to the subspaces themselves. The individual
+rectangles have the exact product cost by the
+metric and local basis calculation, with no
+minimization. Each projection in the lower
+bound uses submodularity with the preceding
+full scalar positions and the cost above that
+kernel. Each addition in the upper bound uses
+submodularity with the preceding sum. There
+are boundedly many such operations and each
+has the bounded addition error of
+\jsr{837-L885}{j29, lines 837--885}. Thus the
+unnormalized cost differs from the sum in
+\eqref{eq:cuts} at that stage by $O_{r,n}(1)$.
+Subtract the two estimates on the very same
+representatives. The ordinary terms cancel
+\emph{before} dividing by $h$. Rank continuity
+of the corrections gives \eqref{eq:target}.
+
+\paragraph{One change above a cutoff.}
+Assume the row and product changes are
+increasing on inclusions. Write $\Ec_Z^a$
+for the product minimum with condition $0$
+up through $a$ and $1$ above $a$, using
+the subtraction in \eqref{eq:cost}. Then
+\begin{equation}\label{eq:mixed}
+  \Ec_Z^a-\Ec_{Z,0}
+       =\sum_{j=1}^n\int_{a-\alpha_j}^\infty W_X(s)\dd s
+                               - n(-a)_+\gamma(X).
+\end{equation}
+Indeed, for each uniform condition the minimum
+of the integrand at $v$ before the whole-space
+subtraction, with the squared distance term
+included through its linear and rank parts,
+is $D_{\widehat H_i-\tau p_{x\fsum y}}(-\tau v)$.
+By \eqref{eq:tails} their difference is $W_Z(v)$.
+The constant part of the distance is the same
+in both measurements. The steps at the change
+are nested and
+$\widehat H_1(Z)-\widehat H_0(Z)=n\gamma(X)$.
+Now use \eqref{eq:sumW}. The integrals are
+finite by the second moments. This applies,
+for example, to a tightening $v_t\subseteq u_t$
+of every step in a joint test. In the product,
+$(v\fsum jy)_t\subseteq(u\fsum jy)_t$ by
+\eqref{eq:tsum}. For nested steps $B\subseteq A$
+the increase in rank from intersecting with
+$A$ instead of $B$ is the rank of the image
+modulo $B$, increasing with the tested subspace.
+
+\Needspace{8\baselineskip}
+\ntitle{One scalar correction for every penalty}
+\label{sec:prescribe}
+
+It is sometimes essential that the shifts in
+\eqref{eq:sumW} be the \emph{target} heights,
+including their original labels. We give an
+explicit way of ensuring this. It adds one
+specified condition and has a sharp price.
+All original conditions are retained.
+
+Let $G$ be any finite submodular scalar cost
+on $Y$ with $G(0)=0$, bounded below.
+For a scalar target $y$ write its chain as
+\[
+           0=V_0\subsetneq V_1\subsetneq\cdots
+                              \subsetneq V_k=Y
+\]
+in order of decreasing heights. Compute the
+slope filtration of $G$ on \emph{each}
+$V_i/V_{i-1}$, refining the chain accordingly.
+In a basis adapted to the refined chain give
+each basis vector height equal to the cost
+slope of its piece. Let $b$ be the resulting
+flag, obtained by taking spans of vectors at
+or above each height. Write $\beta$ for its
+list of $n$ heights. The slopes increase within
+each interval, but they can start again at a
+smaller number in the next interval. The flag
+$b$ may therefore be quite different from the
+refined chain.
+
+\begin{theorem}[A least scalar correction]\label{th:least}
+With this choice,
+\begin{equation}\label{eq:support}
+       p_b(V)\le G(V)\quad(V\subseteq Y),\qquad
+                   p_b(V_i)=G(V_i)\quad(0\le i\le k).
+\end{equation}
+Thus for the scalar cost $G-p_b$ the minimizer
+at target $y$ is $y$ for every $\tau>0$ and
+the minimum is zero.
+
+More generally subtract a sum of scalar rewards
+$P=\sum_l p_{b_l}$, absorbing nonnegative weights
+into their heights. The scalar minimizer is $y$
+for even one $\tau>0$ if and only if $P$ satisfies
+\eqref{eq:support} in place of $p_b$. For any
+such change,
+\begin{equation}\label{eq:least}
+       \beta\preceq_{\rm cx}\sum_l b_l^\downarrow,\qquad
+                 \norm b\le\sum_l\norm{b_l}.
+\end{equation}
+Here each arrow sorts the $n$ heights in decreasing
+order and $\preceq_{\rm cx}$ compares sums of
+every convex function, with equal first moments.
+The least Lipschitz constant of the integrated
+correction is $\norm b$ on the scalar flags
+and $\sqrt r\norm b$ for its lift by tests with
+zero on $X$. These minima are attained by $b$.
+\end{theorem}
+
+\begin{proof}
+Denote the steps of the refined chain by $W_j$,
+starting with $W_0=0$. Let $d_j$ be the dimension
+of $W_j/W_{j-1}$, $\beta_j'$ its slope.
+For a subspace $V$ put
+$k_j=\dim(V\cap W_j)-\dim(V\cap W_{j-1})$.
+By \eqref{eq:project} and semistability on each
+of these subquotients,
+\[
+                     G(V)\ge\sum_j\beta_j' k_j .
+\]
+From the coordinates of the $j$-th block select
+$k_j$ giving an injective projection on the
+image of $V\cap W_j$ in $W_j/W_{j-1}$. Together
+the selected coordinates give an isomorphism
+on $V$ to the coordinate space of dimension
+$\dim V$. Indeed look at the last nonzero
+block of a vector in its kernel. The image of
+$V\cap b_t$ is contained in the selected
+coordinates of heights at least $t$. Integrating
+the resulting rank bound with the subtraction
+at zero gives
+\[
+                        p_b(V)\le\sum_j\beta_j' k_j .
+\]
+Both inequalities are equalities at every $W_j$.
+
+Write $G'=G-P$. If the support inequalities
+hold then $G'\ge0$, $G'(Y)=0$ and $G'$ vanishes
+on the target chain. This proves sufficiency
+directly in \eqref{eq:minimum}. Conversely,
+suppose $y$ minimizes there for $G'$. Translating
+all heights by a small signed constant shows
+$G'(Y)=0$. Given a subspace $V$, in a common
+basis for its two-step flag and $y$, increase
+the heights on $V$ by $\epsilon>0$. For small
+$\epsilon$ the squared distance to $y$ is
+$\epsilon^2\dim V$. The change in integrated
+cost is
+\[
+  \epsilon\sum_i\big(
+       G'(V_{i-1}+V\cap V_i)-G'(V_{i-1})\big)
+              \le \epsilon G'(V)
+\]
+by \eqref{eq:project}. A negative $G'(V)$
+would contradict minimality. Varying the scale
+of $y$ gives $C_{G'}(y)=0$, also true for
+$y=0$. Since $G'\ge0$ and $G'(Y)=0$, each
+proper step of $y$ has zero cost. This proves
+necessity.
+
+Let $c_j=(P(W_j)-P(W_{j-1}))/d_j$, repeated
+$d_j$ times in a list $c$. On each interval
+$V_i/V_{i-1}$, prefix sums of $c$ are at most
+those of $\beta$ in the given block order,
+by the support inequalities. This holds also
+inside a constant block by linearity. The
+totals agree on that interval. There $\beta$
+is increasing, so the sum of any given number
+of \emph{smallest} entries of $c$ is at most
+the corresponding sum for $\beta$. Equivalently
+$\beta\preceq_{\rm cx}c$ there. Combine the
+intervals. Each list from a single $b_l$ is
+a list of block averages of the induced heights
+by \eqref{eq:rest}. Its largest partial sums
+are bounded by those of $b_l^\downarrow$.
+Adding such bounds gives
+$c\preceq_{\rm cx}\sum_l b_l^\downarrow$.
+This proves \eqref{eq:least} by convexity of
+the square and the triangle inequality.
+
+For sharpness of the Lipschitz constant take
+the flag with heights of $y$ changed on each
+refined block by $-\epsilon\beta_j'$. It follows
+the refined chain for sufficiently small positive
+$\epsilon$, since within each target interval the
+slopes increase. The cost $C_G$ changes by
+$-\epsilon\sum_j d_j(\beta_j')^2=-\epsilon\norm b^2$
+at distance $\epsilon\norm b$. For any admissible
+$P$ the integrated reward changes by at most
+this same negative number, since $G-P$ is
+nonnegative and vanishes on the target chain.
+Thus its Lipschitz constant is at least $\norm b$,
+with the zero case immediate. Lifting these
+flags to $Z$ as $0\fsum w$ multiplies the
+change by $r$ and the distance by $\sqrt r$.
+For the attaining $b$ the flag pairing gives
+the matching upper bounds.
+\end{proof}
+
+\begin{example}
+Let $G(V)$ on a plane be the sum of the
+numbers $-c_i\dim(V\cap L_i)$ for distinct
+lines $L_i$, $c_i>0$. Put $c=\sum_i c_i$.
+At target zero, if $\max c_i\le c/2$, the
+correcting flag is constant $-c/2$. Otherwise
+there is one index $i$ with $c_i>c/2$. The
+slope flag first takes $L_i$ at cost $-c_i$
+and then its quotient at cost $c_i-c$.
+One correction puts heights $-c_i,c_i-c$
+on $L_i$ and a chosen complementary line,
+respectively. The complementary line gets
+the higher height. Giving the higher height
+to $L_i$ would violate \eqref{eq:support}
+on $L_i$ itself. Neither operation makes
+the other tests diagonal in this basis.
+\end{example}
+
+\begin{corollary}[Exact transfer]\label{cor:transfer}
+In Theorem~\ref{th:arithmetic} add the one
+test $(0,b)$ with weight one on the product,
+so its cost becomes
+$\widehat H-p_{0\fsum b}$. Then
+\[
+           z_Z=z_X\fsum y,\qquad
+           \Ec_Z=n\Ec_X+F(X)m_1(y).
+\]
+In the two measurements of Section~\ref{sec:responses}
+the \emph{same} added test works for both and
+$\alpha_j=y_j$. If $y=0$, allow also finitely
+many switches among such measurements with
+common scalar data, assuming increasing changes
+at switches on both row and product. For the
+resulting costs,
+\begin{equation}\label{eq:repeat}
+ \boxed{\quad \Ec_Z(\tau,x\fsum0)=n\Ec_X(\tau,x),\qquad
+                  J_Z(\Lambda)=nJ_X(\Lambda/\sqrt n).\quad}
+\end{equation}
+Here $J$ denotes the corresponding linear
+infimum. These formulas include a uniform
+linear term $b_0 m_1(z)$ and any given positive
+rank surcharge above a cutoff, with the same
+coefficients in both spaces.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{th:least} with the chosen
+target and then Corollary~\ref{cor:energy}.
+For switches and $y=0$, the uniform product
+minimizer in each interval is the repeated
+row minimizer of that interval. Hence so is
+the full solution by the optimal step rule.
+On repeated flags the subspace costs, references
+and squared distances are just $n$ times the
+row quantities. This follows for each condition
+from \eqref{eq:cuts} and the vanishing total
+corrected scalar cost. Rank terms can be
+assigned to the row factor throughout, using
+a rank shift in \eqref{eq:offer}, so the same
+proof works with them. Use \eqref{eq:linear}
+to conclude.
+\end{proof}
+
+\paragraph{How to make the correction.}
+One may add the flag directly as a test over the
+field. With the moving-place hypotheses of
+Section~\ref{sec:marked}, the lift of the same
+flag to the moving test has the identical
+effect by \eqref{eq:jgrid}. Negative heights
+are allowed. More explicitly take
+$a=\min_j\beta_j$, heights $\beta_j-a\ge0$
+and a separate constant $a$. The expansion
+for the nonnegative part uses total branch
+fraction
+\[
+                 \frac h{w_v}\big(\max_j\beta_j-a\big)
+\]
+on the indicated grid, and the rank correction
+is $-a$ times rank. A fixed-place homothety
+of exponent $\lfloor -ah/w_{v_0}\rfloor$ at
+$v_0$ implements this latter cost in the limit.
+It translates the actual lattice, so its
+contribution must be recorded even if the
+profile change between measurements cancels
+it. The price in Theorem~\ref{th:least} is
+the sharp Lipschitz price of the \emph{combined}
+extra condition, among sums of scalar rewards.
+It is not a bound for the cost of writing a
+basis adapted to the flag. The scalar coordinates
+are in $\horiz$ and the generic reduction uses
+the specified order of limits.
+
+\paragraph{What is retained.}
+The original metric, lattice arrows, scalar
+labels and tests enter $\widehat H$ unchanged.
+The new lattice contributions just described
+are additional. They do not cancel individual
+old charges or assert an isometry at a finite
+cap. For example, on a tensor of a row with
+two different labelled powers one must keep
+the two projected scalar lattices and the
+angle in the real metric in computing $G$.
+A free choice of an orthogonal metric would
+alter $G$ and hence the price of $b$. Nor
+does the argument apply to a target carried
+on one of the two axes alone with zero signal
+on the other, unless that target has tensor
+form as assumed here.
+
+\Needspace{8\baselineskip}
+\ntitle{Application to the marked quotient}
+\label{sec:application}
+
+Here is a concrete transfer at the original
+comparison scale. We spell out two different
+normalizations, since using the wrong penalty
+could change the conclusion.
+
+\paragraph{The two uniform measurements.}
+Use the simultaneous input of
+\jrmaj{1279-L1549}{j31, lines 1279--1549}
+on the field in use. Take in turn $x=\xi$,
+the CP397 post-cut positive, and $x=o_\sigma^Z$,
+the free chosen opposite retaining calibration.
+Use the literal inert polygon $u$, the given
+sheet phases and the prescribed order of the
+old charges. Put $\sigma_0=\norm\xi$,
+$d_u=\norm u$, $\theta=\log S$. Here $S$
+is the inert rational prime. There are two
+choices for the pair of measurements.
+
+\begin{enumerate}
+\item At the fixed place change from the
+actual Rees lattice of $u$ to the reference
+lattice. With the convention $\gamma=F_1-F_0$
+this reads the old signed gain, with its weight
+$\theta$, after the whole-space subtraction.
+Use the separate operands throughout.
+\item At the moving centre use the given
+source step $A$, high span $D$ and the two
+prescribed Taylor maps of
+\jrjet{528-L996}{j25, lines 528--996} and
+\jrat{817-L1055}{j27, lines 817--1055}.
+With the original order, noise and the two
+selected entries, compare
+\[
+      U_t=A\cap(j\xi)_0\cap(ju)_t,\qquad
+      V_t=U_t\cap D\qquad (t>0)
+\]
+as nonnegative flags. These use the actual
+denominator by
+\jrmaj{1368-L1391}{j31, lines 1368--1391}.
+The row change on $B$ is
+$\theta(p_U(jB)-p_V(jB))$.
+At centre zero the flags agree. The detecting
+centre $p$ varies with the stage.
+\end{enumerate}
+
+Tensor with the same measured scalar data
+in both measurements, of fixed dimension $n$.
+One may pair the moving change with \emph{any}
+common horizontal scalar flag $v$, thus using
+$U\fsum jv$ and $V\fsum jv$ in place of
+repetitions. The product test at a general
+mixed subspace can be strictly larger than the
+two separate rewards, as on page one. Retain
+any other old tests with their actual weights.
+Assume the scalar data, including all scalar
+sides of tests, coincide between the two
+measurements. They enter $G$ just once.
+For example one may take both scalar lines
+with their measured plane and any number of
+further marked lines. A change of a scalar
+lattice \emph{between} measurements, as in
+\jrlines{1743-L1766}{j29a, lines 1743--1766},
+would require accounting for that change too.
+
+Use target $x\fsum0$. Add the correction
+of Theorem~\ref{th:least} with $y=0$. Its
+squared Lipschitz price on the product is
+exactly
+\[
+                         r\int b^2\dd\nu_G(b).
+\]
+Here $G$ is the scalar cost before correction.
+This price is separate from the metric or
+lattice price of the original row. The same
+correction serves both operands and both
+conditions whenever $G$ is the same.
+
+\paragraph{Normalization and the height budget.}
+For a comparison per scalar position divide
+all costs by $n$ and distances by $\sqrt n$.
+The quadratic and linear values are now
+identically the old ones, by \eqref{eq:repeat}.
+Equivalently, for the unnormalized product
+at row penalty $\Lambda_*$ use
+$\sqrt n\Lambda_*$ and divide the answer by $n$.
+Even for the ordinary cost $\Phi$ in the unit
+coordinates one has
+\begin{equation}\label{eq:ordexact}
+       H^Z_{\sqrt n\Lambda_*}(x\fsum0)
+                               = n H^X_{\Lambda_*}(x),
+ \qquad H_\Lambda(x)=\inf_z\{\Phi(z)+\Lambda d(z,x)\}.
+\end{equation}
+Indeed use the ordinary scalar space with no
+tests. Its cost is nonnegative with zero total,
+so that $b=0$ suffices. On the other hand
+the \emph{unnormalized} product at $\Lambda_*$
+gives $n$ times the old value at
+$\Lambda_*/\sqrt n$. The latter identity alone
+does not price the old row at $\Lambda_*$.
+
+Use the actual same-witness upper bound
+$H^X_{\Lambda_*}(x)\le B_*$ of
+\jrleft{1651-L1736}{j26, Theorem 9} with
+\jrmaj{1485-L1515}{the notation of j31}.
+In particular the coefficient in front of the
+sum of the original digit integrals remains
+one per position, and
+\[
+   B_*/(\Lambda_*\sigma_0)
+            =O\big(1/(S^4\sqrt{\log S})\big).
+\]
+The bound at this scale is an input. An
+estimate at a fixed smaller penalty would not
+give it.
+
+\paragraph{Recovering the measurements.}
+Put $\tau=\Lambda_*^2/(2B_*)$. Use the
+one-penalty measurements of
+\jrmaj{1176-L1276}{j31, Theorem 12}, with
+$c=\Lambda_*/(4\sqrt r)$ above a variable
+cutoff and a line price of absolute value
+at most $\Lambda_*/\sqrt r$. Keep those
+coefficients in the unnormalized product
+with penalty $\sqrt n\Lambda_*$. By
+\eqref{eq:repeat}, division of the infima by
+$n$ gives exactly the measurements on the
+row. Thus the hypotheses for reconstruction
+apply on the row, where the old Lipschitz
+bound is $o(\Lambda_*)$. This reasoning
+does not require a separate smallness bound
+on scalar corrections. It uses their full
+contribution and the proved identity for
+the infima.
+
+Consequently $W_Z/n=W_X$ and, for each
+operand,
+\begin{equation}\label{eq:actual}
+ \frac1{\theta\sigma_0d_u}
+   \int_\R\big|W_Z(s)/n-\gamma(x_s)\big|\dd s
+      =O\left(\frac{\epsilon}{S^4\sqrt{\log S}}\right),
+\end{equation}
+where $\epsilon=1$ for the Rees comparison
+and $\epsilon=\rho^{-2}$ for the prescribed
+quotient. Indeed the error before normalization
+is at most $L\Lambda_*/\tau$ by that theorem.
+Use $L=\theta d_u$ for the Rees change and
+$L=2^{30}\theta d_u/\rho^2$ for the quotient
+by \jrmaj{1393-L1455}{j31, Proposition 14}.
+Here $\rho$ is the source size parameter,
+not rank. In the detecting case
+$2^{115}\le\rho\le S^2$ the error remains
+smaller in order than the measured
+$\rho^{-4}$ contribution of the quotient
+after summing the two separate positive
+half-line integrals. The corresponding change
+with a switch at zero transfers exactly
+by \eqref{eq:repeat}. This preserves both
+the separation at the marked moving place
+and the sign at the old prime.
+
+\paragraph{Limits of the result.}
+There are two distinct questions about tensor
+products. One asks whether the \emph{initial}
+arithmetic costs obey the grid and subquotient
+identities. The other asks whether those
+identities persist under the joined filtrations.
+We have proved the second assertion and solved
+the first one with a measured scalar factor.
+For two arbitrary independent arithmetic rows,
+even the equality of costs on a single rectangle
+after taking the infimum over representatives
+needs justification beyond
+\jrproof{2758-L2765}{j21, lines 2758--2765}.
+The four-point calculation shows why the
+rest of the grid must also be examined.
+
+All arithmetic conclusions here use the
+supplied simultaneous model and actual maps.
+They do not construct the ordinary degree
+from the marks, bound the ordinary height
+of the exact cut, or identify its inherited
+physical metric with the tower metric. No
+claim of formal verification is made.
+\end{document}
