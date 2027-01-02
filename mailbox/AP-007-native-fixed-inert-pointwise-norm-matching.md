@@ -38,3 +38,22 @@ On the [unprojected actual uniform old residue roster](https://github.com/JoseBr
 For two unit coefficients this is \(2S^{-d}-S^{-2d}\) in the split case and \(S^{-2d}\) in the anisotropic case. If \(e\ge d\), including the exact rank-one limit, it scales as \(S^{-\lceil d/2\rceil}\) with bounded positive factors. If \(e<d\), the numerator stays constant after depth \(e\) unless the two square-unit branches survive, in which case the additional count is \(2S^{e/2}(S^d-S^e)\). These are cases of one formula rather than special-prime examples. In particular no assignment can match the entire uniform occupied roster already mod \(S\): the unit classes of \(1\) and \(i\) are both occupied, and (1) for both forces \(4P=0\bmod S\), a contradiction. This is a true arbitrary nonlinear, per-point metric restriction; it is not the previous fixed-map spectral obstruction.
 
 The sharper identification of the compatible strata and the localized piecewise norm-one lift do not preserve or even identify the original generic rough-right flag. They do not give a stage-independent lift of the coupled last-point quotient with its inherited real pairing.
+
+## Uniform envelope when the parameter also varies
+
+The exact count has a sharp parameter-uniform bound, not only a fixed-\(P\) asymptotic. Define
+\[
+   F(d)=1+\sum_{k=1}^d(S^k-S^{k-1})S^{\lfloor k/2\rfloor},\qquad F(0)=1.
+\]
+For \(S>3\), among all \(S\)-unit parameters the largest compatible count is \(F(d)\) at even \(d\), and \(2F(d)-F(d-1)\) at odd \(d\). At \(S=3,d=1\) the maximum instead is \(F(1)\). Pairing even and odd summands gives, for \(m\ge0\),
+\[
+ F(2m)=1+\frac{(S^2+1)(S^{3m}-1)}{S^2+S+1},\qquad
+ F(2m+1)=F(2m)+(S-1)S^{3m}.
+\]
+In particular the maximal matching fraction is \(O(S^{-\lceil d/2\rceil})\) with a constant uniform in the unit parameter, depth, and odd inert \(S\). Exact scalar norm compatibility does not become typical even if \(P\) is allowed to vary with the cap.
+
+To check sharpness, the alternatives without surviving split branches give at most \(F(d)\). When the split branches survive after a finite even valuation \(e=2j<d\), the numerator is
+\[
+ F(2j)+2S^j(S^d-S^{2j}).
+\]
+Its increment in \(j\) is \((S-1)S^{3j}[2S^{d-2j}-(S+1)^2]\), which is positive between admissible successive even valuations. At even \(d\) it stays positive up to the formal endpoint \(2j=d\), giving \(F(d)\), attained by taking the degenerate coefficient zero or of depth at least \(d\). At odd \(d\) the last allowed value \(2j=d-1\) gives the displayed odd formula. For odd \(d\ge3\), take a unit \(P\equiv-2+S^{d-1}\bmod S^d\), which gives the required split-unit condition. At \(d=1\), if \(S>3\) is inert choose \(r\in\mathbf F_S^\times\setminus\{\pm1\}\) and \(P=2(r^2-1)/(r^2+1)\bmod S\); then \(P,P\pm2\) are units and \(-(P+2)/(P-2)=r^2\). These are choices of allowed residue parameters, not a simultaneous selection of moving primes across depths or an assertion about the actual nonuniform projected caps.
