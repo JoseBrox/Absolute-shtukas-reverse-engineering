@@ -8,6 +8,8 @@ The two routes still have different starting objects. The comparisons below are 
 
 **Original rough-roster price floor.** The [same-carrier comparator](../../mailbox/AP-007-paid-rough-roster-carrier-price-floor.md) gives a strict leading finite-penalty price excess for paid opposites that preserve the original comparison data and clear the named debits. This bounds the resulting signed rough value, not the change from an old adverse negative or a redesigned right probe.
 
+**Mixed same-carrier positives.** An [actual priced mixed-chart tie](../../mailbox/AP-007-same-carrier-mixed-chart-rough-envelope.md) shows the scalar optimal placement is not rigid. Exact five-reduction recovers the orbitwise depth histogram in one common primitive linear chart, ruling out a principal rough-score improvement there; it does not identify optimum price or multiple changing charts.
+
 ## Equation-first releases
 
 | Edition | What is proved | What is not proved |
