@@ -60,3 +60,23 @@ The baseline weight of each changed tag is 3, so \(\|B_K\|^2\le1/3\), and the di
 There is an absolute check when \(Y_1\) does descend: the pinned tag is \(p_3=-Y_1/51\). Every lift then has \(\|Bx\|^2\ge |Y_1/51|^2\), giving the same lower bound on \(Q_{15}-Q_7\). If the precursor also retains \(X_3=0\), the other five tags have sum \(-p_3\) and add at least \(|p_3|^2/5\), so the lower bound is \(30|t|^2\) for \(Y_1=255t\). This is a test of the actual tag coordinates, not a way to infer \(Y_1\) descends from projected rank.
 
 The prepared-plane cap law is an exact native obstruction to identifying its two canonical least sections on one raw cap. To apply the certificates to the actual live residual still requires the source-typed branch and difference matrices on both primitive levels and the actual held least section. The positive moving-rank argument supplies none of these. In particular equal recorded norms or agreement of reductions of the observer alone do not compute the real quotient signature.
+
+## Exact global price on the original unit fibre at 67
+
+Fix \(\ell=1\) on this same primitive Gaussian integer plane. The registered slope \(t=28\ell\) is the original prepared choice \(B_0=14\) in the j26 formula \(t=B_0\operatorname{cent}_5(3/B_0)\ell\). The raw relation \(807t+5k=1\) forces \(t\equiv3\pmod5\) over \(\mathbf Z[i]\). Since 5 is a unit at 67 and \(t\) is a literal tag, keeping that registered first raw cap is exactly \(t\equiv28\pmod{67}\) on this fibre. The two global minimizations therefore range over \(-2+5\mathbf Z[i]\) (edge only) and \(28+335\mathbf Z[i]\) (edge and occupied raw cap).
+
+In each old form the relevant part of the squared norm is \(A_j|t-D/A_j|^2\), with \(0<D/A_j<1/2\). The unique closest points of those two cosets are respectively \(-2\) and \(28\), with zero imaginary part. Evaluating the stated old forms gives:
+
+| Original form | Edge only, \(t=-2\) | With registered cap, \(t=28\) | Squared-norm surcharge |
+|---|---:|---:|---:|
+| \(7\) | \(27{,}690{,}806{,}300\) | \(5{,}420{,}162{,}838{,}020\) | \(5{,}392{,}472{,}031{,}720\) |
+| \(15\) | \(27{,}690{,}806{,}420\) | \(5{,}420{,}162{,}861{,}540\) | \(5{,}392{,}472{,}055{,}120\) |
+
+The minimizer \(t=28\) remains feasible and unique at every greater finite depth of that same 67-cap. The comparison is against the **edge-only** global integral minimum. If the prepared base cap at \(B_0=14\) is already imposed, its allowed coset is \(28+70\mathbf Z[i]\), whose minimum is already \(t=28\); adding the 67 cap then has zero incremental price on this fibre.
+
+The least cost for a common real section is different. Among real lifts the minimum of the larger of the two squared excesses above each separate real minimum occurs at \(t_*=D/\sqrt{A_7A_{15}}\), by balancing the square roots of the two excesses between their centers. A nonzero imaginary part only increases the costs. The minimum is
+\[
+  \frac{(30D)^2}{A_7A_{15}(\sqrt{A_7}+\sqrt{A_{15}})^2}
+       \simeq 5.0474\,10^{-14}.
+\]
+It is also the infimum over rational lifts with any fixed finite list of protected local integrality constraints and finite caps of this prepared point: take \(t=28+5M m/n\) with \(M\) divisible by the designated finite cap powers and \(n\) prime to the protected primes, then \(k=-4519-807M m/n\). Such lifts are dense on the real axis. The infimum is not rationally attained, since \(A_7A_{15}=(A_7+15)^2-225\) lies strictly between consecutive integer squares. Requiring all 67-depths at once would instead force \(t=28\). Mutual first-cap agreement of the real least sections, agreement with the occupied registered cap, and globally integral price are therefore three distinct tests. This is a fixed original unit plane, not a local-index-to-height theorem or a price for the moving residual.
