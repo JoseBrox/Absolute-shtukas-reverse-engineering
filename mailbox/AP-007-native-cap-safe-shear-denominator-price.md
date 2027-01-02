@@ -1,0 +1,42 @@
+# CP397 · Sharp denominator price of a cap-safe physical near-least lift
+
+**2 January 2027 · Original native receiver.** This prices the **raw lattice transition** on the [actual three-mark Taylor receiver](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f9d79ed8a48b9a187ceea1f037ba447d670ca73f/mailbox/AP-007-native-conjugate-frontier-marked-extensions.md), not its arithmetic filtration height or an unidentified moving Rees lift. Keep both original \(\ell\)'s, \(s=\eta_0\), \(T_1\) including its literal scalar \(N\), and \(w=\ell_1\). Fix the old preparation \(t_1=aw\), and let \(M\) be a positive integer modulus for the raw caps to retain. The constants below may depend on the fixed preparation and chart, not on the new accuracy or additional declared caps.
+
+## One chart and the actual primitive common image
+
+In the second Gaussian slot put \(v=(5,-807)\) and \(z_1=(-2,323)\). These are a unimodular basis with \(\ell(v)=0,\ell(z_1)=1\). The shear sends a raw vector to itself plus \(\alpha wv\). In this basis its matrix is \(\left(\begin{smallmatrix}1&\alpha\\0&1\end{smallmatrix}\right)\), of determinant one. If \(\alpha=A/q\) is reduced over \(\mathbb Z[i]\), it is identity modulo \(M\) at the declared places exactly when \(A\in M\mathbb Z[i]\) and \(q\) is a unit at those places. The common primitive integral lattice is exactly
+\[
+    \Lambda\cap T_\alpha\Lambda=\mathbb Z[i]v\ \oplus\ q\mathbb Z[i]z_1.
+\]
+Thus its actual named \(w\)-image is \(q\mathbb Z[i]\), even though the two individual rational readings of \(w\) agree. At places dividing \(q\) the relative Smith exponents are \((-v_{\mathfrak p}(q),v_{\mathfrak p}(q))\). Each one-way normalized logarithmic index is \(\log|q|\), entirely **outside** the declared roster. This is an intersection of the full primitive coordinate lattices, not an assertion that two different rational rank-one prepared lines intersect in that lattice. The denominator is necessary for clearing the whole occupied raw tape as well: in the [actual preparation](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7851a783339356f2c38845abcb914af14fa6e11/research/foundations-rebuild/print/ordered-prime-costs-and-a-compensator-for-the-cut.tex#L196-L241), varying the shortest-word coordinate from \(0\) to \(1\) with the other preparations fixed gives difference \(M_{\rm cal}B_0\); the full cap and calibration laws exclude any prime of that product from dividing every \(w\). The occupied \(w\)'s therefore generate the unit ideal. This last assertion need not survive further conditioning.
+
+For chart \(j\), let \(\tau_j=383L/(B_jC_{j,1})\), \(\alpha_j^*=(\tau_j-a)/5=c_j/d_j\) in lowest real rational terms, and \(A_j^{\rm phys}=25(B_j+GL^2)>0\). The squared excess above that chart's unrestricted three-mark minimum is exactly \(A_j^{\rm phys}|\alpha-\alpha_j^*|^2|w|^2\). Assume nonzero \(\alpha_j^*\). Unless \(M\mid c_j\) so the exact target is allowed, any nonzero cap-safe approximant at coefficient accuracy \(\epsilon<|\alpha_j^*|/2\) must satisfy
+\[
+ |q|\ge \max\left(\frac{M}{|\alpha_j^*|+\epsilon},
+                   \frac{\gcd(c_j,M)}{d_j\epsilon}\right).
+\]
+The first bound uses \(|A|\ge M\); the second uses the nonzero Gaussian integer \(d_j A-c_jq\in\gcd(c_j,M)\mathbb Z[i]\). Both leading rates are attained by real rational choices. With \(g=\gcd(c_j,M)\), solve \(d_j(M/g)k-(c_j/g)q=\pm1\), set \(A=Mk\), and choose \(q\) in the resulting progression, avoiding any remaining prime divisor of \(M\) by CRT. The progression length is at most \(d_jM\): the additional primes divide \(g\). Then \(q\) is coprime to \(M\), no common factor survives in \(A,q\), and the approximation error is \(g/(d_j|q|)\). The smallest logarithmic denominator and coefficient house therefore have rate \(\log\max(M,\epsilon^{-1})+O_j(1)\), not the sum of those two logarithms. This modulation allows **variable** denominators coprime to the cap, not powers of a preassigned single auxiliary prime.
+
+The small-accuracy lower persists for arbitrary rational real-limb linear corrections on the same Gaussian pair. In integral real coordinates let \(C\) be the \(2\times2\) correction, \(\Lambda_C=\{x\in\mathbb Z^2:Cx\in\mathbb Z^2\}\), with \(C\) cap-safe and \(\|C-\alpha_j^* I\|_{\rm op}\le\epsilon\). Then \(E=d_jC-c_j I\) is invertible: at a failed cap prime divide by the local gcd, after which it is a nonzero scalar modulo that prime. Moreover \(E\Lambda_C\subset g\mathbb Z^2\). Taking determinants gives \([\mathbb Z^2:\Lambda_C]\cdot|\det E|\ge g^2\), hence half the log index obeys the same accuracy lower. Additional independent input columns cannot remove the \(w\)-axis denominator in the full correction image. For example, an extra independent correction \(\gamma\ell_0\) contributes its own denominator ideal, while the actual physical norm differs by \(A_j^{\rm phys}|\gamma\ell_0+(\alpha-\alpha_j^*)w|^2\). At fixed \(\alpha\) it cannot improve the determinant or lower the raw colength of this separate-slot comparison.
+
+## The two existing charts on one common reference ideal
+
+For the registered \(B_0=a=M=28\) case, the two real targets \(\alpha_j^*=p_j/q_j\) and square coefficients are
+\[
+\begin{array}{c|c|c}
+ j & p_j/q_j & A_j^{\rm phys}\\ \hline
+ 7 & -632633512/112975295 &172852201350\\
+ 15 & -16132154626/2880870035 &172852202100 .
+\end{array}
+\]
+The first target is exactly cap-safe, the second fails only at two among the cap primes. With separate representatives but a **common** clearing denominator and tolerance \(\epsilon\) in the norm excess divided by \(|w|\), the sharp small-\(\epsilon\) constant multiplying \(1/\epsilon\) is \(70\sqrt{172852202100}/2880870035\). For any common Gaussian denominator, a nonzero first-chart difference costs at least \(28\sqrt{172852201350}/112975295\), which is strictly larger. If it vanishes then \(q_7\) divides the common denominator, whose factor of five forces the second-chart cross difference into \(70\mathbb Z[i]\) instead of \(14\mathbb Z[i]\). The constant is attained by keeping chart seven exact and taking real denominators
+\[
+     q=243300452226317805+4556539988850994550\,k ,
+\]
+solving \(q_{15}A_{15}-p_{15}q=70\) and \(A_7=p_7q/q_7\). These progressions preserve both cap units and reduce jointly.
+
+The same lower holds for two different rational \(2\times2\) real-limb corrections on a common integral input lattice with basis matrix \(D\). Put \(P=(q_7 C_7-p_7 I)D/28\), \(Q=(q_{15} C_{15}-p_{15}I)D/14\). They are integral and agree modulo five, since both \(q_j\) are divisible by five and the two normalized \(p_j\)'s agree there; \(Q\) is invertible. Let \(u=q_7/(28\sqrt{A_7^{\rm phys}})\), \(v_0=q_{15}/(14\sqrt{A_{15}^{\rm phys}})\), with \(v_0/u>5\). If the common mod-five rank is zero, \(|\det Q|\ge25\). At rank two, \(|\det P|\ge1\). At rank one, take a nonzero row of \(P\) and an independent row of \(Q\); their determinant is a nonzero multiple of five. The row bounds after multiplication by \(D^{-1}\) give respectively \(|\det D|\ge25/(v_0^2\epsilon^2),\,1/(u^2\epsilon^2),\,5/(uv_0\epsilon^2)\). The first is the weakest and is attained asymptotically by the scalar construction. This is a joint normalized colength \(\tfrac12\log|\det D|\), not a claim that the two actual least vectors agree. The displayed progressions and first examples were independently replayed by exact integer arithmetic.
+
+## Which price does the old point see?
+
+The original \(\ell,s,T_1,b,u\) are unchanged functions of the old records under these raw kernel corrections. In particular the unmodified ordered right must **stay** on the actual original \(V\); do not substitute a scaled numerator at a denominator prime. A generic price \(H_{\Lambda_*}\) of an unchanged old read point is unchanged. For the single occupied slot the nonzero read numerators are scalar multiples of that same old coefficient, so the exact generic scalar/diagonal rule has the same limitation. A j40 house bound can price a separately typed full arithmetic digit flag, but it does not, just from these old reads, measure the sharp outside-roster index of the actual primitive graph. To transfer this raw price one would need a further price-tested graph observable and its old ordered comparisons. No uniform physical bridge, fixed-\(S\) realization of the measured residual, or ordinary arithmetic-height finiteness is claimed.
