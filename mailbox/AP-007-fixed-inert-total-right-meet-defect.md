@@ -19,3 +19,22 @@ For every fixed \(s\) in the common slab and standardized high value \(z\ge r/(s
 **Primitive consequence, conditional on a faithful finite stage.** If the two steps and their generic meet are faithfully represented by primitive intersections of subspaces with the same finite lattice over a DVR, the excess at depth one is the dimension of the uniformizer-torsion space in the lattice modulo the sum of those two intersections. Indeed tensor the kernel–sum sequence of the two intersections with the residue field and compare the two image embeddings into the ambient residue lattice. Equivalently a positive excess requires nonzero Smith exponents, not any bound on their individual size. It rules out a stage preserving all the named marked meets by treating fixed reduction as intersection-commuting.
 
 The proof concerns the named total component \(A\), not the full \(H_J\) denominator with its mixed trace. It does not construct a faithful finite CP397 stage, identify either physical channel with the fixed-S quotient, show growth of the Smith exponents with depth, or supply an inherited real metric or a height bound. A genuinely nonsplit lift can in principle retain the defect.
+
+## Three total steps, still without the trace
+
+The same defect is strict for the sum \(H_T=(T_1)_\Omega+(T_1^\sigma)_\Omega+(T_2)_\Omega\) against \(B=u_r\) on the same slab. This is the three-total subdiagram in the [symmetric setup](AP-007-symmetric-measured-residual-two-old-rights.md), not all of \(H_J\).
+
+In the original first block the first two totals use respectively \(X_0,V_0,V_1\) and \(X_0,X_1,V_0\); the last total uses both depth-two sheets in the second block. Since a low digit has squared norm one, the low Gram is
+\[
+  M=\begin{pmatrix}3&2&0\\2&3&0\\0&0&4\end{pmatrix}.
+\]
+It is unchanged by the fixed sorting: the entire low band enters the common window after the same \(S^3\) shift and sheet swap, each original low height occurs at most once per oriented orbit, and its two-digit profiles are already decreasing. Alongside the right profile the calculation uses at most \(N+2\le2N\) digits per orbit (\(N=9n\)), within the actual full law specified by j26. These four sorted profiles are on common separated orbit flags, so their conditional covariance is the ordinary compatible Gram times \(s^2\). The three cross entries with \(u\) vanish generically. Each is nonnegative after sorting, and the first is the strictly positive \(C\) computed above. The generic and fixed joint covariance matrices are positive definite: \(M\) is positive definite, and the high right has a nonzero component disjoint from the low profiles (for instance the shifted orbit piece \(2<x\le5\)). Linear interpolation of the covariance matrices remains positive definite.
+
+First compare the low sum alone. Its conditional rank is the probability of the union of the three upper cuts. The low Gram and the central slab are unchanged, so rank preservation plus the monotone inclusion of the reduced sum into the sum of the three reduced steps makes that inclusion an equality. No general assertion that reduction preserves sums is used.
+
+For the meet of this sum with \(B\), fix \(s>0\). Its conditional rank is
+\[
+  \Pr(u\ge r)-\Pr(T_1<\Omega,\ T_1^\sigma<\Omega,\ T_2<\Omega)
+       +\Pr(T_1<\Omega,\ T_1^\sigma<\Omega,\ T_2<\Omega,\ u<r).
+\]
+The first two terms are unchanged. In the last term the derivative with respect to a symmetric cross-covariance entry between total \(i\) and \(u\) is the integral of the strictly positive Gaussian density on the corresponding two boundary planes with the other two coordinates integrated up to \(\Omega\). Indeed differentiating the positive-definite Gaussian density with respect to that symmetric entry yields the mixed spatial derivative, then integrating twice gives the boundary term. At least one of the varying cross entries increases strictly, and none decreases. The conditional rank is therefore strictly larger after reduction; integration on the same slab and the earlier monotone inclusion give \((H_T\cap B)[v,1]\subsetneq H_T[v,1]\cap B[v,1]\). The mixed trace cut is not a separated sheet, so it cannot be appended to this Gaussian calculation by the argument above.
