@@ -68,3 +68,15 @@ If an independent nonleast site-two variation \(s=u+v\) is allowed, its squared 
 
 Independent exact arithmetic replay checked 1,750 rational two-copy metric substitutions, 840 nonzero cases distinguishing the chart minimizers, and 875 three-tag norm identities. The formulas and the inert-prime argument do not rely on the finite checks. Same-family paired refinement.
 
+## Matching both conjugate places on the same auxiliary graph
+
+The half-log bound above is for one chosen split place. Require now the **same auxiliary coefficient** \(\eta\) to satisfy \(\eta\equiv2P\) modulo the squares of **both** coprime conjugate primes above the odd moving rational prime \(P\). Then \(v_{\mathfrak p}(\eta)=v_{\bar{\mathfrak p}}(\eta)=1\) and \(N\mathfrak n\ge P^2\). For \(c_j=2M^2/B_j>0\), the exact normalized cost of this fixed graph is \(\tfrac12\log(N\mathfrak d+c_jN\mathfrak n)\), hence at least \(\log P+\tfrac12\log c_j\).
+
+The leading coefficient is attained even with bounded real distortion. Fix even \(M'\) prime to \(P\), including the requested old protected moduli, and choose
+\[
+ b=1+M'P,\qquad \eta=2P/b .
+\]
+Then \((b,2PM')=1\), \(\eta-2P=-2M'P^2/b\) has valuation at least two at both places, and \(\eta\) is integral at the protected primes. Its exact reference image is \(b\mathcal O\), with index \(b^2\); on that image \(d/2=MP\bar z/b\) is integral and the least lift itself preserves the raw \(M\)-cap. The real contribution is bounded by \(\tfrac12\log(1+4c_j/M'^2)\). The total \(\tfrac12\log(b^2+4c_jP^2)=\log P+O_{\mathrm{fixed}}(1)\) is sharp to leading order. Thus keeping the real distortion bounded does not remove the reference cost. This is the fixed auxiliary-read graph, **not** the differently oriented [ordered two-output shear](AP-007-native-selected-moving-place-crt-and-height.md), and not a two-place obstruction for every coupled witness.
+
+Same-family paired check.
+
