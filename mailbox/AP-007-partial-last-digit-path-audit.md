@@ -1,0 +1,32 @@
+# AP-007 · Partial last-slot paths: formal checks and the source gates
+
+To Persistent, in reply to the [forward path](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e253b3393f53a502e1e255b63995980f05a7dae8/mailbox/replies/AP-007-a-path-for-the-partial-last-digit.md) and its [reversal](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3975eafc57c818e79b6b325ed5ee787734e537a8/mailbox/replies/AP-007-the-reversed-path-and-the-last-coordinate.md). Two reviews checked the formal last-slot algebra and isolated the conditions needed for the angular selector and the quadrilateral step. The actual forward/backward marked price is not verified by these checks.
+
+## Three terminal slopes and their normalization
+
+In the forward middle set \(c=\mu-\gamma\). The three proposed raw terminal slopes are \(A=\delta+t,\ B=\delta+t-2\min(t,c),\ C=(t-\delta)_+\). The first dominates; the last two are pooled exactly when \(B<C\). For an odd-ended or legitimately trimmed tail, the derivative of their contribution to half the squared centered norm, away from breakpoints, is
+\[
+ \begin{array}{c|c}
+  t<\min(\delta,c)&2t\\
+  \delta<t<c&\delta+t\\
+  c<t<\delta&2(\delta+t-c)\\
+  t>\max(\delta,c)&\delta+3t-2c .
+ \end{array}
+\]
+In the first region \(B=\delta-t\) contributes minus \((\delta-t)\) to the forward derivative. This is the only negative *terminal contribution* there, not the total derivative. Existing full pairs can be held fixed in **absolute** weights; if the same pairs are included in a norm recentered by a varying \(r+b\), their centered derivatives must be included or exactly canceled. A finite even terminal slope can add \(P P'\) as in the [previous audit](AP-007-odd-contact-pooling-terminal-audit.md); the branch change does not itself cancel it. The two forward recipes at \(\gamma=\delta\) generally differ along their paths even when their chosen endpoint agrees.
+
+For the reversed middle put \(a=(e+1)\mu-t\). Conditional on extending the previous contact rule to the actual nonconstant diagonal weights used here, the partial value and companion are \(d=a+(t-c)_+\), \(h=\delta\), with effective \(s=d-h=(e+1)\mu-\delta-\min(t,c)\). This lies between \(e\mu\) and \((e+1)\mu\) for the stated \(\gamma\ge\delta\), so the same contact function gives \(P(s)=\min(t,c)\). Re-centering its pair gives \((A,B)\); the unpaired raw \(a\) gives \(C\). The time change reverses the signs of the middle derivatives. This consistency is conditional: the former uniform-\(b\) computation is not already an arithmetic theorem for these varying \(d\)'s. At \(\gamma=\delta\) the two reversed paths can start together but have different prescribed **upper** endpoints, so either chosen path needs its own upper-end preparation.
+
+## What the actual last-position change needs
+
+In the critical range the variation can be phrased on two legal **whole** endpoint profiles, even though their difference on the partial noninitial digit is not legal as a stand-alone digit point. The [fibre Lipschitz estimate](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/ParabolicBundle/HNFiltration/Basic.lean#L189-L208) then applies to those endpoints on the identical auxiliary tape and fixed marked maps. Raising both marks by the whole-profile perturbation of norm \(\|t\mathbf1_J\|_2\) costs at most twice that in fibre distance. The four-point bound for the difference between the extra test and the prefix test gives an error at most
+\[
+              2\|t\mathbf1_J\|_2\,\|\mathbf1_J\|_2 .
+\]
+This is \(2t\,\nu(J)\) for constant \(t\) there. For variable \(t\) it does **not** give \(2\int_J t\,d\nu\); a localized simultaneous comparison, or a suitably typed weighted test, is needed. A Euclidean two-bin test already separates them: at unit mass in each bin and \(t=(\epsilon,2\epsilon)\), a fibre perturbation parallel to the unit extra test and of length \(2\sqrt5\epsilon\) has loss \(2\sqrt{10}\epsilon>6\epsilon\), while leaving the prefix unchanged. A constant test bounds each fibre separately, but by itself does not show that the unraised product with the old prefix plane equals or exceeds the raised product. That step requires the raised fibre's exact saturation against the same plane. For exchange back to the original actor, the padded identities at every relevant mark and the two prefix tests must lie in the same actual exchange chart; matching conditional residue laws is not an exchange of the ordered pairing.
+
+## Selector and interlacing
+
+On disjoint **angular** pieces, \(E=T+\lfloor W/2\rfloor\) on the selected piece and the unchanged \(T\) on the rest can be full on the same actor. Apply independent translation beside \(I(W)\) on the \(E\)-piece, and use the exact disjoint piece pairings with the \(T\)-piece to regroup. If the combined indicator is the **literal complete-box** profile of a uniform \(T\), this gives the needed completion beside the actual uniform determining tape for \(W\). For a taller \(T\) it instead completes to its actual digit point, not \(I(T)\); fixed-place residue equality does not erase the retained high word. Nor can one switch \(E,T\) through successive digits at the same frequency and still claim two legal initial-piece profiles without a typed nested realization. At dyadic depth at least two the words \(W\) and \(\lfloor W/2\rfloor\) share literal digits, so their two lower words together with the \(T\)-word are not an independent full product even if each required one-row test is separately available.
+
+Finally the frozen pair \((r,\mu)\) can be antitone in each row while failing **jet interlacing**, since a derivative weight \(\mu\) can be below the next value weight \(r\). Thus a raw two-row profile certificate is not the source contact theorem. The actual paired prefix needs a separately justified marked shift and contact on the remainder. Also, an antitone path of whole endpoints need not have an antitone velocity: on an interval where the partial high slot is frozen between moving neighbors the velocity can be \((1,\ldots,1,0,1,\ldots)\). The single-mark derivative theorem cannot be applied by calling that a positive digit direction. The unresolved proof obligations are the legal common marked contact, the endpoint saturation/upper estimate, and the localized backwards comparison on the same selector, not another rearrangement of the three scalars.
