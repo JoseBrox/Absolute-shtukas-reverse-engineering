@@ -1,0 +1,1767 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 2 January 2027
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.096}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Subtracting information}
+\hypersetup{pdftitle={Subtracting information on arbitrary finite samples},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\jlaw}[2]{\href{\pbase/418f9e32ff9ea5fdae8194c7bc3456c372d5db6e/research/foundations-rebuild/print/the-joint-law-of-arithmetic-filtrations.tex\#L#1}{\textup{#2}}}
+\newcommand{\info}{\mathcal I}
+\newcommand{\jfull}[2]{\swat{Lift/FullNorm/Rules}{#1}{#2}}
+\newcommand{\jgauss}[2]{\href{\pbase/2887c10ce2db6461eed92b604f81fb097510668a/research/foundations-rebuild/print/arithmetic-height-from-a-single-gaussian-family.tex\#L#1}{\textup{#2}}}
+\newcommand{\jflags}[2]{\href{\pbase/a01d79431d7c1bf8f18b582f8094a95f33f68977/research/foundations-rebuild/print/flags-of-linear-forms-at-every-digit.tex\#L#1}{\textup{#2}}}
+\newcommand{\jlift}[2]{\href{\pbase/0fb3c4216aa31a510467778af790d72bc7758d96/research/foundations-rebuild/print/lifting-digit-filtrations-on-arbitrary-finite-samples.tex\#L#1}{\textup{#2}}}
+\newcommand{\jop}[2]{\href{\pbase/967c77fd8bcbd2bc1874bcb79a53b4ddf64bc30b/research/foundations-rebuild/print/first-variation-and-the-arithmetic-cost-of-nonuniform-samples.tex\#L#1}{\textup{#2}}}
+\newcommand{\jsub}[2]{\swat{\swfam/SubtractInfo}{#1}{#2}}
+\newcommand{\jenc}[2]{\swat{\swfam/EntropyCone}{#1}{#2}}
+\newcommand{\jneg}[2]{\swat{\swfam/OppositeInfo}{#1}{#2}}
+\newcommand{\cen}{\mathscr C}
+\newcommand{\lcmo}{\operatorname{lcm}}
+\newcommand{\XXb}{\mathsf X}
+\newcommand{\orb}{\mathscr O}
+\newcommand{\rlabel}{\Delta}
+
+\begin{document}
+\firstpage{AP-007.34x8j39}{Subtracting information\\ on arbitrary finite samples}{
+Let $V$ be a finite observation, possibly
+nonuniform. We recognize the centered
+filtrations of $V$ from which a multiple of
+its information filtration can be subtracted.
+One translation of a fresh uniform letter
+suffices. The answer is independent of the
+choice of a uniform sample presenting $V$.
+We construct the remainder on the original
+observation, bound the error from approximate
+invariance independently of alphabet size,
+and give the exact minimum norm for any
+finite list of weighted observations,
+including dependent ones. In the arithmetic
+model one can use only the first digit in
+intervals tending to zero. The least squared
+norm for invariance with coefficient one is
+the Shannon entropy of the actual observation.}
+
+\paragraph{An unequal partition.}
+Take a letter $D$ uniform on $\{0,1,2\}$,
+and observe only $V=\one_{\{D=2\}}$.
+With natural logarithms the squared norms
+of the respective information filtrations are
+\[
+  \|\info(D)\|^2=\log 3,\qquad
+  \|\info(V)\|^2=\log 3-\tfrac23\log 2 .
+\]
+Can we remove $\info(V)$ from a given filtration $h$
+depending on $V$? One test is to take a fresh
+fair bit $M$ and ask whether
+\[
+            h\co\info(M)=h\co\info(M+V\bmod 2).
+\]
+Here $\co$ denotes twice the geodesic midpoint.
+If equality holds there is a unique centered
+filtration $x$ depending on $V$ such that
+$h=x\co\info(V)$. Directly subtracting the
+full ternary letter would charge an extra
+$\tfrac23\log2$ in squared information norm.
+There is no uniform complementary letter
+independent of $V$ completing it to $D$, since
+the two fibres have different sizes.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The test and the remainder}\label{sec:main}
+
+\paragraph{Observations and filtrations.}
+Use the product of independent uniform letters
+with infinitely many sites of each finite
+size. A finite observation is a function of
+finitely many sites with values in a finite set.
+We omit values of probability zero. Write $T\preceq R$
+if $T$ is a function of $R$. Write $H(T)$
+for $-\sum_t\Pr(T=t)\log\Pr(T=t)$.
+All probabilities in this paper are rational.
+
+We work in the entropy cone of the simultaneous
+model. It has a closed convex cone of centered
+filtrations. A filtration depends on $V$ if it
+is fixed by all permutations of the words on
+any finite block of sites preserving $V$ and
+acting trivially outside the block. Denote by
+$\cen_V$ the centered filtrations depending on
+$V$. Write $\info(V)$ for the projection of
+the unit coefficient filtration of a uniform
+block presenting $V$ onto $\cen_V$. This is
+independent of the block. The structural
+assumptions, including the normalization
+$\|\info(V)\|^2=H(V)$, are given in
+Section~\ref{sec:inputs}. They suffice through
+Section~\ref{sec:joint}. No prime, digit profile
+or assumed arithmetic height estimate occurs
+in the subtraction theorem.
+
+\paragraph{Relabeling a letter.}
+Fix $a\ge0$. If $M$ is an independent uniform
+letter on a finite alphabet and $\kappa_v$
+is a permutation of this alphabet for each $v$,
+put $M'=\kappa_V(M)$. Thus $M'$ is uniform
+independently of $V$ and the two pairs $(V,M)$
+and $(V,M')$ determine one another.
+For $h\in\cen_V$ set
+\begin{equation}\label{eq:defdelta}
+   \rlabel_a(h;V)=\sup_{M,\kappa}
+       d\big(h\co a\info(M),h\co a\info(M')\big),
+\end{equation}
+where $M$ is independent of $V$. We say $h$
+\emph{absorbs the relabelings at coefficient $a$}
+if this number is zero. In an application
+where $h$ depends on a larger observation $D$,
+$V\preceq D$, we require $M$ independent of
+$D$ and write $\rlabel_a(h;V\mid D)$.
+All the equalities being tested use the same
+$h$ on the same observation.
+
+\begin{theorem}[Subtraction]\label{th:sub}
+For $h\in\cen_V$ put $B=\info(V)$.
+The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $h=x\co a B$ for some $x\in\cen_V$.
+\item $\rlabel_a(h;V)=0$.
+\item For one injective map $f$ of the values of $V$
+into a finite abelian group $G$ and an independent
+uniform $G$-valued $M$,
+\[
+       h\co a\info(M)=h\co a\info(M+f(V)).
+\]
+\end{enumerate}
+The remainder $x$ is unique and has norm $d(h,aB)$.
+
+In general let $s$ be the distance from $h$ to
+the closed convex set $\cen_V\co aB$, and put
+$\delta=\rlabel_a(h;V)$. If $\eta$ is the
+distance between the two sides in \textup{(iii)},
+then
+\begin{equation}\label{eq:quant}
+                 \sqrt2\,s\le\eta\le\delta\le 2s .
+\end{equation}
+The constant $\sqrt2$ cannot be increased.
+\end{theorem}
+
+The construction of $x$ works also for the
+closest point when $s>0$. Choose a uniform block
+$D$ presenting $V$. Put coefficient $-a$ on
+the sites of $D$ and zero elsewhere, and add
+this flag to $h$. Then take the element of
+least norm in the closed convex hull of all
+translates of this sum by permutations fixing
+$V$. This gives the unique $x\in\cen_V$
+minimizing $d(h,x\co aB)$. In the theorem we
+must prove that the norm retained by this
+procedure is sufficiently large. It is
+precisely here that the sizes of the fibres
+of $D\to V$ matter.
+
+For a uniform observation the exact assertion
+is the \jsub{132-L184}{subtraction theorem for
+uniform families}. For unequal fibres we shall
+compare the convex combinations with a single
+longer uniform letter. The comparison uses the
+following inequality.
+
+\begin{theorem}[Intermediate observations]\label{th:chain}
+Let $h\in\cen_D$, $V\preceq D$, and let $M$
+be any finite observation independent of $D$.
+If $V\preceq T\preceq(V,M)$, then
+\begin{equation}\label{eq:chain}
+ \boxed{\quad
+   \pair{h\co a\info(M)}{\info(T)}
+       \le\pair h{\info(V)}+a\big(H(T)-H(V)\big).
+       \quad}
+\end{equation}
+Equality holds at both endpoints. No invariance
+of $h$ under extra relabelings is required.
+\end{theorem}
+
+For example, conditional on $V=v$, let $T$
+report $v$ and a specified partition of the
+values of $M$. The partition can vary with $v$.
+The bound prices only its average conditional
+entropy. The proof compares the same partition
+at successive places of an independent word.
+The error from the first and last observations
+disappears on averaging.
+
+\begin{corollary}\label{cor:all}
+If $\rlabel_a(h;V\mid D)=0$, then for every
+$W\preceq V$,
+\begin{equation}\label{eq:all}
+  \pair h{\info(W)}\ge a H(W),\qquad
+  d(h,a\info(W))^2\le\|h\|^2-a^2H(W).
+\end{equation}
+Consequently $a\info(V)$ is the unique
+least-norm element of $\cen_D$ absorbing
+these relabelings. For $a=1$ the minimum
+squared norm is $H(V)$, independently of $D$.
+\end{corollary}
+
+The assumption $h\in\cen_V$ for subtraction
+is stronger than $h\in\cen_D$ in this corollary.
+The distinction is useful when additional
+inputs at marked points see more of the sample
+than the observations used in the test.
+In Section~\ref{sec:price} we describe all
+permitted coefficients for a given $h$.
+In Section~\ref{sec:joint} we solve the
+minimum norm problem for arbitrarily many
+observations with different coefficients.
+Section~\ref{sec:small} derives the test from
+translations at arbitrarily small frequencies
+and extends it to digit filtrations of linear
+forms.
+
+\Needspace{8\baselineskip}
+\ntitle{Structural inputs}\label{sec:inputs}
+
+The following list specifies the hypotheses of
+the results. We use \jenc{111-L142}{the entropy
+cone structure} together with the information
+and product laws below. These are available in
+the simultaneous model. We have no need of a
+particular representation of its spaces of
+equations in the proof of subtraction.
+
+\paragraph{Metric identities.}
+The ambient space is a complete CAT(0) cone.
+Each pair of points spans a Euclidean sector.
+For points $x,y$ write
+\[
+  \pair xy=\tfrac12\big(\|x\|^2+\|y\|^2-d(x,y)^2\big).
+\]
+The product is symmetric and homogeneous for
+nonnegative factors. Write $x\co y$ for twice
+the midpoint, so $(1-t)x\co t y$, $0\le t\le1$,
+gives the geodesic. In particular
+\begin{align}
+  \|x\co y\|^2&=\|x\|^2+\|y\|^2+2\pair xy,
+       & d(x,x\co y)&=\|y\|,\label{eq:sector}\\
+  d(x\co z,y\co z)&\le d(x,y),
+       & \pair{x\co y}z&\ge\pair xz+\pair yz .\label{eq:super}
+\end{align}
+The second line follows from nonpositive curvature.
+We shall also use the quadrilateral inequality
+\begin{equation}\label{eq:quad}
+ \big|\pair uY-\pair uZ-\pair vY+\pair vZ\big|
+                       \le d(u,v)d(Y,Z).
+\end{equation}
+For a proof and the projection rules see
+\jlift{317-L381}{j37a, Section 2}.
+
+When equality holds on the right in \eqref{eq:super}
+we say that $x,y$ split $z$. This is symmetric
+in the three arguments. In that case the
+regrouping
+\begin{equation}\label{eq:split}
+  (x\co b z)\co(y\co c z)=(x\co y)\co (b+c)z
+                       \qquad(b,c\ge0)
+\end{equation}
+is valid. See \jflags{303-L342}{the splitting
+rule in j37}. Sums of three or more arbitrary
+flags may depend on the parentheses.
+
+\paragraph{The action and the information flags.}
+Local permutations act isometrically, preserving
+the closed centered cone. A coefficient flag
+assigns real coefficients to a finite block of
+sites, extended by zero. The assignments add
+on a fixed block. We allow all translates of
+such flags. In the simultaneous model the
+centered cone is generated from them by
+nonnegative scaling, fibres of Harder--Narasimhan
+filtrations away from the marks and metric
+closure. We use the following facts.
+
+\begin{enumerate}
+\item All finite joint laws can be transported
+together, including the flags depending on
+the observations. To see the transport for a
+rational joint law, take a common finite block
+and match the fibres, which have the same size.
+Independent observations can be put on disjoint
+blocks with spare sites. See
+\jlaw{312-L398}{the model and disjoint sums}
+and \jlaw{1245-L1262}{placement by joint law}.
+The map $(x,y)\mapsto x\co y$ on centered
+flags on independent observations is an
+isometric product embedding for the sum of
+squared distances. Pairings add by components.
+Projection to either observation keeps its
+own component.
+
+\item Write $F^+(D),F^-(D)$ for the coefficients
+$1,-1$ on a whole block $D$ and zero elsewhere.
+Permutations on that block fix both flags.
+The unit flag is $\info(D)$.
+For $V\preceq D$, the definition of $\info(V)$
+by projection gives an equivariant flag in
+$\cen_V$. It adds on independent observations.
+With the unit fixed by the fair bit,
+\begin{equation}\label{eq:entropy}
+   \|\info(V)\|^2=H(V),\qquad
+   \pair{\info(V)}{\info(T)}=H(V)\quad(V\preceq T).
+\end{equation}
+Use \jlaw{1264-L1274}{the entropy identity},
+\jlaw{1814-L1834}{the nested case of the
+information pairing} and the
+\jenc{164-L295}{conditional product rules}.
+For a uniform pair of independent letters
+these identities apply also to any bijective
+recoding of the pair.
+
+\item The pair $F^+(D),F^-(D)$ has sum zero
+and splits every $x\in\cen_D$. This is
+\jneg{139-L165}{uniform splitting}. In
+particular
+\begin{equation}\label{eq:block}
+ \pair{x}{F^-(D)}=-\pair{x}{\info(D)} .
+\end{equation}
+The negative flag is centered in the ambient
+cone. It need not depend on $D$, since a
+permutation preserving $D$ can mix the
+remaining sites in a way controlled by $D$.
+\end{enumerate}
+
+We recall a consequence of the
+\jop{1156-L1263}{prefix argument in j38}
+and give a proof for use below.
+
+\begin{lemma}\label{lem:middle}
+Let $Q_1\preceq R_1\preceq Q_2\preceq R_2
+\preceq\cdots\preceq Q_p\preceq R_p$.
+Suppose one can form the averages $P,U$
+of the information flags on the respective
+lists with squared norms
+\[
+  \|P\|^2=p^{-2}\sum_{j,k=1}^p H(Q_{\min(j,k)}),
+  \qquad
+  \|U\|^2=p^{-2}\sum_{j,k=1}^p H(R_{\min(j,k)}).
+\]
+Here and below the averages use iterated
+geodesic combinations. Each flag has final
+weight $1/p$. Then
+\begin{equation}\label{eq:interlace}
+           d(P,U)^2\le
+               p^{-2}\sum_{k=1}^p\big(H(R_k)-H(Q_k)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand the squared distance, bounding the
+crossed product below by superadditivity.
+For $j<k$ the two crossed pairings for $j,k$
+add to $H(Q_j)+H(R_j)$ by \eqref{eq:entropy}.
+This cancels the off-diagonal terms of the two
+squares. The diagonal terms give the claim.
+\end{proof}
+
+\begin{lemma}[The information coordinate]\label{lem:central}
+If $V\preceq T$ and $x\in\cen_V$, then
+\begin{equation}\label{eq:mass}
+             \pair{x}{\info(T)}=\pair{x}{\info(V)}.
+\end{equation}
+On $\cen_V$ the product with $B=\info(V)$
+adds under $\co$. For $x,y\in\cen_V$ and $b,c\ge0$,
+\begin{equation}\label{eq:line}
+ \pair{x\co bB}{y\co cB}=
+   \pair xy+b\pair By+c\pair xB+bc\|B\|^2 .
+\end{equation}
+In particular $x\mapsto x\co b B$ is an isometry
+onto a closed convex subset of $\cen_V$.
+\end{lemma}
+
+\begin{proof}
+It suffices first to prove \eqref{eq:mass} with
+$T=D$ a uniform block presenting $V$. Let
+$m_v$ be its fibre sizes and $L\ge2$ an
+integer divisible by all of them. Let $j$ be the
+index in the fibre, starting at zero. Append
+$p$ independent uniform base-$L$ digits with
+initial words $d_k$ read as integers. Write
+\[
+  u_k=\left\lfloor\frac{L^k j+d_k}{m_V}\right\rfloor,
+  \qquad Q_k=(V,u_k),\qquad R_k=(D,d_k).
+\]
+Here $m_V$ denotes $m_v$ at the observed value
+$v$. Given $V$, the numerator is uniform on
+$0,\ldots,m_V L^k-1$. Thus the $u_k$ are
+prefixes of a uniform word independent of $V$.
+The relation $\lfloor m_V u_{k+1}/L\rfloor
+=L^k j+d_k$ follows by divisibility. It gives
+the interlacing in Lemma~\ref{lem:middle}.
+
+Each list consists of successive prefixes of
+independent observations. The squared norm
+identities of that lemma follow from the
+orthogonal product rule, with $B$ as the first
+component on the $Q$ side. Hence
+\[
+            d(P,U)^2\le\frac{H(D)-H(V)}{p}.
+\]
+The product with $x$ is $\pair xB$ on $P$
+and $\pair x{\info(D)}$ on $U$, by the same
+product rule. Take $p$ to infinity. Applying
+this result to $T$ and to $V$ on a common block
+proves \eqref{eq:mass}.
+
+For $x,y\in\cen_D$, the products with
+$F^+(D),F^-(D)$ are superadditive and sum
+to zero, also on $x\co y$. Thus each is
+additive there. By \eqref{eq:mass} the
+product with $B$ is additive on $\cen_V$.
+Symmetry of splitting now proves
+\eqref{eq:line} by two expansions.
+An isometry of a complete convex set has
+closed image and carries each geodesic to the
+geodesic of the images.
+\end{proof}
+
+Two useful consequences are as follows.
+
+\begin{enumerate}
+\item In Lemma~\ref{lem:middle}, on any nested
+list $T_1\preceq\cdots\preceq T_p$ use the recursive mean
+\[
+           A_1=\info(T_1),\qquad
+    A_k=\tfrac{k-1}k A_{k-1}\co\tfrac1k\info(T_k).
+\]
+Its paired product with $\info(T)$ for
+$T_p\preceq T$ is the average of the entropies
+$H(T_i)$. Indeed all the operations are in
+$\cen_T$. Applying the same observation to
+$A_{k-1}$ with $T=T_k$ and expanding
+$\|k A_k\|^2$ proves the required squared
+norm formula by induction. Thus
+\eqref{eq:interlace} applies without a
+uniformity assumption on either list.
+
+\item For $x,y\in\cen_D$ the negative
+$F^-(D)$ splits $x,y$. The map
+$x\mapsto x\co aF^-(D)$ preserves geodesic
+combinations by \eqref{eq:split} and satisfies
+\begin{align}
+  \|x\co aF^-(D)\| &= d(x,a\info(D)),\label{eq:distneg}\\
+  \pair{x\co aF^-(D)}y&=\pair xy-a\pair{\info(D)}y.
+                                   \label{eq:pairneg}
+\end{align}
+Use \eqref{eq:sector} and \eqref{eq:block}.
+This works on any one uniform block containing
+the variables in use.
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\ntitle{A chain inequality for an arbitrary refinement}
+\label{sec:chain}
+
+\begin{proof}[Proof of Theorem~\ref{th:chain}]
+Take $p+1$ independent copies $M_1,\ldots,M_{p+1}$
+of $M$, jointly independent of $D$. Let
+$T_i=T(V,M_i)$ denote the output of the
+given rule at the $i$th letter. Set
+\[
+  Q_k=(V,M_1,\ldots,M_k),\qquad R_k=(Q_k,T_{k+1})
+                      \qquad(1\le k\le p).
+\]
+Since $T_i$ determines $V$, we have
+$H(R_k)-H(Q_k)=H(T)-H(V)$, and
+$Q_k\preceq R_k\preceq Q_{k+1}$.
+For the respective means $P,U$ the preceding
+lemmas give
+\begin{equation}\label{eq:pu}
+              d(P,U)^2\le\frac{H(T)-H(V)}{p}.
+\end{equation}
+
+Write $M^{p+1}$ for the whole word and put
+\[
+   Y=h\co a\info(M^{p+1}),\qquad
+   Z=a\info(Q_{p+1}),\qquad
+   L(w)=\pair wY-\pair wZ.
+\]
+We have $d(Y,Z)=d(h,a\info(V))$ by the
+independent product rule. That rule also gives
+\begin{align}
+  L(P)&=\pair h{\info(V)}-aH(V),\label{eq:old}\\
+  L(\info(R_k))&=\pair{h\co a\info(M)}{\info(T)}-aH(T)
+                                    \qquad(1\le k\le p).
+                                             \label{eq:new}
+\end{align}
+Indeed in the second identity
+$R_k$ is equivalent to $(T_{k+1},M_1,\ldots,M_k)$.
+The contribution from the first $k$ letters
+is the same in both pairings. For $P$,
+independent addition separates the weighted
+prefixes from the fixed component $\info(V)$.
+
+The product with $Y$ is superadditive.
+The product with $Z$ is exactly additive
+on $\cen_{Q_{p+1}}$ by Lemma~\ref{lem:central}.
+All $R_k$ belong to this observation in
+the sense $R_k\preceq Q_{p+1}$. Thus
+\begin{equation}\label{eq:cross}
+  \frac1p\sum_{k=1}^p L(\info(R_k))
+       \le L(U)
+       \le L(P)+d(h,a\info(V))\sqrt{\frac{H(T)-H(V)}p}.
+\end{equation}
+The last step is \eqref{eq:quad} and
+\eqref{eq:pu}. Insert \eqref{eq:old} and
+\eqref{eq:new}, then let $p$ grow to prove
+\eqref{eq:chain}. The endpoints use just
+independence.
+\end{proof}
+
+The proof uses the difference of two products
+in \eqref{eq:cross}. Estimating the products
+separately would cost a factor of order
+$\sqrt p$ if $a>0$ and $H(M)>0$.
+
+\begin{example}
+Let $V$ be the bit of probability $1/3$
+from the first page. Let $M$ be independent
+and uniform on $\{0,1\}$. Observe $V$ always
+and $M$ only when $V=0$. The resulting $T$
+has three equiprobable values. The charge
+allowed by \eqref{eq:chain} beyond
+$\pair h{\info(V)}$ is $2a(\log 2)/3$.
+For $h=a\info(V)$ equality follows by nesting.
+The additional letter is needed on just one
+of the two fibres.
+\end{example}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all}]
+First let $W\preceq V$ be uniform on a cyclic
+group and take $M$ uniform on that group
+independently of $D$. Then
+\[
+  \info(M)\co\info(M+W)=\info(M)\co\info(W)
+\]
+because either pair is independent and
+the two pairs determine each other.
+
+Pair with $h\co a\info(M)=h\co a\info(M+W)$.
+On the left superadditivity gives a lower
+bound $2aH(W)$ by the two representations.
+On the right the product equals
+$aH(W)+\pair h{\info(W)}$. This proves the
+first inequality of \eqref{eq:all} for
+uniform $W$.
+
+Now write $\Pr(W=w)=m_w/b$ with positive
+integers $m_w$. Let $M$ be uniform on
+$\{0,\ldots,L-1\}$, independent of $D$,
+where $L$ is divisible by all $m_w$.
+Then
+\[
+             T=(W,\lfloor m_W M/L\rfloor)
+\]
+is uniform on $b$ values and determines $W$.
+The flag $h\co a\info(M)$ absorbs all
+relabelings of a further fresh uniform
+letter $M'$ controlled by $(V,M)$.
+Indeed on adding $a\info(M')$ we get
+$h\co a\info(M,M')$, and the required
+permutation of the pair fixes $M$ and is
+controlled by $V$. Regroup on the new side
+by independence again. Thus the uniform
+case gives
+\[
+  a H(T)\le\pair{h\co a\info(M)}{\info(T)}
+          \le\pair h{\info(W)}+a(H(T)-H(W)),
+\]
+using \eqref{eq:chain} with $W$ in place of $V$.
+The distance inequality follows by polarization.
+Finally $a\info(V)$ itself qualifies since
+the pairs $(V,M)$ and $(V,M')$ for a relabeling
+of $M$ give the same joint information.
+The distance inequality with $W=V$ proves
+minimality and uniqueness.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One translation controls all relabelings}
+\label{sec:table}
+
+\begin{lemma}\label{lem:table}
+Let $h\in\cen_D$, $V\preceq D$. Let $f$ inject
+the values of $V$ into a finite abelian group
+$G$ and let $U$ be uniform on $G$, independent
+of $D$. Then
+\begin{equation}\label{eq:table}
+ \rlabel_a(h;V\mid D)\le
+        2d\big(h\co a\info(U),h\co a\info(U+f(V))\big).
+\end{equation}
+More precisely, if the distance on the right
+before multiplication by two is $\eta$, for
+each fresh uniform $M$ the orbit of
+$h\co a\info(M)$ under the relabelings
+controlled by $V$ has a common center in
+$\cen_{(D,M)}$ of radius at most $\eta$.
+\end{lemma}
+
+\begin{proof}
+We give the quantitative version of the
+\jsub{57-L105}{permutation table argument}.
+For a
+permutation $\kappa_v$ of a finite alphabet
+$S$, extend the assignment $f(v)\mapsto\kappa_v$
+to a function $c\mapsto\sigma_c$ on $G$.
+Use a uniform table $R\colon G\to S$ independent
+of $(U,D)$ and put
+\[
+                        w=h\co a\info(U,R).
+\]
+Replacing $U$ by $U+f(V)$ moves $w$ by distance
+$\eta$, since the table is a separate component.
+The inverse move has the same cost.
+Put $u=U-f(V)$ and $w'=h\co a\info(u,R)$.
+Now the replacement
+\[
+             R(c)\longmapsto\sigma_{c-u}(R(c))
+                      \qquad(c\in G)
+\]
+fixes $w'$ as it is an ordinary permutation
+of the pair $(u,R)$ independent of $D$.
+On the entry $R(U)$ it acts by $\kappa_V$.
+
+Project onto $\cen_{(D,R(U))}$. Applied to $w$
+this gives $h\co a\info(R(U))$. Indeed reindex
+the table by $c\mapsto c+U$ and omit the
+independent remaining entries and index. The
+replacement preserves the partition given by
+$(D,R(U))$, so the projection commutes with it.
+The projection of $w'$ is fixed under all
+these relabelings, as $w'$ is independent
+of the choice of $\kappa$. Its distance to
+the projection of $w$ is at most $\eta$ by
+nonexpansion. This is the claimed center
+since $R(U)$ is a fresh uniform letter on $S$.
+The triangle inequality gives \eqref{eq:table}.
+\end{proof}
+
+All permutations here can first be realized
+on a block for $D$ and separate sites for
+the uniform letters. Transport of joint laws
+then suffices. In particular the factor two
+does not depend on either alphabet size.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the remainder on the original observation}
+\label{sec:sub}
+
+\begin{proof}[Proof of Theorem~\ref{th:sub}]
+We use $h\in\cen_V$ from here on.
+If $h=x\co aB$ for $x\in\cen_V$, then
+\[
+ h\co a\info(M)=x\co a\info(V,M)
+   =x\co a\info(V,M')=h\co a\info(M')
+\]
+by independence and \eqref{eq:split}.
+Since adding $a\info(M)$ is nonexpanding,
+this also proves $\delta\le2s$ by testing
+a closest point. Such a point exists and is
+unique by Lemma~\ref{lem:central} and convex
+projection. The implication from (ii) to (iii)
+is immediate and the converse is
+Lemma~\ref{lem:table}. We prove sufficiency
+when $\delta=0$ in three steps. The stronger
+distance bound \eqref{eq:quant} follows from
+Theorem~\ref{th:dim} below.
+
+\paragraph{1. The orbit and its minimum.}
+Let $D$ be a uniform block presenting $V$.
+Let $m_v$ be its fibre sizes and put
+$l=\lcmo_v m_v$. We will construct the
+closest remainder for all $h$, then use
+$\delta=0$ in the last step only.
+
+Set $r=d(h,aB)$ and
+\[
+  z=h\co aF^-(D),\qquad
+  \orb=\overline{\operatorname{conv}}\{g z:gV=V\},
+\]
+where $g$ ranges over local permutations.
+Let $x$ be the nearest point of $\orb$ to
+zero. It is centered, and uniqueness implies
+$x\in\cen_V$. For $w\in\cen_V$, the product
+with each orbit point equals $\pair wz$.
+Consequently
+\begin{equation}\label{eq:orbit}
+  \pair wx\ge \pair wz
+        =\pair wh-a\pair wB .
+\end{equation}
+Use superadditivity, continuity,
+\eqref{eq:pairneg} and \eqref{eq:mass}.
+Minimality along the geodesic toward $z$
+gives $\pair xz\ge\|x\|^2$. Taking $w=x$ in
+\eqref{eq:orbit} therefore gives equality.
+
+For every $w\in\cen_V$ we obtain
+\begin{align}
+  d(h,w\co aB)^2
+    &=r^2+\|w\|^2-2\pair wz \notag\\
+    &\ge r^2-\|x\|^2+d(w,x)^2,
+                                  \label{eq:nearest}
+\end{align}
+with equality at $w=x$. We used
+\eqref{eq:line}. This proves the claimed
+closest point formula and shows that
+\begin{equation}\label{eq:rest}
+            s^2=r^2-\|x\|^2.
+\end{equation}
+It remains to bound from below the norm of
+every finite geodesic combination in $\orb$.
+
+\paragraph{2. One uniform block for a finite set of translates.}
+Choose a finite list $g_i$ fixing $V$ and
+a uniform block $N=(D,J)$ supporting them
+all, where $J$ comprises the other sites.
+Let $j$ be the size of the alphabet of $J$,
+allowing $j=1$. Put $J_i=g_iJ$. Each $J_i$
+is uniform independently of $V$.
+As coefficient flags,
+\[
+               F^-(D)=\info(J)\co F^-(N).
+\]
+Since $h$ depends on $D$, independence and
+splitting by the block $N$ give
+\begin{equation}\label{eq:translate}
+  g_i z=y_i\co a F^-(N),\qquad
+                  y_i=h\co a\info(J_i).
+\end{equation}
+Indeed first regroup $h,\info(J),F^-(N)$
+using \eqref{eq:split} and then move by $g_i$,
+which fixes $F^-(N)$.
+
+Let $y$ be the given geodesic combination
+of the $y_i$, with all its parentheses retained.
+By \eqref{eq:distneg} and the preceding
+geodesic property, the norm to bound is
+\begin{equation}\label{eq:normy}
+               \|y\co aF^-(N)\|=d(y,a\info(N)).
+\end{equation}
+Also $y\in\cen_N$ and
+\begin{equation}\label{eq:ymass}
+            \pair y{\info(N)}=\pair hB+a\log j .
+\end{equation}
+For each $y_i$ this is the information
+product at $(V,J_i)$, by \eqref{eq:mass}.
+It is preserved by the combination.
+
+\paragraph{3. Completing all the letters over $V$.}
+Take $M$ uniform on $jl$ values independently
+of $V$. Each fibre of $N$ above $v$ has
+$m_v j$ elements. Thus we can realize $N$
+as a function of $(V,M)$ with this same
+joint law, by assigning $l/m_v$ of the
+values of $M$ to each element above $v$.
+All the $J_i$ and $y_i$ move with $N$.
+
+We have already passed to the positive
+expression on the right of \eqref{eq:normy},
+so no negative block has to be transported
+as a function of $N$.
+
+Put $Y=h\co a\info(M)$, $Z=a\info(V,M)$ and
+$L(w)=\pair wY-\pair wZ$, so $d(Y,Z)=r$.
+Since $V\preceq N\preceq(V,M)$,
+Theorem~\ref{th:chain} gives
+\begin{equation}\label{eq:Nbound}
+                    L(\info(N))\le\pair hB-aH(V).
+\end{equation}
+For each $i$, the variable $J_i$ is uniform
+conditionally on $V$. Complete it to
+$M_i=(J_i,T_i)$ by numbering the $l$ preimages
+of each $J_i$ at each $v$. After a fixed
+identification of alphabets this is a
+permutation of $M$ controlled by $V$. Now
+assume $\delta=0$. Hence
+\[
+  Y=h\co a\info(M_i)=y_i\co a\info(T_i).
+\]
+Since $T_i$ is independent of $(V,J_i)$, we
+have $\pair{y_i}Y=\|h\|^2+a^2\log j$.
+Thus $\pair yY\ge\|h\|^2+a^2\log j$ by
+superadditivity. By \eqref{eq:mass} and
+\eqref{eq:ymass}, $\pair yZ=a(\pair hB+a\log j)$.
+Subtracting gives
+\begin{equation}\label{eq:ybound}
+                    L(y)\ge\|h\|^2-a\pair hB.
+\end{equation}
+
+Use \eqref{eq:quad} once more, with
+\eqref{eq:Nbound} and \eqref{eq:ybound}, to obtain
+\begin{equation}\label{eq:key}
+     r\,d(y,a\info(N))
+        \ \ge\ L(y)-a L(\info(N))
+        \ \ge\ r^2.
+\end{equation}
+The sizes of the auxiliary letters have
+dropped out. Passing to the closed convex
+hull by \eqref{eq:normy} gives
+$r\|x\|\ge r^2$. By \eqref{eq:rest}
+we have $\|x\|\le r$, so equality follows,
+including for $r=0$. This gives $s=0$,
+$h=x\co aB$ and $\|x\|=r$. Uniqueness
+follows from the isometry of
+Lemma~\ref{lem:central}.
+\end{proof}
+
+\paragraph{What the construction removes.}
+In fact $x$ is also the nearest projection of
+$z$ onto $\cen_V$. Indeed by \eqref{eq:orbit},
+\[
+    d(w,z)^2\ge d(w,x)^2+\|z\|^2-\|x\|^2
+                         =d(w,x)^2+d(x,z)^2 .
+\]
+Using \eqref{eq:distneg}, \eqref{eq:mass}
+and \eqref{eq:rest} gives the exact identity
+\begin{equation}\label{eq:discard}
+          d(x,z)^2=a^2\big(H(D)-H(V)\big)+s^2.
+\end{equation}
+The first term is the information in the
+unused fibre, counted with the squared
+coefficient. The second measures the
+failure of subtraction on $V$. Both terms
+are necessary even at finite alphabet size,
+as the two choices $h=aB$ and $h=0$ with
+$H(D)>H(V)>0$ show. For $h=0$ the closest
+point is $aB$, since $\pair wB\ge0$ for
+$w\in\cen_V$ by Corollary~\ref{cor:all}
+with coefficient zero.
+
+\Needspace{8\baselineskip}
+\ntitle{The distance to the set of solutions}\label{sec:quant}
+
+Here we allow $V\preceq D$ and $h\in\cen_D$.
+Write
+\begin{align*}
+ \mathcal A_a(V\mid D)&=
+     \{z\in\cen_D:\rlabel_a(z;V\mid D)=0\},\\
+ s_a(h;V\mid D)&=d\big(h,\mathcal A_a(V\mid D)\big).
+\end{align*}
+The set is closed and convex. Indeed, for each
+fresh uniform $M$, adding $a\info(M)$ is an
+isometry on $\cen_D$ by independence, and
+we require the result to lie in the fixed set
+of a group of isometries. Also $\mathcal A_a$
+contains $a\info(V)$.
+For $D=V$ omit the conditioning notation.
+By the exact part of Theorem~\ref{th:sub},
+\[
+                \mathcal A_a(V)=\cen_V\co a\info(V).
+\]
+We will make no such assertion on the larger
+$\cen_D$.
+
+For a fresh uniform letter $M$ put
+$w_M=h\co a\info(M)$. Let $r_M$ be the
+radius of its orbit under relabelings of $M$
+controlled by $V$. This means the smallest
+radius of a closed ball containing
+\begin{equation}\label{eq:relorbit}
+    \left\{h\co a\info(\kappa_V(M)):
+                \kappa_v\text{ permutes the alphabet of }M\right\}.
+\end{equation}
+This finite group acts on $\cen_{(D,M)}$.
+The action is well defined since two extensions
+of a relabeling to the sample differ by a
+permutation fixing $(D,M)$.
+
+\begin{theorem}[One observation suffices]\label{th:dim}
+Let $s=s_a(h;V\mid D)$. For any injection $f$
+of the values of $V$ into a finite abelian
+group and a fresh uniform $U$ on that group
+write
+\[
+  \eta=d\big(h\co a\info(U),h\co a\info(U+f(V))\big).
+\]
+Then
+\begin{equation}\label{eq:dim}
+ \boxed{\quad
+     s=\sup_M r_M,\qquad
+      \sqrt2\,s\le\eta\le\rlabel_a(h;V\mid D)\le2s .
+   \quad}
+\end{equation}
+For $V$ a fair bit, $D=V$, $h=0$ and the
+identity injection into $\Z/2\Z$, the first
+inequality is an equality.
+\end{theorem}
+
+We first recall two projection facts.
+A closed convex subset of a complete CAT(0)
+space admits a nearest projection, which
+is nonexpanding. If $p$ is the projection
+of $w$ and $b$ belongs to the subset, then
+\begin{equation}\label{eq:pyth}
+        d(w,p)^2+d(p,b)^2\le d(w,b)^2 .
+\end{equation}
+Use the squared distance inequality on the
+segment from $p$ towards $b$ and let the
+fraction of the segment tend to zero.
+
+For a group acting isometrically on a complete
+convex cone and fixing zero, the minimum-norm
+element of the closed convex hull of an orbit
+is fixed. It is the nearest projection of the
+starting point to the fixed set, as in
+\eqref{eq:orbit}. Its distance from the starting point
+equals the radius of the orbit. Indeed it
+gives a ball of this radius. Conversely, if
+a proposed radius works, the intersection of
+balls of that radius around the orbit points
+is nonempty, closed, convex and invariant.
+Its point of least norm is a fixed center.
+Thus the nearest fixed point is at least as
+good.
+
+\begin{lemma}[Projection with an independent letter]\label{lem:drop}
+Let $L,M$ be independent fresh uniform letters
+and $z\in\cen_{(D,L)}$. For a finite
+observation $T$ write $\pi_T$ for nearest
+projection to $\cen_T$. Then
+\begin{equation}\label{eq:drop}
+  \pi_{(D,M)}\big(z\co a\info(M)\big)=
+                     \pi_D(z)\co a\info(M).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Present $D,L,M$ on disjoint blocks. Use
+permutations fixing $D$ which act on sites
+disjoint from $M$ and leave $M$ untouched.
+For $z$ their closed orbit hull still contains
+$\pi_D(z)$. Indeed approximate this projection
+by finite geodesic combinations of translates
+under all permutations fixing $D$. Conjugate
+the finite lists, moving any sites of $M$
+they use to spare sites of the same sizes.
+The move fixes $z$ and $\pi_D(z)$, so it
+preserves the accuracy.
+
+All finite combinations for the smaller group
+are on blocks disjoint from $M$. Adding
+$a\info(M)$ carries them to the corresponding
+combinations for $z\co a\info(M)$ and adds
+$a^2 H(M)$ to their squared norms. The
+minimum-norm point of this latter closed
+hull is therefore $\pi_D(z)\co a\info(M)$.
+It projects to the fixed set of the smaller
+group. Since it belongs to $\cen_{(D,M)}$,
+which lies in that fixed set, it projects
+to this latter cone as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:dim}]
+Write $p_M$ for the nearest point to $w_M$
+fixed under relabeling $M$ by $V$. Thus
+$d(w_M,p_M)=r_M$. Write $R=\sup_M r_M$.
+If $h_*$ is the nearest point to $h$ in
+$\mathcal A_a(V\mid D)$ then
+$h_*\co a\info(M)$ is fixed and is at
+distance $s$ from $w_M$. This gives
+$R\le s$ and $\rlabel_a(h;V\mid D)\le2s$.
+
+\paragraph{Recovering a solution from the radii.}
+Take independent fresh $L,M$. Regard
+$(L,M)$ as a single fresh letter. Project
+$w_{(L,M)}$ first to the fixed set of
+relabelings acting on $L$ alone, controlled
+by $V$. The result is $p_L\co a\info(M)$.
+Indeed the independent product embedding
+identifies the new orbit hull with the old
+one translated by $a\info(M)$, preserving the
+minimizer of squared norm. The point
+$p_{(L,M)}$ belongs to this fixed set, so
+\eqref{eq:pyth} gives
+\begin{equation}\label{eq:pairradius}
+  d(p_{(L,M)},p_L\co a\info(M))^2
+             \le r_{(L,M)}^2-r_L^2\le R^2-r_L^2 .
+\end{equation}
+Set $x_L=\pi_D p_L$, $e_L=\sqrt{R^2-r_L^2}$.
+Projecting to $\cen_{(D,M)}$ gives
+\[
+  d\big(\pi_{(D,M)} p_{(L,M)},x_L\co a\info(M)\big)
+                                      \le e_L
+\]
+by Lemma~\ref{lem:drop}. The first term
+inside the distance is fixed under all
+relabelings of $M$ controlled by $V$, since
+the projection commutes with them. Thus
+$\rlabel_a(x_L;V\mid D)\le2e_L$ for every $L$.
+
+Projecting instead to $\cen_D$ in
+\eqref{eq:pairradius} gives
+$d(x_{(L,M)},x_L)\le e_L$, since for every $v\in\cen_D$
+\[
+   d(v,p_L\co a\info(M))^2=d(v,p_L)^2+a^2H(M)
+\]
+by independence.
+It follows by interchange of $L,M$ that
+\begin{equation}\label{eq:cauchy}
+                d(x_L,x_M)\le e_L+e_M .
+\end{equation}
+Choose a sequence with $r_L\to R$.
+The $x_L$ then converge in $\cen_D$ to a
+solution of all the relabeling conditions.
+Also $d(h,x_L)\le r_L$ by projection to
+$\cen_D$. This proves $s\le R$.
+
+\paragraph{Using the same table twice.}
+Return to the table $R$ in Lemma~\ref{lem:table},
+now writing it as $T$ to avoid conflict with
+the supremal radius. Take its entries uniform
+on the alphabet of $L$ and write
+\[
+ w=h\co a\info(U,T),\quad w'=h\co a\info(u,T),
+ \quad p=h_*\co a\info(U,T),\qquad u=U-f(V).
+\]
+Since $h_*$ absorbs the shift of $U$, $p$
+also equals $h_*\co a\info(u,T)$. Thus
+\begin{equation}\label{eq:both}
+       d(w,p)=d(w',p)=s,\qquad d(w,w')=\eta .
+\end{equation}
+
+Project $w$ to the nearest point $b$ fixed by
+all the permutations
+$T(c)\mapsto\sigma_{c-u}(T(c))$. This group
+fixes $w'$ and $p$. As in Lemma~\ref{lem:table},
+projection to $\cen_{(D,T(U))}$ sends $w$
+to $w_{T(U)}$ and $b$ to a fixed point under
+all relabelings of $T(U)$ controlled by $V$.
+
+Consequently $d(w,b)\ge r_L$. Apply
+\eqref{eq:pyth} twice to obtain
+\begin{align*}
+      r_L^2+d(b,p)^2   &\le s^2,\\
+      r_L^2+d(b,w')^2  &\le\eta^2 .
+\end{align*}
+Let $r_L\to s$. The first line forces
+$d(b,p)\to0$, and \eqref{eq:both} gives
+$d(b,w')\to s$. Thus $\eta^2\ge2s^2$.
+The remaining comparison $\eta\le
+\rlabel_a(h;V\mid D)$ is immediate.
+
+Finally for a fair bit with $h=0$ we have
+$s^2=a^2\log 2$ by Corollary~\ref{cor:all}.
+The two bits $U,U+V$ are independent.
+Therefore $\eta^2=2a^2\log 2$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Independent products}\label{sec:price}
+
+Write $P_a(h;V\mid D)$ for the closest point of
+$\mathcal A_a(V\mid D)$. For $D=V$ it has the
+form $x_a(h;V)\co a\info(V)$ for a unique
+remainder $x_a(h;V)$. The following formula
+allows the competing point on a product to
+depend jointly on both observations.
+
+\begin{theorem}\label{th:prod}
+Let $D_1,D_2$ be independent,
+$V_i\preceq D_i$, and $h_i\in\cen_{D_i}$.
+Set $D=(D_1,D_2)$, $V=(V_1,V_2)$ and
+$h=h_1\co h_2$. Then
+\begin{align}
+  s_a(h;V\mid D)^2&=\sum_{i=1}^2 s_a(h_i;V_i\mid D_i)^2 ,
+                                  \label{eq:tensor}\\
+  P_a(h;V\mid D)&=P_a(h_1;V_1\mid D_1)
+                        \co P_a(h_2;V_2\mid D_2).
+                                  \label{eq:tensorx}
+\end{align}
+If $V_i=D_i$, the remainders also add.
+\end{theorem}
+
+\begin{proof}
+Test the right side of \eqref{eq:tensorx}
+on one product group with a separate
+injective map in each coordinate. Both
+translations are absorbed, so this is a
+solution by Theorem~\ref{th:dim}. It gives
+the upper bound in \eqref{eq:tensor}.
+
+Take independent auxiliary letters $M_1,M_2$.
+On the joint letter $(M_1,M_2)$ allow just the
+relabelings acting separately, the first by
+$V_1$ and the second by $V_2$. This gives
+an isometric product of orbits. Its radius
+squared is the sum of those of the factors.
+Indeed the closed product cone is convex,
+hence projecting a center into it cannot
+increase any of the distances. In the product
+the two suprema and the two minima separate.
+The full orbit has at least this radius.
+Take the suprema in Theorem~\ref{th:dim}
+for each auxiliary letter. This proves the
+reverse bound. Uniqueness gives \eqref{eq:tensorx}
+and then the last assertion by independence.
+\end{proof}
+
+\paragraph{How much can be subtracted?}
+For $H(V)>0$ define
+\[
+  \lambda(h;V\mid D)=\max\{a\ge0:h\in\mathcal A_a(V\mid D)\}.
+\]
+The set contains zero. It is an interval
+since relabelings fix $h$ and hence fix the
+whole segment to $h\co a\info(M)$ if they
+fix that endpoint. It is closed by continuity,
+and Corollary~\ref{cor:all} bounds it by
+$\pair h{\info(V)}/H(V)$. Give a constant
+observation the value $+\infty$.
+On independent products the formula
+\eqref{eq:tensor} gives
+\[
+ \lambda(h;V\mid D)=\min_i\lambda(h_i;V_i\mid D_i).
+\]
+
+In particular for independent $V_i$ and $b_i\ge0$
+we obtain
+\begin{equation}\label{eq:exscalar}
+  s_a\left(\mathop{\textstyle\dot\sum}_i b_i\info(V_i);
+                  (V_i)_i\right)^2
+            =\sum_i(a-b_i)_+^2 H(V_i).
+\end{equation}
+For $a\le b_i$ subtract on the ray. For
+$a>b_i$ the closest remainder on that factor
+is zero by nonnegativity of the information
+product.
+
+\Needspace{8\baselineskip}
+\ntitle{Simultaneous requirements on dependent observations}
+\label{sec:joint}
+
+We first quantify the information required
+by one observation beyond that of a coarser
+one. For $V\preceq W$ put
+$H(W\mid V)=H(W)-H(V)$.
+
+\begin{lemma}\label{lem:inc}
+Let $V\preceq W\preceq D$, $h\in\cen_D$,
+and $s=s_a(h;W\mid D)$. Then
+\begin{equation}\label{eq:inc}
+ \pair h{\info(W)}-\pair h{\info(V)}
+        \ge a H(W\mid V)-s\sqrt{H(W\mid V)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $s=0$. We can choose a fresh
+uniform letter $J$ and a uniform $U$
+independent of $V$ such that
+\begin{equation}\label{eq:fill}
+              W\preceq (V,U)\preceq (W,J).
+\end{equation}
+Indeed, choose a common denominator $b$
+of all the conditional probabilities of $W$
+given $V$. At each $v$, partition $b$ slots
+into sets of sizes $b\Pr(W=w\mid V=v)$.
+Choose the size of $J$ divisible by all
+positive set sizes. Given $W=w$, use $J$
+to select $U$ uniformly in the corresponding
+set. The conditional law of $U$ given $V$
+is uniform, and the set containing the slot
+recovers $W$ from $(V,U)$.
+
+As in Corollary~\ref{cor:all},
+$h\co a\info(J)$ absorbs at coefficient $a$
+for the entire observation $(W,J)$. Thus
+its product with $\info(U)$ is at least
+$aH(U)$. Its product with $\info(V)$
+equals $\pair h{\info(V)}$.
+Using superadditivity and then the chain
+inequality \eqref{eq:chain} on \eqref{eq:fill},
+\begin{align*}
+ \pair h{\info(V)}+aH(U)
+  &\le \pair{h\co a\info(J)}{\info(V,U)}\\
+  &\le \pair h{\info(W)}+a\big(H(V)+H(U)-H(W)\big).
+\end{align*}
+
+Cancel $aH(U)$. For general $s$, use this
+result on $P_a(h;W\mid D)$ and apply
+\eqref{eq:quad} with $d(\info(W),\info(V))=
+\sqrt{H(W\mid V)}$ by nesting.
+\end{proof}
+
+\begin{theorem}[Several observations]\label{th:joint}
+Let $V_1,\ldots,V_r$ be arbitrary functions
+of $D$ and let $a_1\ge\cdots\ge a_r>0$.
+Put $a_{r+1}=0$, $W_i=(V_1,\ldots,V_i)$,
+$W_0$ constant and $c_i=H(W_i\mid W_{i-1})$.
+The unique least-norm point of
+$\bigcap_i\mathcal A_{a_i}(V_i\mid D)$ is
+\begin{equation}\label{eq:joint}
+  \boxed{\quad h_*=\mathop{\textstyle\dot\sum}_{i=1}^r
+                 (a_i-a_{i+1})\info(W_i),\qquad
+             \|h_*\|^2=\sum_{i=1}^r a_i^2 c_i .\quad}
+\end{equation}
+The sum may be formed in increasing index order.
+For every solution $h$ one has
+\[
+           d(h,h_*)^2\le\|h\|^2-\|h_*\|^2 .
+\]
+More generally, for $h\in\cen_D$ take a single
+injective translation for each observation
+$V_j$ at coefficient $a_j$, with distance
+$\eta_j$ as in Theorem~\ref{th:dim}. Then
+\begin{equation}\label{eq:jointapprox}
+ \tfrac12\big(d(h,h_*)^2-\|h\|^2+\|h_*\|^2\big)
+       \le\sum_{i=1}^r a_i\sqrt{c_i}\,
+               \frac{1}{\sqrt2}\sum_{j\le i}\frac{a_i}{a_j}\eta_j .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On the product of the first $i$ groups
+translate the coordinates successively by the
+prescribed maps on $V_j$, $j\le i$. Together
+they give an injection of the values of $W_i$.
+
+At coefficient $a_i$, the distance for the
+$j$th change is at most $(a_i/a_j)\eta_j$.
+Indeed each unused or already translated
+letter remains independent of the data and
+the changing letter, jointly. Drop them by
+the product isometry. The estimate follows
+from convexity of distance on the segments
+from $h$ at coefficient zero to the two
+flags at coefficient $a_j$.
+Thus by Theorem~\ref{th:dim}
+\[
+      s_{a_i}(h;W_i\mid D)
+            \le 2^{-1/2}\sum_{j\le i}(a_i/a_j)\eta_j .
+\]
+In particular a solution absorbs on every
+$W_i$ at the indicated coefficient.
+
+By Lemma~\ref{lem:central}, product with
+$\info(W_i)$ adds on $\cen_{W_i}$. Successive
+expansion of the squared norm in
+\eqref{eq:joint} therefore gives
+\[
+     \|h_*\|^2=\sum_{i,j=1}^r
+          (a_i-a_{i+1})(a_j-a_{j+1})H(W_{\min(i,j)})
+                =\sum_{k=1}^r a_k^2 c_k .
+\]
+For each $i$ write $h_*\co a_i\info(M)$
+with $M$ fresh. Distribute $a_i\info(M)$
+over the terms of index $j\ge i$ with
+coefficients $a_j-a_{j+1}$. This is valid
+in the independent product with $M$.
+Each such term now uses $\info(W_j,M)$,
+which is fixed by relabeling $M$ by $V_i$.
+The earlier terms do not use $M$. Hence
+$h_*$ is a solution.
+
+Finally superadditivity gives
+\[
+ \pair h{h_*}\ge
+     \sum_{i=1}^r a_i
+        \left(\pair h{\info(W_i)}-\pair h{\info(W_{i-1})}\right).
+\]
+Apply Lemma~\ref{lem:inc} and the preceding
+distance estimate, then polarize. This proves
+\eqref{eq:jointapprox} and the conclusions
+for exact solutions.
+\end{proof}
+
+\begin{example}[A shared letter]
+Let $Q,X,Y$ be independent observations of
+arbitrary finite laws. For
+$V_1=(Q,X)$ and $V_2=(Q,Y)$, with coefficients
+$b\ge c>0$, the squared norm in
+\eqref{eq:joint} is
+\[
+              b^2\big(H(Q)+H(X)\big)+c^2H(Y).
+\]
+The shared letter is charged once at the
+larger coefficient. If one uses two independent
+copies of $Q$, the two requirements describe
+a different law, and the minimum squared
+norm increases by $c^2 H(Q)$.
+\end{example}
+
+\begin{example}[Dependence invisible to pairs]
+Let $V_1,V_2$ be independent fair bits and
+$V_3=V_1+V_2\bmod 2$. At any third coefficient
+$a_3\le a_2\le a_1$, the least squared norm
+is $(a_1^2+a_2^2)\log 2$. Although $V_3$
+is independent of each previous bit,
+their joint observation already determines it.
+\end{example}
+
+The formula concerns the metric norm needed
+for the prescribed symmetries. To apply it
+to a specific geometric construction one must
+still prove those symmetries on the given
+observations. We next show how to do so using
+a restricted set of arithmetic tests.
+
+\Needspace{8\baselineskip}
+\ntitle{Tests at arbitrarily small frequencies}
+\label{sec:small}
+
+We now specialize to the simultaneous arithmetic
+model over a fixed number field $K$. Write
+$\cO_K$ for its integers. We explain how to
+detect the same distance $s$ by translating
+only digit zero on independent integer boxes.
+The definition in \eqref{eq:defdelta} is
+independent of this realization.
+
+\paragraph{The arithmetic inputs.}
+A digit position is $(\mu,j)$ with $\mu>0$
+and $j=0,1,\ldots$. Integrate against
+$d\nu=d\mu/\mu$ and sum over $j$. For an
+observation $A$ in $\cO_K^d$ and a bounded
+nonnegative profile $\theta$ decreasing in $j$
+write $P_A(\theta)$ for the arithmetic digit
+filtration using $\theta$ on each coordinate.
+All profiles below have finite depth and
+compact frequency support in $(0,\infty)$.
+The profile construction reads the given
+weights on a uniform auxiliary vector and
+on its translate, projects the sum onto the
+flags of the observation, and lifts from
+the generic limit. See
+\jlift{784-L968}{j37a for this lift}.
+Use a common indicator $\Theta$ also
+decreasing in $j$. Full norm for $\Theta$
+means that the generic restriction has squared
+norm $d\sum_j\int \Theta(\mu,j)\,d\nu$.
+
+We use the more general
+\jflags{147-L251}{realization in j37}.
+At each occupied position of $\Theta$ put a
+nonnegative real filtration $F_{\mu j}$ of
+the $K$-space of linear forms on $K^d$. For
+every $t>0$ its step at height $t$ must
+decrease by inclusion as $j$ increases.
+Heights off the support are zero. Assume
+measurability and bounded heights. Write
+\[
+       M(F)=\sum_j\int\sum_{b=1}^d
+                         \lambda_b(F_{\mu j})\,d\nu
+\]
+where the $\lambda_b$ are the heights in an
+adapted basis, with multiplicity. For $A$
+full on $\Theta$ denote its realization by
+$\XXb_A(F)$. In one fixed adapted basis it
+is the digit filtration on the corresponding
+linear forms, with denominators cleared.
+
+We recall the rules used below.
+\begin{enumerate}
+\item The realization preserves sums and
+distances. Pairings are integrals of the
+ordinary dot products of the two lists of
+heights in a common adapted basis at each
+position. In particular a scalar filtration
+with common height $a$ on $\Theta$ pairs
+with $\XXb_A(F)$ as $aM(F)$.
+
+\item Independent full vectors are jointly
+full on the common support. On a full pair,
+an invertible change of linear forms acts
+on the step subspaces. In particular, if
+both blocks have $d$ coordinates,
+\begin{equation}\label{eq:shear}
+    \XXb_A(F)\co\XXb_T(F)
+        =\XXb_A(F)\co\XXb_{A+T}(F).
+\end{equation}
+At each threshold the sum of the two step
+spaces is the same before and after the
+shear. Both realizations on the right are
+restrictions to $d$ coordinates after this
+change of basis. See
+\jgauss{457-L494}{the joint full norm rule}
+and \jflags{213-L251}{the realization theorem}.
+
+\item Let $W=W(D)$ be an integral vector
+in $\cO_K^d$, with $D$ independent of $A$.
+Then $A+W$ is full whenever $A$ is full,
+and $\XXb_{A+W}(F)$ is orthogonal to the
+entire cone $\cen_D$. For heights at most
+$a$, one has
+\begin{align}
+  \XXb_A(F)\co a\info(D)
+       &=\XXb_{A+W}(F)\co a\info(D),\label{eq:shift}\\
+  d(\XXb_A(F),\XXb_{A'}(F))
+       &\le 2a\sqrt{H(A-A')} .\label{eq:carry}
+\end{align}
+The second estimate holds for any other
+full $A'$ on the same sample. See the
+\jflags{856-L914}{translation lemma of j37}.
+\end{enumerate}
+
+\begin{theorem}\label{th:small}
+Let $V\preceq D$ take values in $\Z^d$,
+$h\in\cen_D$,
+and $a\ge0$. Fix any rational prime $q$.
+Use a fresh box $U_k$ uniform on
+$\{0,\ldots,q^k-1\}^d$. For arbitrary
+$\epsilon_k>0$ put
+\[
+  \Theta_k(\mu,j)=
+         \one_{\{j=0,\ \epsilon_k q^{-k}<\mu\le\epsilon_k\}},
+  \qquad
+  e_k=d\big(h\co a P_{U_k}(\Theta_k),
+            h\co a P_{U_k+V}(\Theta_k)\big).
+\]
+Then, for $s=s_a(h;V\mid D)$,
+\begin{equation}\label{eq:tiny}
+      \sqrt2\,s\le\liminf_k e_k\le\limsup_k e_k\le2s .
+\end{equation}
+In particular $\epsilon_k$ can tend to zero
+at any rate. More precisely, once reduction
+modulo $q^k$ is injective on the values of
+$V$, one has
+\begin{equation}\label{eq:finite}
+  \sqrt2\,s-2a\sqrt{H(C_k)}\le e_k\le 2s,\qquad
+          C_k=\left\lfloor\frac{U_k+V}{q^k}\right\rfloor ,
+\end{equation}
+with componentwise floor. For any one
+full $A$ independent of $D$ and any $F$
+as above of heights at most $a$, one also
+has
+\begin{equation}\label{eq:anyfull}
+     d\big(h\co\XXb_A(F),h\co\XXb_{A+W}(F)\big)
+                   \le 2s
+\end{equation}
+for every integral $W=W(V)$ of the right size.
+\end{theorem}
+
+\begin{proof}
+For \eqref{eq:anyfull} use
+Proposition~\ref{pr:extra} below and
+Theorem~\ref{th:dim}. For $D=V$ there is
+also a direct proof. First take
+$h=x\co a B$ with $x\in\cen_V$,
+$B=\info(V)$. Both auxiliary flags
+are orthogonal to all of $\cen_V$. Thus
+they split $x,aB$, so we may group each
+with $a B$ first and apply \eqref{eq:shift}.
+The two sums are equal. For general
+$h\in\cen_V$ use the closest point and
+nonexpansion.
+
+The profile $\Theta_k$ is the sum of $k$
+successive periods of ratio $q$ at digit
+zero. The \jfull{388-L428}{uniform box identity}
+gives fullness and
+\[
+      P_{U_k}(\Theta_k)=\info(U_k),\qquad
+      P_{U'_k}(\Theta_k)=\info(U'_k),\qquad
+      U'_k=U_k+V-q^k C_k .
+\]
+Here $U'_k$ is uniform independently of
+$D$. By \eqref{eq:carry} the distance from
+the second digit flag to $P_{U_k+V}(\Theta_k)$
+is at most $2\sqrt{H(C_k)}$.
+Apply Theorem~\ref{th:dim} to the group
+$(\Z/q^k\Z)^d$ and the reduction of $V$.
+This proves the lower estimate of
+\eqref{eq:finite}. The upper estimate is
+\eqref{eq:anyfull}. Since $V$ is fixed and
+finite, for large $k$ each carry is in
+$\{-1,0,1\}$, and
+\[
+            \Pr(C_k\ne0)
+                  \le q^{-k}\sum_{i=1}^d \E|V_i|.
+\]
+Thus $H(C_k)\to0$.
+\end{proof}
+
+If $V$ is merely a finite observation,
+label its values by distinct integers and
+use $d=1$. The vanishing test gives the
+same answer for any such labeling.
+The choice of prime and the intervals
+provide a way of measuring the condition.
+They are absent from the construction of
+the remainder.
+
+\Needspace{8\baselineskip}
+\ntitle{Additional data and the assembly of separate tests}
+\label{sec:extras}
+
+We need two extensions when passing to fibres
+of a marked system. First we give a direct
+comparison even if $h$ sees more than the
+observation being translated.
+
+\begin{proposition}\label{pr:extra}
+Let $h\in\cen_D$, $V\preceq D$, and
+$\delta=\rlabel_a(h;V\mid D)$. For any
+$W=W(V)$ in $\cO_K^d$, a full $A$
+as above independent of $D$, and
+heights of $F$ at most $a$, we have
+\begin{equation}\label{eq:extra}
+     d\big(h\co\XXb_A(F),h\co\XXb_{A+W}(F)\big)
+                                      \le \delta .
+\end{equation}
+If $W$ itself is full on the chosen support,
+then for every bounded field $G$ on that
+support one has
+\begin{equation}\label{eq:fulltest}
+        \pair h{\XXb_W(G)}
+                \ge a M(G)-\delta\|\XXb_W(G)\| .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose an integral basis of $\cO_K$.
+On all coordinates of this basis take
+a uniform integer box $M$ of side $l$,
+independent of $(A,D)$. Write $M'$ for
+$M+W$ reduced coordinatewise into the box.
+It is uniform independently of $(A,D)$,
+and $H(M'-M-W)\to0$ as $l\to\infty$.
+For short, put $X_T=\XXb_{A+T}(F)$ for
+shifts determined by $(D,M)$.
+Each $X_T$ is orthogonal to the entire
+centered cone on $(D,M)$. Hence all
+regroupings below of a single $X_T$ with
+two terms in that cone follow from
+\eqref{eq:split}.
+
+Use \eqref{eq:shift} twice to obtain
+\begin{align*}
+   (X_0\co h)\co a\info(M')
+           &=X_{M'}\co\big(h\co a\info(M')\big),\\
+   (X_W\co h)\co a\info(M)
+           &=X_{W+M}\co\big(h\co a\info(M)\big).
+\end{align*}
+The right sides have distance at most
+$2a\sqrt{H(M'-M-W)}+\delta$ by
+\eqref{eq:carry}, nonexpansion and the
+definition of $\delta$. Project the left
+sides to $\cen_{(A,D)}$ and let $l$ grow.
+This proves \eqref{eq:extra}. The two
+independent summands removed by projection
+need not be equal.
+
+For \eqref{eq:fulltest} take $F$ scalar of
+height $a$ on the whole support. Write
+$X=\XXb_A(F)$, $X'=\XXb_{A+W}(F)$ and
+$Z_T=\XXb_T(G)$. The pair $(A,W)$ is
+jointly full and independent. By
+\eqref{eq:shear} and superadditivity,
+\begin{align*}
+  aM(G)+\pair h{Z_W}
+     &=\pair{h\co X}{Z_A\co Z_W}\\
+     &=\pair{h\co X}{Z_A\co Z_{A+W}}\\
+     &\ge\pair{h\co X}{Z_A}
+           +\pair{h\co X'}{Z_{A+W}}-\delta\|Z_{A+W}\|\\
+     &\ge 2aM(G)-\delta\|Z_W\| .
+\end{align*}
+In the last product before the lower bound,
+$Z_{A+W}$ is orthogonal to $\cen_D$.
+All the norms with subscript $T$ are the
+same here by fullness.
+\end{proof}
+
+\begin{lemma}[Separate supports]\label{lem:assemble}
+Let $W$ be determined by $D$ and let $A$
+be a full auxiliary independent of $D$.
+Let $F_i$ be a finite list of fields on
+pairwise disjoint sets of positions. Assume
+they and their union $F$ satisfy the
+nesting requirement. Put
+\[
+ X_i=\XXb_A(F_i),\quad Y_i=\XXb_{A+W}(F_i),
+ \qquad X=\XXb_A(F),\quad Y=\XXb_{A+W}(F).
+\]
+For $h\in\cen_D$ let
+$d_i=d(h\co X_i,h\co Y_i)$. Then
+\begin{equation}\label{eq:assemble}
+       \tfrac12 d(h\co X,h\co Y)^2
+                  \le\sum_i d_i\|Y_i\| .
+\end{equation}
+In particular equality of the two sums on
+each piece separately implies equality on
+their union.
+\end{lemma}
+
+\begin{proof}
+The $X_i$ add on a common flat, as do
+the $Y_i$. Moreover $\pair{X_j}{Y_i}\ge0$
+for all $i,j$ by acuteness of a full
+realization against centered flags on
+a finite observation. This follows for
+each layer from the
+\jgauss{382-L452}{ordinary digit rule}
+and then by superadditivity and closure
+as in \jflags{906-L914}{j37}.
+Independence permits grouping $h$ with
+$X_i$ first. Thus
+\begin{align*}
+  \pair{h\co X}{Y_i}
+     &\ge\pair{h\co X_i}{Y_i}
+       \ge\pair{h\co Y_i}{Y_i}-d_i\|Y_i\|\\
+     &=\|Y_i\|^2-d_i\|Y_i\| .
+\end{align*}
+Sum using superadditivity against $Y$
+and add the product with $h$. This gives
+$\pair{h\co X}{h\co Y}
+ \ge\|h\|^2+\|Y\|^2-\sum_i d_i\|Y_i\|$.
+The two squared norms are both
+$\|h\|^2+\|Y\|^2$ by orthogonality.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+In Theorem~\ref{th:small}, replace $a\Theta_k$
+by a nonnegative function $w_k$ on the same
+positions. Suppose
+\[
+        \sqrt{k}\,\|w_k-a\|_{L^\infty(\Theta_k)}\to0 .
+\]
+If $h$ absorbs the shifts on each piece of
+some finite partition of the frequency
+interval at the weights $w_k$, for every
+large $k$, then $h\in\mathcal A_a(V\mid D)$.
+If $D=V$ this gives $h=x\co a\info(V)$ for
+a unique $x\in\cen_V$. The numbers of pieces
+need not be bounded.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:assemble} gives equality for
+$w_k$ on the whole interval. By nonexpansion
+and the two isometric realizations, the
+distance at constant height $a$ is at most
+$2\sqrt{d k\log q}\,\|w_k-a\|_{L^\infty(\Theta_k)}$.
+Use \eqref{eq:tiny}. If a separate test was
+proved on another full independent auxiliary,
+the \jlift{467-L537}{isometry fixing the data
+in j37a} transfers the equality to $U_k$.
+\end{proof}
+
+\paragraph{Scope.}
+The conclusions about $s$ and conditional
+entropy are statements about the specified
+metric and independent product operations.
+In the arithmetic application, the only
+full norm hypotheses for the small-frequency
+test concern auxiliary boxes. No uniformity
+of $V$ is needed. The test does not identify
+the arithmetic height of $h$ or of the
+remainder. It does not assert that a
+particular physical reduction of a flag
+commutes with conditional projection.
+
+\Needspace{8\baselineskip}
+\ntitle{A finite linear calculation}
+
+Here is a check of the constant $\sqrt2$
+for filtrations of vector spaces. Use
+ordinary dimension as rank. Let $E,L$ be
+finite-dimensional over any field, and let
+$E$ have a filtration of nonnegative heights
+$b_i$ in an adapted basis. Give $L$ constant
+height $a\ge0$. Compare the direct sum flag
+$w$ on $E\oplus L$ to $w'$ in which $L$ is
+replaced by the graph of $C\colon L\to E$,
+with the steps on $E$ unchanged.
+
+Write $E_t$ for the span of the basis vectors
+of height at least $t$. The metric uses the
+usual product of heights in a common adapted
+basis. Equivalently, the pairing is the
+double integral of the dimensions of the
+intersections of the two steps at heights
+$s,t>0$. Indeed a common basis vector with
+heights $x,y$ contributes the area $xy$.
+
+The two norms agree. In the product with
+$w$, changing the other argument from $w$
+to $w'$ has no effect if $s>a$ or $t>a$.
+For $s,t\le a$ the dimension of the sum
+of the two steps increases by
+\[
+           r(\min(s,t)),\qquad
+ r(u)=\dim(E_u+\operatorname{im} C)-\dim E_u .
+\]
+This follows by subtracting $L$ from
+the graph in the sum. The dimension of
+the intersection drops by the same amount.
+Integrating on the two triangles gives
+\[
+  d(w,w')^2=4\int_0^a (a-u)r(u)\,du .
+\]
+If $C$ is onto, $r(u)$ counts the $i$ with
+$b_i<u$. Thus
+\[
+       d(w,w')^2=2\sum_i(a-b_i)_+^2 .
+\]
+Raising each $b_i$ to $\max(b_i,a)$ gives
+a flag unchanged by every such graph
+replacement, at squared distance
+$\sum_i(a-b_i)_+^2$ from $w$. Surjectivity
+on forms corresponds to injectivity of the
+dual shift. A missing direction can entirely
+escape the test.
+
+\paragraph{Sources and checks.}
+The links to \texttt{abc-lean} in this note
+use revision \texttt{6b1a33c1}. The full
+identifier is in the links.
+The proofs here are mathematical arguments.
+The accompanying Python file checks finite
+instances of the probability, permutation
+and metric calculations. Its name is
+\begin{center}\small
+\texttt{information\_subtraction\_and\_translations.py}.
+\end{center}
+It does not verify the structure of the
+arithmetic cone or provide a Lean certification.
+
+\end{document}
